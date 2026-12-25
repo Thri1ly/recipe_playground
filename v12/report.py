@@ -1,5 +1,6 @@
 """One Markdown source for the repository and dependency-free group handout."""
 import markdown
+import phase_b_report
 from phase_a_report import section
 from score import ROOT,LOCK,read
 from pathlib import Path
@@ -8,7 +9,7 @@ V=ROOT/'v12'
 O=V/'out'
 def load(name):return read(O/(name+'.json'))
 def pct(a,b):return f'{100*a/b:.1f}%' if b else 'N/A'
-def tri(c):return '/'.join(str(c[k]) for k in 'YNU')
+def tri(c):return '/'.join(str(c[k]) for k in 'YNU')+('/'+str(c['N/A_NO_HEAT']) if 'N/A_NO_HEAT' in c else '')
 def span(ns):
     a,b=[f'{float(x):.2f}'.rstrip('0').rstrip('.') for x in ns]
     return a if a==b else a+'–'+b
@@ -17,7 +18,7 @@ def main():
     summary=load('summary');s=summary['all'];old=summary['old'];d=load('extended');checks=load('checks')
     versions=load('execution')
     ai=load('ai')
-    a_state='指定 AI 审校 g 的阶段 A 已封存并计分，知识层 B 待审。' if ai['scores'] else '本副本无封存 A，独立分数待审。'
+    a_state='指定 AI 审校 g 的阶段 A 已封存并计分，B 已审旧版，15 项意见已处理，修订版待 g 终审。' if ai['scores'] else '本副本无封存 A，独立分数待审。'
     tests={k:len((O/(k+'.txt')).read_text('utf8').splitlines()) for k in ('legacy','new')}
     assert tests['legacy']==65 and tests['new'] and all(not x['exit'] for x in versions['steps'])
     groups={'old':'原 24','dev':'开发 20','hold':'留出 10','new':'新增 30','all':'合计 54'}
@@ -35,7 +36,7 @@ def main():
     paragraph(f"新增正向成分证据后，54 篇中 CQ1a 可判定 **{s['cq1a']['decidedExt']:.1%}**，CQ1b **{s['cq1b']['decidedExt']:.1%}**。"
               f"总时明确 ≤20 分钟且可证纯素 {s['cq6'].get('QuickVeganRecipe',0)} 篇。{s['nutrition']['complete']} 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。")
     if ai['scores']:
-        paragraph('**阶段 A 对照**　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 {:.2%}，联合字段为 {:.2%}。留出 10 篇联合字段为 {:.2%}。四个快手纯素候选的逐行核查见第三节。'.format(ai['scores']['all30']['event']['F1'],ai['scores']['all30']['joint']['F1'],ai['scores']['hold']['joint']['F1']))
+        paragraph('**阶段 A 对照**　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 {:.2%}，联合字段为 {:.2%}。留出 10 篇联合字段为 {:.2%}。最弱项为器具，整体 F1 52.48%，留出 45.45%。四个候选见第三节。85% 可判定与两篇严格快手纯素目标均未达，同菜异法及五篇投料复算目标已达。'.format(ai['scores']['all30']['event']['F1'],ai['scores']['all30']['joint']['F1'],ai['scores']['hold']['joint']['F1']))
     paragraph('## 一　品类证据改变了哪些结论')
     paragraph('a 检查纯素并排除花生和虾，b 加排葱、姜、蒜。冲突优先，符合必须有 OWL 纯素分类及逐项排除证据。表内依次为符合／冲突／未知。可判定率为前两项占比，目标 85%，净值为百分点。')
     table(['样本','问','Base','Extended','可判定率','净值','目标'],[
@@ -49,7 +50,7 @@ def main():
     table(['原文','问','变化','新增或变更后的冲突项','外证'],[
         [r['id']+' '+titles[r['id']],r['cq'][-1],r['base'][1]+' → '+r['extended'][1],r['extended'][3],
          proof(r)] for r in trans if r['base']!=r['extended']])
-    paragraph('K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，独立误放率仍待审。')
+    paragraph('K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，缺少逐谱独立风险金标，无法估计误放率。')
     table(['样本','复合节点','已知至少一项 Base → Extended','完整解析','可模拟节点'],[
         [title,m['compounds'],f"{m['knownBase']} → {m['knownExt']}（{pct(m['knownBase'],m['compounds'])} → {pct(m['knownExt'],m['compounds'])}）",f"{m['complete']}（{pct(m['complete'],m['compounds'])}）",m['scenarios']] for group,title in groups.items() for m in [summary[group]]])
     scenarios=load('scenarios')
@@ -59,14 +60,14 @@ def main():
         [r['node'],r['term'],'、'.join(r['base']+r['added']) or '未知',' '.join(r['source']) or ('原文' if r['base'] else '—'),r['scenario'] or '—',r['gap']]
         for r in sorted(load('compounds'),key=lambda x:x['id']) if r['id']<='R24'])
     paragraph('## 二　明示设备与热加工能力')
-    paragraph('CQ3a 沿用完整兼容方案中热设备仅有炒锅的口径。CQ3b 单独考察热工序。每项工作先选最有利的替代通路，再取整谱最严格结果。N 表示列明的配置未提供所需路径，U 包含可行但装载、配件或档位待查。Y 的无热工序情形不代表已具备冷藏或搅打条件。')
+    paragraph('CQ3a 沿用完整兼容方案中热设备仅有炒锅的口径。CQ3b 单独考察热工序。每项工作先选最有利的替代通路，再取整谱最严格结果。N 表示列明的配置未提供所需路径，U 包含可行但装载、配件或档位待查。表中 Y/N/U 后如有第四项，为无热工序 N/A_NO_HEAT 数。新增 5 篇、共 20 个配置组合从 Y 移出，热适配的有效分母为每配置 49 篇。')
     heat=load('thermal')
     table(['配置','设备条件','原 24 Y/N/U','新增 30','合计'],[
         ['CQ3a','原文明示']+[tri(summary[g]['cq3a']) for g in ['old','new','all']]]+[
         [cfg,' '.join(c['refs'])+' · '+c['source']+' · '+','.join(c['modes'])]+[tri(summary[g]['cq3b'][cfg]) for g in ['old','new','all']] for cfg,c in heat['configs'].items()])
     paragraph('四种配置分别只给一个并行工位。32 cm 炒锅场景未配盖，容量未知，5 L 带盖锅直径 22 cm，可增配半展开蒸篮但配合待核。31 L 单腔热风蒸烤微波炉含金属烤盘，热风上限 230℃，金属盘不用于微波。供电和单眼电磁炉是场景输入。仅烧水用标称半容作为保守筛选线，非厂商安全额定。只判热加工，附属器具和真实烹调效果不在范围内。')
     table(['例','配置','状态','判据'],[r for r in d['cq3b'] if tuple(r[:2]) in {
-        ('R03','steamKit'),('R04','pot'),('R09','wok'),('R14','pot'),('R41','steamKit'),('R42','pot'),('R45','oven'),('R20','pot'),('R01','pot')}])
+        ('R30','oven'),('R32','oven'),('R46','oven'),('R51','oven'),('R37','oven'),('R03','steamKit'),('R04','pot'),('R09','wok'),('R14','pot'),('R41','steamKit'),('R42','pot'),('R45','oven'),('R20','pot'),('R01','pot')}])
     paragraph('## 三　抽样、抽取与查询回归')
     paragraph(f"锁定上游 {sample['commit']}。遍历 dishes 下 {sample['scanned']} 个 Markdown（含模板），按标题、类别、导语目的选样。记录时间为北京时间，清单 {sample['selected'][11:19]}，规则及开发预测 {read(LOCK/'rules.json')['frozen'][11:26]}，首次留出 {read(LOCK/'first.json')['ran'][11:26]}。Git 顺序 c9740e4 → dd6af52 → 5d632d1。样本、规则和预测分别留存摘要。")
     paragraph('同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。执行 AI 按原文逐篇记录后处理修正，独立计分永远读取校正前预测。')
@@ -92,12 +93,17 @@ def main():
            for m in nutr.values() if m['status']=='complete' for a in m['contributions']])
     paragraph('以 R48 为例，3 枚鸡蛋按 171287 的 88379 与 88376 两种规格合计 114–189 g，另加全脂牛奶 10 g、无盐黄油代理 5 g 和盐 1 g。能量为 143 × (1.14–1.89) + 61 × 0.1 + 717 × 0.05，即 204.97–312.22 千卡。R04 原文单果约 100 g 优先。R17 金针菇 400–500 g 贡献 148–185 千卡，味精和水未折算，不能称为全汤总值。')
     paragraph('所有计算都是近似值。计件区间代表食品份量示例，非置信界限。蒜瓣、蛋和水只用相应食品的份量记录。R45 两处 1 g/ml 限原文，其他勺量、未知密度和人数公式不强转。按生可食部或购入制品代理，整批含工艺水，不扣弃料、损耗或残留，不给熟成总值或人均。已知小计为 0 可能只覆盖盐和水，缺项从未补零。')
-    paragraph('## 五　验证与复算')
+    zero=[i for i,r in nutr.items() if r['water_salt_only_partial']]
+    paragraph('**仅算水盐的局部小计**　'+'、'.join(zero)+' 的已知项为 0 千卡，缺项未知，禁止当作整菜能量。R35 修订后无数值。R03、R30、R34、R41 水用于蒸制或尽量弃去。R03、R04 去瓤籽、去皮蒂后的净重不详。')
+    paragraph('**规格与原文疑点**　蛋黄 17 g 仅为大号规格，奇异果 69 g 对应直径约 2 英寸，蒜瓣 3 g 仅一项参考值。点值不包含大小波动。R52 L30 写重奶油 6 克，L39 要求搅打至软峰，是否漏写数字待核。未按常见做法改量，数值可能低估。')
+    phase_b_report.section(paragraph,table)
+    paragraph('## 六　验证与复算')
+    phase_b_report.rerun(paragraph,table)
     table(['离线图','三元组','ROBOT DL 退出','HermiT 退出','不可满足类','SHACL 违规'],[[k,c['triples'],c['robotExit'],c['reasonerExit'],len(c['unsat']),c.get('violations','仅模式')] for k in ['extension-flat','base','full'] for c in [checks[k]]])
     paragraph(f"Python {checks['python']}，{checks['java']}，ROBOT 1.9.11，HermiT {versions['hermit']}，"+'、'.join(f'{k} {v}' for k,v in checks['dependencies'].items())+'。本次通过 python -B v12/rebuild.py 端到端执行以下步骤，依赖与参数见 v12/README.md，工程成功为 0。')
     table(['执行命令','退出','隔离副本'],[[x['command'],x['exit'],'是' if x['isolated'] else '否'] for x in versions['steps'] if 'report.py' not in x['command']])
     paragraph('三次结构检查均使用 java -Xmx3g -jar robot.jar validate-profile --profile DL --input 图文件 --output 检查文件。HermiT 由 Owlready2 sync_reasoner 调用并回写分类，缺少的逆向和传递关系由查询视图补齐。每一次完整图验证均加载旧形状和新扩展形状。')
-    paragraph('首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。离线快照核验 260 文件。')
+    paragraph('首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。B 合并时 6.0 与 6 的字符串比较曾使重建退出 1，改用十进制比较后重跑。离线快照核验 260 文件。')
     paragraph('复查入口为 v12/out/ 下的 checks.json、execution.json、base.json、extended.json、summary.json、transitions.json、compounds.json、scenarios.json、thermal.json、contributions.json 及 corrections.json。旧 PLAN §8.2 的人工冻结与待裁决事项保留。首次独立审校只交 review/blank_v1.2/，封存后另交 v12/sources.tsv 及 sr.json。')
     paragraph('## 附录　逐篇状态')
     a={r['id']+r['cq']:r for r in trans}

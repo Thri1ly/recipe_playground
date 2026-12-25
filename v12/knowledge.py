@@ -7,7 +7,7 @@ with (V/'sources.tsv').open(encoding='utf8') as stream:
 common={
     '酱油':('K01','大豆系 小麦系'),'生抽':('K01 K02','大豆系 小麦系'),'老抽':('K01 K02','大豆系 小麦系'),
     '蚝油':('K03','牡蛎汁'),'黔式腊肠':('K04 K05','畜禽肉类'),'番茄酱':('K06','番茄原料'),
-    '荞麦面':('K09','荞麦'),'油泼辣子':('K10','辣椒')}
+    '加糖炼乳':('K11','乳原料'),'荞麦面':('K09','荞麦'),'油泼辣子':('K10','辣椒')}
 conditional={'料酒':('K07','盐'),'蕨根粉':('K08','蕨根粉原料 食用淀粉 食用油'),'老干妈':('B01','牛肉末'),
              '蚝油':('B02','牡蛎汁 小麦粉'),'辣椒油':('B03','大豆油 干辣椒'),'火锅底料':('B04','蘑菇粉'),
              '青芥末':('B05','辣根 山葵'),'花椒油':('B06','花椒')}
@@ -23,7 +23,7 @@ def delta(g):
         trial,what=conditional.get(z,('',''))
         for sid in (refs+' '+trial).split():assert sid in sources
         for child in added.split():
-            a=make(h,X['Source'+key(child)],R.AnimalFleshIngredient if child in animal else R.PlantIngredient,child)
+            a=make(h,X['Source'+key(child)],R.EggOrDairyIngredient if child=='乳原料' else R.AnimalFleshIngredient if child in animal else R.PlantIngredient,child)
             props(h,y,hasComponent=a)
             props(h,a,originStatus='品类原料来源')
             for target in targets:

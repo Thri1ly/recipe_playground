@@ -38,6 +38,12 @@ def display(d):
     if isinstance(d,dict):return {k:display(v) for k,v in d.items()}
     if isinstance(d,list):return list(map(display,d))
     return d
+# Curated preparation caveats are attached to the input, never used to infer a yield.
+preparation={
+ 'R03_U20':'L25 去瓤籽，300g 称重阶段未知，按可食部估算',
+ 'R04_U23':'L29–31 去皮蒂，约100g/个未扣损耗',
+ 'R52_U23':'L35 去叶，未扣损耗'}
+water={'R03_U21':'L21 蒸锅','R30_U47':'L47 蒸锅','R34_U28':'L30 捞出，尽量弃煮水','R41_U21':'L27 蒸制'}
 def profiles(g):
     h=graph();stats={}
     for x in sorted(g.subjects(T,R.Recipe)):
@@ -52,6 +58,19 @@ def profiles(g):
                      kind=str(g.value(q,R.quantityKind)),quantity=[str(lo),str(hi)] if lo else None)
             result=calculate(short(u),name,D(str(lo)) if lo else None,D(str(hi)) if hi else None,unit)
             if name=='葱油酱汁':result=dict(missing='中间分装，不重复累计，酱料按制备批次')
+            uid=short(u)
+            if uid in preparation:row['ediblePortion']=preparation[uid]
+            if uid in water:
+                assert name=='水'
+                row['processWater']=water[uid]+'，仅计投料，不推摄入'
+            if uid=='R52_U30':
+                assert name=='重奶油' and D(str(lo))==6 and unit=='g'
+                row['sourceAnomaly']='L30 仅6g，L39 要求与甜炼乳等搅打至软峰，分量可疑，原值待作者核实'
+            if 'fdc' in result and result['via'].startswith('N01 portion'):
+                ids=portions[name,unit]
+                row['portionSpecs']=[db['foods'][result['fdc']]['portions'][k] for k in ids]
+                if len(ids)==1 and unit in ('个','瓣'):
+                    row['singlePortionProxy']='仅单一规格，实际大小未知，点值不含大小波动'
             row.update(result);contrib.append(row)
             a=make(h,X[short(u)+'Contribution'],X.Contribution,short(u)+'营养贡献')
             put(h,a,X.usage,u)
@@ -71,6 +90,7 @@ def profiles(g):
             for m,interval in subtotal.items():
                 for side,v in zip(['Low','High'],interval):put(h,a,X[m+side],v)
         stats[i]=dict(status=status,covered=len(covered),total=len(contrib),ratio=len(covered)/len(contrib),
-                      subtotal=subtotal,contributions=contrib)
+                      subtotal=subtotal,contributions=contrib,
+                      water_salt_only_partial=status=='partial' and all(r['ingredient'] in ('水','盐') for r in covered))
     write(OUT/'contributions.json',display(stats))
     return h

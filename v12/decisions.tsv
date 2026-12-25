@@ -1,0 +1,16 @@
+id	decision	evidence	change	test
+P0-1	采纳，沿用 A 修订	R46 L5 明说整菜蛋奶，L21–22 只投挞皮和挞液	整菜声明令 a/b 从 U 到 N，不指定哪种商品含蛋奶，不重复计量	test_declared_ingredients_not_additional_events
+P0-2	采纳，限定为条件未知	R30 L42 需 70℃、R32 L29 需 60℃、R51 L25 倒开水。D04 的微波功率不能证明水已备好	投料条件和主动煮制分开，保留蒸或微波要求。oven 三项 N → U，不推 Y	test_water_input
+P0-3	采纳	R46 L13 上下火可无，L26 预热 200℃、L28 烤 190℃	保留优选与热风替代，缺温区实配和装载证据，oven N → U	test_bake_options
+P0-4	采纳	8ce79fa 原表 23 个文献项、26 个食品和 10 个份量均空	补 59 行，区分 g 原判与 x 补核，B06 直达待核。新增引用另表	test_evidence_register
+P1-1	采纳	R52 L31、39 加糖炼乳。K11 §2.1.2 直接证乳源，FDC 171275 是另一路数值依据	新增乳原料，不闭合商品，已有重奶油冲突，a/b 仍 N	test_milk
+P1-2	采纳，限版本依据	K03 并查 GB/T 21999-2008，K06 并查 NY/T 956-2006	国家平台核状态、日期，地方正文核原料。不以标准题名推条文或认定配方	test_standard_dates
+P1-3	采纳	R25–26 L3 和 R27 L5 为一般情形下明确单值。R37、R49 L3 明示估算	README 固定口径，R37 单列估算候选，主结果不变	test_time_language
+P1-4	采纳	R25、33、37、38、50 无热加工，R33 L32 冰箱，R37 L18 榨汁机	20 项 Y 改 N/A_NO_HEAT，附非热用具和行号，不作为设备可行	test_no_heat
+P1-5	采纳单点局限	N01 90045 蛋黄、82567 奇异果、84480 蒜瓣仅选一种规格	保留份量描述及单点代理警示，不自设大小范围	test_single_portion
+P1-6	采纳	R42 L39 列蚝油，L48 操作未用，L60 蘸料可选。R35 L28 烧开后加盖续煮。R20 L14、27 要求保汽	蘸汁只计操作所列且清单不闭合。补煮及加盖小火要求，D02 排汽孔使保汽待核	test_thermal_consistency
+P2-1	采纳，更新分母	基线七篇仅算水盐，A 后 R35 配比水非独立投料，水量未知	六篇 partial 加水盐标志，R35 为 none，无数值，不是零	test_water_totals
+P2-2	采纳	R52 L30 重奶油 6 克，L31 加糖炼乳 400 克，L39 要打至软峰	保留原值，贡献项标疑，按原文估算可能低估，不替作者纠错	test_cream
+P2-3	采纳	K07 消费提示引用 QB/T 2745-2005	2025-11-01 起新版替代，旧提示不外推为现行配方	test_standard_dates
+P2-4	采纳	R03 L21、25 蒸锅用水与去瓤籽，R04 L29–31 去皮蒂，R34 L30 尽量弃水	项级标明可食部与工艺水，未凭空扣重，另标 R30、41 蒸锅和 R52 去叶	test_preparation
+P2-5	采纳边界	K01 为大豆系、小麦系正向原料证据	未接 hasAllergen，v1.2 过敏原只查花生和虾。大豆小麦留待后续版本	test_allergen_scope

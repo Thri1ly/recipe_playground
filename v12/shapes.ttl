@@ -20,7 +20,7 @@ x:Thermal a sh:NodeShape ; sh:targetClass x:Fit ;
  sh:property [ sh:path x:recipe ; sh:class rec:Recipe ; sh:minCount 1 ] ;
  sh:property [ sh:path x:config ; sh:class x:Configuration ; sh:minCount 1 ] ;
  sh:property [ sh:path x:reason ; sh:minCount 1 ] ;
- sh:property [ sh:path x:result ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("N" "U" "Y") ] .
+ sh:property [ sh:path x:result ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("N" "U" "Y" "N/A_NO_HEAT") ] .
 x:Vector a sh:NodeShape ; sh:property [ sh:path x:kcalLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:kcalHigh ] ;
     sh:property [ sh:path x:kcalHigh ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
     sh:property [ sh:path x:proteinGLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:proteinGHigh ] ;

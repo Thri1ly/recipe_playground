@@ -3,7 +3,7 @@ from run import *
 from collections import Counter
 from score import LOCK
 def tally(rows,k=1):
-    return {s:sum(r[k]==s for r in rows) for s in 'YNU'}
+    return {s:sum(r[k]==s for r in rows) for s in (['Y','N','U','N/A_NO_HEAT'] if any(r[k]=='N/A_NO_HEAT' for r in rows) else 'YNU')}
 def summary():
     old=read(ROOT/'reports/cq_diff.json')
     before=read(OUT/'base.json');after=read(OUT/'extended.json')

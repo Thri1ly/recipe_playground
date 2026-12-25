@@ -44,6 +44,7 @@ def main():
     run('v12/run.py')
     run('v12/summary.py')
     run('v12/phase_a.py')
+    run('v12/phase_b.py')
     run('-m pytest -p no:cacheprovider -v v12/test_release.py',test='new')
     run('verify_snapshot.py')
     run('v12/report.py')

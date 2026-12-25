@@ -97,7 +97,7 @@ def revisions(current,base,ledger):
 
 def run():
     for name,h in B_INPUTS.items():
-        assert sha(V/name)==h,name
+        assert sha(V/"original_8ce79fa"/name)==h,name
     current=read(OUT/'extended.json')
     base=read(OUT/'base.json')
     ledger=read(OUT/'corrections.json')
@@ -165,7 +165,7 @@ def run():
 
     official.update(phase='A',reviewer=meta['reviewer'],strict_human_blind=False,seal=SEAL,
                     sealed=meta['sealed_at'],verifiedExcerptCount=n,independentRecount=True,
-                    command='python '+' '.join(cli),exit=scored.returncode,knowledgeB='PENDING')
+                    command='python '+' '.join(cli),exit=scored.returncode,knowledgeB='AI_REVIEWED_8ce79fa')
     write(OUT/'ai.json',official)
     assert verify()[3]==n
 if __name__=='__main__':run()

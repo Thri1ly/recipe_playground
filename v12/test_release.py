@@ -190,5 +190,105 @@ def test_no_unknown_promotions_from_knowledge(results):
     for k in ("cq1a","cq1b"):
         changes={(a[0],a[1],b[1]) for a,b in zip(old[k],results[k],strict=True) if a[1]!=b[1]}
         assert changes=={("R35","U","Y"),("R46","U","N")}
-    for k in ("cq2","cq3","cq3b","cq4","cq5","dishes"):
+    for k in ("cq2","cq3","cq4","cq5","dishes"):
         assert old[k]==results[k]
+
+# Post-review regressions run against published CQ responses and independent evidence.
+def thermal(results,i,cfg='oven'):
+    row,=[r for r in results['cq3b'] if r[:2]==[i,cfg]]
+    return row[2:]
+
+@pytest.mark.parametrize('job',['热水','开水'])
+def test_water_input(results,job):
+    assert fit(configs['oven'],job)[0]=='U'
+    assert fit(dict(configs['pot'],readyInputs=[job]),job)[0]=='Y'
+    assert fit(configs['oven'],'煮')[0]=='N'
+    for i in ['R30','R32','R51']:
+        state,why=thermal(results,i)
+        assert state=='U' and '水温' in why
+    assert thermal(results,'R51','pot')[0]=='N'  # no microwave
+    assert thermal(results,'R32','pot')[0]=='N'  # no steamer
+
+def test_bake_options(results):
+    state,why=thermal(results,'R46')
+    assert state=='U' and 'L13' in why and '热风烤190' in why
+    assert fit(configs['oven'],'上下火190')[0]=='N'
+    assert thermal(results,'R46','pot')[0]=='N'
+    old={(i,k):s for i,k,s,_ in read(V/'before_A.json')['queries']['cq3b']}
+    changed={(i,k,old[i,k],s) for i,k,s,_ in results['cq3b'] if old[i,k]!=s}
+    assert len(changed)==24
+    assert {x for x in changed if x[-1]=='U'}=={(i,'oven','N','U') for i in ['R30','R32','R46','R51']}
+
+def test_evidence_register():
+    from phase_b import check_register,recount
+    info=check_register()
+    assert len(info['issues'])==15 and info['auditRows']==59
+    data=read(OUT/'contributions.json')
+    assert recount(data)==93
+    data['R48']['subtotal']['kcal'][0]='0'
+    with pytest.raises(AssertionError):recount(data)
+
+def test_milk(results):
+    ref,=[x for x in read(OUT/'compounds.json') if x['term']=='加糖炼乳']
+    assert ref['added']==['乳原料'] and ref['source']==['K11'] and not ref['complete']
+    extra=graph().parse(OUT/'knowledge.ttl')
+    milk,=extra.subjects(T,R.EggOrDairyIngredient)
+    assert any(extra.subjects(R.hasComponent,milk))
+    assert not any(graph().parse(OUT/'base.ttl').subjects(R.hasComponent,milk))
+    for k in ['cq1a','cq1b']:
+        assert next(r[1] for r in results[k] if r[0]=='R52')=='N'
+
+def test_standard_dates():
+    from phase_b import rows
+    dates={r['standard'].split(' ')[1]:r['effective'] for r in rows('standards.tsv')}
+    assert dates['21999-2008']=='2009-03-01' and dates['956-2006']=='2006-04-01'
+    assert dates['843-2025']=='2026-05-01' and dates['2745-2025']=='2025-11-01'
+    assert dates['13102-2022']=='2022-12-30'
+    assert '料酒' not in common and '料酒' in conditional
+
+def test_time_language():
+    d=read(OUT/'corrections.json')
+    assert [d[i]['minutes'][1] for i in ['R25','R26','R27']]==[10,10,15]
+    for i in ['R37','R49']:
+        assert d[i]['minutes'][1] is None and d[i]['estimate']==10
+
+def test_no_heat(results):
+    na=[(i,cfg) for i,cfg,s,_ in results['cq3b'] if s=='N/A_NO_HEAT']
+    assert set(na)=={(i,cfg) for i in ['R25','R33','R37','R38','R50'] for cfg in configs}
+    assert '冰箱' in thermal(results,'R33')[1] and '榨汁机' in thermal(results,'R37')[1]
+    assert thermal(results,'R03')[0]!='N/A_NO_HEAT'
+
+def test_single_portion():
+    items=[x for r in read(OUT/'contributions.json').values() for x in r['contributions']]
+    assert {r['ingredient']:r['portionSpecs'][0]['gram_weight'] for r in items if 'singlePortionProxy' in r}=={'蛋黄':'17','奇异果':'69','蒜':'3'}
+    assert any(r['ingredient']=='鸡蛋' and len(r.get('portionSpecs',[]))==2 for r in items)
+
+def test_thermal_consistency(results):
+    status,why=thermal(results,'R20','pot')
+    assert status=='U' and '排汽孔' in why
+    assert all(x in thermal(results,'R35','pot')[1] for x in ('28煮','28焖'))
+    assert not read(OUT/'ai_recipes.json')['R42']['listComplete']
+    assert '蚝油' in lines['R42'][39] and '蚝油' not in lines['R42'][48]
+    assert not any(x[2]=='蚝油' for x in read(OUT/'corrections.json')['R42']['after']['events'])
+
+def test_water_totals():
+    data=read(OUT/'contributions.json')
+    assert {i for i,r in data.items() if r['water_salt_only_partial']}=={'R01','R12','R18','R24','R34','R41'}
+    assert data['R35']['status']=='none' and not data['R35']['water_salt_only_partial']
+
+def test_cream():
+    rows=read(OUT/'contributions.json')['R52']['contributions']
+    cream,=[r for r in rows if 'sourceAnomaly' in r]
+    assert cream['usage']=='R52_U30' and list(map(D,cream['massG']))==[6,6]
+    assert rows[-1]['fdc']=='171275' and list(map(D,rows[-1]['massG']))==[400,400]
+
+def test_preparation():
+    items={x['usage']:x for r in read(OUT/'contributions.json').values() for x in r['contributions']}
+    assert all('processWater' in items[i] for i in ['R03_U21','R34_U28','R41_U21','R30_U47'])
+    assert 'processWater' not in items['R30_U42']
+    assert all('ediblePortion' in items[i] for i in ['R03_U20','R04_U23','R52_U23'])
+
+def test_allergen_scope():
+    assert set(common['酱油'][1].split())=={'大豆系','小麦系'}
+    extra=graph().parse(OUT/'knowledge.ttl')
+    assert not any(extra.triples((None,R.hasAllergen,None)))
