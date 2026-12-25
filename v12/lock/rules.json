@@ -1,0 +1,12 @@
+{
+  "frozen": "2026-12-26T01:07:32.212656+08:00",
+  "sha256": {
+    "v12/extract.py": "12919a7ffea3b74be0b9cf53ce248f1ab2879432d7f0a3981abe1af45091b7f2",
+    "v12/score.py": "943c36e1cfa37d34cf270f4d81ec50cbe0adc239966d7cce6c8dc6c8ff3e63b7",
+    "data/ingredients.tsv": "153b167d7774c6ffba91b2476457647cd2755c873b9d2554004b1ad0cf3551db",
+    "v12/lock/dev.json": "79b48421c3a229dc556793e264ff76f83edd4046165a344a68ac9400a3296b33",
+    "v12/lock/sample.json": "e89ea6c795ba55de34a4727a7c7775c45405d98e76ca8ec9e833b7b3417e3701",
+    "review/blank_v1.2/README.md": "279a8119f420495d5ddc2133bf3f4a11d48e71239f8b7eb9710056c291ab60aa",
+    "review/blank_v1.2/parameters.json": "a124a3c5aa26ce12c28cfff3c75555afa9ce2bf2e42e053b1bb50a652acbac8d"
+  }
+}
