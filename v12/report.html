@@ -1,8 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>食谱本体 v1.2 实测</title>
 <style>body{color:#163331;background:#f2f6f3;margin:0;font:16px/1.8 system-ui,sans-serif}main{max-width:960px;margin:auto;background:white;padding:4vw;overflow-wrap:anywhere}h1{line-height:1.25;letter-spacing:-.03em}h2{border-top:2px solid #237667;margin-top:2em;padding-top:.8em;color:#16634e}h3{font-size:1.1em}div{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}th,td{text-align:left;padding:.6em;border-bottom:1px solid #d7e5df;min-width:4em}th{background:#1d5248;color:white}tr:nth-child(even){background:#f4f8f5}a,strong{color:#006e58}main>p:first-of-type{color:#516863}main>p:nth-of-type(2){background:#e4f3ec;padding:1em;border-left:4px solid #008465}@media print{main{padding:0}table{font-size:10px}tr{break-inside:avoid}}</style><main><h1>食谱本体 v1.2 · 54 篇实测</h1>
 <p>2026-12-26　·　HowToCook　·　24 篇永久回归 + 30 篇新增</p>
-<p><strong>工程检查通过</strong>　旧测试 65 项、新测试 30 项通过。指定 AI 审校 g 的新参照尚未提交，独立指标待审。原 v1.1 §8.2 仍为 <strong>PARTIAL</strong>，无真人冻结金标。</p>
-<p>新增正向成分证据后，54 篇中 CQ1a 可判定 <strong>63.0%</strong>，CQ1b <strong>72.2%</strong>。总时明确 ≤20 分钟且可证纯素 0 篇。5 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。</p>
+<p><strong>工程检查通过</strong>　旧测试 65 项、新测试 42 项通过。指定 AI 审校 g 的阶段 A 已封存并计分，知识层 B 待审。原 v1.1 §8.2 仍为 <strong>PARTIAL</strong>，无真人冻结金标。</p>
+<p>新增正向成分证据后，54 篇中 CQ1a 可判定 <strong>66.7%</strong>，CQ1b <strong>75.9%</strong>。总时明确 ≤20 分钟且可证纯素 0 篇。5 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。</p>
+<p><strong>阶段 A 对照</strong>　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 83.75%，联合字段为 68.75%。留出 10 篇联合字段为 57.83%。四个快手纯素候选的逐行核查见第三节。</p>
 <h2>一　品类证据改变了哪些结论</h2>
 <p>a 检查纯素并排除花生和虾，b 加排葱、姜、蒜。冲突优先，符合必须有 OWL 纯素分类及逐项排除证据。表内依次为符合／冲突／未知。可判定率为前两项占比，目标 85%，净值为百分点。</p>
 <div><table>
@@ -39,72 +40,72 @@
 <tr>
 <td>开发 20</td>
 <td>a</td>
-<td>3/8/9</td>
-<td>3/9/8</td>
-<td>55.0% → 60.0%</td>
+<td>4/8/8</td>
+<td>4/9/7</td>
+<td>60.0% → 65.0%</td>
 <td>+5.0</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>开发 20</td>
 <td>b</td>
-<td>3/12/5</td>
-<td>3/12/5</td>
-<td>75.0% → 75.0%</td>
+<td>4/12/4</td>
+<td>4/12/4</td>
+<td>80.0% → 80.0%</td>
 <td>+0.0</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>留出 10</td>
 <td>a</td>
-<td>0/4/6</td>
 <td>0/5/5</td>
-<td>40.0% → 50.0%</td>
+<td>0/6/4</td>
+<td>50.0% → 60.0%</td>
 <td>+10.0</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>留出 10</td>
 <td>b</td>
-<td>0/5/5</td>
-<td>0/5/5</td>
-<td>50.0% → 50.0%</td>
+<td>0/6/4</td>
+<td>0/6/4</td>
+<td>60.0% → 60.0%</td>
 <td>+0.0</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>新增 30</td>
 <td>a</td>
-<td>3/12/15</td>
-<td>3/14/13</td>
-<td>50.0% → 56.7%</td>
+<td>4/13/13</td>
+<td>4/15/11</td>
+<td>56.7% → 63.3%</td>
 <td>+6.7</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>新增 30</td>
 <td>b</td>
-<td>3/17/10</td>
-<td>3/17/10</td>
-<td>66.7% → 66.7%</td>
+<td>4/18/8</td>
+<td>4/18/8</td>
+<td>73.3% → 73.3%</td>
 <td>+0.0</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>合计 54</td>
 <td>a</td>
-<td>8/23/23</td>
-<td>8/26/20</td>
-<td>57.4% → 63.0%</td>
+<td>9/24/21</td>
+<td>9/27/18</td>
+<td>61.1% → 66.7%</td>
 <td>+5.6</td>
 <td>未达</td>
 </tr>
 <tr>
 <td>合计 54</td>
 <td>b</td>
-<td>8/30/16</td>
-<td>8/31/15</td>
-<td>70.4% → 72.2%</td>
+<td>9/31/14</td>
+<td>9/32/13</td>
+<td>74.1% → 75.9%</td>
 <td>+1.9</td>
 <td>未达</td>
 </tr>
@@ -193,7 +194,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。没有任何未知转符合。该项是内部防误放检查，独立误放率仍待审。</p>
+<p>K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，独立误放率仍待审。</p>
 <div><table>
 <thead>
 <tr>
@@ -214,8 +215,8 @@
 </tr>
 <tr>
 <td>开发 20</td>
-<td>21</td>
-<td>0 → 7（0.0% → 33.3%）</td>
+<td>20</td>
+<td>0 → 7（0.0% → 35.0%）</td>
 <td>0（0.0%）</td>
 <td>2</td>
 </tr>
@@ -228,15 +229,15 @@
 </tr>
 <tr>
 <td>新增 30</td>
-<td>35</td>
-<td>0 → 10（0.0% → 28.6%）</td>
+<td>34</td>
+<td>0 → 10（0.0% → 29.4%）</td>
 <td>0（0.0%）</td>
 <td>4</td>
 </tr>
 <tr>
 <td>合计 54</td>
-<td>63</td>
-<td>1 → 25（1.6% → 39.7%）</td>
+<td>62</td>
+<td>1 → 25（1.6% → 40.3%）</td>
 <td>0（0.0%）</td>
 <td>15</td>
 </tr>
@@ -601,7 +602,7 @@
 </table></div>
 <h2>三　抽样、抽取与查询回归</h2>
 <p>锁定上游 060a7433067336951686c23c9c9c0cf0bc87a32b。遍历 dishes 下 375 个 Markdown（含模板），按标题、类别、导语目的选样。记录时间为北京时间，清单 01:04:34，规则及开发预测 01:07:32.212656，首次留出 01:07:32.540945。Git 顺序 c9740e4 → dd6af52 → 5d632d1。样本、规则和预测分别留存摘要。</p>
-<p>同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。后续人工规则校正由执行 AI 逐篇记录，独立计分永远读取校正前预测。</p>
+<p>同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。执行 AI 按原文逐篇记录后处理修正，独立计分永远读取校正前预测。</p>
 <div><table>
 <thead>
 <tr>
@@ -609,27 +610,480 @@
 <th>投料 预测 → 校正</th>
 <th>器具</th>
 <th>步骤</th>
-<th>独立微平均 P/R/F1</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>开发 20</td>
-<td>119 → 120</td>
+<td>119 → 118</td>
 <td>52 → 49</td>
 <td>156 → 146</td>
-<td>待审</td>
 </tr>
 <tr>
 <td>留出 10</td>
 <td>42 → 41</td>
 <td>19 → 26</td>
-<td>55 → 50</td>
-<td>待审</td>
+<td>55 → 49</td>
 </tr>
 </tbody>
 </table></div>
-<p>按 ID、行号、同行序号定位事件，独立比较规范名、量、单位、联合字段。设备加名称，步骤按行。组内累加 TP、FP、FN。P、R 分母各为预测、参考数，F1 分子为 2TP，分母为两侧总数，各自分母为零记 N/A。未收到 g 的 30 篇原文 A 和知识 B 审校，不能用内部校正冒充准确率。</p>
+<h3>g 阶段 A · 只评未校正的抽取</h3>
+<p>AI 审校者 g 于 2026-12-26T01:40:23+08:00 封存。按其元数据，协调者参加过前期讨论，判读者在新上下文仅看空白包。已核四份摘要及 439 条投料、器具与步骤原行。第三方真人冻结仍缺。</p>
+<p>按预注册口径，投料事件的键是食谱、行号、同行序号。规范名、量、单位分别追加单个字段，联合项追加全部三个字段。量和单位分别排除本侧空值，联合项保留空串。器具按食谱、行、名称，步骤按食谱、行。逐组汇总交集、预测独有和参考独有。P = TP / 预测数，R = TP / 参考数，F1 = 2TP / (预测数 + 参考数)，各自分母为零记 N/A。</p>
+<h4>开发 · 20 篇</h4>
+<div><table>
+<thead>
+<tr>
+<th>项</th>
+<th>预测</th>
+<th>参考</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>P</th>
+<th>R</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件</td>
+<td>119</td>
+<td>118</td>
+<td>101</td>
+<td>18</td>
+<td>17</td>
+<td>84.87%</td>
+<td>85.59%</td>
+<td>85.23%</td>
+</tr>
+<tr>
+<td>规范名</td>
+<td>119</td>
+<td>118</td>
+<td>98</td>
+<td>21</td>
+<td>20</td>
+<td>82.35%</td>
+<td>83.05%</td>
+<td>82.70%</td>
+</tr>
+<tr>
+<td>数量</td>
+<td>101</td>
+<td>111</td>
+<td>87</td>
+<td>14</td>
+<td>24</td>
+<td>86.14%</td>
+<td>78.38%</td>
+<td>82.08%</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>101</td>
+<td>105</td>
+<td>92</td>
+<td>9</td>
+<td>13</td>
+<td>91.09%</td>
+<td>87.62%</td>
+<td>89.32%</td>
+</tr>
+<tr>
+<td>联合</td>
+<td>119</td>
+<td>118</td>
+<td>86</td>
+<td>33</td>
+<td>32</td>
+<td>72.27%</td>
+<td>72.88%</td>
+<td>72.57%</td>
+</tr>
+<tr>
+<td>器具</td>
+<td>52</td>
+<td>45</td>
+<td>27</td>
+<td>25</td>
+<td>18</td>
+<td>51.92%</td>
+<td>60.00%</td>
+<td>55.67%</td>
+</tr>
+<tr>
+<td>步骤</td>
+<td>156</td>
+<td>156</td>
+<td>156</td>
+<td>0</td>
+<td>0</td>
+<td>100.00%</td>
+<td>100.00%</td>
+<td>100.00%</td>
+</tr>
+</tbody>
+</table></div>
+<h4>留出 · 10 篇</h4>
+<div><table>
+<thead>
+<tr>
+<th>项</th>
+<th>预测</th>
+<th>参考</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>P</th>
+<th>R</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件</td>
+<td>42</td>
+<td>41</td>
+<td>33</td>
+<td>9</td>
+<td>8</td>
+<td>78.57%</td>
+<td>80.49%</td>
+<td>79.52%</td>
+</tr>
+<tr>
+<td>规范名</td>
+<td>42</td>
+<td>41</td>
+<td>31</td>
+<td>11</td>
+<td>10</td>
+<td>73.81%</td>
+<td>75.61%</td>
+<td>74.70%</td>
+</tr>
+<tr>
+<td>数量</td>
+<td>32</td>
+<td>41</td>
+<td>26</td>
+<td>6</td>
+<td>15</td>
+<td>81.25%</td>
+<td>63.41%</td>
+<td>71.23%</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>32</td>
+<td>38</td>
+<td>31</td>
+<td>1</td>
+<td>7</td>
+<td>96.88%</td>
+<td>81.58%</td>
+<td>88.57%</td>
+</tr>
+<tr>
+<td>联合</td>
+<td>42</td>
+<td>41</td>
+<td>24</td>
+<td>18</td>
+<td>17</td>
+<td>57.14%</td>
+<td>58.54%</td>
+<td>57.83%</td>
+</tr>
+<tr>
+<td>器具</td>
+<td>19</td>
+<td>25</td>
+<td>10</td>
+<td>9</td>
+<td>15</td>
+<td>52.63%</td>
+<td>40.00%</td>
+<td>45.45%</td>
+</tr>
+<tr>
+<td>步骤</td>
+<td>55</td>
+<td>54</td>
+<td>52</td>
+<td>3</td>
+<td>2</td>
+<td>94.55%</td>
+<td>96.30%</td>
+<td>95.41%</td>
+</tr>
+</tbody>
+</table></div>
+<h4>新增合计 · 30 篇</h4>
+<div><table>
+<thead>
+<tr>
+<th>项</th>
+<th>预测</th>
+<th>参考</th>
+<th>TP</th>
+<th>FP</th>
+<th>FN</th>
+<th>P</th>
+<th>R</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件</td>
+<td>161</td>
+<td>159</td>
+<td>134</td>
+<td>27</td>
+<td>25</td>
+<td>83.23%</td>
+<td>84.28%</td>
+<td>83.75%</td>
+</tr>
+<tr>
+<td>规范名</td>
+<td>161</td>
+<td>159</td>
+<td>129</td>
+<td>32</td>
+<td>30</td>
+<td>80.12%</td>
+<td>81.13%</td>
+<td>80.62%</td>
+</tr>
+<tr>
+<td>数量</td>
+<td>133</td>
+<td>152</td>
+<td>113</td>
+<td>20</td>
+<td>39</td>
+<td>84.96%</td>
+<td>74.34%</td>
+<td>79.30%</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>133</td>
+<td>143</td>
+<td>123</td>
+<td>10</td>
+<td>20</td>
+<td>92.48%</td>
+<td>86.01%</td>
+<td>89.13%</td>
+</tr>
+<tr>
+<td>联合</td>
+<td>161</td>
+<td>159</td>
+<td>110</td>
+<td>51</td>
+<td>49</td>
+<td>68.32%</td>
+<td>69.18%</td>
+<td>68.75%</td>
+</tr>
+<tr>
+<td>器具</td>
+<td>71</td>
+<td>70</td>
+<td>37</td>
+<td>34</td>
+<td>33</td>
+<td>52.11%</td>
+<td>52.86%</td>
+<td>52.48%</td>
+</tr>
+<tr>
+<td>步骤</td>
+<td>211</td>
+<td>210</td>
+<td>208</td>
+<td>3</td>
+<td>2</td>
+<td>98.58%</td>
+<td>99.05%</td>
+<td>98.81%</td>
+</tr>
+</tbody>
+</table></div>
+<p>锁定评分器与独立逐键连接复算的 21 行指标和每条多报、漏报均一致。所有百分比反映与该 AI 判读的匹配程度。器具首先受证据首行和名称粒度影响，留出联合字段另受公式、分批和近似量影响。</p>
+<div><table>
+<thead>
+<tr>
+<th>分组及证据</th>
+<th>原始预测</th>
+<th>A 参照</th>
+<th>误差来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开发 R25 L28、32、41</td>
+<td>多列醋，漏熟白芝麻</td>
+<td>陈醋一次，熟白芝麻 3 g</td>
+<td>比例旁注误切分，未识别正文实撒</td>
+</tr>
+<tr>
+<td>开发 R26 L40、43</td>
+<td>L43 碗</td>
+<td>L40 碗</td>
+<td>首次明示行错位，计一多一漏</td>
+</tr>
+<tr>
+<td>开发 R27 L28</td>
+<td>蒜 5 瓣</td>
+<td>蒜 4–5 瓣</td>
+<td>四五瓣被截成单值</td>
+</tr>
+<tr>
+<td>开发 R28 L30</td>
+<td>炒菜料</td>
+<td>李大厨牌子的炒菜料</td>
+<td>品牌限定被省略，事件键仍对</td>
+</tr>
+<tr>
+<td>留出 R50 L23</td>
+<td>醋 7.5 × 份数 ml</td>
+<td>醋 (7.5 + 4 × 份数) ml</td>
+<td>错读常量与系数，单位仍对</td>
+</tr>
+<tr>
+<td>留出 R52 L25、28</td>
+<td>漏香草精</td>
+<td>1 g 和 5 g 各一次</td>
+<td>原词表与分次识别不足</td>
+</tr>
+<tr>
+<td>留出 R46 L29、R47 L28–29</td>
+<td>多记熟度描述，漏条件静置</td>
+<td>去描述，保留两条条件</td>
+<td>步骤与纯描述的边界</td>
+</tr>
+</tbody>
+</table></div>
+<p>执行命令为 <code>python -B v12/score.py review/g_v1.2/annotations.json</code>，退出 0。参照 annotations.json SHA-256 为 ce93f7b94b2d148f205e3b96da2b01608800eafa29c7b6222a036baabc18c0e5。可复算表在 v12/out/ai_metrics.tsv 和 ai_errors.tsv，空集合用 []、缺键用 null。ai_recipes.json 另列校正图输入与 A 的差异，不参与上表。</p>
+<h3>四个候选与两个边界为何没有命中</h3>
+<p>g 的快手标记可以接受某些估算，且常按菜谱通常用料判饮食属性。项目沿用 v1.1 的严格总时长与正向来源证明。QuickVeganRecipe 要求 0 &lt; 明确总分钟 ≤ 20 且 OWL 证明纯素，CQ2 另加难度 ≤ 2 星。CQ1a/b 是单独的排除检查，葱蒜不会单独否定纯素。投料清单闭合也不代表复合配方闭合。</p>
+<div><table>
+<thead>
+<tr>
+<th>菜谱</th>
+<th>A 时间与星级</th>
+<th>CQ2</th>
+<th>清单闭合</th>
+<th>纯素可证</th>
+<th>a/b</th>
+<th>原文依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R25 乾隆白菜</td>
+<td>L3 一般仅需 10 分钟，2★</td>
+<td>是</td>
+<td>是</td>
+<td>未证</td>
+<td>U/U</td>
+<td>L26–32 白菜、白糖、盐和实撒芝麻来源可识别。芝麻酱、陈醋未给全配方，香油未明示芝麻。L48 蜂蜜替代未选。花生、虾及葱姜蒜未核尽。</td>
+</tr>
+<tr>
+<td>R26 凉拌豆腐</td>
+<td>L3 只需要 10 分钟，2★</td>
+<td>是</td>
+<td>否</td>
+<td>未证</td>
+<td>U/N</td>
+<td>L26–30 豆腐、生抽配方未全，香油缺油种。L31–33、43、48 的调味选项未全确定；L45 提及糖溶解，不能据此确定醋和辣椒油。花生虾仍待核，L27 小葱与 L28 蒜使 b 冲突。</td>
+</tr>
+<tr>
+<td>R37 奇异果菠菜特调</td>
+<td>L3 全程预计只需 10 分钟，1★</td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>Y/Y</td>
+<td>L22–26 饮用水、奇异果、苹果、菠菜叶、白砂糖均按原料身份可核。a、b 均通过。唯一阻碍是 L3 写预计。</td>
+</tr>
+<tr>
+<td>R49 糖醋汁</td>
+<td>L3 从备料到完成约需 10 分钟，2★</td>
+<td>否</td>
+<td>是</td>
+<td>未证</td>
+<td>U/U</td>
+<td>L19–23 水和白糖可核，生抽、白醋、料酒不完整。未明示料酒是谷物黄酒，不能沿用该假设。五项排除未核全，L3 另写约需。</td>
+</tr>
+<tr>
+<td>R33 蔗糖糖浆</td>
+<td>L3 仅需几分钟即可完成，1★</td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>Y/Y</td>
+<td>L26–27 水、白砂糖两项可核，a、b 均通过。L3 几分钟不能指定单值，附注冷藏期不计总时长。</td>
+</tr>
+<tr>
+<td>R35 水煮玉米</td>
+<td>L3 只需大约 15 分钟，2★</td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>Y/Y</td>
+<td>L19–22 玉米、水、盐、糖可核。L27 明确加糖。L21 可能仅说明盐水配比，不另计水。L3 大约 15 分钟与 L28 沸后再煮 15–20 分钟冲突。</td>
+</tr>
+</tbody>
+</table></div>
+<p>前四篇是 A 提名，后两篇是 A 边界。原四篇中两篇虽快却缺来源证明，一篇仅缺明确总时长，一篇同时缺两者。R35 的投料清单已按身份修正，仍不能取得快手分类。未将 A 的候选标记作为同口径 CQ 金标，故不把 0/4 当作抽取召回率。</p>
+<h3>看过 A 后的复核层修订</h3>
+<p>以下对照基线为 8ce79fa，两个版本使用同一份未校正预测。修订只影响后处理、推理或查询，留出复核结果不能再当作独立预测。</p>
+<div><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>行号及修订</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开发</td>
+<td>R29 L32、54 取自已制酱汁，15 ml 只记分装；R33 L18 保留可密封属性；R27 L43 依配料出现顺序校正同行编号</td>
+<td>R29 减一次重复原料，保留操作；R33 仍不推时间</td>
+</tr>
+<tr>
+<td>开发</td>
+<td>R35 L20、21、27 区分水量与原料身份，L28 保留时间冲突</td>
+<td>原先错将用量不明当作成分未决。a/b 从 U 到 Y，新增纯素及其上位类。移除未证的第二次水后 CQ7 无可算数值</td>
+</tr>
+<tr>
+<td>开发及留出</td>
+<td>将明确的阿拉伯数字估时单存，R41 L3 半小时折为 30 分钟</td>
+<td>估时不进快手分类，30 分钟超限</td>
+</tr>
+<tr>
+<td>留出</td>
+<td>R46 L5 明说主要成分鸡蛋、牛奶，L21–22 直接投料只有挞皮、挞液</td>
+<td>整菜成分声明让 a/b 从 U 到 N，OWL 推出 NonVeganRecipe。没有推定蛋奶属于哪一种半成品，也没有新增投料或克重</td>
+</tr>
+<tr>
+<td>留出</td>
+<td>R45 L31 近似数量和单位拆分，R50 L32 菜刀保留专名，R51 L20 首提碗、L27 纯描述，R53 L17–19 保留公式变量原词</td>
+<td>不回填原始预测。R45 L42 明说只放蛋黄，复核仍计蛋黄，保留与 A 按采购鸡蛋记法的差异</td>
+</tr>
+</tbody>
+</table></div>
+<p>R35 的 U → Y 发生于事后原文复核，并非外部知识自动放行。按同一修订版本比较 Base 与 Extended，仍无 U → Y。两种比较分别保存在 post_A_changes.json 和 transitions.json。</p>
+<p>同菜异法的计数差来自样本范围。A 只读新增 30 篇，鸡蛋羹 R30–32 与蛋挞 R45–46 共 2 组、4 个无序对。54 篇另含旧蒸米饭 R20–21，共 3 组、5 个无序对。不同做法共享菜品节点，均未跨开发与留出分组。</p>
+<h3>同版 Base 与 Extended 的回归差异</h3>
 <div><table>
 <thead>
 <tr>
@@ -662,7 +1116,7 @@
 <td>20→20 (Δ0)</td>
 <td>0→0 (Δ0)</td>
 <td>4→4 (Δ0)</td>
-<td>12→13 (Δ1)</td>
+<td>14→15 (Δ1)</td>
 </tr>
 <tr>
 <td>留出 10</td>
@@ -682,7 +1136,7 @@
 <td>30→30 (Δ0)</td>
 <td>0→0 (Δ0)</td>
 <td>4→4 (Δ0)</td>
-<td>14→16 (Δ2)</td>
+<td>16→18 (Δ2)</td>
 </tr>
 <tr>
 <td>合计 54</td>
@@ -692,7 +1146,7 @@
 <td>54→54 (Δ0)</td>
 <td>7→7 (Δ0)</td>
 <td>11→11 (Δ0)</td>
-<td>36→39 (Δ3)</td>
+<td>38→41 (Δ3)</td>
 </tr>
 </tbody>
 </table></div>
@@ -721,8 +1175,8 @@
 <tr>
 <td>开发 20</td>
 <td>4</td>
-<td>3</td>
-<td>3</td>
+<td>4</td>
+<td>4</td>
 <td>3</td>
 <td>0</td>
 </tr>
@@ -737,16 +1191,16 @@
 <tr>
 <td>新增 30</td>
 <td>4</td>
-<td>3</td>
-<td>5</td>
+<td>4</td>
+<td>6</td>
 <td>4</td>
 <td>0</td>
 </tr>
 <tr>
 <td>合计 54</td>
 <td>8</td>
-<td>8</td>
-<td>11</td>
+<td>9</td>
+<td>12</td>
 <td>12</td>
 <td>0</td>
 </tr>
@@ -754,7 +1208,7 @@
 </table></div>
 <p>两篇快手纯素目标未达到。R25–R28 虽有 10–20 分钟单值，仍有酱料、油种或炒菜料缺口。R29 需另制酱、放凉和煮面，总时口径有疑。R03 是 15–20 分钟区间，R33 只写几分钟，R37 写预计，未放宽旧门槛。检索覆盖标题和导语，未对全库逐篇建立纯素证明，也未按结果换样。</p>
 <h2>四　CQ7 原料批次估计</h2>
-<p>以投料为分母，全量折算 94/293（32.1%）。全部可算 5 篇，仅部分可算 35 篇，没有数值 14 篇。按 FDC SR Legacy 每 100 克 × 入料克重 ÷ 100，分上下界求和，表内仅展示全部可算的批次。</p>
+<p>以投料为分母，全量折算 93/291（32.0%）。全部可算 5 篇，仅部分可算 34 篇，没有数值 15 篇。按 FDC SR Legacy 每 100 克 × 入料克重 ÷ 100，分上下界求和，表内仅展示全部可算的批次。</p>
 <div><table>
 <thead>
 <tr>
@@ -964,7 +1418,7 @@
 <tbody>
 <tr>
 <td>extension-flat</td>
-<td>965</td>
+<td>977</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -972,7 +1426,7 @@
 </tr>
 <tr>
 <td>base</td>
-<td>25405</td>
+<td>25333</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -980,7 +1434,7 @@
 </tr>
 <tr>
 <td>full</td>
-<td>25795</td>
+<td>25723</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -988,7 +1442,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Python 3.12.13，openjdk version "21.0.13.1" 2026-11-17 LTS，ROBOT 1.9.11，HermiT 1.3.8.1099，pyshacl 0.40.2、rdflib 7.6.0、owlready2 0.51、pytest 9.2.0。本次逐段执行下列命令。整套复算入口为 python -B v12/rebuild.py，依赖与参数见 v12/README.md，工程成功为 0。</p>
+<p>Python 3.12.13，openjdk version "21.0.13.1" 2026-11-17 LTS，ROBOT 1.9.11，HermiT 1.3.8.1099，pyshacl 0.40.2、rdflib 7.6.0、owlready2 0.51、pytest 9.2.0。本次通过 python -B v12/rebuild.py 端到端执行以下步骤，依赖与参数见 v12/README.md，工程成功为 0。</p>
 <div><table>
 <thead>
 <tr>
@@ -1014,12 +1468,17 @@
 <td>是</td>
 </tr>
 <tr>
-<td>python v12/run.py</td>
+<td>python -B v12/run.py</td>
 <td>0</td>
 <td>否</td>
 </tr>
 <tr>
-<td>python v12/summary.py</td>
+<td>python -B v12/summary.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python -B v12/phase_a.py</td>
 <td>0</td>
 <td>否</td>
 </tr>
@@ -1281,7 +1740,7 @@
 <td>U→U</td>
 <td>N→N</td>
 <td>U</td>
-<td>2/8</td>
+<td>2/7</td>
 </tr>
 <tr>
 <td>R30</td>
@@ -1326,10 +1785,10 @@
 <tr>
 <td>R35</td>
 <td>水煮玉米</td>
-<td>U→U</td>
-<td>U→U</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
 <td>U</td>
-<td>1/5</td>
+<td>0/4</td>
 </tr>
 <tr>
 <td>R36</td>
@@ -1414,8 +1873,8 @@
 <tr>
 <td>R46</td>
 <td>懒人蛋挞</td>
-<td>U→U</td>
-<td>U→U</td>
+<td>N→N</td>
+<td>N→N</td>
 <td>N</td>
 <td>0/2</td>
 </tr>

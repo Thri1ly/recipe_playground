@@ -1,0 +1,1809 @@
+{
+  "R25": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "yes",
+    "timeA": "一般仅需 10 分钟",
+    "timeLine": 3,
+    "strictMinutes": 10,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [
+      "芝麻酱",
+      "陈醋"
+    ],
+    "classes": [
+      "QuickRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": true,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R26": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "yes",
+    "timeA": "只需要 10 分钟",
+    "timeLine": 3,
+    "strictMinutes": 10,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [
+      "生抽",
+      "豆腐"
+    ],
+    "classes": [
+      "QuickRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "小葱,蒜"
+      ]
+    },
+    "cq2": true,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R27": {
+    "group": "dev",
+    "dietA": "non_vegetarian",
+    "quickA": "yes",
+    "timeA": "只需 15 分钟",
+    "timeLine": 5,
+    "strictMinutes": 15,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [
+      "蚝油",
+      "生抽"
+    ],
+    "classes": [
+      "QuickRecipe",
+      "MeatRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "蚝油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "姜,洋葱,蒜,蚝油"
+      ]
+    },
+    "cq2": true,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            36,
+            1,
+            "糖",
+            "3",
+            "g"
+          ],
+          [
+            36,
+            2,
+            "水",
+            "100",
+            "g"
+          ],
+          [
+            39,
+            2,
+            "盐",
+            "5",
+            "g"
+          ],
+          [
+            43,
+            1,
+            "姜",
+            "",
+            ""
+          ],
+          [
+            43,
+            2,
+            "洋葱",
+            "",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            27,
+            1,
+            "盐",
+            "",
+            ""
+          ],
+          [
+            27,
+            2,
+            "糖",
+            "",
+            ""
+          ],
+          [
+            36,
+            1,
+            "水",
+            "100",
+            "g"
+          ],
+          [
+            43,
+            1,
+            "姜丝",
+            "一点点",
+            ""
+          ],
+          [
+            43,
+            2,
+            "洋葱",
+            "一点点",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            41,
+            "盘"
+          ]
+        ]
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R28": {
+    "group": "dev",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "仅需 20 分钟",
+    "timeLine": 3,
+    "strictMinutes": 20,
+    "estimate": null,
+    "stars": 1,
+    "listComplete": false,
+    "openProducts": [
+      "肉香味",
+      "炒菜料"
+    ],
+    "classes": [
+      "QuickRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "蒜,香葱"
+      ]
+    },
+    "cq2": true,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            30,
+            1,
+            "炒菜料",
+            "0.5",
+            "茶匙"
+          ],
+          [
+            31,
+            1,
+            "肉香味",
+            "0.5",
+            "茶匙"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            30,
+            1,
+            "李大厨牌子的炒菜料",
+            "0.5",
+            "茶匙"
+          ],
+          [
+            31,
+            1,
+            "李大厨牌子的肉香味",
+            "0.5",
+            "茶匙"
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            40,
+            "锅盖"
+          ]
+        ],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R29": {
+    "group": "dev",
+    "dietA": "unknown",
+    "quickA": "conflict",
+    "timeA": "只需 20 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [
+      "生抽",
+      "干面条",
+      "老抽"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "小葱"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R30": {
+    "group": "dev",
+    "dietA": "vegetarian",
+    "quickA": "yes",
+    "timeA": "全程大约需要 15 分钟",
+    "timeLine": 5,
+    "strictMinutes": null,
+    "estimate": 15,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [
+      "生抽"
+    ],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            42,
+            1,
+            "水",
+            "=鸡蛋体积*1-1.5",
+            "倍"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            42,
+            1,
+            "水",
+            "1-1.5",
+            "倍"
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            53
+          ]
+        ]
+      }
+    }
+  },
+  "R31": {
+    "group": "dev",
+    "dietA": "non_vegetarian",
+    "quickA": "yes",
+    "timeA": "全程仅需约 10 分钟",
+    "timeLine": 4,
+    "strictMinutes": null,
+    "estimate": 10,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [],
+    "classes": [
+      "MeatRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "虾皮,鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "葱,虾皮,鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            33,
+            "微波炉"
+          ],
+          [
+            33,
+            "碗"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            33,
+            "陶瓷碗"
+          ],
+          [
+            37,
+            "微波炉"
+          ]
+        ]
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R32": {
+    "group": "dev",
+    "dietA": "vegetarian",
+    "quickA": "no",
+    "timeA": "大约只需 15 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 15,
+    "stars": 3,
+    "listComplete": false,
+    "openProducts": [],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            29,
+            1,
+            "水",
+            "=鸡蛋体积*1-1.5",
+            "倍"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            29,
+            1,
+            "水",
+            "1-1.5",
+            "倍"
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R33": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "vague",
+    "timeA": "仅需几分钟即可完成",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VeganRecipe",
+      "VegetarianRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "Y",
+        "证据完整",
+        ""
+      ],
+      "cq1b": [
+        "Y",
+        "证据完整",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R34": {
+    "group": "dev",
+    "dietA": "vegetarian",
+    "quickA": "conflict",
+    "timeA": "全程约三分钟即可完成 / 烹饪基本 3 分钟 搞定",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 1,
+    "listComplete": false,
+    "openProducts": [],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            17,
+            1,
+            "牛奶",
+            "=280/per",
+            "ml"
+          ],
+          [
+            18,
+            1,
+            "鸡蛋",
+            "=1/per",
+            "个"
+          ],
+          [
+            19,
+            1,
+            "燕麦",
+            "=40/per",
+            "g"
+          ],
+          [
+            28,
+            1,
+            "水",
+            "200",
+            "ml"
+          ],
+          [
+            41,
+            1,
+            "油",
+            "",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            17,
+            1,
+            "牛奶",
+            "280",
+            "ml"
+          ],
+          [
+            18,
+            1,
+            "鸡蛋",
+            "1",
+            "个"
+          ],
+          [
+            19,
+            1,
+            "燕麦",
+            "40",
+            "g"
+          ],
+          [
+            41,
+            1,
+            "油",
+            "一层",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            34
+          ],
+          [
+            35
+          ],
+          [
+            36
+          ],
+          [
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "R35": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "conflict",
+    "timeA": "只需大约 15 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 15,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VeganRecipe",
+      "VegetarianRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "Y",
+        "证据完整",
+        ""
+      ],
+      "cq1b": [
+        "Y",
+        "证据完整",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            20,
+            1,
+            "水",
+            "~淹过玉米约半节指头",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            20,
+            1,
+            "水",
+            "淹过玉米约半节指头",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R36": {
+    "group": "dev",
+    "dietA": "vegetarian",
+    "quickA": "yes",
+    "timeA": "可控火候微波炉只需 3 分钟，不可控的仅需几分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            36
+          ],
+          [
+            37
+          ],
+          [
+            38
+          ],
+          [
+            39
+          ],
+          [
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "R37": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "yes",
+    "timeA": "全程预计只需 10 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 10,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VeganRecipe",
+      "VegetarianRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "Y",
+        "证据完整",
+        ""
+      ],
+      "cq1b": [
+        "Y",
+        "证据完整",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            34,
+            "搅拌杯"
+          ]
+        ],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R38": {
+    "group": "dev",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "在三五分钟内完成",
+    "timeLine": 5,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 1,
+    "listComplete": false,
+    "openProducts": [
+      "果蜜"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            31,
+            "盖子"
+          ]
+        ],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R39": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "no",
+    "timeA": "大约需要 70 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 70,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VeganRecipe",
+      "VegetarianRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "Y",
+        "证据完整",
+        ""
+      ],
+      "cq1b": [
+        "Y",
+        "证据完整",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R40": {
+    "group": "dev",
+    "dietA": "vegetarian",
+    "quickA": "vague",
+    "timeA": "通常只需十几分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋,黄油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋,黄油"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            13,
+            1,
+            "牛奶",
+            "50-100",
+            "g"
+          ],
+          [
+            28,
+            1,
+            "黄油",
+            "",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            20,
+            1,
+            "牛奶",
+            "~250",
+            "ml"
+          ],
+          [
+            28,
+            1,
+            "黄油",
+            "一层",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R41": {
+    "group": "dev",
+    "dietA": "unknown",
+    "quickA": "no",
+    "timeA": "全程仅需半小时",
+    "timeLine": 3,
+    "strictMinutes": 30,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [
+      "冷冻花卷"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            12,
+            "碟子"
+          ],
+          [
+            27,
+            "锅盖"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            12,
+            "圆碟子"
+          ]
+        ]
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R42": {
+    "group": "dev",
+    "dietA": "non_vegetarian",
+    "quickA": "yes",
+    "timeA": "大约只需 15 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 15,
+    "stars": 2,
+    "listComplete": false,
+    "openProducts": [
+      "料酒",
+      "香醋",
+      "酱油"
+    ],
+    "classes": [
+      "MeatRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "虾"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "姜,洋葱,葱,蒜,虾"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            39,
+            1,
+            "蚝油",
+            "10",
+            "ml"
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            45,
+            "锅盖"
+          ]
+        ],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R43": {
+    "group": "dev",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "仅需大约五分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [
+      "面包片"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R44": {
+    "group": "dev",
+    "dietA": "vegan",
+    "quickA": "no",
+    "timeA": "全程约 10 分钟完成",
+    "timeLine": 6,
+    "strictMinutes": null,
+    "estimate": 10,
+    "stars": 3,
+    "listComplete": false,
+    "openProducts": [
+      "五香粉",
+      "白醋"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "花生油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "小葱,花生油,蒜"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            39,
+            1,
+            "小米辣",
+            "1",
+            "个"
+          ],
+          [
+            44,
+            1,
+            "八角",
+            "",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            39,
+            1,
+            "小米椒",
+            "1",
+            "个"
+          ],
+          [
+            44,
+            1,
+            "八角",
+            "1",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            20,
+            "碗"
+          ],
+          [
+            21,
+            "勺子"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            20,
+            "陶瓷碗"
+          ],
+          [
+            21,
+            "铁勺子"
+          ]
+        ]
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R45": {
+    "group": "hold",
+    "dietA": "vegetarian",
+    "quickA": "no",
+    "timeA": "大约需要 1 小时",
+    "timeLine": 5,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 4,
+    "listComplete": true,
+    "openProducts": [
+      "蛋挞皮"
+    ],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "淡奶油,牛奶,蛋黄"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "淡奶油,牛奶,蛋黄"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            42,
+            1,
+            "蛋黄",
+            "8",
+            "个"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            32,
+            1,
+            "鸡蛋",
+            "8",
+            "个"
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            48
+          ]
+        ]
+      }
+    }
+  },
+  "R46": {
+    "group": "hold",
+    "dietA": "vegetarian",
+    "quickA": "no",
+    "timeA": "从预热烤箱到出炉约需 40 分钟",
+    "timeLine": 5,
+    "strictMinutes": null,
+    "estimate": 40,
+    "stars": 3,
+    "listComplete": true,
+    "openProducts": [
+      "蛋挞皮",
+      "蛋挞液"
+    ],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "牛奶,鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R47": {
+    "group": "hold",
+    "dietA": "vegetarian",
+    "quickA": "no",
+    "timeA": "全程仅需 大约 15 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 15,
+    "stars": 3,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VegetarianRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "鸡蛋"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            18,
+            1,
+            "鸡蛋",
+            "~1颗或更多",
+            ""
+          ],
+          [
+            19,
+            1,
+            "水",
+            "~没过2公分",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            18,
+            1,
+            "鸡蛋",
+            "1",
+            "颗"
+          ],
+          [
+            19,
+            1,
+            "水",
+            "淹过鸡蛋约 2 公分",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            26,
+            "盖子"
+          ]
+        ],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            28
+          ],
+          [
+            29
+          ]
+        ]
+      }
+    }
+  },
+  "R48": {
+    "group": "hold",
+    "dietA": "vegetarian",
+    "quickA": "yes",
+    "timeA": "大约只需 20 分钟",
+    "timeLine": 4,
+    "strictMinutes": null,
+    "estimate": 20,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [
+      "VegetarianRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "全脂牛奶,鸡蛋,黄油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "全脂牛奶,鸡蛋,黄油"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R49": {
+    "group": "hold",
+    "dietA": "vegan",
+    "quickA": "yes",
+    "timeA": "从备料到完成约需 10 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 10,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [
+      "料酒",
+      "生抽",
+      "白醋"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R50": {
+    "group": "hold",
+    "dietA": "non_vegetarian",
+    "quickA": "yes",
+    "timeA": "全程约 20 分钟即可完成",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 20,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [
+      "蚝油",
+      "醋",
+      "酱油"
+    ],
+    "classes": [
+      "MeatRecipe",
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "蚝油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "蒜,蚝油"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R51": {
+    "group": "hold",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "仅需大约 6 分钟",
+    "timeLine": 5,
+    "strictMinutes": null,
+    "estimate": 6,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [
+      "速冻汤圆"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            25,
+            1,
+            "水",
+            "~浸没",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            25,
+            1,
+            "水",
+            "浸没汤圆",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R52": {
+    "group": "hold",
+    "dietA": "vegetarian",
+    "quickA": "no",
+    "timeA": "全程制作耗时约八小时",
+    "timeLine": 4,
+    "strictMinutes": null,
+    "estimate": null,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [
+      "加糖炼乳",
+      "香草精"
+    ],
+    "classes": [
+      "NonVeganRecipe"
+    ],
+    "cq1": {
+      "cq1a": [
+        "N",
+        "冲突",
+        "重奶油"
+      ],
+      "cq1b": [
+        "N",
+        "冲突",
+        "重奶油"
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [
+          [
+            40,
+            "容器"
+          ]
+        ],
+        "referenceOnly": [
+          [
+            40,
+            "冷冻安全容器"
+          ]
+        ]
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R53": {
+    "group": "hold",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "预计只需 3 分钟就能调好",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 3,
+    "stars": 2,
+    "listComplete": true,
+    "openProducts": [],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      }
+    }
+  },
+  "R54": {
+    "group": "hold",
+    "dietA": "unknown",
+    "quickA": "yes",
+    "timeA": "只需大约 2 分钟",
+    "timeLine": 3,
+    "strictMinutes": null,
+    "estimate": 2,
+    "stars": 1,
+    "listComplete": true,
+    "openProducts": [
+      "果酱",
+      "吐司"
+    ],
+    "classes": [],
+    "cq1": {
+      "cq1a": [
+        "U",
+        "证据不足",
+        ""
+      ],
+      "cq1b": [
+        "U",
+        "证据不足",
+        ""
+      ]
+    },
+    "cq2": false,
+    "correctedVsA": {
+      "events": {
+        "correctedOnly": [
+          [
+            18,
+            1,
+            "果酱",
+            "~涂满一面",
+            ""
+          ]
+        ],
+        "referenceOnly": [
+          [
+            18,
+            1,
+            "果酱",
+            "足够涂满一面吐司的量",
+            ""
+          ]
+        ]
+      },
+      "equipment": {
+        "correctedOnly": [],
+        "referenceOnly": []
+      },
+      "steps": {
+        "correctedOnly": [],
+        "referenceOnly": [
+          [
+            24
+          ],
+          [
+            26
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -883,21 +883,6 @@
     "gap": "未锁定商品和完整配方"
   },
   {
-    "id": "R29",
-    "node": "Newa8e1d2e0e8f85f_R29",
-    "term": "葱油酱汁",
-    "lines": [
-      "R29:32"
-    ],
-    "base": [],
-    "added": [],
-    "source": [],
-    "scenario": "",
-    "if_selected": [],
-    "complete": false,
-    "gap": "无可绑定条目"
-  },
-  {
     "id": "R45",
     "node": "Newa9f3ccaaf46b45_R45",
     "term": "蛋挞皮",

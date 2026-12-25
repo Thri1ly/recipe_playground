@@ -3534,7 +3534,7 @@
       },
       {
         "usage": "R27_U43",
-        "ingredient": "洋葱",
+        "ingredient": "姜",
         "raw": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开",
         "unit": "",
         "kind": "Unknown",
@@ -3543,7 +3543,7 @@
       },
       {
         "usage": "R27_U43a",
-        "ingredient": "姜",
+        "ingredient": "洋葱",
         "raw": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开",
         "unit": "",
         "kind": "Unknown",
@@ -3782,8 +3782,8 @@
   "R29": {
     "status": "partial",
     "covered": 2,
-    "total": 8,
-    "ratio": 0.25,
+    "total": 7,
+    "ratio": 0.2857142857142857,
     "subtotal": {
       "kcal": [
         "58.05",
@@ -3899,18 +3899,6 @@
           "80.0"
         ],
         "missing": "无匹配食品条目"
-      },
-      {
-        "usage": "R29_U32",
-        "ingredient": "葱油酱汁",
-        "raw": "- 葱油酱汁 15 ml",
-        "unit": "ml",
-        "kind": "Exact",
-        "quantity": [
-          "15.0",
-          "15.0"
-        ],
-        "missing": "中间分装，不重复累计，酱料按制备批次"
       },
       {
         "usage": "R29_U48",
@@ -4508,28 +4496,11 @@
     ]
   },
   "R35": {
-    "status": "partial",
-    "covered": 1,
-    "total": 5,
-    "ratio": 0.2,
-    "subtotal": {
-      "kcal": [
-        "0.0",
-        "0.0"
-      ],
-      "proteinG": [
-        "0.0",
-        "0.0"
-      ],
-      "fatG": [
-        "0.0",
-        "0.0"
-      ],
-      "carbG": [
-        "0.0",
-        "0.0"
-      ]
-    },
+    "status": "none",
+    "covered": 0,
+    "total": 4,
+    "ratio": 0.0,
+    "subtotal": null,
     "contributions": [
       {
         "usage": "R35_U19",
@@ -4560,43 +4531,6 @@
         "kind": "Qualitative",
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
-      },
-      {
-        "usage": "R35_U21a",
-        "ingredient": "水",
-        "raw": "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水",
-        "unit": "ml",
-        "kind": "Exact",
-        "quantity": [
-          "50.0",
-          "50.0"
-        ],
-        "fdc": "174158",
-        "food": "Water, bottled, generic",
-        "via": "N01 portion 93847",
-        "massG": [
-          "50.0",
-          "50.0"
-        ],
-        "values": {
-          "kcal": [
-            "0.0",
-            "0.0"
-          ],
-          "proteinG": [
-            "0.0",
-            "0.0"
-          ],
-          "fatG": [
-            "0.0",
-            "0.0"
-          ],
-          "carbG": [
-            "0.0",
-            "0.0"
-          ]
-        },
-        "approx": true
       },
       {
         "usage": "R35_U22",

@@ -1,0 +1,825 @@
+{
+  "commit": "8ce79faa8efaa603d9edbfdbc155639df1585a4d",
+  "raw_changed": false,
+  "curation": {
+    "R27": {
+      "group": "dev",
+      "delta": {
+        "events": {
+          "removed": [
+            [
+              43,
+              1,
+              "洋葱",
+              "",
+              ""
+            ],
+            [
+              43,
+              2,
+              "姜",
+              "",
+              ""
+            ]
+          ],
+          "added": [
+            [
+              43,
+              1,
+              "姜",
+              "",
+              ""
+            ],
+            [
+              43,
+              2,
+              "洋葱",
+              "",
+              ""
+            ]
+          ]
+        }
+      },
+      "basis": "?27共量与36及39冲突，取操作；43另锅用油量不明",
+      "declarations": [],
+      "estimate": null,
+      "strictTime": [
+        5,
+        15
+      ]
+    },
+    "R29": {
+      "group": "dev",
+      "delta": {
+        "events": {
+          "removed": [
+            [
+              32,
+              1,
+              "葱油酱汁",
+              "15",
+              "ml"
+            ]
+          ],
+          "added": []
+        }
+      },
+      "basis": "?32与54为中间酱汁15ml分装，已计入制备投料不重计，酱料按批，55可选，20分钟与分段时长有疑，时间不入",
+      "declarations": [],
+      "estimate": null,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R30": {
+      "group": "dev",
+      "delta": {},
+      "basis": "?选52中火分支，37白醋可选，锅水与蛋液用水分开",
+      "declarations": [],
+      "estimate": 15,
+      "strictTime": [
+        5,
+        null
+      ]
+    },
+    "R31": {
+      "group": "dev",
+      "delta": {},
+      "basis": "?35、36、40实用，42酱油待定",
+      "declarations": [],
+      "estimate": 10,
+      "strictTime": [
+        4,
+        null
+      ]
+    },
+    "R32": {
+      "group": "dev",
+      "delta": {},
+      "basis": "?44生抽可选，水槽补水非投料",
+      "declarations": [],
+      "estimate": 15,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R33": {
+      "group": "dev",
+      "delta": {
+        "equipment": {
+          "removed": [
+            [
+              18,
+              "容器"
+            ]
+          ],
+          "added": [
+            [
+              18,
+              "可密封容器"
+            ]
+          ]
+        }
+      },
+      "basis": "原料一致，溶解后冷藏",
+      "declarations": [],
+      "estimate": null,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R35": {
+      "group": "dev",
+      "delta": {
+        "events": {
+          "removed": [
+            [
+              20,
+              1,
+              "水",
+              "~没过玉米",
+              ""
+            ],
+            [
+              21,
+              1,
+              "盐",
+              "~2g",
+              ""
+            ],
+            [
+              21,
+              2,
+              "水",
+              "50",
+              "ml"
+            ]
+          ],
+          "added": [
+            [
+              20,
+              1,
+              "水",
+              "~淹过玉米约半节指头",
+              ""
+            ],
+            [
+              21,
+              1,
+              "盐",
+              "~2",
+              "g"
+            ]
+          ]
+        }
+      },
+      "basis": "27明确加入糖；21淡盐水50ml不确定是否另加，不新增第二次水，数量歧义不改变身份。3约15分钟与28沸后15-20分钟冲突",
+      "declarations": [],
+      "estimate": 15,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R37": {
+      "group": "dev",
+      "delta": {},
+      "basis": "搅拌机视为榨汁机回指",
+      "declarations": [],
+      "estimate": 10,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R39": {
+      "group": "dev",
+      "delta": {},
+      "basis": "按糯米分支，清洗水不计",
+      "declarations": [],
+      "estimate": 70,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R41": {
+      "group": "dev",
+      "delta": {},
+      "basis": "盖子同锅盖",
+      "declarations": [],
+      "estimate": null,
+      "strictTime": [
+        3,
+        30
+      ]
+    },
+    "R42": {
+      "group": "dev",
+      "delta": {},
+      "basis": "?39蚝油未写入蘸汁，剪刀可选，46并行",
+      "declarations": [],
+      "estimate": 15,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R44": {
+      "group": "dev",
+      "delta": {},
+      "basis": "?53姜未决，56明确用香料；蒜总量与50不同，油为回指",
+      "declarations": [],
+      "estimate": 10,
+      "strictTime": [
+        6,
+        null
+      ]
+    },
+    "R45": {
+      "group": "hold",
+      "delta": {
+        "events": {
+          "removed": [
+            [
+              31,
+              1,
+              "蛋挞皮",
+              "~30只",
+              ""
+            ]
+          ],
+          "added": [
+            [
+              31,
+              1,
+              "蛋挞皮",
+              "~30",
+              "只"
+            ]
+          ]
+        }
+      },
+      "basis": "仅蛋黄，39和41原文密度；不选冷冻保存",
+      "declarations": [],
+      "estimate": null,
+      "strictTime": [
+        5,
+        null
+      ]
+    },
+    "R46": {
+      "group": "hold",
+      "delta": {},
+      "basis": "5整菜明示鸡蛋和牛奶，未指明分属何半成品；29为验收描述，商品配方未知",
+      "declarations": [
+        [
+          5,
+          "鸡蛋"
+        ],
+        [
+          5,
+          "牛奶"
+        ]
+      ],
+      "estimate": 40,
+      "strictTime": [
+        5,
+        null
+      ]
+    },
+    "R47": {
+      "group": "hold",
+      "delta": {},
+      "basis": "鸡蛋数下限，静置分支为条件说明",
+      "declarations": [],
+      "estimate": 15,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R48": {
+      "group": "hold",
+      "delta": {},
+      "basis": "31明确牛奶，去掉回指",
+      "declarations": [],
+      "estimate": 20,
+      "strictTime": [
+        4,
+        null
+      ]
+    },
+    "R49": {
+      "group": "hold",
+      "delta": {},
+      "basis": "28为酱汁回指，外菜不纳入",
+      "declarations": [],
+      "estimate": 10,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R50": {
+      "group": "hold",
+      "delta": {
+        "equipment": {
+          "removed": [
+            [
+              32,
+              "刀"
+            ]
+          ],
+          "added": [
+            [
+              32,
+              "菜刀"
+            ]
+          ]
+        }
+      },
+      "basis": "保留常数项，不假定份数",
+      "declarations": [],
+      "estimate": 20,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R51": {
+      "group": "hold",
+      "delta": {
+        "equipment": {
+          "removed": [
+            [
+              24,
+              "碗"
+            ]
+          ],
+          "added": [
+            [
+              20,
+              "碗"
+            ]
+          ]
+        },
+        "steps": {
+          "removed": [
+            [
+              27
+            ]
+          ],
+          "added": []
+        }
+      },
+      "basis": "20首提碗，按浸没水量，27为状态，28为条件补热",
+      "declarations": [],
+      "estimate": 6,
+      "strictTime": [
+        5,
+        null
+      ]
+    },
+    "R53": {
+      "group": "hold",
+      "delta": {
+        "events": {
+          "removed": [
+            [
+              17,
+              1,
+              "油",
+              "=张数*10",
+              "ml"
+            ],
+            [
+              18,
+              1,
+              "盐",
+              "=张数/2",
+              "g"
+            ],
+            [
+              19,
+              1,
+              "面粉",
+              "=张数/0.13",
+              "g"
+            ]
+          ],
+          "added": [
+            [
+              17,
+              1,
+              "油",
+              "=要烙饼的张数*10",
+              "ml"
+            ],
+            [
+              18,
+              1,
+              "盐",
+              "=要烙饼的张数/2",
+              "g"
+            ],
+            [
+              19,
+              1,
+              "面粉",
+              "=要烙饼的张数/0.13",
+              "g"
+            ]
+          ]
+        }
+      },
+      "basis": "保留张数公式",
+      "declarations": [],
+      "estimate": 3,
+      "strictTime": [
+        3,
+        null
+      ]
+    },
+    "R54": {
+      "group": "hold",
+      "delta": {},
+      "basis": "24状态描述，26可选携带",
+      "declarations": [],
+      "estimate": 2,
+      "strictTime": [
+        3,
+        null
+      ]
+    }
+  },
+  "queries": {
+    "base": {
+      "cq1a": {
+        "removed": [
+          [
+            "R35",
+            "U",
+            "证据不足",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "U",
+            "证据不足",
+            "",
+            "E46"
+          ]
+        ],
+        "added": [
+          [
+            "R35",
+            "Y",
+            "证据完整",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "N",
+            "冲突",
+            "牛奶,鸡蛋",
+            "E46"
+          ]
+        ]
+      },
+      "cq1b": {
+        "removed": [
+          [
+            "R35",
+            "U",
+            "证据不足",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "U",
+            "证据不足",
+            "",
+            "E46"
+          ]
+        ],
+        "added": [
+          [
+            "R35",
+            "Y",
+            "证据完整",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "N",
+            "冲突",
+            "牛奶,鸡蛋",
+            "E46"
+          ]
+        ]
+      },
+      "cq2": {
+        "removed": [],
+        "added": []
+      },
+      "cq3": {
+        "removed": [],
+        "added": []
+      },
+      "cq4": {
+        "removed": [],
+        "added": []
+      },
+      "cq5": {
+        "removed": [],
+        "added": []
+      },
+      "cq6": {
+        "removed": [],
+        "added": [
+          [
+            "R35",
+            "VeganRecipe"
+          ],
+          [
+            "R35",
+            "VegetarianRecipe"
+          ]
+        ]
+      },
+      "cq3b": {
+        "removed": [],
+        "added": []
+      },
+      "cq7": {
+        "removed": [
+          [
+            "R29",
+            "partial",
+            "2",
+            "8",
+            "58.05",
+            "58.05",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14.997",
+            "14.997"
+          ],
+          [
+            "R35",
+            "partial",
+            "1",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "added": [
+          [
+            "R29",
+            "partial",
+            "2",
+            "7",
+            "58.05",
+            "58.05",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14.997",
+            "14.997"
+          ],
+          [
+            "R35",
+            "none",
+            "0",
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "declared": {
+        "removed": [],
+        "added": [
+          [
+            "R46",
+            "牛奶"
+          ],
+          [
+            "R46",
+            "鸡蛋"
+          ]
+        ]
+      },
+      "dishes": {
+        "removed": [],
+        "added": []
+      }
+    },
+    "queries": {
+      "cq1a": {
+        "removed": [
+          [
+            "R35",
+            "U",
+            "证据不足",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "U",
+            "证据不足",
+            "",
+            "E46"
+          ]
+        ],
+        "added": [
+          [
+            "R35",
+            "Y",
+            "证据完整",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "N",
+            "冲突",
+            "牛奶,鸡蛋",
+            "E46"
+          ]
+        ]
+      },
+      "cq1b": {
+        "removed": [
+          [
+            "R35",
+            "U",
+            "证据不足",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "U",
+            "证据不足",
+            "",
+            "E46"
+          ]
+        ],
+        "added": [
+          [
+            "R35",
+            "Y",
+            "证据完整",
+            "",
+            "E35"
+          ],
+          [
+            "R46",
+            "N",
+            "冲突",
+            "牛奶,鸡蛋",
+            "E46"
+          ]
+        ]
+      },
+      "cq2": {
+        "removed": [],
+        "added": []
+      },
+      "cq3": {
+        "removed": [],
+        "added": []
+      },
+      "cq4": {
+        "removed": [],
+        "added": []
+      },
+      "cq5": {
+        "removed": [],
+        "added": []
+      },
+      "cq6": {
+        "removed": [],
+        "added": [
+          [
+            "R35",
+            "VeganRecipe"
+          ],
+          [
+            "R35",
+            "VegetarianRecipe"
+          ]
+        ]
+      },
+      "cq3b": {
+        "removed": [],
+        "added": []
+      },
+      "cq7": {
+        "removed": [
+          [
+            "R29",
+            "partial",
+            "2",
+            "8",
+            "58.05",
+            "58.05",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14.997",
+            "14.997"
+          ],
+          [
+            "R35",
+            "partial",
+            "1",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "added": [
+          [
+            "R29",
+            "partial",
+            "2",
+            "7",
+            "58.05",
+            "58.05",
+            "0",
+            "0",
+            "0",
+            "0",
+            "14.997",
+            "14.997"
+          ],
+          [
+            "R35",
+            "none",
+            "0",
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "declared": {
+        "removed": [],
+        "added": [
+          [
+            "R46",
+            "牛奶"
+          ],
+          [
+            "R46",
+            "鸡蛋"
+          ]
+        ]
+      },
+      "dishes": {
+        "removed": [],
+        "added": []
+      }
+    }
+  }
+}

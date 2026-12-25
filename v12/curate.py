@@ -33,7 +33,7 @@ def curate():
             n,item=split(token)
             name,q=re.fullmatch(r'([^=\d~]+)(.*)',item).groups()
             u=''
-            if q and not q.startswith('~'):
+            if q and (not q.startswith('~') or re.fullmatch(r'~[\d.]+(?:g|只)',q)):
                 q,u=re.fullmatch(r'(.+?)(茶匙|ml|g|倍|颗|瓣|粒|片|个|只|根)',q).groups()
             r['events'].append([n,0,name,q,u])
         counts=Counter()
@@ -53,12 +53,19 @@ def curate():
         tn=next(n for n,s in ls.items() if n<dn and '分钟' in s or n<dn and '小时' in s)
         m=re.search(r'(?:仅需|只需(?:要)?)\s*(\d+)\s*分钟',ls[tn])
         minutes=int(m[1]) if m and not re.search('约|预计|大概',ls[tn]) and i not in ('R29','R36') else None
+        if re.search('全程仅需半小时',ls[tn]):minutes=30
+        estimate=re.search(r'(?:大?约|预计)(?:只需|需要|需)?\s*(\d+)\s*分钟',ls[tn])
+        declarations=[]
+        if i=='R46':
+            assert '主要成分鸡蛋和牛奶' in ls[5]
+            declarations=[[5,'鸡蛋'],[5,'牛奶']]
         serving=next(([n,int(m[1])] for n,s in ls.items() if (m:=re.search(r'(?:正好够|按照)\s*(\d+)\s*个?人',s))),None)
         refs={n for n,*_ in r['events']+r['steps']+r['equipment']}|{dn,tn}
         if serving:refs.add(serving[0])
         assert all(ls[n] for n in refs)
         ledger[i]=dict(before=raw[i],after=r,basis=note,edges=pairs,stars=[dn,ls[dn].count('★')],minutes=[tn,minutes],
-                       peoplePerBatch=serving,evidence={n:ls[n] for n in sorted(refs)})
+                       peoplePerBatch=serving,declared=declarations,
+                       estimate=int(estimate[1]) if estimate and not minutes else None,evidence={n:ls[n] for n in sorted(refs)})
     assert set(ledger)==set(raw)
     sets(final,final)
     write(OUT/'corrections.json',ledger)

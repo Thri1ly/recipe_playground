@@ -1,0 +1,5410 @@
+{
+  "phase": "A",
+  "source_root": "review/blank_v1.2/source",
+  "recipes": {
+    "R25": {
+      "id": "R25",
+      "title": "乾隆白菜",
+      "dish": "乾隆白菜",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R25.md",
+      "source_sha256": "cf405213577cf486172da00fd8c157b2a49aa8847574ec753c4d92284cf81783",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "一般仅需 10 分钟",
+        "minutes": 10,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R25.md",
+        "excerpt": "乾隆白菜是一道经典的北京风味凉菜，以手撕白菜心拌上浓稠芝麻酱汁，口感酸甜爽脆、醇厚开胃。白菜富含维生素和膳食纤维，芝麻酱则带来优质脂肪与钙质，清爽解腻又营养。全程不炒不煮，调酱拌匀即可，对新手十分友好，一般仅需 10 分钟便能端上餐桌。"
+      },
+      "step_time_notes": "L41 含可选静置 5 分钟；无串行耗时冲突。",
+      "quick_status": "yes",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L48 附加内容提及可将一半白糖替换为蜂蜜（未计入基准投料，不改变基准纯素性质）。"
+      ],
+      "disputes": [
+        "L26 原文写“大白菜嫩叶 300g”，L13/L36 为“大白菜”，规范名去修饰取“大白菜”。",
+        "L18/L32 “熟白芝麻 3g（可选）”在 L41“撒上熟白芝麻，装盘即可食用”中被正文无条件采用，依通则计入基准投料。",
+        "L36“不要用刀切”为否定提及，不计“刀”；L41“装盘”为固定动宾词未明示盘具，不计“盘”。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              26,
+              1,
+              "大白菜",
+              "300",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 26,
+            "excerpt": "- 大白菜嫩叶 300g"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "芝麻酱",
+              "30",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 27,
+            "excerpt": "- 芝麻酱 30g（约 2 汤匙）"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "陈醋",
+              "45",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 28,
+            "excerpt": "- 陈醋 45ml（约 3 汤匙，醋与麻酱比例约 3:2）"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "白糖",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 29,
+            "excerpt": "- 白糖 5g（约 1 茶匙）"
+          },
+          {
+            "event": [
+              30,
+              1,
+              "香油",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 30,
+            "excerpt": "- 香油 5ml"
+          },
+          {
+            "event": [
+              31,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 31,
+            "excerpt": "- 食盐 1g"
+          },
+          {
+            "event": [
+              32,
+              1,
+              "熟白芝麻",
+              "3",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 32,
+            "excerpt": "- 熟白芝麻 3g（可选）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              38,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 38,
+            "excerpt": "3. 碗中加入 30g 芝麻酱，**先加入 45ml 陈醋**，沿同一方向搅拌，将麻酱慢慢稀释开，直至*成细线状滴落*为止（切勿来回搅拌，会导致芝麻酱\"走油\"）"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 36,
+            "excerpt": "1. 大白菜只取内部嫩叶（黄色部分），去除菜帮，用手撕成半个巴掌大的块，**不要用刀切**（手撕截面粗糙更易挂酱）"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 37,
+            "excerpt": "2. 将撕好的白菜叶冲洗干净，充分控干水分，水分残留会导致酱汁无法挂附"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 38,
+            "excerpt": "3. 碗中加入 30g 芝麻酱，**先加入 45ml 陈醋**，沿同一方向搅拌，将麻酱慢慢稀释开，直至*成细线状滴落*为止（切勿来回搅拌，会导致芝麻酱\"走油\"）"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 39,
+            "excerpt": "4. 向麻酱汁中加入 5g 白糖，搅拌均匀；再加入 1g 食盐，搅拌均匀；最后加入 5ml 香油，搅拌均匀（各调料需分次加入并分别搅拌，边加边感受稀稠度）"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 40,
+            "excerpt": "5. 将调好的麻酱汁均匀淋在白菜叶上，用手轻轻抓拌，使每片菜叶都裹上酱汁"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R25.md",
+            "line": 41,
+            "excerpt": "6. 撒上熟白芝麻，装盘即可食用；若时间充裕，可**静置 5 分钟**待其入味后再食用"
+          }
+        ]
+      }
+    },
+    "R26": {
+      "id": "R26",
+      "title": "凉拌豆腐",
+      "dish": "凉拌豆腐",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R26.md",
+      "source_sha256": "82f49ea08a9ea1c7fe51f8175af142ebc3aae480b745244b15302252ecf1688c",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "只需要 10 分钟",
+        "minutes": 10,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R26.md",
+        "excerpt": "这道凉菜清爽可口，富含植物蛋白和钙质，低脂健康，制作简单快捷，一般初学者只需要 10 分钟即可完成。"
+      },
+      "step_time_notes": "L39 煮 1-2 分钟，与宣称 10 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [
+        "小葱(onion/scallion)",
+        "蒜(garlic)"
+      ],
+      "uncertainties": [
+        "L31/L32/L33 醋、白糖、辣椒油在操作段 L43/L48 仍标“可选”，未决不计。"
+      ],
+      "disputes": [
+        "L45 写“使 白糖 充分溶解”，但 L43 投料处明确标“2 g 白糖（可选）”，依未决可选不计入基准投料。",
+        "L38 锅中 500ml 饮用水为实际入锅焯煮计量水，计入 events；L38 仅泛称“锅”，保留“锅”。",
+        "L49“用 筷子 或勺子轻轻拌匀”为替代器具，按通则取第一项“筷子”。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              26,
+              1,
+              "豆腐",
+              "250",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 26,
+            "excerpt": "- 豆腐 250 g （约 1 块常见大小的豆腐）"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "小葱",
+              "10",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 27,
+            "excerpt": "- 小葱 10 g"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "蒜",
+              "2-3",
+              "瓣"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 28,
+            "excerpt": "- 大蒜 2-3 瓣"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "生抽",
+              "15",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 29,
+            "excerpt": "- 生抽 15 ml"
+          },
+          {
+            "event": [
+              30,
+              1,
+              "香油",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 30,
+            "excerpt": "- 香油 5 ml"
+          },
+          {
+            "event": [
+              38,
+              1,
+              "水",
+              "500",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 38,
+            "excerpt": "2. 锅中加入 500 ml 饮用水，大火烧开。"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              38,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 38,
+            "excerpt": "2. 锅中加入 500 ml 饮用水，大火烧开。"
+          },
+          {
+            "equipment": [
+              40,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 40,
+            "excerpt": "4. 将 煮好的 豆腐 块捞出，沥干水分，放入碗中，备用。"
+          },
+          {
+            "equipment": [
+              49,
+              "筷子"
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 49,
+            "excerpt": "13. 用 筷子 或勺子轻轻拌匀，即可食用。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 37,
+            "excerpt": "1. 将 豆腐 切成 2 cm 见方的小块，备用。"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 38,
+            "excerpt": "2. 锅中加入 500 ml 饮用水，大火烧开。"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 39,
+            "excerpt": "3. 放入 豆腐 块，煮 **1-2 分钟**，以去除豆腥味并使豆腐口感更紧实。"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 40,
+            "excerpt": "4. 将 煮好的 豆腐 块捞出，沥干水分，放入碗中，备用。"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 41,
+            "excerpt": "5. 将 小葱 洗净，切成葱花，备用。"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 42,
+            "excerpt": "6. 将 大蒜 去皮，切成蒜末，备用。"
+          },
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 43,
+            "excerpt": "7. 在一个干净的小碗中，加入 15 ml 生抽，5 ml 香油，5 ml 醋（可选），2 g 白糖（可选）。"
+          },
+          {
+            "step": [
+              44
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 44,
+            "excerpt": "8. 加入切好的 大蒜末。"
+          },
+          {
+            "step": [
+              45
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 45,
+            "excerpt": "9. 搅拌均匀，使 白糖 充分溶解，酱汁混合均匀。"
+          },
+          {
+            "step": [
+              46
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 46,
+            "excerpt": "10. 将制作好的酱汁均匀淋在 豆腐 块上。"
+          },
+          {
+            "step": [
+              47
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 47,
+            "excerpt": "11. 撒上切好的 小葱花。"
+          },
+          {
+            "step": [
+              48
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 48,
+            "excerpt": "12. 根据个人喜好，淋上 5 ml 辣椒油（可选）。"
+          },
+          {
+            "step": [
+              49
+            ],
+            "file": "review/blank_v1.2/source/R26.md",
+            "line": 49,
+            "excerpt": "13. 用 筷子 或勺子轻轻拌匀，即可食用。"
+          }
+        ]
+      }
+    },
+    "R27": {
+      "id": "R27",
+      "title": "白灼菜心",
+      "dish": "白灼菜心",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R27.md",
+      "source_sha256": "803779ff7a569d6209f29fc6cf63f5167f15d32c198cd4cd268460f03cadc32f",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "只需 15 分钟",
+        "minutes": 15,
+        "line": 5,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R27.md",
+        "excerpt": "这道经典粤菜采用白灼技法，沸水快焯保留菜心的清甜与脆嫩，根茎尤为爽口，味道清淡鲜美。富含维生素 C 和膳食纤维，低脂低热量，适合追求健康饮食的人群。做法非常简单，预估难度仅两星，一般初学者只需 15 分钟即可完成，是快速补充绿叶蔬菜的理想选择。"
+      },
+      "step_time_notes": "L41 烫根茎 1 分钟 + 烫整棵 1 分钟，与宣称 15 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "non_vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [
+        "蒜(garlic)",
+        "姜丝(ginger)",
+        "洋葱(onion)"
+      ],
+      "uncertainties": [
+        "含蚝油（牡蛎/海鲜来源，非纯素非蛋奶素）；L23 食用油与 L43“油”均未明示具体油类；L39/L43 仅泛称“锅/小锅”。"
+      ],
+      "disputes": [
+        "L27“盐、糖 5g”合写未独立给量，且与操作段 L36“加 3g 糖”、L39“加 5g 盐”矛盾；依计算行优先与未独立给量填空串，保留 L27 盐/糖空量并在本处记录矛盾。",
+        "L23 食用油 10g 在 L39 焯水时已全部使用，L43 另写“先在锅底倒油”未给量，故 L43 另计一次未计量“油”。",
+        "L34/L43 洋葱与 L43 姜丝未在计算段列出，但正文实际制作采用，在首次明确投入行 L43 计入；L37 淀粉为假设附注不计。",
+        "L32 明示“用刀刮了刮菜心根茎部分”，故计入设备“刀”。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              22,
+              1,
+              "菜心",
+              "250",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 22,
+            "excerpt": "- 新鲜菜心 250g"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "食用油",
+              "10",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 23,
+            "excerpt": "- 食用油 10g"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "生抽",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 25,
+            "excerpt": "  - 生抽 5g"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "蚝油",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 26,
+            "excerpt": "  - 蚝油 5g"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "盐",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 27,
+            "excerpt": "  - 盐、糖 5g"
+          },
+          {
+            "event": [
+              27,
+              2,
+              "糖",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 27,
+            "excerpt": "  - 盐、糖 5g"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "蒜",
+              "4-5",
+              "瓣"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 28,
+            "excerpt": "- 大蒜四五瓣、小米辣一两根"
+          },
+          {
+            "event": [
+              28,
+              2,
+              "小米辣",
+              "1-2",
+              "根"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 28,
+            "excerpt": "- 大蒜四五瓣、小米辣一两根"
+          },
+          {
+            "event": [
+              36,
+              1,
+              "水",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 36,
+            "excerpt": "3. 调制灵魂料汁：生抽 5g 吧、蚝油 5g，加 3g 糖和 100g 清水半碗成一碗汁儿"
+          },
+          {
+            "event": [
+              39,
+              1,
+              "水",
+              "500",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 39,
+            "excerpt": "4. 一锅 500ml 清水加 5g 盐和 10g 食用油烧开"
+          },
+          {
+            "event": [
+              43,
+              1,
+              "姜丝",
+              "一点点",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 43,
+            "excerpt": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开"
+          },
+          {
+            "event": [
+              43,
+              2,
+              "洋葱",
+              "一点点",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 43,
+            "excerpt": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开"
+          },
+          {
+            "event": [
+              43,
+              3,
+              "油",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 43,
+            "excerpt": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              32,
+              "刀"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 32,
+            "excerpt": "1. 菜心洗净，**去除根部比较硬或老的地方**。此处还用刀刮了**刮菜心根茎部分**，刮掉外面那层比较硬的，菜心内部更可口，但要注意根茎白灼时长，时间太长的话根茎不脆了"
+          },
+          {
+            "equipment": [
+              36,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 36,
+            "excerpt": "3. 调制灵魂料汁：生抽 5g 吧、蚝油 5g，加 3g 糖和 100g 清水半碗成一碗汁儿"
+          },
+          {
+            "equipment": [
+              39,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 39,
+            "excerpt": "4. 一锅 500ml 清水加 5g 盐和 10g 食用油烧开"
+          },
+          {
+            "equipment": [
+              41,
+              "盘"
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 41,
+            "excerpt": "5. 将菜心根茎在沸水中烫 1 分钟，直到根茎颜色变成深绿。再将整个菜心放到锅中烫熟 1 分钟，捞起来码入盘中"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 32,
+            "excerpt": "1. 菜心洗净，**去除根部比较硬或老的地方**。此处还用刀刮了**刮菜心根茎部分**，刮掉外面那层比较硬的，菜心内部更可口，但要注意根茎白灼时长，时间太长的话根茎不脆了"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 34,
+            "excerpt": "2. 大蒜切成蒜末，有洋葱顺便加了点洋葱"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 36,
+            "excerpt": "3. 调制灵魂料汁：生抽 5g 吧、蚝油 5g，加 3g 糖和 100g 清水半碗成一碗汁儿"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 39,
+            "excerpt": "4. 一锅 500ml 清水加 5g 盐和 10g 食用油烧开"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 41,
+            "excerpt": "5. 将菜心根茎在沸水中烫 1 分钟，直到根茎颜色变成深绿。再将整个菜心放到锅中烫熟 1 分钟，捞起来码入盘中"
+          },
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 43,
+            "excerpt": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开"
+          },
+          {
+            "step": [
+              45
+            ],
+            "file": "review/blank_v1.2/source/R27.md",
+            "line": 45,
+            "excerpt": "7. 料汁稍微收汁，煮沸后稍等十来秒吧，后直接浇在菜心上，不要特别多，但蒜末还是很给力的不要少蒜"
+          }
+        ]
+      }
+    },
+    "R28": {
+      "id": "R28",
+      "title": "炒土豆和胡萝卜蒸菜",
+      "dish": "炒土豆和胡萝卜蒸菜",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R28.md",
+      "source_sha256": "32416e2da9dae06fee6ac97ce694194bb9b607e91f35da2fea5a7d71ae0b4c00",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "仅需 20 分钟",
+        "minutes": 20,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R28.md",
+        "excerpt": "这道炒土豆胡萝卜蒸菜采用“先蒸后炒”的做法，成品根根分明、软糯咸香。土豆与胡萝卜富含钾元素和 β-胡萝卜素，营养均衡。全流程简单快速，新手极易上手，从备料到出锅仅需 20 分钟。"
+      },
+      "step_time_notes": "L39 蒸 5 分钟 + L41-L42 炒约 1.5 分钟，与 20 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [
+        "香葱(onion/scallion)",
+        "蒜(garlic)"
+      ],
+      "uncertainties": [
+        "L30“李大厨牌子的炒菜料”与 L31“李大厨牌子的肉香味”为商业复合调料，原文未明示成分与动物源性，素食/纯素属性未知。",
+        "L41“先道友加葱翻炒”疑似“倒油”错别字，正文未出现“油”字也未明示炒锅类型。"
+      ],
+      "disputes": [
+        "L41“先道友加葱翻炒”疑为“倒油”错别字，但原文无“油”字，严守不脑补底线未计入 events。",
+        "L28 蒜粒 3 瓣与 L33 干辣椒半根列于计算段但操作段未写投放，依计算行优先计入。",
+        "L38 面粉仅在操作段出现且无定量，计入 [38, 1, \"面粉\", \"\", \"\"]。",
+        "L37“（可以使用擦丝器）”为可选工具不计；L39“电蒸锅/蒸锅”取第一项“电蒸锅”；L40“锅盖”为蒸锅自带盖不单计。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              25,
+              1,
+              "土豆",
+              "320",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 25,
+            "excerpt": "- 土豆 320 克"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "胡萝卜",
+              "200",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 26,
+            "excerpt": "- 胡萝卜 200 克"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "香葱",
+              "20",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 27,
+            "excerpt": "- 香葱 20g"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "蒜",
+              "3",
+              "瓣"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 28,
+            "excerpt": "- 蒜粒 3 瓣"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "盐",
+              "0.5",
+              "茶匙"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 29,
+            "excerpt": "- 食盐 1/2 茶匙"
+          },
+          {
+            "event": [
+              30,
+              1,
+              "李大厨牌子的炒菜料",
+              "0.5",
+              "茶匙"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 30,
+            "excerpt": "- 李大厨牌子的炒菜料 1/2 茶匙"
+          },
+          {
+            "event": [
+              31,
+              1,
+              "李大厨牌子的肉香味",
+              "0.5",
+              "茶匙"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 31,
+            "excerpt": "- 李大厨牌子的肉香味 1/2 茶匙"
+          },
+          {
+            "event": [
+              32,
+              1,
+              "味精",
+              "0.25",
+              "茶匙"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 32,
+            "excerpt": "- 味精 1/4 茶匙"
+          },
+          {
+            "event": [
+              33,
+              1,
+              "干辣椒",
+              "0.5",
+              "根"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 33,
+            "excerpt": "- 干辣椒 半根"
+          },
+          {
+            "event": [
+              38,
+              1,
+              "面粉",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 38,
+            "excerpt": "2. 给胡萝卜和土豆丝裹上面粉（胡萝卜颜色裹成像个小香肠一样，土豆裹的像是面条一样，根根分明,干手抓起来零散的毫不粘连的掉下）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              39,
+              "电蒸锅"
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 39,
+            "excerpt": "3. 把**弄散了混合好**的，土豆和胡萝卜丝，使用电蒸锅蒸**5**分钟/蒸锅在上气后大火蒸**5**分钟"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 37,
+            "excerpt": "1. 胡萝卜和土豆切成细丝（可以使用擦丝器）"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 38,
+            "excerpt": "2. 给胡萝卜和土豆丝裹上面粉（胡萝卜颜色裹成像个小香肠一样，土豆裹的像是面条一样，根根分明,干手抓起来零散的毫不粘连的掉下）"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 39,
+            "excerpt": "3. 把**弄散了混合好**的，土豆和胡萝卜丝，使用电蒸锅蒸**5**分钟/蒸锅在上气后大火蒸**5**分钟"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 40,
+            "excerpt": "4. **注意不能直接锅盖 盖上开蒸，而是先不盖，开蒸后产生热蒸汽，再盖锅（防止粘连）**"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 41,
+            "excerpt": "5. 开大火后 15 秒先道友加葱翻炒，把葱炒香/炒 40 秒,加入混合的土豆和胡萝卜丝翻炒"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R28.md",
+            "line": 42,
+            "excerpt": "6. 20 秒后加入李大厨牌子的炒菜料，随后加入李大厨牌子的肉香味儿，然后加入食盐，然后加入味精，一会儿后出锅，关火"
+          }
+        ]
+      }
+    },
+    "R29": {
+      "id": "R29",
+      "title": "葱油拌面",
+      "dish": "葱油拌面",
+      "category": "staple",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R29.md",
+      "source_sha256": "353b5c30fed110a891282bb890f5690d3a09dcb97edfdee8b67a06dd250a2c5a",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "只需 20 分钟",
+        "minutes": 20,
+        "line": 3,
+        "status": "conflict",
+        "file": "review/blank_v1.2/source/R29.md",
+        "excerpt": "葱油拌面是一道经典的上海家常面点，以独特的葱油香味著称，做法简单快捷。富含碳水化合物和脂肪，能快速补充能量。一般初学者只需 20 分钟即可完成，非常适合作为日常快手晚餐。"
+      },
+      "step_time_notes": "串行耗时冲突：L41 煸炒葱段 15-20 分钟 + L43 熬酱 1 分钟 + L49 煮面 3-8 分钟 = 19-29 分钟（不含烧热油与烧开 1000ml 水），上界明显超出宣称的 20 分钟。",
+      "quick_status": "conflict",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [
+        "小葱(onion/scallion)"
+      ],
+      "uncertainties": [
+        "宣称总耗时 20 分钟与步骤串行耗时 19-29+ 分钟冲突。",
+        "L24“食用油”泛称未明示油种；L31“干面条”未明示是否含蛋；L39/L48 仅泛称“锅”。"
+      ],
+      "disputes": [
+        "L32“葱油酱汁 15 ml”为本食谱前半段（L23-L27）现制出的中间成品按份取用量，避免与 L23-L27 原料重复计入，不单列为原始投料事件。",
+        "L55“可以加入之前炸好的葱段（可选）”为可选中间产物，不计。",
+        "L48 煮面 1000ml 饮用水计入 events；L43“容器”用于盛装密封酱汁，计入 equipment。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              23,
+              1,
+              "小葱",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 23,
+            "excerpt": "- 小葱 100 g"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "食用油",
+              "100",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 24,
+            "excerpt": "- 食用油 100 ml"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "生抽",
+              "60",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 25,
+            "excerpt": "- 生抽 60 ml"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "老抽",
+              "20",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 26,
+            "excerpt": "- 老抽 20 ml"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "白糖",
+              "15",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 27,
+            "excerpt": "- 白糖 15 g"
+          },
+          {
+            "event": [
+              31,
+              1,
+              "干面条",
+              "80",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 31,
+            "excerpt": "- 干面条 80 g （约相当于 150 g 湿面条）"
+          },
+          {
+            "event": [
+              48,
+              1,
+              "水",
+              "1000",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 48,
+            "excerpt": "2. 锅中加入 1000 ml 饮用水，大火烧开。"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              39,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 39,
+            "excerpt": "2. 锅中加入 100 ml 食用油，中火烧热。先放入葱白段，煸炒至微黄。"
+          },
+          {
+            "equipment": [
+              43,
+              "容器"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 43,
+            "excerpt": "6. 在锅中的葱油中，加入 60 ml 生抽，20 ml 老抽，15 g 白糖。小火加热并搅拌，约 **1 分钟**，至糖溶解，酱汁混合均匀。立即关火。将制作好的葱油酱汁倒入容器中，放凉后密封保存。"
+          },
+          {
+            "equipment": [
+              50,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 50,
+            "excerpt": "4. 将 煮好的 面条 捞出，沥干水分，放入碗中。"
+          },
+          {
+            "equipment": [
+              56,
+              "筷子"
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 56,
+            "excerpt": "3. 用 筷子 快速搅拌均匀，即可食用。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 38,
+            "excerpt": "1. 将 小葱 洗净，切成长段（约 5-7 cm）。葱白和葱绿可以分开。"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 39,
+            "excerpt": "2. 锅中加入 100 ml 食用油，中火烧热。先放入葱白段，煸炒至微黄。"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 40,
+            "excerpt": "3. 加入葱绿段，转小火，继续煸炒。"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 41,
+            "excerpt": "4. 保持小火，耐心煸炒约 **15-20 分钟**，直至葱段变得焦黄酥脆。"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 42,
+            "excerpt": "5. 将焦黄的葱段捞出（葱油保留在锅中）。"
+          },
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 43,
+            "excerpt": "6. 在锅中的葱油中，加入 60 ml 生抽，20 ml 老抽，15 g 白糖。小火加热并搅拌，约 **1 分钟**，至糖溶解，酱汁混合均匀。立即关火。将制作好的葱油酱汁倒入容器中，放凉后密封保存。"
+          },
+          {
+            "step": [
+              47
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 47,
+            "excerpt": "1. 取 80 g 干面条。"
+          },
+          {
+            "step": [
+              48
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 48,
+            "excerpt": "2. 锅中加入 1000 ml 饮用水，大火烧开。"
+          },
+          {
+            "step": [
+              49
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 49,
+            "excerpt": "3. 放入 面条，根据面条包装说明，煮至熟透（通常 **3-8 分钟**，以包装说明为准）。"
+          },
+          {
+            "step": [
+              50
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 50,
+            "excerpt": "4. 将 煮好的 面条 捞出，沥干水分，放入碗中。"
+          },
+          {
+            "step": [
+              54
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 54,
+            "excerpt": "1. 在装有 面条 的碗中，加入 15 ml 之前做好的 葱油酱汁。"
+          },
+          {
+            "step": [
+              55
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 55,
+            "excerpt": "2. 可以加入之前炸好的葱段（可选）。"
+          },
+          {
+            "step": [
+              56
+            ],
+            "file": "review/blank_v1.2/source/R29.md",
+            "line": 56,
+            "excerpt": "3. 用 筷子 快速搅拌均匀，即可食用。"
+          }
+        ]
+      }
+    },
+    "R30": {
+      "id": "R30",
+      "title": "鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R30.md",
+      "source_sha256": "315fa22701bdabd3a35de3546f3f3a08fe325ff75b5dc70c1f519d5e8254d248",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "全程大约需要 15 分钟",
+        "minutes": 15,
+        "line": 5,
+        "status": "tight",
+        "file": "review/blank_v1.2/source/R30.md",
+        "excerpt": "这道菜是一道简单快手的家常蒸菜，口感嫩滑如果冻，咸鲜适口，常作为早餐或配餐出现在各地餐桌。鸡蛋提供优质蛋白质和卵磷脂，易于消化吸收。对新手十分友好，只需简单几步就能蒸出平整细腻的蛋羹，全程大约需要 15 分钟。"
+      },
+      "step_time_notes": "L52 方案1 中火蒸 10 分钟 + 焖 5 分钟 = 15 分钟（不含烧开 300-500ml 水及打蛋）；L53 方案2 大火蒸 5 分钟。",
+      "quick_status": "yes",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋（蛋奶素、非纯素）；L47 仅泛称“任意一口锅”，保留“锅”。"
+      ],
+      "disputes": [
+        "L26“香油（或芝麻油）”与 L27“生抽 / 味极鲜”在 L59 正文中实际采用“香油”和“生抽”，依互斥方案正文优先规则规范为“香油”“生抽”。",
+        "L28 白醋（或料酒）在 L37 仍标可选、L18 藤椒油在 L61 为可选替代，均不计。",
+        "L42“鸡蛋体积 1-1.5 倍的 70 度纯净水”记为量值 1-1.5、单位 倍；L47 300-500ml 清水为蒸锅入锅计量水，亦计入。",
+        "L49 盖子/铁碟子/保鲜膜为替代器具取第一项“盖子”；L51“蒸煮步骤（二选一）”与 L54“如何判断已经熟了？”为标题/问句不计 steps，其下实质子条目 L52/L53/L56 计入。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              24,
+              1,
+              "鸡蛋",
+              "2",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 24,
+            "excerpt": "- 鸡蛋 2 个"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "盐",
+              "3",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 25,
+            "excerpt": "- 食用盐 3g"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "香油",
+              "2-4",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 26,
+            "excerpt": "- 香油（或芝麻油） 2-4ml"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "生抽",
+              "8",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 27,
+            "excerpt": "- 生抽 / 味极鲜 8ml"
+          },
+          {
+            "event": [
+              42,
+              1,
+              "水",
+              "1-1.5",
+              "倍"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 42,
+            "excerpt": "4. 向碗中加入鸡蛋体积 1-1.5 倍的 70 度纯净水，并且搅拌均匀"
+          },
+          {
+            "event": [
+              47,
+              1,
+              "水",
+              "300-500",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 47,
+            "excerpt": "6. 向任意一口锅中加入 300-500ml 清水，水烧开后，放入盛有鸡蛋液的碗"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              32,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 32,
+            "excerpt": "1. 两个鸡蛋放入碗中打散"
+          },
+          {
+            "equipment": [
+              47,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 47,
+            "excerpt": "6. 向任意一口锅中加入 300-500ml 清水，水烧开后，放入盛有鸡蛋液的碗"
+          },
+          {
+            "equipment": [
+              49,
+              "盖子"
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 49,
+            "excerpt": "  - 蒸碗要盖上一个盖子，倒扣一个有凹槽的铁碟子，或者使用保鲜膜来减少水汽进入，这是为了避免其变成蜂窝状"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 32,
+            "excerpt": "1. 两个鸡蛋放入碗中打散"
+          },
+          {
+            "step": [
+              33
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 33,
+            "excerpt": "2. 加入食用盐 3g"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 37,
+            "excerpt": "3. 加入 2ml 白醋，去除鸡蛋的腥味（可选）"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 42,
+            "excerpt": "4. 向碗中加入鸡蛋体积 1-1.5 倍的 70 度纯净水，并且搅拌均匀"
+          },
+          {
+            "step": [
+              46
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 46,
+            "excerpt": "5. 过滤蛋液，去掉蛋液中的浮沫（可选，不过滤蒸出来的蛋会有气泡导致不好看）"
+          },
+          {
+            "step": [
+              47
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 47,
+            "excerpt": "6. 向任意一口锅中加入 300-500ml 清水，水烧开后，放入盛有鸡蛋液的碗"
+          },
+          {
+            "step": [
+              49
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 49,
+            "excerpt": "  - 蒸碗要盖上一个盖子，倒扣一个有凹槽的铁碟子，或者使用保鲜膜来减少水汽进入，这是为了避免其变成蜂窝状"
+          },
+          {
+            "step": [
+              52
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 52,
+            "excerpt": "1. 开**中火**蒸**10 分钟**, 10 分钟之后关火再闷上**5 分钟**。"
+          },
+          {
+            "step": [
+              53
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 53,
+            "excerpt": "2. 开**大火**蒸**5 分钟**，要保持锅中水一直处于沸腾状态，否则要延长时间。每隔**2 分钟**开盖一次释放水蒸气，开盖过晚蛋羹容易变成蜂窝状；开盖太早/频繁蒸的时间需要久一些。"
+          },
+          {
+            "step": [
+              56
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 56,
+            "excerpt": "  - 晃动碗，蛋羹不再处于液体状态，拥有类似果冻的 Q 弹状态即可出锅。"
+          },
+          {
+            "step": [
+              58
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 58,
+            "excerpt": "9. 出锅"
+          },
+          {
+            "step": [
+              59
+            ],
+            "file": "review/blank_v1.2/source/R30.md",
+            "line": 59,
+            "excerpt": "10. 加入香油和生抽即可享用"
+          }
+        ]
+      }
+    },
+    "R31": {
+      "id": "R31",
+      "title": "微波炉鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R31.md",
+      "source_sha256": "1793b358a8cd30f1f7fcf3a97d0d312f4b1e55a0a17cb57c589d3ae8757f930c",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "全程仅需约 10 分钟",
+        "minutes": 10,
+        "line": 4,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R31.md",
+        "excerpt": "微波炉鸡蛋羹是一道简单快手的家常蒸蛋，口感嫩滑细腻，尤其适合作为夜宵或快速加餐。鸡蛋富含优质蛋白质和多种维生素，能为身体提供必要营养，虾皮还补充了钙质。这道菜对新手非常友好，无需掌握火候技巧，从打蛋调味到出炉，全程仅需约 10 分钟即可完成。"
+      },
+      "step_time_notes": "L37 加热 2 分钟 + L38 继续加热 2 分钟 = 4 分钟，与 10 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "non_vegetarian",
+      "allergens_cq1a": [
+        "虾皮(shrimp)"
+      ],
+      "pungent_cq1b": [
+        "虾皮(shrimp)",
+        "葱(onion/scallion)"
+      ],
+      "uncertainties": [
+        "L25 虾皮在计算段标“可选”，但正文 L35 无条件采用，构成虾类过敏原与海产非素食。"
+      ],
+      "disputes": [
+        "L25 虾皮、L26 葱、L29 芝麻油在计算段标“（可选）”，但在操作段 L35/L36/L40 被无条件采用，依通则计入；L28 酱油在 L42 仍为“如果选择放入酱油”，不计。",
+        "L23-L27 为含“份数”公式，按通则单位分离、量值记为 =<去空白表达式>。",
+        "L37“保鲜膜或以可微波瓷盘加盖”取第一项“保鲜膜”；L43“开心的享受鸡蛋羹”为品尝结束语不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              23,
+              1,
+              "鸡蛋",
+              "=2*份数",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 23,
+            "excerpt": "- 鸡蛋 2 个 * 份数"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "水",
+              "=200*份数",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 24,
+            "excerpt": "- 水 200ml * 份数"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "虾皮",
+              "=10*份数",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 25,
+            "excerpt": "- 虾皮 10 个 * 份数（可选）"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "葱",
+              "=5*份数",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 26,
+            "excerpt": "- 葱 5g *份数（可选）"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "盐",
+              "=3*份数",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 27,
+            "excerpt": "- 盐 3g * 份数"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "芝麻油",
+              "1",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 29,
+            "excerpt": "- 芝麻油（香油） 1ml（可选）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              33,
+              "陶瓷碗"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 33,
+            "excerpt": "1. 将鸡蛋打入可使用微波炉加热的陶瓷碗中，使用筷子将其打散。"
+          },
+          {
+            "equipment": [
+              33,
+              "筷子"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 33,
+            "excerpt": "1. 将鸡蛋打入可使用微波炉加热的陶瓷碗中，使用筷子将其打散。"
+          },
+          {
+            "equipment": [
+              37,
+              "微波炉"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 37,
+            "excerpt": "5. 将此碗及内容物放入微波炉中，容器表面覆盖保鲜膜或以可微波瓷盘加盖（注意：不得密封，必须留有涨缩量）加热 2 分钟(500W)。"
+          },
+          {
+            "equipment": [
+              37,
+              "保鲜膜"
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 37,
+            "excerpt": "5. 将此碗及内容物放入微波炉中，容器表面覆盖保鲜膜或以可微波瓷盘加盖（注意：不得密封，必须留有涨缩量）加热 2 分钟(500W)。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              33
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 33,
+            "excerpt": "1. 将鸡蛋打入可使用微波炉加热的陶瓷碗中，使用筷子将其打散。"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 34,
+            "excerpt": "2. 加入水和盐，搅拌均匀。"
+          },
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 35,
+            "excerpt": "3. 将虾皮放入碗中，搅拌均匀，保证所有虾皮不会堆积在一起。"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 36,
+            "excerpt": "4. 葱切碎至边长 0.6±3mm 状，放入碗中搅拌均匀。"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 37,
+            "excerpt": "5. 将此碗及内容物放入微波炉中，容器表面覆盖保鲜膜或以可微波瓷盘加盖（注意：不得密封，必须留有涨缩量）加热 2 分钟(500W)。"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 38,
+            "excerpt": "6. 小心地取下保鲜膜或其他覆盖物，然后继续加热 2 分钟。"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 39,
+            "excerpt": "7. 若微波炉不带旋转式加热盘，将碗缓慢的水平旋转 180 度，以确保内容物加热均匀。"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 40,
+            "excerpt": "8. 放入芝麻油。"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 41,
+            "excerpt": "9. 小心地从微波炉中拿出碗（真的很烫）。"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R31.md",
+            "line": 42,
+            "excerpt": "10. 如果选择放入酱油，则确保酱油在鸡蛋羹表面流动后能以最薄的形式沾满鸡蛋羹表面即可。"
+          }
+        ]
+      }
+    },
+    "R32": {
+      "id": "R32",
+      "title": "蒸箱鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R32.md",
+      "source_sha256": "f69c87e863b0b2bfa01d1241627662d91dc964cb0b4ee1c93a75b05c1b529c56",
+      "difficulty": 3,
+      "claimed_time": {
+        "text": "大约只需 15 分钟",
+        "minutes": 15,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R32.md",
+        "excerpt": "这是一道利用蒸箱快速制作的嫩滑家常蛋羹，口感可调，水少则弹、水多则嫩。富含优质蛋白质和多种营养素，易于消化吸收。难度适中，新手稍加注意即可掌握，从准备到出锅大约只需 15 分钟。"
+      },
+      "step_time_notes": "L42 蒸 10 分钟，与 15 分钟一致；但难度 ★★★(3) > 2，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋（非纯素）；L23“食用油”泛称未明示油种。"
+      ],
+      "disputes": [
+        "L24“生抽 / 味极鲜 6ml（可选调味）”在 L44 仍为“可加入生抽调味”，未决可选不计。",
+        "L29“1.0-1.5 倍”依十进制无尾零规则规范为“1-1.5”、单位“倍”；L40 蒸箱水槽补水为设备水箱检查且未计量入锅，不计。",
+        "L44 写“出锅”属固定完成动词，全文无“锅”仅用“蒸箱”；L45“享用”为品尝结束语不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              21,
+              1,
+              "鸡蛋",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 21,
+            "excerpt": "- 鸡蛋 1 个"
+          },
+          {
+            "event": [
+              22,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 22,
+            "excerpt": "- 食用盐 1g"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "食用油",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 23,
+            "excerpt": "- 食用油 5ml"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "水",
+              "1-1.5",
+              "倍"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 29,
+            "excerpt": "2. 向碗中加入鸡蛋体积 1.0-1.5 倍 60 度纯净水，并且搅拌均匀"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              15,
+              "蒸箱"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 15,
+            "excerpt": "- 蒸箱"
+          },
+          {
+            "equipment": [
+              28,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 28,
+            "excerpt": "1. 一个鸡蛋放入碗中打散"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 28,
+            "excerpt": "1. 一个鸡蛋放入碗中打散"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 29,
+            "excerpt": "2. 向碗中加入鸡蛋体积 1.0-1.5 倍 60 度纯净水，并且搅拌均匀"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 34,
+            "excerpt": "3. 加入食用盐 1g"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 38,
+            "excerpt": "4. 加入食用油 5ml"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 39,
+            "excerpt": "5. 过滤蛋液，去掉蛋液中的浮沫（可选，不过滤蒸出来的蛋会有气泡导致不好看）"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 40,
+            "excerpt": "6. 确认蒸箱的水源已经补充至足够（若不确定，可把水槽补满）"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 41,
+            "excerpt": "7. 将已经完全搅拌均匀的鸡蛋液碗放入蒸箱"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 42,
+            "excerpt": "8. 调节至**100摄氏度**蒸 **10 分钟**"
+          },
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 43,
+            "excerpt": "9. 打开蒸箱 （注意：蒸箱在开启时会有蒸气瞬间喷出，注意缓慢开启）"
+          },
+          {
+            "step": [
+              44
+            ],
+            "file": "review/blank_v1.2/source/R32.md",
+            "line": 44,
+            "excerpt": "10. 出锅（可加入生抽调味）"
+          }
+        ]
+      }
+    },
+    "R33": {
+      "id": "R33",
+      "title": "蔗糖糖浆",
+      "dish": "蔗糖糖浆",
+      "category": "condiment",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R33.md",
+      "source_sha256": "39c41d22e9352849a05d541d7d225091f2e06ffc84fb9a87b72f287b5e83b287",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "仅需几分钟即可完成",
+        "minutes": null,
+        "line": 3,
+        "status": "vague",
+        "file": "review/blank_v1.2/source/R33.md",
+        "excerpt": "自制饮料糖浆，按 1：1 比例将白砂糖与水混合溶解，方便控制冷饮甜度，是调饮的基础配方。富含碳水化合物，能快速补充能量。做法极其简单，对新手非常友好，仅需几分钟即可完成，冷藏可保存一周。"
+      },
+      "step_time_notes": "原文未给出精确分钟数，仅写“几分钟”，且含冰箱冷藏（未定冷藏时长）。",
+      "quick_status": "vague",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "总耗时仅定性描述“几分钟”，无精确分钟数值。"
+      ],
+      "disputes": [
+        "L18“可密封容器（建议使用高硼硅试剂瓶，便宜）”主设备名为“可密封容器”，括号内为推荐材质规格，故记 [18, \"可密封容器\"]。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              26,
+              1,
+              "水",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 26,
+            "excerpt": "- 水 100 克"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "白砂糖",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 27,
+            "excerpt": "- 白砂糖 100 克"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              18,
+              "可密封容器"
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 18,
+            "excerpt": "- 可密封容器（建议使用高硼硅试剂瓶，便宜）"
+          },
+          {
+            "equipment": [
+              32,
+              "冰箱"
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 32,
+            "excerpt": "2. 容器封盖放冰箱冷藏"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 31,
+            "excerpt": "1. 将称好的白砂糖的饮用水于容器混匀"
+          },
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R33.md",
+            "line": 32,
+            "excerpt": "2. 容器封盖放冰箱冷藏"
+          }
+        ]
+      }
+    },
+    "R34": {
+      "id": "R34",
+      "title": "牛奶燕麦",
+      "dish": "牛奶燕麦",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R34.md",
+      "source_sha256": "4eb994012d5ab06ab8b23029746514b442998e64ce8a4236d6d5caabc87fe16e",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "全程约三分钟即可完成 / 烹饪基本 3 分钟 搞定",
+        "minutes": 3,
+        "line": 3,
+        "status": "conflict",
+        "file": "review/blank_v1.2/source/R34.md",
+        "excerpt": "一份高蛋白、高纤维的便捷营养早餐，将牛奶的滑润、燕麦的谷香与煎蛋的嫩脆巧妙结合，入口温热柔和、易于消化，饱腹感强。制作过程简单直接，对新手极为友好，全程约三分钟即可完成，搭配蔬果更添清爽。"
+      },
+      "step_time_notes": "串行耗时冲突：快速方法 L37 仅微波即需 4 分钟（> 3 分钟），且另需煎蛋（L41 热锅 + 每面煎 20s）；常规方法需烧水 + 煮 2 分钟 + 煎蛋。",
+      "quick_status": "conflict",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "宣称总耗时 3 分钟与快速方法微波 4 分钟 + 煎蛋明显冲突。",
+        "“燕麦烹饪常规方法”（L25-L30）与“燕麦烹饪快速方法”（L32-L37）为未决互斥分支。",
+        "含牛奶、鸡蛋（非纯素）；L41“一层底油”未明示油种，“热锅”仅泛称“锅”。"
+      ],
+      "disputes": [
+        "常规方法独有的 L28“200ml 水”与快速方法独有的 L34“快煮燕麦”因正文未选定分支，依互斥方案规则不计入 events 并记此争议。",
+        "设备方面，常规方法（第一分支）明示 L27“早餐杯”，共享煎蛋段明示 L41“锅”；快速方法独有的 L35“容器”与 L36“微波炉”未并入基准设备并记此争议。",
+        "L41“3g 椒盐，可选”未采用不计；L44 纯描述、L46 搭配建议不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              17,
+              1,
+              "牛奶",
+              "280",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 17,
+            "excerpt": "- 🥛 牛奶 280ml/per"
+          },
+          {
+            "event": [
+              18,
+              1,
+              "鸡蛋",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 18,
+            "excerpt": "- 🍳 鸡蛋 1 个/per"
+          },
+          {
+            "event": [
+              19,
+              1,
+              "燕麦",
+              "40",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 19,
+            "excerpt": "- 🍚 燕麦 40g/per"
+          },
+          {
+            "event": [
+              41,
+              1,
+              "油",
+              "一层",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 41,
+            "excerpt": "1. 热锅，锅内放一层底油，油热后煎鸡蛋，每面煎 20s，考虑调底味（3g 椒盐，可选）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              27,
+              "早餐杯"
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 27,
+            "excerpt": "1. 将牛奶倒入早餐杯（冷的即可）"
+          },
+          {
+            "equipment": [
+              41,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 41,
+            "excerpt": "1. 热锅，锅内放一层底油，油热后煎鸡蛋，每面煎 20s，考虑调底味（3g 椒盐，可选）"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 27,
+            "excerpt": "1. 将牛奶倒入早餐杯（冷的即可）"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 28,
+            "excerpt": "2. 准备好 200ml 水，如果是直饮水直接加入燕麦，否则请烧开后加入燕麦"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 29,
+            "excerpt": "3. 水沸后 2 分钟，燕麦煮好"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 30,
+            "excerpt": "4. 煮好的燕麦捞出倒入牛奶中（尽量不要将煮燕麦的水也倒入牛奶，影响口感）"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 34,
+            "excerpt": "1. 将燕麦替换为快煮燕麦"
+          },
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 35,
+            "excerpt": "2. 将牛奶倒入装有快煮燕麦的容器中并搅拌"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 36,
+            "excerpt": "3. 将混合物放入微波炉中"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 37,
+            "excerpt": "4. 中等火力微波 4 分钟"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 41,
+            "excerpt": "1. 热锅，锅内放一层底油，油热后煎鸡蛋，每面煎 20s，考虑调底味（3g 椒盐，可选）"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R34.md",
+            "line": 42,
+            "excerpt": "2. 关火，装盘"
+          }
+        ]
+      }
+    },
+    "R35": {
+      "id": "R35",
+      "title": "水煮玉米",
+      "dish": "水煮玉米",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R35.md",
+      "source_sha256": "675bfc65305cc8da1f9d3ef50c95343d0afc97d293087ad60c2ad13e8e7d2b82",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "只需大约 15 分钟",
+        "minutes": 15,
+        "line": 3,
+        "status": "conflict",
+        "file": "review/blank_v1.2/source/R35.md",
+        "excerpt": "水煮玉米是一道家常快手菜，口感清甜软糯。新鲜玉米带皮煮制，保留原香，加入盐和糖更能提味。它富含膳食纤维、维生素与碳水化合物，能为身体提供饱足感。做法极其简单，新手也能轻松上手，从准备到上桌只需大约 15 分钟。"
+      },
+      "step_time_notes": "串行耗时冲突：L28“水煮开之后转至小火，加盖继续煮 15-20 分钟”，仅沸后煮制即 15-20 分钟（未计剥皮、烧水至沸及冷却）。",
+      "quick_status": "conflict",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "宣称总耗时 15 分钟与 L28 沸后煮 15-20 分钟冲突；L12 仅泛称“放得下玉米的锅”，保留“锅”。"
+      ],
+      "disputes": [
+        "L21“差不多 2 克盐加 50ml 的水”表述歧义（似为淡盐水浓度比例，而 L20/L27 已给出实际煮玉米水量“淹过玉米约半节指头的水”），故 L21 仅计盐 ~2g，避免重复计水。",
+        "L15/L22“糖（可选）”在操作段 L27“加盐和糖”中无条件采用，依计算行优先记 [22, 1, \"糖\", \"\", \"\"]。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              19,
+              1,
+              "玉米",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 19,
+            "excerpt": "- 一个带皮玉米"
+          },
+          {
+            "event": [
+              20,
+              1,
+              "水",
+              "淹过玉米约半节指头",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 20,
+            "excerpt": "- 淹过玉米约半节指头的水"
+          },
+          {
+            "event": [
+              21,
+              1,
+              "盐",
+              "~2",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 21,
+            "excerpt": "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水"
+          },
+          {
+            "event": [
+              22,
+              1,
+              "糖",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 22,
+            "excerpt": "- 根据口味选择加或者不加糖（可选）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              12,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 12,
+            "excerpt": "- 放得下玉米的锅"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 26,
+            "excerpt": "1. 将新鲜玉米剥去外皮，剩部分玉米皮入锅"
+          },
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 27,
+            "excerpt": "2. 加入淹过玉米约半节指头的水，加盐和糖"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 28,
+            "excerpt": "3. 水煮开之后转至小火，加盖继续煮 15-20 分钟，玉米煮久点没事。"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R35.md",
+            "line": 29,
+            "excerpt": "4. 煮熟后沥干水分，冷却后食用。"
+          }
+        ]
+      }
+    },
+    "R36": {
+      "id": "R36",
+      "title": "太阳蛋",
+      "dish": "太阳蛋",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R36.md",
+      "source_sha256": "a6974fd35f7ac1b37657b7dd0c3809ec11b7151cdf02e9a8f8d7e3eca8157bb8",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "可控火候微波炉只需 3 分钟，不可控的仅需几分钟",
+        "minutes": 3,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R36.md",
+        "excerpt": "太阳蛋是一道用微波炉快速制成的家常早餐。口感嫩滑，蛋清凝固、蛋黄微溏，属于典型的快手菜。鸡蛋富含优质蛋白和多种维生素，易于消化吸收。做法非常简单，对新手友好。使用可控火候微波炉只需 3 分钟就能完成，不可控火候的也仅需几分钟反复加热。"
+      },
+      "step_time_notes": "可控分支 L32 为 3 分钟；不可控分支 L39-L40 为 1 分钟 + 循环 30s（总时长视凝固态而定）。",
+      "quick_status": "yes",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋（非纯素）；L21“油”泛称未明示油种。"
+      ],
+      "disputes": [
+        "L15“筷子或牙签”在操作段 L31/L38 仍为二选一（“牙签戳 5 个或筷子戳 1 个”），按替代项取首次出现第一项“筷子”。",
+        "L14“可控火候微波炉/不可控火候微波炉”去规格统一记为“微波炉”；L44 while 语句位于附加内容段，不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              19,
+              1,
+              "鸡蛋",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 19,
+            "excerpt": "- 鸡蛋的用量为 1 个。"
+          },
+          {
+            "event": [
+              20,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 20,
+            "excerpt": "- 盐的用量为 1 g 每个鸡蛋。"
+          },
+          {
+            "event": [
+              21,
+              1,
+              "油",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 21,
+            "excerpt": "- 油的用量为 5 mL 每个鸡蛋。"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              14,
+              "微波炉"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 14,
+            "excerpt": "- 分可控火候微波炉或不可控火候微波炉（定义和分辨方式请见附加内容）"
+          },
+          {
+            "equipment": [
+              15,
+              "筷子"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 15,
+            "excerpt": "- 筷子或牙签"
+          },
+          {
+            "equipment": [
+              29,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 29,
+            "excerpt": "1. 准备一个小碗，倒入在上一步计算好的油，撒盐，搅拌均匀。倾斜碗使油沾在碗表面。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 29,
+            "excerpt": "1. 准备一个小碗，倒入在上一步计算好的油，撒盐，搅拌均匀。倾斜碗使油沾在碗表面。"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 30,
+            "excerpt": "2. 取出一个鸡蛋，打入小碗。"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 31,
+            "excerpt": "3. 蛋黄表面戳孔。牙签戳 5 个或筷子戳 1 个。"
+          },
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 32,
+            "excerpt": "4. 放入微波炉，中火 3 分钟。"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 36,
+            "excerpt": "1. 准备一个小碗，倒入在上一步计算好的油，撒盐，搅拌均匀。倾斜碗使油沾在碗表面。"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 37,
+            "excerpt": "2. 取出一个鸡蛋，打入小碗。"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 38,
+            "excerpt": "3. 蛋黄表面戳孔。牙签戳 5 个或筷子戳 1 个。"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 39,
+            "excerpt": "4. 放入微波炉，1 分钟。"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R36.md",
+            "line": 40,
+            "excerpt": "5. while（太阳蛋 否 大面积成固体状） 用微波炉打(30s);"
+          }
+        ]
+      }
+    },
+    "R37": {
+      "id": "R37",
+      "title": "奇异果菠菜特调",
+      "dish": "奇异果菠菜特调",
+      "category": "drink",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R37.md",
+      "source_sha256": "751a436128405b70ea9f51f51ebebed6399f498101032c5117d62f73c6d5c374",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "全程预计只需 10 分钟",
+        "minutes": 10,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R37.md",
+        "excerpt": "这是一道清爽健康的果蔬特饮，口感酸甜细腻，带有奇异果与苹果的天然果香，菠菜味清淡不抢。富含维生素 C 和膳食纤维，有助于促进消化。制作非常简单，新手也能一次成功，全程预计只需 10 分钟。"
+      },
+      "step_time_notes": "L37 搅拌约 4×15 秒 = 1 分钟，与 10 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "无显著食材/耗时不确定项；真快手纯素候选。"
+      ],
+      "disputes": [
+        "L23“奇异果”在 L30 称“猕猴桃”，依计算行优先保留“奇异果”；L14 写“菠菜叶（2-5 片）”，计算行 L25 写“菠菜叶 4 叶”，依计算行优先取 4 叶。",
+        "L34“榨汁机搅拌杯”与 L37“搅拌机”均指代 L18 已记之“榨汁机”，不重复计设备。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              22,
+              1,
+              "水",
+              "700",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 22,
+            "excerpt": "- 饮用水 700ml"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "奇异果",
+              "2",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 23,
+            "excerpt": "- 奇异果 2 个"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "苹果",
+              "0.5",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 24,
+            "excerpt": "- 苹果 1/2 个"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "菠菜叶",
+              "4",
+              "叶"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 25,
+            "excerpt": "- 菠菜叶 4 叶"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "白砂糖",
+              "12",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 26,
+            "excerpt": "- 白砂糖 12 克"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              18,
+              "榨汁机"
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 18,
+            "excerpt": "  - 榨汁机"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 30,
+            "excerpt": "1. 将猕猴桃切成两半，每半再分四份小块"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 31,
+            "excerpt": "2. 将苹果切丁"
+          },
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 32,
+            "excerpt": "3. 将菠菜叶去梗，只留叶子部分"
+          },
+          {
+            "step": [
+              33
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 33,
+            "excerpt": "4. 将菠菜切碎"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 34,
+            "excerpt": "5. 一起倒入榨汁机搅拌杯"
+          },
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 35,
+            "excerpt": "6. 注水"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 36,
+            "excerpt": "7. 加入白砂糖"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R37.md",
+            "line": 37,
+            "excerpt": "8. 启动搅拌机，搅拌约 4 个 15 秒（每 15 秒停下看状态）"
+          }
+        ]
+      }
+    },
+    "R38": {
+      "id": "R38",
+      "title": "柠檬水",
+      "dish": "柠檬水",
+      "category": "drink",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R38.md",
+      "source_sha256": "616ddb33e28fd5bb741b2de561113ff9478ece9f6e11f49506489eaa5f802a09",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "在三五分钟内完成",
+        "minutes": 5,
+        "line": 5,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R38.md",
+        "excerpt": "这道饮品以新鲜柠檬为主角，搭配果蜜调和，酸甜平衡，冰镇后更感清凉解暑。柠檬富含维生素 C，经常饮用有助于补充营养、提神美白。制作步骤极简，只需捶打、加料、摇晃，新手也能在三五分钟内完成。"
+      },
+      "step_time_notes": "宣称三五分钟（3-5 分钟），步骤极简，无冲突。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L15/L25“果蜜”原文未明示成分（可能含蜂蜜或纯果糖浆），故纯素属性标为未知，不列入确认纯素。"
+      ],
+      "disputes": [
+        "L22“一杯分量，约 500 毫升”为成品总量而非水的独立用量；水仅在 L33“补水”首次明示投入，故记 [33, 1, \"水\", \"\", \"\"]。",
+        "L26“冰几块（可选）”在 L35 仍为“根据喜好加冰”，未决可选不计；L30“称”未明示秤具，不猜测。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              24,
+              1,
+              "柠檬",
+              "40-45",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 24,
+            "excerpt": "- 柠檬 40~45 克"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "果蜜",
+              "40-45",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 25,
+            "excerpt": "- 果蜜 40~45 克"
+          },
+          {
+            "event": [
+              33,
+              1,
+              "水",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 33,
+            "excerpt": "4. 补水"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              18,
+              "雪克杯"
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 18,
+            "excerpt": "  - 雪克杯"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 30,
+            "excerpt": "1. 称 40~45 克柠檬，放入雪克杯中"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 31,
+            "excerpt": "2. 雪克杯盖盖子锤大约 10 次"
+          },
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 32,
+            "excerpt": "3. 加入果蜜 40~45 克"
+          },
+          {
+            "step": [
+              33
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 33,
+            "excerpt": "4. 补水"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 34,
+            "excerpt": "5. 摇晃均匀"
+          },
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R38.md",
+            "line": 35,
+            "excerpt": "6. 最后根据喜好加冰"
+          }
+        ]
+      }
+    },
+    "R39": {
+      "id": "R39",
+      "title": "桂圆红枣粥",
+      "dish": "桂圆红枣粥",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R39.md",
+      "source_sha256": "0a732e4d4674dd6d60d5f6f0d9f2d548fc7cb3d6e2f619afc8966998db67909f",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "大约需要 70 分钟",
+        "minutes": 70,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R39.md",
+        "excerpt": "一道甜香软糯的中式传统粥品。以糯米、红枣和桂圆同煮，自带甘甜，暖身暖胃。有补血安神、健脑益智、补养心脾的食养效果。做法非常友好，新手也能轻松掌握，从准备到粥香满屋大约需要 70 分钟。"
+      },
+      "step_time_notes": "L25-L26 浸泡 10 分钟 + L29 煮饭 1 小时 = 70 分钟，完全一致；70 > 20，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "无显著成分或耗时不确定项；确认纯素但非快手。"
+      ],
+      "disputes": [
+        "L11“糯米（或大米）”在 L19 与 L27 均实际采用“糯米”，记为“糯米”。",
+        "L25/L26 清水洗泡及 L27 清水淘米均属清洗/浸泡用水不计，仅计 L27 入电饭锅之 2000ml 水。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              19,
+              1,
+              "糯米",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 19,
+            "excerpt": "- 糯米 100g"
+          },
+          {
+            "event": [
+              20,
+              1,
+              "红枣",
+              "15",
+              "颗"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 20,
+            "excerpt": "- 红枣 15 颗"
+          },
+          {
+            "event": [
+              21,
+              1,
+              "桂圆",
+              "15",
+              "颗"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 21,
+            "excerpt": "- 桂圆 15 颗"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "水",
+              "2000",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 27,
+            "excerpt": "3. 糯米放入电饭锅中，清水淘米两次后，加入 2000ml 水"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              25,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 25,
+            "excerpt": "1. 将桂圆肉扒出，用清水洗两次，放入碗中浸泡 10 分钟"
+          },
+          {
+            "equipment": [
+              27,
+              "电饭锅"
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 27,
+            "excerpt": "3. 糯米放入电饭锅中，清水淘米两次后，加入 2000ml 水"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 25,
+            "excerpt": "1. 将桂圆肉扒出，用清水洗两次，放入碗中浸泡 10 分钟"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 26,
+            "excerpt": "2. 红枣用清水洗两次，放入碗中浸泡 10 分钟"
+          },
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 27,
+            "excerpt": "3. 糯米放入电饭锅中，清水淘米两次后，加入 2000ml 水"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 28,
+            "excerpt": "4. 将桂圆和红枣加入电饭锅"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R39.md",
+            "line": 29,
+            "excerpt": "5. 打开电饭锅煮饭模式，1 小时后粥成"
+          }
+        ]
+      }
+    },
+    "R40": {
+      "id": "R40",
+      "title": "燕麦鸡蛋饼",
+      "dish": "燕麦鸡蛋饼",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R40.md",
+      "source_sha256": "d006d502a2ee2da36da4a6a9252180b7bb4a5fced5bbb8efc5cce42439ae70d6",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "通常只需十几分钟",
+        "minutes": null,
+        "line": 3,
+        "status": "vague",
+        "file": "review/blank_v1.2/source/R40.md",
+        "excerpt": "燕麦鸡蛋饼是一道快手营养早餐，口感软嫩，带有燕麦的谷物香气与蛋奶的醇厚，属于家常简约风格。富含蛋白质、碳水化合物和膳食纤维，能为身体提供充足能量，尤其适合健身人士和工作日早晨。做法简单，对新手友好，从备料到出锅通常只需十几分钟。"
+      },
+      "step_time_notes": "L30 加热 2-3 分钟 + L31 加热 2 分钟 = 4-5 分钟；总耗时仅定性写“十几分钟”，无精确数值。",
+      "quick_status": "vague",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "总耗时“十几分钟”为模糊表达；含鸡蛋、牛奶、黄油（非纯素）。"
+      ],
+      "disputes": [
+        "牛奶存在 L13（拌燕麦 50-100g）与 L20（一盒约 250ml，L32 喝剩余）之总量/分量差异，依计算行优先记 [20, 1, \"牛奶\", \"~250\", \"ml\"]。",
+        "L14/L21 蔬菜碎叶在 L30 仍标“如想要加入”，未决可选不计；L28 黄油仅在操作段出现，记 [28, 1, \"黄油\", \"一层\", \"\"]。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              18,
+              1,
+              "鸡蛋",
+              "2",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 18,
+            "excerpt": "- 鸡蛋两个，亦可选择两个蛋清，一个蛋黄。"
+          },
+          {
+            "event": [
+              19,
+              1,
+              "燕麦片",
+              "50",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 19,
+            "excerpt": "- 纯干燕麦片 50g （大约等同一个鸡蛋的量）"
+          },
+          {
+            "event": [
+              20,
+              1,
+              "牛奶",
+              "~250",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 20,
+            "excerpt": "- 牛奶一盒 约 250ml"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "黄油",
+              "一层",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 28,
+            "excerpt": "4. 平底锅中加入一层黄油并覆盖均匀。"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              28,
+              "平底锅"
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 28,
+            "excerpt": "4. 平底锅中加入一层黄油并覆盖均匀。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 25,
+            "excerpt": "1. 将牛奶与干燕麦混合搅拌均匀至黏稠状。"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 26,
+            "excerpt": "2. 将鸡蛋搅拌均匀至颜色单一程度。"
+          },
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 27,
+            "excerpt": "3. 将鸡蛋液倒入燕麦牛奶中继续搅拌至黏稠、均匀。"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 28,
+            "excerpt": "4. 平底锅中加入一层黄油并覆盖均匀。"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 29,
+            "excerpt": "5. 下入搅拌好的食材，并摊开至饼状。"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 30,
+            "excerpt": "6. 小火加热两到三分钟。如想要加入蔬菜，可以在加热过程中加入碎菜叶。"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 31,
+            "excerpt": "7. 翻面继续加热两分钟。"
+          },
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R40.md",
+            "line": 32,
+            "excerpt": "8. 出锅，搭配剩下的牛奶作为早餐。"
+          }
+        ]
+      }
+    },
+    "R41": {
+      "id": "R41",
+      "title": "蒸花卷",
+      "dish": "蒸花卷",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R41.md",
+      "source_sha256": "927c8c67b3003995bb9a6bf4fa4a5954b67486c8ba0c03f3a4b20f7191fb8eea",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "全程仅需半小时",
+        "minutes": 30,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R41.md",
+        "excerpt": "这是一道北方传统面食，松软可口，带着淡淡麦香。使用冷冻花卷蒸制，能快速补充碳水化合物和膳食纤维。做法极其简单，烹饪新手也能轻松掌握，全程仅需半小时，是理想的快手早餐。"
+      },
+      "step_time_notes": "L29 中火 15 分钟 + 烧沸 + 放凉至 50 度，约 30 分钟；30 > 20，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L11/L18“冷冻花卷”为外购半成品，原文未明示配料表（是否含奶/猪油等未知）；L27 仅泛称“锅”。"
+      ],
+      "disputes": [
+        "L14 与 L21 均有“水 400ml”，依计算行优先取 L21；L19/L20 圆碟子、蒸架规格（直径 28cm/20cm）已去除，首次证据行在 L12/L13。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              18,
+              1,
+              "冷冻花卷",
+              "5",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 18,
+            "excerpt": "- 冷冻花卷 5 个（女生分量 3 个即可）（可以在超市、各种买菜平台购买）"
+          },
+          {
+            "event": [
+              21,
+              1,
+              "水",
+              "400",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 21,
+            "excerpt": "- 水 400ml"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              12,
+              "圆碟子"
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 12,
+            "excerpt": "- 圆碟子"
+          },
+          {
+            "equipment": [
+              13,
+              "蒸架"
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 13,
+            "excerpt": "- 蒸架"
+          },
+          {
+            "equipment": [
+              27,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 27,
+            "excerpt": "3. 往锅里倒入 400ml 水，把蒸架放里面，把装花卷的碟子放在蒸架上，盖上锅盖。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 25,
+            "excerpt": "1. 从花卷的包装袋中取出 5 个花卷"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 26,
+            "excerpt": "2. 把花卷平铺在碟子上，尽量不用重叠"
+          },
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 27,
+            "excerpt": "3. 往锅里倒入 400ml 水，把蒸架放里面，把装花卷的碟子放在蒸架上，盖上锅盖。"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 28,
+            "excerpt": "4. 开大火加热，直至水沸腾。"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 29,
+            "excerpt": "5. 转中火加热 15 分钟"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 30,
+            "excerpt": "6. 开盖用手感受花卷的表面温度，如果不够热，就继续盖上盖子加热，否则就可以关火出锅。"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R41.md",
+            "line": 31,
+            "excerpt": "7. 碟子取出放凉至 50 度即可食用"
+          }
+        ]
+      }
+    },
+    "R42": {
+      "id": "R42",
+      "title": "白灼虾",
+      "dish": "白灼虾",
+      "category": "aquatic",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R42.md",
+      "source_sha256": "6296adcbaaeb2ecd0280c60b22c91d1c4a97b888791320942e4787b9d58f9b43",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "大约只需 15 分钟",
+        "minutes": 15,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R42.md",
+        "excerpt": "白灼虾是一道粤式经典快手菜，虾肉鲜甜弹嫩，原汁原味。虾本身富含优质蛋白和多种矿物质，搭配蘸料开胃不油腻。做法简单容错率高，对新手非常友好，从备料到出锅大约只需 15 分钟。"
+      },
+      "step_time_notes": "L45 中火 1 分钟 + 小火 5 分钟 + 关火 5 分钟 = 11 分钟（蘸料并行），与 15 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "non_vegetarian",
+      "allergens_cq1a": [
+        "虾(shrimp)"
+      ],
+      "pungent_cq1b": [
+        "虾(shrimp)",
+        "葱(onion/scallion)",
+        "姜(ginger)",
+        "洋葱(onion)",
+        "蒜(garlic)"
+      ],
+      "uncertainties": [
+        "含活虾（虾类过敏原/水产非素食）与蚝油；L34“食用油”未明示油种。"
+      ],
+      "disputes": [
+        "L39“蚝油 10 ml”列于必备与计算段但操作段蘸料 L48 漏提，依计算行优先仍计入 events 并记此矛盾。",
+        "L44“剪刀减掉虾腿虾须子都是可选操作”为可选工具，不计入 equipment；L46“和上一步并行操作，制作蘸料：”为引导标题，不计 steps，其下子条目 L48/L49 计入。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              29,
+              1,
+              "虾",
+              "=250*份数",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 29,
+            "excerpt": "- 虾 250g * 份数（建议 1-2 人份）"
+          },
+          {
+            "event": [
+              30,
+              1,
+              "葱",
+              "1",
+              "根"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 30,
+            "excerpt": "- 葱 一根"
+          },
+          {
+            "event": [
+              31,
+              1,
+              "姜",
+              "1",
+              "块"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 31,
+            "excerpt": "- 姜 一块"
+          },
+          {
+            "event": [
+              32,
+              1,
+              "洋葱",
+              "1",
+              "头"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 32,
+            "excerpt": "- 洋葱 一头"
+          },
+          {
+            "event": [
+              33,
+              1,
+              "蒜",
+              "5-8",
+              "瓣"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 33,
+            "excerpt": "- 蒜 5-8 瓣"
+          },
+          {
+            "event": [
+              34,
+              1,
+              "食用油",
+              "10-15",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 34,
+            "excerpt": "- 食用油 10-15ml"
+          },
+          {
+            "event": [
+              35,
+              1,
+              "料酒",
+              "20",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 35,
+            "excerpt": "- 料酒 20 ml"
+          },
+          {
+            "event": [
+              36,
+              1,
+              "酱油",
+              "10-15",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 36,
+            "excerpt": "- 酱油 10-15ml"
+          },
+          {
+            "event": [
+              37,
+              1,
+              "芝麻",
+              "1",
+              "把"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 37,
+            "excerpt": "- 芝麻 一把"
+          },
+          {
+            "event": [
+              38,
+              1,
+              "香醋",
+              "10",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 38,
+            "excerpt": "- 香醋 10 ml"
+          },
+          {
+            "event": [
+              39,
+              1,
+              "蚝油",
+              "10",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 39,
+            "excerpt": "- 蚝油 10 ml"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              43,
+              "平底锅"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 43,
+            "excerpt": "1. 洋葱切小块，姜切片，平铺平底锅。"
+          },
+          {
+            "equipment": [
+              51,
+              "盘子"
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 51,
+            "excerpt": "5. 虾出锅，用干净的盘子装好。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 43,
+            "excerpt": "1. 洋葱切小块，姜切片，平铺平底锅。"
+          },
+          {
+            "step": [
+              44
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 44,
+            "excerpt": "2. 活虾冲洗一下（去除虾线、剪刀减掉虾腿虾须子都是可选操作），控水，铺在平底锅的洋葱、姜片之上。"
+          },
+          {
+            "step": [
+              45
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 45,
+            "excerpt": "3. 锅内倒入料酒，盖上锅盖，中火 1 分钟，小火 5 分钟，关火 5 分钟。"
+          },
+          {
+            "step": [
+              48
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 48,
+            "excerpt": "  - 葱切成葱花、蒜切碎、倒入酱油、芝麻、香醋，搅拌之。"
+          },
+          {
+            "step": [
+              49
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 49,
+            "excerpt": "  - 油烧热，淋入蘸料。"
+          },
+          {
+            "step": [
+              51
+            ],
+            "file": "review/blank_v1.2/source/R42.md",
+            "line": 51,
+            "excerpt": "5. 虾出锅，用干净的盘子装好。"
+          }
+        ]
+      }
+    },
+    "R43": {
+      "id": "R43",
+      "title": "空气炸锅面包片",
+      "dish": "空气炸锅面包片",
+      "category": "breakfast",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R43.md",
+      "source_sha256": "5c57f5cf967524ec2fab8fc9eaf1d4a90ad45e23d2da9a443d889741d02559f0",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "仅需大约五分钟",
+        "minutes": 5,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R43.md",
+        "excerpt": "空气炸锅面包片是一道极简快手的主食，外脆内软，麦香纯粹，特别适合减脂期食用。它富含膳食纤维和植物蛋白，能提供较长时间的饱腹感。做法毫无门槛，只需将面包片放入空气炸锅即可，对新手极其友好，从准备到完成仅需大约五分钟。"
+      },
+      "step_time_notes": "L24 烘烤 5 分钟，与宣称约 5 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L11/L18“面包片”为商业烘焙品，原文未明示是否含牛奶、黄油、鸡蛋或蜂蜜，故纯素/素食属性未知。"
+      ],
+      "disputes": [
+        "L25“取出即可使用”含“取出”实质动作，计入 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              18,
+              1,
+              "面包片",
+              "2",
+              "片"
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 18,
+            "excerpt": "- 面包片（两片）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              12,
+              "空气炸锅"
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 12,
+            "excerpt": "- 空气炸锅"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              22
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 22,
+            "excerpt": "1. 取出两片面包片（建议使用粗粮面包片）"
+          },
+          {
+            "step": [
+              23
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 23,
+            "excerpt": "2. 将面包片**垂直**放入空气炸锅"
+          },
+          {
+            "step": [
+              24
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 24,
+            "excerpt": "3. 200°C 烘烤 5 分钟"
+          },
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R43.md",
+            "line": 25,
+            "excerpt": "4. 取出即可使用"
+          }
+        ]
+      }
+    },
+    "R44": {
+      "id": "R44",
+      "title": "油泼辣子",
+      "dish": "油泼辣子",
+      "category": "condiment",
+      "group": "dev",
+      "source_file": "review/blank_v1.2/source/R44.md",
+      "source_sha256": "26944708a607a477ebd802ba611e00391eac905ad38ffb9bfb44b325b9bc5caa",
+      "difficulty": 3,
+      "claimed_time": {
+        "text": "全程约 10 分钟完成",
+        "minutes": 10,
+        "line": 6,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R44.md",
+        "excerpt": "一道香辣扑鼻的陕西风味调味料，红油润泽，芝麻蒜香交织，入口辣而不燥、回味绵长。辣椒富含维生素 C 与辣椒素，能增进食欲、暖身驱寒。制作过程需掌握油温，对新手稍有挑战，但按部就班即可成功。全程约 10 分钟完成，是家常拌菜拌面的点睛之笔。"
+      },
+      "step_time_notes": "L54 加热 2 分钟 + 降温泼油，约 10 分钟；但难度 ★★★(3) > 2，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [
+        "花生油(peanut)"
+      ],
+      "pungent_cq1b": [
+        "花生油(peanut)",
+        "蒜(garlic)",
+        "小葱(onion/scallion)"
+      ],
+      "uncertainties": [
+        "L40/L52 采用花生油（花生过敏原，括号注可用菜籽油替换）；L44 姜片标可选且操作段未点名。"
+      ],
+      "disputes": [
+        "L41 五香粉、L42 草寇、L43 小葱在计算段标“可选”，但操作段 L53/L56 点名无条件采用，依通则计入；L44 姜片标“可选”且操作段仅泛称“其他配料”未单独点名，不计并记争议。",
+        "L35“蒜头 1 个”与操作段 L50“拿出蒜头掰 2 个小蒜头去皮”存在整头/2 瓣差异，依计算行优先记 [35, 1, \"蒜\", \"1\", \"个\"]。",
+        "L60“味精”仅在操作段出现，计入 [60, 1, \"味精\", \"\", \"\"]；L55“6. 此时是空碗”为纯状态描述，不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              35,
+              1,
+              "蒜",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 35,
+            "excerpt": "- 蒜头 1 个"
+          },
+          {
+            "event": [
+              36,
+              1,
+              "干辣椒面",
+              "100",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 36,
+            "excerpt": "- 干辣椒面 100 克"
+          },
+          {
+            "event": [
+              37,
+              1,
+              "盐",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 37,
+            "excerpt": "- 盐 5 克"
+          },
+          {
+            "event": [
+              38,
+              1,
+              "熟白芝麻",
+              "15",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 38,
+            "excerpt": "- 熟白芝麻 15 克"
+          },
+          {
+            "event": [
+              39,
+              1,
+              "小米椒",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 39,
+            "excerpt": "- 小米椒 1 个"
+          },
+          {
+            "event": [
+              40,
+              1,
+              "花生油",
+              "150",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 40,
+            "excerpt": "- 花生油 150 毫升 （可用菜籽油替换）"
+          },
+          {
+            "event": [
+              41,
+              1,
+              "五香粉",
+              "10",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 41,
+            "excerpt": "- 五香粉 10 克（可选）"
+          },
+          {
+            "event": [
+              42,
+              1,
+              "草寇",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 42,
+            "excerpt": "- 草寇 1 个（可选）"
+          },
+          {
+            "event": [
+              43,
+              1,
+              "小葱",
+              "3-5",
+              "根"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 43,
+            "excerpt": "- 小葱 3-5 根（可选）"
+          },
+          {
+            "event": [
+              44,
+              1,
+              "八角",
+              "1",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 44,
+            "excerpt": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）"
+          },
+          {
+            "event": [
+              44,
+              2,
+              "花椒",
+              "20-50",
+              "粒"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 44,
+            "excerpt": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）"
+          },
+          {
+            "event": [
+              44,
+              3,
+              "香叶",
+              "2-3",
+              "片"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 44,
+            "excerpt": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）"
+          },
+          {
+            "event": [
+              44,
+              4,
+              "白芷",
+              "2-3",
+              "片"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 44,
+            "excerpt": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）"
+          },
+          {
+            "event": [
+              45,
+              1,
+              "糖",
+              "30",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 45,
+            "excerpt": "- 糖 30 克"
+          },
+          {
+            "event": [
+              46,
+              1,
+              "白醋",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 46,
+            "excerpt": "- 白醋 5 ml（大概就是小铁勺子的量）"
+          },
+          {
+            "event": [
+              60,
+              1,
+              "味精",
+              "",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 60,
+            "excerpt": "11. 油泼辣子冷却到温热放白糖和味精，白糖可以使辣味柔和，不会那么地呛口"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              20,
+              "陶瓷碗"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 20,
+            "excerpt": "- 家庭小陶瓷碗"
+          },
+          {
+            "equipment": [
+              21,
+              "铁勺子"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 21,
+            "excerpt": "- 家庭铁勺子"
+          },
+          {
+            "equipment": [
+              51,
+              "砧板"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 51,
+            "excerpt": "2. 拿出砧板剁碎`小蒜头`、`小米椒`"
+          },
+          {
+            "equipment": [
+              54,
+              "铁锅"
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 54,
+            "excerpt": "5. 拿出铁锅将碗内的油放入加热 2 分钟（菜籽油烧至冒烟）"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              50
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 50,
+            "excerpt": "1. 拿出蒜头掰 2 个`小蒜头`去皮"
+          },
+          {
+            "step": [
+              51
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 51,
+            "excerpt": "2. 拿出砧板剁碎`小蒜头`、`小米椒`"
+          },
+          {
+            "step": [
+              52
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 52,
+            "excerpt": "3. 拿出碗倒入`花生油`"
+          },
+          {
+            "step": [
+              53
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 53,
+            "excerpt": "4. 油热放入`其他配料`和`小葱`,等到香料变焦，捞出扔掉"
+          },
+          {
+            "step": [
+              54
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 54,
+            "excerpt": "5. 拿出铁锅将碗内的油放入加热 2 分钟（菜籽油烧至冒烟）"
+          },
+          {
+            "step": [
+              56
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 56,
+            "excerpt": "7. 往空碗加入`干辣椒面`、`白芝麻`、`蒜末`、`小米椒`、`盐`、`五香粉`、`草寇`作为\"调料\""
+          },
+          {
+            "step": [
+              57
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 57,
+            "excerpt": "8. 关火将油温冷却至 `210` 摄氏度"
+          },
+          {
+            "step": [
+              58
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 58,
+            "excerpt": "9. 将锅内热油倒入碗内并用勺子搅拌即可（可以在 `165` 摄氏度时加入同样\"调料\"的碗最后进行混合进行增辣）"
+          },
+          {
+            "step": [
+              59
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 59,
+            "excerpt": "10. 倒入热油稍微搅拌后放入白醋，此时会重新沸腾。继续进行搅拌，白醋增香。"
+          },
+          {
+            "step": [
+              60
+            ],
+            "file": "review/blank_v1.2/source/R44.md",
+            "line": 60,
+            "excerpt": "11. 油泼辣子冷却到温热放白糖和味精，白糖可以使辣味柔和，不会那么地呛口"
+          }
+        ]
+      }
+    },
+    "R45": {
+      "id": "R45",
+      "title": "烤蛋挞",
+      "dish": "蛋挞",
+      "category": "dessert",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R45.md",
+      "source_sha256": "72577e8341cd47da755241aa8933b9563e0a8866291272061856d181e1691765",
+      "difficulty": 4,
+      "claimed_time": {
+        "text": "大约需要 1 小时",
+        "minutes": 60,
+        "line": 5,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R45.md",
+        "excerpt": "烤蛋挞是一款经典的中式甜品，外皮酥脆、内馅嫩滑，奶香浓郁。富含蛋白质、钙质和多种维生素，能提供丰富能量。制作过程十分简单，新手也能轻松上手，而且半成品可冷冻保存，随吃随取。从准备到出炉，大约需要 1 小时。"
+      },
+      "step_time_notes": "L45 预热 10 分钟 + L49 烤 25 分钟 = 35 分钟（不含备料；L48 另含可选冷冻 12 小时+）；60 > 20 且 ★★★★(4) > 2，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋、牛奶、淡奶油（非纯素）；L31“蛋挞皮”为市售商品，未明示油脂来源（黄油/起酥油/猪油未知）。"
+      ],
+      "disputes": [
+        "L33 牛奶 200ml、L34 淡奶油 450ml 在操作段 L39/L41 按密度=1 改写为 200g/450g，依计算行优先且不跨单位换算保留 ml；L32 鸡蛋 8 个在操作段 L42 仅用 8 个蛋黄，依原料计算行保留“鸡蛋”。",
+        "L48 冰箱速冻保存为可选分支，不计“冰箱”进 equipment；L48 作为编号可选操作保留在 steps 并记争议；L50“烤制结束后即可食用”为品尝结束语不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              31,
+              1,
+              "蛋挞皮",
+              "~30",
+              "只"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 31,
+            "excerpt": "- 蛋挞皮 品牌不限 整包蛋挞皮约为 30 只"
+          },
+          {
+            "event": [
+              32,
+              1,
+              "鸡蛋",
+              "8",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 32,
+            "excerpt": "- 鸡蛋 8 个 普通鸡蛋即可"
+          },
+          {
+            "event": [
+              33,
+              1,
+              "牛奶",
+              "200",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 33,
+            "excerpt": "- 牛奶 200 毫升 普通袋装牛奶即可"
+          },
+          {
+            "event": [
+              34,
+              1,
+              "淡奶油",
+              "450",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 34,
+            "excerpt": "- 淡奶油 450 毫升 烘焙店或超市即有售"
+          },
+          {
+            "event": [
+              35,
+              1,
+              "白砂糖",
+              "80",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 35,
+            "excerpt": "- 白砂糖 80 克 普通砂糖即可 细砂糖更优 易于融化"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              20,
+              "烤箱"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 20,
+            "excerpt": "- 烤箱 大小不限"
+          },
+          {
+            "equipment": [
+              21,
+              "克数称"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 21,
+            "excerpt": "- 克数称"
+          },
+          {
+            "equipment": [
+              22,
+              "搅拌器"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 22,
+            "excerpt": "- 搅拌器 包含且不限于筷子 打蛋器等工具"
+          },
+          {
+            "equipment": [
+              23,
+              "筛网"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 23,
+            "excerpt": "- 筛网 网孔约为 1 毫米"
+          },
+          {
+            "equipment": [
+              39,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 39,
+            "excerpt": "1. 将碗置于克数称上 称量 450 克 淡奶油（淡奶油密度在此处记为 1 ）"
+          },
+          {
+            "equipment": [
+              45,
+              "烤盘"
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 45,
+            "excerpt": "7. 此时请将烤箱设置 220 摄氏度开始预热（约 10 分钟） 记得拿出烤盘"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 39,
+            "excerpt": "1. 将碗置于克数称上 称量 450 克 淡奶油（淡奶油密度在此处记为 1 ）"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 40,
+            "excerpt": "2. 加入 80 克白砂糖 （甜度中等 可按个人口味增减 建议范围 60-100 克）"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 41,
+            "excerpt": "3. 加入 200 克牛奶 （牛奶密度在此处记为 1 ）"
+          },
+          {
+            "step": [
+              42
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 42,
+            "excerpt": "4. 取 8 个蛋黄加入 蛋清可留作他用"
+          },
+          {
+            "step": [
+              43
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 43,
+            "excerpt": "5. 均匀搅拌所有材料直至白砂糖全部融化"
+          },
+          {
+            "step": [
+              44
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 44,
+            "excerpt": "6. 使用网筛对搅拌完成的食材进行过滤 滤除鸡蛋黏膜 鸡蛋壳 未融化的白砂糖 结块的淡奶油"
+          },
+          {
+            "step": [
+              45
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 45,
+            "excerpt": "7. 此时请将烤箱设置 220 摄氏度开始预热（约 10 分钟） 记得拿出烤盘"
+          },
+          {
+            "step": [
+              46
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 46,
+            "excerpt": "8. 将蛋挞皮以 0.5 厘米的间隔均匀放置于烤盘中"
+          },
+          {
+            "step": [
+              47
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 47,
+            "excerpt": "9. 将过滤完成的食材倒入蛋挞皮中 液面距离蛋挞皮上沿 0.5 厘米即可不宜过多"
+          },
+          {
+            "step": [
+              48
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 48,
+            "excerpt": "10. 截止此步骤 半成品蛋挞的制作已经完成 可直接放入冰箱速冻 12 小时以上保存"
+          },
+          {
+            "step": [
+              49
+            ],
+            "file": "review/blank_v1.2/source/R45.md",
+            "line": 49,
+            "excerpt": "11. 将半成品蛋挞放入烤箱中进行烤制 温度为 200 摄氏度 时间为 25 分钟"
+          }
+        ]
+      }
+    },
+    "R46": {
+      "id": "R46",
+      "title": "懒人蛋挞",
+      "dish": "蛋挞",
+      "category": "semi-finished",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R46.md",
+      "source_sha256": "0c3ba0ff42c7d658dc010e3cb3bb5a17be6b542ca3c11ed72f80df70b8545faf",
+      "difficulty": 3,
+      "claimed_time": {
+        "text": "从预热烤箱到出炉约需 40 分钟",
+        "minutes": 40,
+        "line": 5,
+        "status": "tight",
+        "file": "review/blank_v1.2/source/R46.md",
+        "excerpt": "这道甜品利用现成的蛋挞皮和蛋挞液，外皮酥香、内馅嫩滑，带有焦糖斑点，是经典粤式点心中最易上手的版本。主要成分鸡蛋和牛奶提供了优质蛋白质与钙质，适合作为家庭小点心。整个操作只需组装和烘烤，对完全零基础的新手也很友好，从预热烤箱到出炉约需 40 分钟。"
+      },
+      "step_time_notes": "L26 预热 10 分钟 + L28 烤 10-20 分钟 = 20-30 分钟（略低于宣称 40 分钟）；40 > 20 且 ★★★(3) > 2，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L5 明示蛋挞液主要成分为鸡蛋和牛奶（非纯素）；半成品蛋挞皮未明示油脂成分。"
+      ],
+      "disputes": [
+        "L15 为“1 盒”，计算行 L21/L22 为每份“蛋挞皮 1 个”“蛋挞液约 10ml”，依计算行优先取 L21/L22；L34 碎芝士在附加内容段不计。",
+        "L29“蛋挞液烤出焦褐斑点，蛋挞皮完全蓬松冒油即可”为纯熟度状态描述，不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              21,
+              1,
+              "蛋挞皮",
+              "1",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 21,
+            "excerpt": "- 蛋挞皮 1 个"
+          },
+          {
+            "event": [
+              22,
+              1,
+              "蛋挞液",
+              "~10",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 22,
+            "excerpt": "- 蛋挞液约 10ml，到达挞皮的 4/5 最佳"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              13,
+              "烤箱"
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 13,
+            "excerpt": "- 需要烤箱 1 个（有上下火功能的最佳，也可以没有）"
+          },
+          {
+            "equipment": [
+              14,
+              "隔热手套"
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 14,
+            "excerpt": "- 隔热手套 1 双"
+          },
+          {
+            "equipment": [
+              27,
+              "烤盘"
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 27,
+            "excerpt": "2. 在烤盘上放上蛋挞皮，蛋挞皮中倒入蛋挞液约 10ml，具体分量需要看蛋挞皮大小，通常倒入 4/5 即可"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 26,
+            "excerpt": "1. 烤箱 200 度，预热 10 分钟"
+          },
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 27,
+            "excerpt": "2. 在烤盘上放上蛋挞皮，蛋挞皮中倒入蛋挞液约 10ml，具体分量需要看蛋挞皮大小，通常倒入 4/5 即可"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R46.md",
+            "line": 28,
+            "excerpt": "3. 将烤盘放入烤箱内，上下火 190 度，烤 10 - 20 分。如果想快速烤出蛋挞液上的焦褐斑点，需要上火更高一些，通常是 200 - 210 度"
+          }
+        ]
+      }
+    },
+    "R47": {
+      "id": "R47",
+      "title": "溏心蛋",
+      "dish": "溏心蛋",
+      "category": "breakfast",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R47.md",
+      "source_sha256": "350fd1bf477f25643d25d3626acd8d54b7a6c227a70237cb4eda375c0fb9b3ec",
+      "difficulty": 3,
+      "claimed_time": {
+        "text": "全程仅需 大约 15 分钟",
+        "minutes": 15,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R47.md",
+        "excerpt": "这是一道用普通电锅就能轻松做出的家常蛋料理，蛋黄呈现流动的溏心状态，口感嫩滑香醇。每颗鸡蛋提供约 6 克优质蛋白质，尤其适合健身人群补充营养。制作过程简单明了，只要掌握好加热和静置的时间，新手也能快速上手，全程仅需 大约 15 分钟。"
+      },
+      "step_time_notes": "加热至滚起 + L28 静置 6 分钟（或 L29 10 分钟）+ L31 冲凉 1 分钟，与约 15 分钟一致；但难度 ★★★(3) > 2，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋（非纯素）；L18“1 颗或更多”无固定上限。"
+      ],
+      "disputes": [
+        "L18“鸡蛋 1 颗或更多”记基准下限 [18, 1, \"鸡蛋\", \"1\", \"颗\"]；L19“淹过鸡蛋约 2 公分的冷水”为定性水深，量值保留原词“淹过鸡蛋约 2 公分”；L31 冷水冲洗 1 分钟为冲凉用水不计。",
+        "L14“秒表（可选）”正文未采用不计；L28/L29 为步骤 4 的条件静置时长子条目，计入 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              18,
+              1,
+              "鸡蛋",
+              "1",
+              "颗"
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 18,
+            "excerpt": "- 鸡蛋 1 颗或更多（只要您的电锅装得下，不管有几颗鸡蛋都可以）"
+          },
+          {
+            "event": [
+              19,
+              1,
+              "水",
+              "淹过鸡蛋约 2 公分",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 19,
+            "excerpt": "- 淹过鸡蛋约 2 公分的冷水"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              12,
+              "电锅"
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 12,
+            "excerpt": "- 电锅"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              23
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 23,
+            "excerpt": "1. 将鸡蛋放入电锅中。鸡蛋不可互相堆叠，应皆在底部，并留有空间可以晃动"
+          },
+          {
+            "step": [
+              24
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 24,
+            "excerpt": "2. 倒入淹过鸡蛋约 2 公分的冷水"
+          },
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 25,
+            "excerpt": "3. 开盖，使用最大功率加热至水滚起（大约 85 - 95 度，稍微滚动，不需完全沸腾）"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 26,
+            "excerpt": "4. 关火，盖上盖子，让鸡蛋静置。"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 28,
+            "excerpt": "  - 想要中央有流动的蛋黄，需静置 6 分钟"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 29,
+            "excerpt": "  - 若想要完全煮熟的易碎蛋黄，需静置 10 分钟"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R47.md",
+            "line": 31,
+            "excerpt": "5. 沥干水分，用冷水冲洗鸡蛋约 1 分钟，即可去壳食用。"
+          }
+        ]
+      }
+    },
+    "R48": {
+      "id": "R48",
+      "title": "美式炒蛋",
+      "dish": "美式炒蛋",
+      "category": "breakfast",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R48.md",
+      "source_sha256": "5e2a165dc354be04e757353654fcb2e849ec34ced081fcbd30caa3aefa5c7571",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "大约只需 20 分钟",
+        "minutes": 20,
+        "line": 4,
+        "status": "tight",
+        "file": "review/blank_v1.2/source/R48.md",
+        "excerpt": "这是一道松软鲜嫩的美式家常蛋料理，加入牛奶后蛋花细密、口感绵润，富含优质蛋白和钙质。做法简单，对新手友好，从准备到出锅大约只需 20 分钟。"
+      },
+      "step_time_notes": "L28 静置 15 分钟 + L29-L31 炒制及 15 秒搅拌，约 20 分钟（较紧）。",
+      "quick_status": "yes",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含鸡蛋、全脂牛奶、黄油（非纯素）；操作段 L29 仅泛称“锅”（附加内容 L36 另写“使用平底锅（不粘锅）”）。"
+      ],
+      "disputes": [
+        "L22“全脂牛奶/奶油 10g”在操作段 L31 实际采用“牛奶”，依正文实际分支记“全脂牛奶”。",
+        "L29 首次出现“入锅”仅称“锅”，按首次证据行与泛锅保留锅记 [29, \"锅\"]，不跨行挪至附加内容 L36“平底锅（不粘锅）”；L35 番茄丁/培根丁等为附加内容可选加料不计。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              21,
+              1,
+              "鸡蛋",
+              "3",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 21,
+            "excerpt": "- 鸡蛋 3 个"
+          },
+          {
+            "event": [
+              22,
+              1,
+              "全脂牛奶",
+              "10",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 22,
+            "excerpt": "- 全脂牛奶/奶油 10g"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "黄油",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 23,
+            "excerpt": "- 黄油 5 克"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 24,
+            "excerpt": "- 盐 1 克"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              28,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 28,
+            "excerpt": "1. 鸡蛋打入大碗中，加盐搅打至起泡，静置 15 分钟"
+          },
+          {
+            "equipment": [
+              29,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 29,
+            "excerpt": "2. 黄油切小块入锅，倒入蛋液，开小火不断搅拌"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 28,
+            "excerpt": "1. 鸡蛋打入大碗中，加盐搅打至起泡，静置 15 分钟"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 29,
+            "excerpt": "2. 黄油切小块入锅，倒入蛋液，开小火不断搅拌"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 30,
+            "excerpt": "3. 黄油一融化，就快速翻动蛋液，将其打碎成细密状，在蛋液大体凝固前关火"
+          },
+          {
+            "step": [
+              31
+            ],
+            "file": "review/blank_v1.2/source/R48.md",
+            "line": 31,
+            "excerpt": "4. 加入牛奶搅拌 15 秒，至炒蛋湿润绵密，装盘"
+          }
+        ]
+      }
+    },
+    "R49": {
+      "id": "R49",
+      "title": "糖醋汁",
+      "dish": "糖醋汁",
+      "category": "condiment",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R49.md",
+      "source_sha256": "f2d9d1c359cc708270406f36e6c2fbfddab7ef6dd91ec627bcb3dbdfa495f37b",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "从备料到完成约需 10 分钟",
+        "minutes": 10,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R49.md",
+        "excerpt": "这款调味汁酸甜可口，是中餐里糖醋菜肴的经典风味来源。调制简单、比例易记，新手也能轻松上手，从备料到完成约需 10 分钟。糖分能提供能量，醋香有助于开胃解腻，让家常菜瞬间变得有滋有味。"
+      },
+      "step_time_notes": "L29 烹制 5-10 分钟，与 10 分钟基本一致。",
+      "quick_status": "yes",
+      "dietary_status": "vegan",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L28 仅泛称“锅”；真快手纯素候选（含料酒，为谷物发酵烹饪黄酒）。"
+      ],
+      "disputes": [
+        "L13“白醋/米醋”在计算行 L22 明确为“白醋(20ml)”，记“白醋”。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              19,
+              1,
+              "水",
+              "50",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 19,
+            "excerpt": "- 清水(50ml)"
+          },
+          {
+            "event": [
+              20,
+              1,
+              "生抽",
+              "40",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 20,
+            "excerpt": "- 生抽(40ml)"
+          },
+          {
+            "event": [
+              21,
+              1,
+              "白糖",
+              "30",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 21,
+            "excerpt": "- 白糖(30g)"
+          },
+          {
+            "event": [
+              22,
+              1,
+              "白醋",
+              "20",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 22,
+            "excerpt": "- 白醋(20ml)"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "料酒",
+              "10",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 23,
+            "excerpt": "- 料酒(10ml)"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              27,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 27,
+            "excerpt": "1. 按照比例将各调料在小碗中搅拌均匀"
+          },
+          {
+            "equipment": [
+              28,
+              "锅"
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 28,
+            "excerpt": "2. 按不同菜肴的方式处理完毕后，将配制好的糖醋汁倒入锅中"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              27
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 27,
+            "excerpt": "1. 按照比例将各调料在小碗中搅拌均匀"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 28,
+            "excerpt": "2. 按不同菜肴的方式处理完毕后，将配制好的糖醋汁倒入锅中"
+          },
+          {
+            "step": [
+              29
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 29,
+            "excerpt": "3. 根据各菜肴的不同，烹制 5-10 分钟"
+          },
+          {
+            "step": [
+              30
+            ],
+            "file": "review/blank_v1.2/source/R49.md",
+            "line": 30,
+            "excerpt": "4. 大火收汁，可增加菜的浓度、香味和光泽"
+          }
+        ]
+      }
+    },
+    "R50": {
+      "id": "R50",
+      "title": "凉拌黄瓜",
+      "dish": "凉拌黄瓜",
+      "category": "vegetable_dish",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R50.md",
+      "source_sha256": "2b1798821af132fdaf09cfae8381513dfcdbe2810288e1012137c93d8d82eea7",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "全程约 20 分钟即可完成",
+        "minutes": 20,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R50.md",
+        "excerpt": "这是一道清爽开胃的家常凉菜，口感脆嫩，酸香适口。黄瓜富含水分和维生素，有助于清热解暑、美容养颜。做法非常简单，对新手友好，只需拍碎、调味、腌制 15 分钟，全程约 20 分钟即可完成。"
+      },
+      "step_time_notes": "L35 腌制 15 分钟 + 拍切调味，与 20 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "non_vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [
+        "蒜(garlic)"
+      ],
+      "uncertainties": [
+        "L28/L36 含蚝油（牡蛎/海鲜来源，非纯素非蛋奶素）。"
+      ],
+      "disputes": [
+        "L22-L27 为含“份数”公式，按通则单位分离、量值记 =<去空白表达式>；L35“5 克白糖”仅在操作段出现，计入 events。",
+        "L32 明示“用菜刀将黄瓜拍扁”，故计入 [32, \"菜刀\"]；L42-L43 冰箱与保鲜膜位于附加内容可选冷藏，不计。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              22,
+              1,
+              "黄瓜",
+              "=200*份数",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 22,
+            "excerpt": "* 黄瓜 200 克  * 份数"
+          },
+          {
+            "event": [
+              23,
+              1,
+              "醋",
+              "=7.5+4*份数",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 23,
+            "excerpt": "* 醋 7.5 ml + 4 ml * 份数"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "酱油",
+              "=5+2.5*份数",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 24,
+            "excerpt": "* 酱油 5 ml + 2.5 ml * 份数"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "蒜",
+              "=3*份数",
+              "瓣"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 25,
+            "excerpt": "* 蒜 3 瓣 * 份数"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "盐",
+              "=0.4+0.2*份数",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 26,
+            "excerpt": "* 盐 0.4 克 + 0.2 克 * 份数"
+          },
+          {
+            "event": [
+              27,
+              1,
+              "香油",
+              "=5+2*份数",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 27,
+            "excerpt": "* 香油 5 ml + 2 ml * 份数"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "蚝油",
+              "5",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 28,
+            "excerpt": "* 蚝油 5 ml"
+          },
+          {
+            "event": [
+              35,
+              1,
+              "白糖",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 35,
+            "excerpt": "4. 将碗中放入 5 克白糖，搅拌均匀腌制 15 分钟（用糖腌制更好吃，且成色更好不会蔫）"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              32,
+              "菜刀"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 32,
+            "excerpt": "1. 用菜刀将黄瓜拍扁，再剁成长 3 厘米的碎块"
+          },
+          {
+            "equipment": [
+              33,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 33,
+            "excerpt": "2. 将碎黄瓜装入碗中"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              32
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 32,
+            "excerpt": "1. 用菜刀将黄瓜拍扁，再剁成长 3 厘米的碎块"
+          },
+          {
+            "step": [
+              33
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 33,
+            "excerpt": "2. 将碎黄瓜装入碗中"
+          },
+          {
+            "step": [
+              34
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 34,
+            "excerpt": "3. 将蒜拍碎切成碎末"
+          },
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 35,
+            "excerpt": "4. 将碗中放入 5 克白糖，搅拌均匀腌制 15 分钟（用糖腌制更好吃，且成色更好不会蔫）"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 36,
+            "excerpt": "5. 将醋，酱油，盐，蚝油和蒜依次倒入碗中搅拌均匀"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R50.md",
+            "line": 37,
+            "excerpt": "6. 将香油倒入碗中并均匀搅拌"
+          }
+        ]
+      }
+    },
+    "R51": {
+      "id": "R51",
+      "title": "速冻汤圆",
+      "dish": "速冻汤圆",
+      "category": "semi-finished",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R51.md",
+      "source_sha256": "3cd44d0a1a36e8a24d63fe03cc160533947f7840c656d8be7db3661b0af16fbe",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "仅需大约 6 分钟",
+        "minutes": 6,
+        "line": 5,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R51.md",
+        "excerpt": "速冻汤圆是一道快速方便的微波炉甜点，外皮软糯、内馅香甜，属于中式传统小吃。主要提供碳水化合物，能迅速补充能量。做法极易上手，新手也能轻松完成，从准备到出锅仅需大约 6 分钟。"
+      },
+      "step_time_notes": "L26 高火 4 分钟 + L28 可选补热 1 分钟，与约 6 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [
+        "unknown(速冻汤圆馅料未明示，可能含花生)"
+      ],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L13/L20“速冻汤圆”为市售半成品，原文未明示馅料及油脂（可能含猪油、花生、芝麻等），纯素/素食与花生过敏原均未知。"
+      ],
+      "disputes": [
+        "L20“保证放入的汤圆最高不超过碗高度 - 5mm”为“碗”的首次证据行（早于 L24“放入碗中”），记 [20, \"碗\"]。",
+        "L25“倒入开水，直至浸没汤圆”为实际烹饪加水，记 [25, 1, \"水\", \"浸没汤圆\", \"\"]；L27“假如汤圆均已吸水膨胀，则已熟。”为纯状态判断句不计 steps，L28 条件加热计入。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              20,
+              1,
+              "速冻汤圆",
+              "11",
+              "个"
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 20,
+            "excerpt": "- 速冻汤圆：11 个。数量取决于碗的大小。保证放入的汤圆最高不超过碗高度 - 5mm。"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "水",
+              "浸没汤圆",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 25,
+            "excerpt": "2. 倒入开水，直至浸没汤圆。"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              14,
+              "微波炉"
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 14,
+            "excerpt": "- 微波炉"
+          },
+          {
+            "equipment": [
+              20,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 20,
+            "excerpt": "- 速冻汤圆：11 个。数量取决于碗的大小。保证放入的汤圆最高不超过碗高度 - 5mm。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              24
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 24,
+            "excerpt": "1. 取出速冻汤圆，放入碗中。"
+          },
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 25,
+            "excerpt": "2. 倒入开水，直至浸没汤圆。"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 26,
+            "excerpt": "3. 微波炉高火 4 分钟。"
+          },
+          {
+            "step": [
+              28
+            ],
+            "file": "review/blank_v1.2/source/R51.md",
+            "line": 28,
+            "excerpt": "5. 如果没熟，再加热 1 分钟。"
+          }
+        ]
+      }
+    },
+    "R52": {
+      "id": "R52",
+      "title": "草莓冰淇淋",
+      "dish": "草莓冰淇淋",
+      "category": "dessert",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R52.md",
+      "source_sha256": "2117137354550b8f49255813c925080d8be30f3ad6f41f02e9c155e7b13c4218",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "全程制作耗时约八小时",
+        "minutes": 480,
+        "line": 4,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R52.md",
+        "excerpt": "这是一道不需要搅拌机就能轻松制作的家常草莓冰淇淋，果香浓郁、口感绵密。草莓富含维生素 C，搭配奶香四溢的炼乳和奶油，能提供能量和钙质。做法简单不考验厨艺，新手也能一次成功。全程制作耗时约八小时，其中大部分是冷冻时间，实际动手只需短短几十分钟。"
+      },
+      "step_time_notes": "L41 冷冻 8 小时 + 动手几十分钟；480 > 20，非 QuickRecipe。",
+      "quick_status": "no",
+      "dietary_status": "vegetarian",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "含重奶油、加糖炼乳（乳制品，非纯素）；L30“重奶油 6 克”量值异常偏小（疑为原文笔误/翻译误差），严守不篡改原文。"
+      ],
+      "disputes": [
+        "计算段已显式拆分香草精（L25 1g、L28 5g）和食盐（L26 1g、L29 1g）两次投料，均分别保留。",
+        "L16“冰淇淋模具（可选）”正文未采用不计；L41“冷冻八小时”未明示冰箱/冰柜，不猜测设备。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              23,
+              1,
+              "草莓",
+              "500",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 23,
+            "excerpt": "- 草莓 500 克"
+          },
+          {
+            "event": [
+              24,
+              1,
+              "白砂糖",
+              "45",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 24,
+            "excerpt": "- 白砂糖 45 克"
+          },
+          {
+            "event": [
+              25,
+              1,
+              "香草精",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 25,
+            "excerpt": "- 香草精 1 克"
+          },
+          {
+            "event": [
+              26,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 26,
+            "excerpt": "- 食盐 1 克"
+          },
+          {
+            "event": [
+              28,
+              1,
+              "香草精",
+              "5",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 28,
+            "excerpt": "- 香草精 5 克"
+          },
+          {
+            "event": [
+              29,
+              1,
+              "盐",
+              "1",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 29,
+            "excerpt": "- 食盐 1 克"
+          },
+          {
+            "event": [
+              30,
+              1,
+              "重奶油",
+              "6",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 30,
+            "excerpt": "- 重奶油 6 克"
+          },
+          {
+            "event": [
+              31,
+              1,
+              "加糖炼乳",
+              "400",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 31,
+            "excerpt": "- 加糖炼乳 400 克"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              36,
+              "酱汁锅"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 36,
+            "excerpt": "2. 将另一半切碎的草莓和糖一起放入酱汁锅中。用中火搅拌和烹饪，直到草莓释放液体并在锅中形成糖浆。"
+          },
+          {
+            "equipment": [
+              39,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 39,
+            "excerpt": "5. 当糖浆冷却时，准备冰淇淋基料。在碗中加入甜炼乳、浓奶油、香草精和盐。使用手动搅拌器搅打混合物，直到它变得轻盈蓬松，并形成柔软的尖峰。"
+          },
+          {
+            "equipment": [
+              39,
+              "手动搅拌器"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 39,
+            "excerpt": "5. 当糖浆冷却时，准备冰淇淋基料。在碗中加入甜炼乳、浓奶油、香草精和盐。使用手动搅拌器搅打混合物，直到它变得轻盈蓬松，并形成柔软的尖峰。"
+          },
+          {
+            "equipment": [
+              40,
+              "冷冻安全容器"
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 40,
+            "excerpt": "6. 将保留的切碎的新鲜草莓折叠到冰淇淋底座中。将生过的冰淇淋底座转移到冷冻安全容器中。将冷却的草莓糖浆淋在冰淇淋上，然后轻轻地将其旋入混合物中。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              35
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 35,
+            "excerpt": "1. 先做草莓糖浆。把草莓洗干净，去掉顶部叶子。将草莓切成 **5mm** 的小块。保留一半切碎的草莓，稍后折叠成冰淇淋。"
+          },
+          {
+            "step": [
+              36
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 36,
+            "excerpt": "2. 将另一半切碎的草莓和糖一起放入酱汁锅中。用中火搅拌和烹饪，直到草莓释放液体并在锅中形成糖浆。"
+          },
+          {
+            "step": [
+              37
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 37,
+            "excerpt": "3. 让草莓在糖浆中加热，不时搅拌，直到它们分解并变形，糖浆稍微变稠。"
+          },
+          {
+            "step": [
+              38
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 38,
+            "excerpt": "4. 当糖浆保持分开 **3秒钟** 时，就已经准备好了。把糖浆从火上移开，加入香草和盐搅拌。将草莓糖浆放在一边冷却。"
+          },
+          {
+            "step": [
+              39
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 39,
+            "excerpt": "5. 当糖浆冷却时，准备冰淇淋基料。在碗中加入甜炼乳、浓奶油、香草精和盐。使用手动搅拌器搅打混合物，直到它变得轻盈蓬松，并形成柔软的尖峰。"
+          },
+          {
+            "step": [
+              40
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 40,
+            "excerpt": "6. 将保留的切碎的新鲜草莓折叠到冰淇淋底座中。将生过的冰淇淋底座转移到冷冻安全容器中。将冷却的草莓糖浆淋在冰淇淋上，然后轻轻地将其旋入混合物中。"
+          },
+          {
+            "step": [
+              41
+            ],
+            "file": "review/blank_v1.2/source/R52.md",
+            "line": 41,
+            "excerpt": "7. 盖上冰淇淋并冷冻 **八小时** ，然后舀取和食用。"
+          }
+        ]
+      }
+    },
+    "R53": {
+      "id": "R53",
+      "title": "油酥",
+      "dish": "油酥",
+      "category": "condiment",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R53.md",
+      "source_sha256": "7b03cb02058bbca9d01ba206735ac06eba6c6f6dd6cc0b65a83e834f37589b54",
+      "difficulty": 2,
+      "claimed_time": {
+        "text": "预计只需 3 分钟就能调好",
+        "minutes": 3,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R53.md",
+        "excerpt": "这是一道中式面点配料，常用于烙饼，能让成品层次分明、外酥里软。主要提供碳水化合物和脂肪，为身体补充能量。做法十分简单，新手友好，预计只需 3 分钟就能调好。"
+      },
+      "step_time_notes": "调糊步骤极简，与 3 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L12/L17/L24 仅泛称“油”（中式油酥常见植物油或猪油），未明示动物/植物来源，故纯素/素食属性未知。"
+      ],
+      "disputes": [
+        "L17-L19 原文含全角括号与内嵌单位（如“油 = （要烙饼的张数 * 10ml）”），规范为单位分离且去外层全角括号与空白：=要烙饼的张数*10 (ml)、=要烙饼的张数/2 (g)、=要烙饼的张数/0.13 (g)。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              17,
+              1,
+              "油",
+              "=要烙饼的张数*10",
+              "ml"
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 17,
+            "excerpt": "- 油 = （要烙饼的张数 * 10ml）"
+          },
+          {
+            "event": [
+              18,
+              1,
+              "盐",
+              "=要烙饼的张数/2",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 18,
+            "excerpt": "- 盐 = （要烙饼的张数 / 2）g"
+          },
+          {
+            "event": [
+              19,
+              1,
+              "面粉",
+              "=要烙饼的张数/0.13",
+              "g"
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 19,
+            "excerpt": "- 面粉 = （要烙饼的张数 / 0.13）g"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              23,
+              "碗"
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 23,
+            "excerpt": "1. 面粉盛小碗里，加入盐"
+          },
+          {
+            "equipment": [
+              25,
+              "筷子"
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 25,
+            "excerpt": "3. 用筷子将其搅拌成无固状物体的糊状。"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              23
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 23,
+            "excerpt": "1. 面粉盛小碗里，加入盐"
+          },
+          {
+            "step": [
+              24
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 24,
+            "excerpt": "2. 加入 200 度的热油"
+          },
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R53.md",
+            "line": 25,
+            "excerpt": "3. 用筷子将其搅拌成无固状物体的糊状。"
+          }
+        ]
+      }
+    },
+    "R54": {
+      "id": "R54",
+      "title": "吐司果酱",
+      "dish": "吐司果酱",
+      "category": "breakfast",
+      "group": "hold",
+      "source_file": "review/blank_v1.2/source/R54.md",
+      "source_sha256": "126205729748a8c6ca005cb973eb35716827d1565a97f941cb187de6ab17788a",
+      "difficulty": 1,
+      "claimed_time": {
+        "text": "只需大约 2 分钟",
+        "minutes": 2,
+        "line": 3,
+        "status": "explicit",
+        "file": "review/blank_v1.2/source/R54.md",
+        "excerpt": "这是一道极简快手早餐，烤至微脆的吐司夹入甜香果酱，外脆内软，方便随身携带，属于典型的便捷西式简餐。主要提供碳水化合物和糖分，能快速补充晨间能量。操作几乎零门槛，非常适合不擅烹饪的忙碌新手。从准备到完成只需大约 2 分钟，无需开火，也几乎不用清洗厨具。"
+      },
+      "step_time_notes": "L24 两分钟后弹出，与 2 分钟一致。",
+      "quick_status": "yes",
+      "dietary_status": "unknown",
+      "allergens_cq1a": [],
+      "pungent_cq1b": [],
+      "uncertainties": [
+        "L11/L17“吐司”与 L12/L18“果酱”均为商业成品，原文未明示是否含牛奶/黄油/鸡蛋/蜂蜜/明胶，纯素/素食属性未知。"
+      ],
+      "disputes": [
+        "L26“用餐巾纸包一下”中“餐巾纸”为一次性包食纸巾非厨具，不计入 equipment；L24“两分钟后吐司加热完成弹出”承载加热时长信息，暂计入 steps 并记此边界；L28 为纯描述不计 steps。"
+      ],
+      "evidence": {
+        "events": [
+          {
+            "event": [
+              17,
+              1,
+              "吐司",
+              "2",
+              "片"
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 17,
+            "excerpt": "- 吐司两片"
+          },
+          {
+            "event": [
+              18,
+              1,
+              "果酱",
+              "足够涂满一面吐司的量",
+              ""
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 18,
+            "excerpt": "- 果酱足够涂满一面吐司的量"
+          }
+        ],
+        "equipment": [
+          {
+            "equipment": [
+              13,
+              "面包机"
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 13,
+            "excerpt": "- 面包机"
+          }
+        ],
+        "steps": [
+          {
+            "step": [
+              22
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 22,
+            "excerpt": "1. 将吐司放入面包机"
+          },
+          {
+            "step": [
+              23
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 23,
+            "excerpt": "2. 设置好档位，时间到了会自动弹出"
+          },
+          {
+            "step": [
+              24
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 24,
+            "excerpt": "3. 两分钟后吐司加热完成弹出"
+          },
+          {
+            "step": [
+              25
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 25,
+            "excerpt": "4. 先取出一片吐司，涂满果酱再盖上另一片吐司即可"
+          },
+          {
+            "step": [
+              26
+            ],
+            "file": "review/blank_v1.2/source/R54.md",
+            "line": 26,
+            "excerpt": "5. 用餐巾纸包一下可以边走边吃也可以吃完再出门"
+          }
+        ]
+      }
+    }
+  }
+}

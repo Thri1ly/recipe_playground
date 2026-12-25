@@ -3762,7 +3762,7 @@ x:R29Batch a x:Batch,
     x:proteinGLow 0.0 ;
     x:recipe rec:R29 ;
     x:result "partial" ;
-    x:total 8 .
+    x:total 7 .
 
 x:R29_U23Contribution a x:Contribution,
         owl:NamedIndividual ;
@@ -3818,13 +3818,6 @@ x:R29_U31Contribution a x:Contribution,
         "R29_U31营养贡献"@zh ;
     x:omitted "无匹配食品条目" ;
     x:usage rec:R29_U31 .
-
-x:R29_U32Contribution a x:Contribution,
-        owl:NamedIndividual ;
-    rdfs:label "R29_U32Contribution"@en,
-        "R29_U32营养贡献"@zh ;
-    x:omitted "中间分装，不重复累计，酱料按制备批次" ;
-    x:usage rec:R29_U32 .
 
 x:R29_U48Contribution a x:Contribution,
         owl:NamedIndividual ;
@@ -4432,18 +4425,10 @@ x:R35Batch a x:Batch,
         owl:NamedIndividual ;
     rdfs:label "R35Batch"@en,
         "R35投料估计"@zh ;
-    x:carbGHigh 0.0 ;
-    x:carbGLow 0.0 ;
-    x:covered 1 ;
-    x:fatGHigh 0.0 ;
-    x:fatGLow 0.0 ;
-    x:kcalHigh 0.0 ;
-    x:kcalLow 0.0 ;
-    x:proteinGHigh 0.0 ;
-    x:proteinGLow 0.0 ;
+    x:covered 0 ;
     x:recipe rec:R35 ;
-    x:result "partial" ;
-    x:total 5 .
+    x:result "none" ;
+    x:total 4 .
 
 x:R35_U19Contribution a x:Contribution,
         owl:NamedIndividual ;
@@ -4465,26 +4450,6 @@ x:R35_U21Contribution a x:Contribution,
         "R35_U21营养贡献"@zh ;
     x:omitted "非独立数值、约数、公式或缺量" ;
     x:usage rec:R35_U21 .
-
-x:R35_U21aContribution a x:Contribution,
-        owl:NamedIndividual ;
-    rdfs:label "R35_U21aContribution"@en,
-        "R35_U21a营养贡献"@zh ;
-    x:approx true ;
-    x:carbGHigh 0.0 ;
-    x:carbGLow 0.0 ;
-    x:citation "N01" ;
-    x:fatGHigh 0.0 ;
-    x:fatGLow 0.0 ;
-    x:fdc "174158" ;
-    x:kcalHigh 0.0 ;
-    x:kcalLow 0.0 ;
-    x:massGHigh 50.0 ;
-    x:massGLow 50.0 ;
-    x:proteinGHigh 0.0 ;
-    x:proteinGLow 0.0 ;
-    x:usage rec:R35_U21a ;
-    x:via "N01 portion 93847" .
 
 x:R35_U22Contribution a x:Contribution,
         owl:NamedIndividual ;
@@ -6634,6 +6599,10 @@ x:config a owl:ObjectProperty ;
 x:covered a owl:DatatypeProperty ;
     rdfs:label "covered"@en,
         "可折算投料数"@zh .
+
+x:declarationEvidence a owl:DatatypeProperty ;
+    rdfs:label "declaration evidence"@en,
+        "整菜成分声明行"@zh .
 
 x:diameter a owl:DatatypeProperty ;
     rdfs:label "diameter"@en,
@@ -12132,60 +12101,6 @@ rec:Newa64a92c8653029_shrimp a rec:Assessment,
     rec:status "verifiedAbsent" ;
     rec:target "shrimp" .
 
-rec:Newa8e1d2e0e8f85f_R29 a rec:CompoundIngredient,
-        rec:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29"@en,
-        "葱油酱汁"@zh ;
-    rec:componentBasis "R29:32 配方未核全" ;
-    rec:componentListComplete false ;
-    rec:hasAssessment rec:Newa8e1d2e0e8f85f_R29_garlic,
-        rec:Newa8e1d2e0e8f85f_R29_ginger,
-        rec:Newa8e1d2e0e8f85f_R29_onion,
-        rec:Newa8e1d2e0e8f85f_R29_peanut,
-        rec:Newa8e1d2e0e8f85f_R29_shrimp ;
-    rec:originStatus "unresolvedComposition" .
-
-rec:Newa8e1d2e0e8f85f_R29_garlic a rec:Assessment,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29_garlic"@en,
-        "葱油酱汁筛查garlic"@zh ;
-    rec:basis "R29:32 身份词表 葱油酱汁 C，产品未核全不排除" ;
-    rec:status "unknown" ;
-    rec:target "garlic" .
-
-rec:Newa8e1d2e0e8f85f_R29_ginger a rec:Assessment,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29_ginger"@en,
-        "葱油酱汁筛查ginger"@zh ;
-    rec:basis "R29:32 身份词表 葱油酱汁 C，产品未核全不排除" ;
-    rec:status "unknown" ;
-    rec:target "ginger" .
-
-rec:Newa8e1d2e0e8f85f_R29_onion a rec:Assessment,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29_onion"@en,
-        "葱油酱汁筛查onion"@zh ;
-    rec:basis "R29:32 身份词表 葱油酱汁 C，产品未核全不排除" ;
-    rec:status "unknown" ;
-    rec:target "onion" .
-
-rec:Newa8e1d2e0e8f85f_R29_peanut a rec:Assessment,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29_peanut"@en,
-        "葱油酱汁筛查peanut"@zh ;
-    rec:basis "R29:32 身份词表 葱油酱汁 C，产品未核全不排除" ;
-    rec:status "unknown" ;
-    rec:target "peanut" .
-
-rec:Newa8e1d2e0e8f85f_R29_shrimp a rec:Assessment,
-        owl:NamedIndividual ;
-    rdfs:label "Newa8e1d2e0e8f85f_R29_shrimp"@en,
-        "葱油酱汁筛查shrimp"@zh ;
-    rec:basis "R29:32 身份词表 葱油酱汁 C，产品未核全不排除" ;
-    rec:status "unknown" ;
-    rec:target "shrimp" .
-
 rec:Newa9f3ccaaf46b45_R45_garlic a rec:Assessment,
         owl:NamedIndividual ;
     rdfs:label "Newa9f3ccaaf46b45_R45_garlic"@en,
@@ -12925,18 +12840,6 @@ rec:Newdd1a68cb2c35fb_shrimp a rec:Assessment,
     rec:basis "R28:26 身份词表 胡萝卜 P，产品未核全不排除" ;
     rec:status "verifiedAbsent" ;
     rec:target "shrimp" .
-
-rec:Newdfa4670a83c671 a rec:Ingredient,
-        rec:PlantIngredient,
-        owl:NamedIndividual ;
-    rdfs:label "Newdfa4670a83c671"@en,
-        "玉米"@zh ;
-    rec:hasAssessment rec:Newdfa4670a83c671_garlic,
-        rec:Newdfa4670a83c671_ginger,
-        rec:Newdfa4670a83c671_onion,
-        rec:Newdfa4670a83c671_peanut,
-        rec:Newdfa4670a83c671_shrimp ;
-    rec:originStatus "lexical:P" .
 
 rec:Newdfa4670a83c671_garlic a rec:Assessment,
         owl:NamedIndividual ;
@@ -15216,7 +15119,7 @@ rec:R27_U39a_Q a rec:QuantitySpecification,
 rec:R27_U43_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R27_U43_Q"@en,
-        "洋葱用量R27_U43"@zh ;
+        "姜用量R27_U43"@zh ;
     rec:missingReason "未列独立用量" ;
     rec:quantityKind "Unknown" ;
     rec:rawQuantityText "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开" .
@@ -15224,7 +15127,7 @@ rec:R27_U43_Q a rec:QuantitySpecification,
 rec:R27_U43a_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R27_U43a_Q"@en,
-        "姜用量R27_U43a"@zh ;
+        "洋葱用量R27_U43a"@zh ;
     rec:missingReason "未列独立用量" ;
     rec:quantityKind "Unknown" ;
     rec:rawQuantityText "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开" .
@@ -15464,15 +15367,6 @@ rec:R29_U31_Q a rec:QuantitySpecification,
     rec:hasUnit rec:UnitXcd0aa9856147b6 ;
     rec:quantityKind "Exact" ;
     rec:rawQuantityText "- 干面条 80 g （约相当于 150 g 湿面条）" .
-
-rec:R29_U32_Q a rec:QuantitySpecification,
-        owl:NamedIndividual ;
-    rdfs:label "R29_U32_Q"@en,
-        "葱油酱汁用量R29_U32"@zh ;
-    rec:amount 15.0 ;
-    rec:hasUnit rec:UnitX5d58d41913d9fe ;
-    rec:quantityKind "Exact" ;
-    rec:rawQuantityText "- 葱油酱汁 15 ml" .
 
 rec:R29_U48_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
@@ -15772,9 +15666,9 @@ rec:R33_P1 a rec:EquipmentPlan,
         "蔗糖糖浆基准方案"@zh ;
     rec:compatible true ;
     rec:planComplete false ;
-    rec:requiresEquipment rec:Tool6d23f04b26967d,
+    rec:requiresEquipment rec:Tool99682341592d8d,
         rec:Toolf8781a5f97ced9 ;
-    x:toolEvidence "R33:18:容器",
+    x:toolEvidence "R33:18:可密封容器",
         "R33:32:冰箱" .
 
 rec:R33_S01 a rec:CookingStep,
@@ -15925,7 +15819,7 @@ rec:R35_U20_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R35_U20_Q"@en,
         "水用量R35_U20"@zh ;
-    rec:description "~没过玉米" ;
+    rec:description "~淹过玉米约半节指头" ;
     rec:quantityKind "Qualitative" ;
     rec:rawQuantityText "- 淹过玉米约半节指头的水" .
 
@@ -15935,15 +15829,6 @@ rec:R35_U21_Q a rec:QuantitySpecification,
         "盐用量R35_U21"@zh ;
     rec:description "~2g" ;
     rec:quantityKind "Qualitative" ;
-    rec:rawQuantityText "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水" .
-
-rec:R35_U21a_Q a rec:QuantitySpecification,
-        owl:NamedIndividual ;
-    rdfs:label "R35_U21a_Q"@en,
-        "水用量R35_U21a"@zh ;
-    rec:amount 50.0 ;
-    rec:hasUnit rec:UnitX5d58d41913d9fe ;
-    rec:quantityKind "Exact" ;
     rec:rawQuantityText "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水" .
 
 rec:R35_U22_Q a rec:QuantitySpecification,
@@ -17005,8 +16890,8 @@ rec:R50_P1 a rec:EquipmentPlan,
     rec:compatible true ;
     rec:planComplete false ;
     rec:requiresEquipment rec:Tool41bb76350c7ec2,
-        rec:Toolf7bff9ed8550c8 ;
-    x:toolEvidence "R50:32:刀",
+        rec:Tool7a3a25167cc4a4 ;
+    x:toolEvidence "R50:32:菜刀",
         "R50:33:碗" .
 
 rec:R50_S01 a rec:CookingStep,
@@ -17117,7 +17002,7 @@ rec:R51_P1 a rec:EquipmentPlan,
     rec:requiresEquipment rec:Tool41bb76350c7ec2,
         rec:Tooldd63d785bf0432 ;
     x:toolEvidence "R51:14:微波炉",
-        "R51:24:碗" .
+        "R51:20:碗" .
 
 rec:R51_S01 a rec:CookingStep,
         owl:NamedIndividual ;
@@ -17280,7 +17165,7 @@ rec:R53_U17_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R53_U17_Q"@en,
         "油用量R53_U17"@zh ;
-    rec:condition "张数*10" ;
+    rec:condition "要烙饼的张数*10" ;
     rec:expression "- 油 = （要烙饼的张数 * 10ml）" ;
     rec:hasUnit rec:UnitX5d58d41913d9fe ;
     rec:quantityKind "Conditional" ;
@@ -17290,7 +17175,7 @@ rec:R53_U18_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R53_U18_Q"@en,
         "盐用量R53_U18"@zh ;
-    rec:condition "张数/2" ;
+    rec:condition "要烙饼的张数/2" ;
     rec:expression "- 盐 = （要烙饼的张数 / 2）g" ;
     rec:hasUnit rec:UnitXcd0aa9856147b6 ;
     rec:quantityKind "Conditional" ;
@@ -17300,7 +17185,7 @@ rec:R53_U19_Q a rec:QuantitySpecification,
         owl:NamedIndividual ;
     rdfs:label "R53_U19_Q"@en,
         "面粉用量R53_U19"@zh ;
-    rec:condition "张数/0.13" ;
+    rec:condition "要烙饼的张数/0.13" ;
     rec:expression "- 面粉 = （要烙饼的张数 / 0.13）g" ;
     rec:hasUnit rec:UnitXcd0aa9856147b6 ;
     rec:quantityKind "Conditional" ;
@@ -17739,6 +17624,12 @@ rec:Tool786afe64170d93 a rec:Equipment,
     rdfs:label "Tool786afe64170d93"@en,
         "克数称"@zh .
 
+rec:Tool7a3a25167cc4a4 a rec:Equipment,
+        rec:PrepTool,
+        owl:NamedIndividual ;
+    rdfs:label "Tool7a3a25167cc4a4"@en,
+        "菜刀"@zh .
+
 rec:Tool8c038ed9049dff a rec:Equipment,
         rec:PrepTool,
         owl:NamedIndividual ;
@@ -17756,6 +17647,12 @@ rec:Tool90051c73e1357b a rec:Equipment,
         owl:NamedIndividual ;
     rdfs:label "Tool90051c73e1357b"@en,
         "蒸箱"@zh .
+
+rec:Tool99682341592d8d a rec:Equipment,
+        rec:PrepTool,
+        owl:NamedIndividual ;
+    rdfs:label "Tool99682341592d8d"@en,
+        "可密封容器"@zh .
 
 rec:Tool9970c071a12786 a rec:Equipment,
         rec:HeatCookware,
@@ -17803,6 +17700,12 @@ rec:Toolf13de7aaabf883 a rec:Equipment,
         owl:NamedIndividual ;
     rdfs:label "Toolf13de7aaabf883"@en,
         "盘子"@zh .
+
+rec:Toolf7bff9ed8550c8 a rec:Equipment,
+        rec:PrepTool,
+        owl:NamedIndividual ;
+    rdfs:label "Toolf7bff9ed8550c8"@en,
+        "刀"@zh .
 
 rec:Toolf8781a5f97ced9 a rec:Equipment,
         rec:PrepTool,
@@ -18171,6 +18074,12 @@ x:d52a2eb413b644shrimp a rec:Assessment,
     rec:basis "仅正向原料来源，不核排除" ;
     rec:status "unknown" ;
     rec:target "shrimp" .
+
+x:declaresIngredient a owl:ObjectProperty ;
+    rdfs:label "declares ingredient"@en,
+        "原文明示整菜成分"@zh ;
+    rdfs:domain rec:Recipe ;
+    rdfs:range rec:Ingredient .
 
 x:ec73b2580cf4d3garlic a rec:Assessment,
         owl:NamedIndividual ;
@@ -19138,6 +19047,18 @@ rec:Newd6257ee80e27f4_R25 a rec:CompoundIngredient,
         rec:Newd6257ee80e27f4_R25_shrimp ;
     rec:originStatus "unresolvedComposition" .
 
+rec:Newdfa4670a83c671 a rec:Ingredient,
+        rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Newdfa4670a83c671"@en,
+        "玉米"@zh ;
+    rec:hasAssessment rec:Newdfa4670a83c671_garlic,
+        rec:Newdfa4670a83c671_ginger,
+        rec:Newdfa4670a83c671_onion,
+        rec:Newdfa4670a83c671_peanut,
+        rec:Newdfa4670a83c671_shrimp ;
+    rec:originStatus "lexical:P" .
+
 rec:Newe1337e15ca73d2 a rec:Ingredient,
         rec:PlantIngredient,
         owl:NamedIndividual ;
@@ -19161,16 +19082,6 @@ rec:Newe2c3f97a47b15d a rec:EggOrDairyIngredient,
         rec:Newe2c3f97a47b15d_peanut,
         rec:Newe2c3f97a47b15d_shrimp ;
     rec:originStatus "lexical:E" .
-
-rec:NonVeganRecipe a owl:Class ;
-    rdfs:label "Non Vegan Recipe"@en,
-        "含动物食谱"@zh ;
-    rdfs:comment "至少一项含动物成分"@zh ;
-    rdfs:subClassOf rec:Recipe ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( rec:Recipe [ a owl:Restriction ;
-                        owl:onProperty rec:usesIngredient ;
-                        owl:someValuesFrom rec:ContainsAnimal ] ) ] .
 
 rec:NutritionalProfile a owl:Class ;
     rdfs:label "Nutritional Profile"@en,
@@ -21747,20 +21658,20 @@ rec:R27_U39a a rec:IngredientUsage,
 rec:R27_U43 a rec:IngredientUsage,
         owl:NamedIndividual ;
     rdfs:label "R27_U43"@en,
-        "洋葱R27_U43"@zh ;
+        "姜R27_U43"@zh ;
     rec:hasQuantity rec:R27_U43_Q ;
     rec:isOptional false ;
-    rec:refersToIngredient rec:I20 ;
+    rec:refersToIngredient rec:I17 ;
     rec:role "调料" ;
     rec:usageEvidence "R27:43" .
 
 rec:R27_U43a a rec:IngredientUsage,
         owl:NamedIndividual ;
     rdfs:label "R27_U43a"@en,
-        "姜R27_U43a"@zh ;
+        "洋葱R27_U43a"@zh ;
     rec:hasQuantity rec:R27_U43a_Q ;
     rec:isOptional false ;
-    rec:refersToIngredient rec:I17 ;
+    rec:refersToIngredient rec:I20 ;
     rec:role "调料" ;
     rec:usageEvidence "R27:43" .
 
@@ -22048,16 +21959,6 @@ rec:R29_U31 a rec:IngredientUsage,
     rec:refersToIngredient rec:New4a07eedbce5f50_R29 ;
     rec:role "调料" ;
     rec:usageEvidence "R29:31" .
-
-rec:R29_U32 a rec:IngredientUsage,
-        owl:NamedIndividual ;
-    rdfs:label "R29_U32"@en,
-        "葱油酱汁R29_U32"@zh ;
-    rec:hasQuantity rec:R29_U32_Q ;
-    rec:isOptional false ;
-    rec:refersToIngredient rec:Newa8e1d2e0e8f85f_R29 ;
-    rec:role "调料" ;
-    rec:usageEvidence "R29:32" .
 
 rec:R29_U48 a rec:IngredientUsage,
         owl:NamedIndividual ;
@@ -22587,16 +22488,6 @@ rec:R35_U21 a rec:IngredientUsage,
     rec:isOptional false ;
     rec:refersToIngredient rec:I04 ;
     rec:role "调料" ;
-    rec:usageEvidence "R35:21" .
-
-rec:R35_U21a a rec:IngredientUsage,
-        owl:NamedIndividual ;
-    rdfs:label "R35_U21a"@en,
-        "水R35_U21a"@zh ;
-    rec:hasQuantity rec:R35_U21a_Q ;
-    rec:isOptional false ;
-    rec:refersToIngredient rec:I03 ;
-    rec:role "辅料" ;
     rec:usageEvidence "R35:21" .
 
 rec:R35_U22 a rec:IngredientUsage,
@@ -23869,7 +23760,7 @@ rec:R51_S03 a rec:CookingStep,
     rdfs:label "R51_S03"@en,
         "速冻汤圆3"@zh ;
     rec:directlyPrecedes rec:R51_S04 ;
-    rec:edgeEvidence "http://example.org/ontology/recipe#R51_S04|R51:26→27 产物或器具状态" ;
+    rec:edgeEvidence "http://example.org/ontology/recipe#R51_S04|R51:26→28 产物或器具状态" ;
     rec:stepEvidence "R51:26" ;
     rec:stepIndex 3 ;
     rec:stepText "3. 微波炉高火 4 分钟。" .
@@ -23878,18 +23769,8 @@ rec:R51_S04 a rec:CookingStep,
         owl:NamedIndividual ;
     rdfs:label "R51_S04"@en,
         "速冻汤圆4"@zh ;
-    rec:directlyPrecedes rec:R51_S05 ;
-    rec:edgeEvidence "http://example.org/ontology/recipe#R51_S05|R51:27→28 产物或器具状态" ;
-    rec:stepEvidence "R51:27" ;
-    rec:stepIndex 4 ;
-    rec:stepText "4. 假如汤圆均已吸水膨胀，则已熟。" .
-
-rec:R51_S05 a rec:CookingStep,
-        owl:NamedIndividual ;
-    rdfs:label "R51_S05"@en,
-        "速冻汤圆5"@zh ;
     rec:stepEvidence "R51:28" ;
-    rec:stepIndex 5 ;
+    rec:stepIndex 4 ;
     rec:stepText "5. 如果没熟，再加热 1 分钟。" .
 
 rec:R51_U20 a rec:IngredientUsage,
@@ -24218,6 +24099,12 @@ rec:Tool67962637e95512 a rec:Equipment,
     rdfs:label "Tool67962637e95512"@en,
         "平底锅"@zh .
 
+rec:Tool6d23f04b26967d a rec:Equipment,
+        rec:PrepTool,
+        owl:NamedIndividual ;
+    rdfs:label "Tool6d23f04b26967d"@en,
+        "容器"@zh .
+
 rec:Toolbde7045a392591 a rec:Equipment,
         rec:PrepTool,
         owl:NamedIndividual ;
@@ -24229,12 +24116,6 @@ rec:Toolc9a4f4a60bc9e4 a rec:Equipment,
         owl:NamedIndividual ;
     rdfs:label "Toolc9a4f4a60bc9e4"@en,
         "烤箱"@zh .
-
-rec:Toolf7bff9ed8550c8 a rec:Equipment,
-        rec:PrepTool,
-        owl:NamedIndividual ;
-    rdfs:label "Toolf7bff9ed8550c8"@en,
-        "刀"@zh .
 
 rec:Unit5 a rec:Unit,
         owl:NamedIndividual ;
@@ -24380,6 +24261,16 @@ rec:Newffbbf953d08474 a rec:Ingredient,
         rec:Newffbbf953d08474_peanut,
         rec:Newffbbf953d08474_shrimp ;
     rec:originStatus "lexical:P" .
+
+rec:NonVeganRecipe a owl:Class ;
+    rdfs:label "Non Vegan Recipe"@en,
+        "含动物食谱"@zh ;
+    rdfs:comment "至少一项含动物成分"@zh ;
+    rdfs:subClassOf rec:Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( rec:Recipe [ a owl:Restriction ;
+                        owl:onProperty rec:usesIngredient ;
+                        owl:someValuesFrom rec:ContainsAnimal ] ) ] .
 
 rec:R01_S03 a rec:CookingStep,
         owl:NamedIndividual ;
@@ -24957,12 +24848,6 @@ rec:Tool2092c34112e78b a rec:Equipment,
     rdfs:label "Tool2092c34112e78b"@en,
         "锅盖"@zh .
 
-rec:Tool6d23f04b26967d a rec:Equipment,
-        rec:PrepTool,
-        owl:NamedIndividual ;
-    rdfs:label "Tool6d23f04b26967d"@en,
-        "容器"@zh .
-
 rec:Tool9a4bb3834cfd35 a rec:Equipment,
         rec:PrepTool,
         owl:NamedIndividual ;
@@ -25117,18 +25002,6 @@ rec:MethodMarinate a rec:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "Marinate"@en,
         "腌"@zh .
-
-rec:Newb892a42b969588 a rec:EggOrDairyIngredient,
-        rec:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "Newb892a42b969588"@en,
-        "牛奶"@zh ;
-    rec:hasAssessment rec:Newb892a42b969588_garlic,
-        rec:Newb892a42b969588_ginger,
-        rec:Newb892a42b969588_onion,
-        rec:Newb892a42b969588_peanut,
-        rec:Newb892a42b969588_shrimp ;
-    rec:originStatus "lexical:E" .
 
 rec:Plate a rec:Equipment,
         rec:PrepTool,
@@ -25502,19 +25375,6 @@ rec:FungiIngredient a owl:Class ;
     owl:disjointWith rec:AnimalIngredient,
         rec:MineralOrWaterIngredient .
 
-rec:I24 a rec:Ingredient,
-        rec:PlantIngredient,
-        owl:NamedIndividual ;
-    rdfs:label "I24"@en,
-        "Sugar (I24)"@en,
-        "糖"@zh ;
-    rec:hasAssessment rec:I24_garlic,
-        rec:I24_ginger,
-        rec:I24_onion,
-        rec:I24_peanut,
-        rec:I24_shrimp ;
-    rec:originStatus "lexical:P" .
-
 rec:I40 a rec:Ingredient,
         rec:PlantIngredient,
         owl:NamedIndividual ;
@@ -25563,6 +25423,18 @@ rec:MineralOrWaterIngredient a owl:Class ;
     rdfs:comment "有证据的水或矿物原料"@zh ;
     rdfs:subClassOf rec:AtomicIngredient ;
     owl:disjointWith rec:AnimalIngredient .
+
+rec:Newb892a42b969588 a rec:EggOrDairyIngredient,
+        rec:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "Newb892a42b969588"@en,
+        "牛奶"@zh ;
+    rec:hasAssessment rec:Newb892a42b969588_garlic,
+        rec:Newb892a42b969588_ginger,
+        rec:Newb892a42b969588_onion,
+        rec:Newb892a42b969588_peanut,
+        rec:Newb892a42b969588_shrimp ;
+    rec:originStatus "lexical:E" .
 
 rec:R01 a rec:Recipe,
         owl:NamedIndividual ;
@@ -26616,7 +26488,7 @@ rec:R29 a rec:Recipe,
         owl:NamedIndividual ;
     rdfs:label "R29"@en,
         "葱油拌面"@zh ;
-    rec:candidate "32为中间分装，酱料按批，55可选，20分钟与分段时长有疑，时间不入" ;
+    rec:candidate "32与54为中间酱汁15ml分装，已计入制备投料不重计，酱料按批，55可选，20分钟与分段时长有疑，时间不入" ;
     rec:difficultyLevel 2 ;
     rec:hasEquipmentPlan rec:R29_P1 ;
     rec:hasIngredientUsage rec:R29_U23,
@@ -26625,7 +26497,6 @@ rec:R29 a rec:Recipe,
         rec:R29_U26,
         rec:R29_U27,
         rec:R29_U31,
-        rec:R29_U32,
         rec:R29_U48 ;
     rec:hasStep rec:R29_S01,
         rec:R29_S02,
@@ -26641,7 +26512,7 @@ rec:R29 a rec:Recipe,
         rec:R29_S12,
         rec:R29_S13 ;
     rec:ingredientListComplete false ;
-    rec:listBasis "?32为中间分装，酱料按批，55可选，20分钟与分段时长有疑，时间不入" ;
+    rec:listBasis "?32与54为中间酱汁15ml分装，已计入制备投料不重计，酱料按批，55可选，20分钟与分段时长有疑，时间不入" ;
     rec:plansComplete false ;
     rec:realizesDish rec:Dishd9a8c1b003251f ;
     rec:servingUnknown "人数未定" ;
@@ -26658,6 +26529,7 @@ rec:R30 a rec:Recipe,
         "鸡蛋羹"@zh ;
     rec:candidate "选52中火分支，37白醋可选，锅水与蛋液用水分开" ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 15.0 ;
     rec:hasEquipmentPlan rec:R30_P1 ;
     rec:hasIngredientUsage rec:R30_U24,
         rec:R30_U25,
@@ -26694,6 +26566,7 @@ rec:R31 a rec:Recipe,
         "微波炉鸡蛋羹"@zh ;
     rec:candidate "35、36、40实用，42酱油待定" ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 10.0 ;
     rec:hasEquipmentPlan rec:R31_P1 ;
     rec:hasIngredientUsage rec:R31_U23,
         rec:R31_U24,
@@ -26729,6 +26602,7 @@ rec:R32 a rec:Recipe,
         "蒸箱鸡蛋羹"@zh ;
     rec:candidate "44生抽可选，水槽补水非投料" ;
     rec:difficultyLevel 3 ;
+    rec:estimatedTimeMinutes 15.0 ;
     rec:hasEquipmentPlan rec:R32_P1 ;
     rec:hasIngredientUsage rec:R32_U21,
         rec:R32_U22,
@@ -26812,24 +26686,27 @@ rec:R34 a rec:Recipe,
     x:sha256 "4eb994012d5ab06ab8b23029746514b442998e64ce8a4236d6d5caabc87fe16e" ;
     x:source_path "dishes/breakfast/牛奶燕麦.md" .
 
-rec:R35 a rec:Recipe,
+rec:R35 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( rec:I03 rec:I04 rec:I24 rec:Newdfa4670a83c671 ) ] ;
+            owl:onProperty rec:usesIngredient ],
+        rec:Recipe,
         owl:NamedIndividual ;
     rdfs:label "R35"@en,
         "水煮玉米"@zh ;
-    rec:candidate "27写糖，21盐水与正文关系未明" ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 15.0 ;
     rec:hasEquipmentPlan rec:R35_P1 ;
     rec:hasIngredientUsage rec:R35_U19,
         rec:R35_U20,
         rec:R35_U21,
-        rec:R35_U21a,
         rec:R35_U22 ;
     rec:hasStep rec:R35_S01,
         rec:R35_S02,
         rec:R35_S03,
         rec:R35_S04 ;
-    rec:ingredientListComplete false ;
-    rec:listBasis "?27写糖，21盐水与正文关系未明" ;
+    rec:ingredientListComplete true ;
+    rec:listBasis "27明确加入糖；21淡盐水50ml不确定是否另加，不新增第二次水，数量歧义不改变身份。3约15分钟与28沸后15-20分钟冲突" ;
     rec:plansComplete false ;
     rec:realizesDish rec:Dishaf9345547b4e40 ;
     rec:servingUnknown "人数未定" ;
@@ -26878,6 +26755,7 @@ rec:R37 a [ a owl:Restriction ;
     rdfs:label "R37"@en,
         "奇异果菠菜特调"@zh ;
     rec:difficultyLevel 1 ;
+    rec:estimatedTimeMinutes 10.0 ;
     rec:hasEquipmentPlan rec:R37_P1 ;
     rec:hasIngredientUsage rec:R37_U22,
         rec:R37_U23,
@@ -26941,6 +26819,7 @@ rec:R39 a [ a owl:Restriction ;
     rdfs:label "R39"@en,
         "桂圆红枣粥"@zh ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 70.0 ;
     rec:hasEquipmentPlan rec:R39_P1 ;
     rec:hasIngredientUsage rec:R39_U19,
         rec:R39_U20,
@@ -27020,7 +26899,7 @@ rec:R41 a [ a owl:Restriction ;
     rec:servingUnknown "人数未定" ;
     rec:sourceId "E41" ;
     rec:timeSource "R41:3" ;
-    rec:timeUnknown "非无冲突单一总时长，见导语及台账" ;
+    rec:totalTimeMinutes 30.0 ;
     x:group "dev" ;
     x:sha256 "927c8c67b3003995bb9a6bf4fa4a5954b67486c8ba0c03f3a4b20f7191fb8eea" ;
     x:source_path "dishes/breakfast/蒸花卷.md" .
@@ -27031,6 +26910,7 @@ rec:R42 a rec:Recipe,
         "白灼虾"@zh ;
     rec:candidate "39蚝油未写入蘸汁，剪刀可选，46并行" ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 15.0 ;
     rec:hasEquipmentPlan rec:R42_P1 ;
     rec:hasIngredientUsage rec:R42_U29,
         rec:R42_U30,
@@ -27093,6 +26973,7 @@ rec:R44 a rec:Recipe,
         "油泼辣子"@zh ;
     rec:candidate "53姜未决，56明确用香料；蒜总量与50不同，油为回指" ;
     rec:difficultyLevel 3 ;
+    rec:estimatedTimeMinutes 10.0 ;
     rec:hasEquipmentPlan rec:R44_P1 ;
     rec:hasIngredientUsage rec:R44_U35,
         rec:R44_U36,
@@ -27178,6 +27059,7 @@ rec:R46 a [ a owl:Restriction ;
     rdfs:label "R46"@en,
         "懒人蛋挞"@zh ;
     rec:difficultyLevel 3 ;
+    rec:estimatedTimeMinutes 40.0 ;
     rec:hasEquipmentPlan rec:R46_P1 ;
     rec:hasIngredientUsage rec:R46_U21,
         rec:R46_U22 ;
@@ -27185,13 +27067,17 @@ rec:R46 a [ a owl:Restriction ;
         rec:R46_S02,
         rec:R46_S03 ;
     rec:ingredientListComplete true ;
-    rec:listBasis "29为验收描述，商品配方未知" ;
+    rec:listBasis "5整菜明示鸡蛋和牛奶，未指明分属何半成品；29为验收描述，商品配方未知" ;
     rec:plansComplete true ;
     rec:realizesDish rec:Dishdec985f376ed24 ;
     rec:servingUnknown "人数未定" ;
     rec:sourceId "E46" ;
     rec:timeSource "R46:5" ;
     rec:timeUnknown "非无冲突单一总时长，见导语及台账" ;
+    x:declarationEvidence "R46:5:牛奶",
+        "R46:5:鸡蛋" ;
+    x:declaresIngredient rec:I13,
+        rec:Newb892a42b969588 ;
     x:group "hold" ;
     x:sha256 "0c3ba0ff42c7d658dc010e3cb3bb5a17be6b542ca3c11ed72f80df70b8545faf" ;
     x:source_path "dishes/semi-finished/懒人蛋挞/懒人蛋挞.md" .
@@ -27205,6 +27091,7 @@ rec:R47 a [ a owl:Restriction ;
     rdfs:label "R47"@en,
         "溏心蛋"@zh ;
     rec:difficultyLevel 3 ;
+    rec:estimatedTimeMinutes 15.0 ;
     rec:hasEquipmentPlan rec:R47_P1 ;
     rec:hasIngredientUsage rec:R47_U18,
         rec:R47_U19 ;
@@ -27234,6 +27121,7 @@ rec:R48 a [ a owl:Restriction ;
     rdfs:label "R48"@en,
         "美式炒蛋"@zh ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 20.0 ;
     rec:hasEquipmentPlan rec:R48_P1 ;
     rec:hasIngredientUsage rec:R48_U21,
         rec:R48_U22,
@@ -27264,6 +27152,7 @@ rec:R49 a [ a owl:Restriction ;
     rdfs:label "R49"@en,
         "糖醋汁"@zh ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 10.0 ;
     rec:hasEquipmentPlan rec:R49_P1 ;
     rec:hasIngredientUsage rec:R49_U19,
         rec:R49_U20,
@@ -27295,6 +27184,7 @@ rec:R50 a [ a owl:Restriction ;
     rdfs:label "R50"@en,
         "凉拌黄瓜"@zh ;
     rec:difficultyLevel 1 ;
+    rec:estimatedTimeMinutes 20.0 ;
     rec:hasEquipmentPlan rec:R50_P1 ;
     rec:hasIngredientUsage rec:R50_U22,
         rec:R50_U23,
@@ -27331,16 +27221,16 @@ rec:R51 a [ a owl:Restriction ;
     rdfs:label "R51"@en,
         "速冻汤圆"@zh ;
     rec:difficultyLevel 1 ;
+    rec:estimatedTimeMinutes 6.0 ;
     rec:hasEquipmentPlan rec:R51_P1 ;
     rec:hasIngredientUsage rec:R51_U20,
         rec:R51_U25 ;
     rec:hasStep rec:R51_S01,
         rec:R51_S02,
         rec:R51_S03,
-        rec:R51_S04,
-        rec:R51_S05 ;
+        rec:R51_S04 ;
     rec:ingredientListComplete true ;
-    rec:listBasis "按浸没水量，28为条件补热" ;
+    rec:listBasis "20首提碗，按浸没水量，27为状态，28为条件补热" ;
     rec:plansComplete false ;
     rec:realizesDish rec:Dish802f40cd0b61ee ;
     rec:servingUnknown "人数未定" ;
@@ -27397,6 +27287,7 @@ rec:R53 a [ a owl:Restriction ;
     rdfs:label "R53"@en,
         "油酥"@zh ;
     rec:difficultyLevel 2 ;
+    rec:estimatedTimeMinutes 3.0 ;
     rec:hasEquipmentPlan rec:R53_P1 ;
     rec:hasIngredientUsage rec:R53_U17,
         rec:R53_U18,
@@ -27425,6 +27316,7 @@ rec:R54 a [ a owl:Restriction ;
     rdfs:label "R54"@en,
         "吐司果酱"@zh ;
     rec:difficultyLevel 1 ;
+    rec:estimatedTimeMinutes 2.0 ;
     rec:hasEquipmentPlan rec:R54_P1 ;
     rec:hasIngredientUsage rec:R54_U17,
         rec:R54_U18 ;
@@ -27472,6 +27364,19 @@ rec:I17 a rec:Ingredient,
         rec:I17_onion,
         rec:I17_peanut,
         rec:I17_shrimp ;
+    rec:originStatus "lexical:P" .
+
+rec:I24 a rec:Ingredient,
+        rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "I24"@en,
+        "Sugar (I24)"@en,
+        "糖"@zh ;
+    rec:hasAssessment rec:I24_garlic,
+        rec:I24_ginger,
+        rec:I24_onion,
+        rec:I24_peanut,
+        rec:I24_shrimp ;
     rec:originStatus "lexical:P" .
 
 rec:MethodHeat a rec:CookingMethod,
@@ -27583,12 +27488,6 @@ rec:R24_S03 a rec:CookingStep,
     rec:stepText "3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟" ;
     rec:usesMethod rec:MethodBoil .
 
-rec:AnimalIngredient a owl:Class ;
-    rdfs:label "Animal Ingredient"@en,
-        "动物原料"@zh ;
-    rdfs:comment "来源明确为动物"@zh ;
-    rdfs:subClassOf rec:AtomicIngredient .
-
 rec:I41 a rec:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "Aromatic oil (I41)"@en,
@@ -27624,6 +27523,12 @@ rec:MethodBake a rec:CookingMethod,
     rdfs:label "Bake"@en,
         "MethodBake"@en,
         "烤"@zh .
+
+rec:AnimalIngredient a owl:Class ;
+    rdfs:label "Animal Ingredient"@en,
+        "动物原料"@zh ;
+    rdfs:comment "来源明确为动物"@zh ;
+    rdfs:subClassOf rec:AtomicIngredient .
 
 rec:Bowl a rec:Equipment,
         rec:PrepTool,
@@ -27839,12 +27744,6 @@ rec:CookingMethod a owl:Class ;
         rec:EquipmentPlan,
         rec:Unit .
 
-rec:PrepTool a owl:Class ;
-    rdfs:label "Prep Tool"@en,
-        "辅助工具"@zh ;
-    rdfs:comment "用于备制或盛放的辅助器具"@zh ;
-    rdfs:subClassOf rec:Equipment .
-
 rec:I04 a rec:Ingredient,
         rec:MineralOrWaterIngredient,
         owl:NamedIndividual ;
@@ -27858,6 +27757,12 @@ rec:I04 a rec:Ingredient,
         rec:I04_shrimp ;
     rec:originStatus "lexical:W" .
 
+rec:PrepTool a owl:Class ;
+    rdfs:label "Prep Tool"@en,
+        "辅助工具"@zh ;
+    rdfs:comment "用于备制或盛放的辅助器具"@zh ;
+    rdfs:subClassOf rec:Equipment .
+
 rec:Unit a owl:Class ;
     rdfs:label "Unit"@en,
         "计量单位"@zh ;
@@ -27869,6 +27774,11 @@ rec:Unit1 a rec:Unit,
     rdfs:label "millilitre"@en,
         "ml"@zh .
 
+rec:UnitX5d58d41913d9fe a rec:Unit,
+        owl:NamedIndividual ;
+    rdfs:label "UnitX5d58d41913d9fe"@en,
+        "ml"@zh .
+
 rec:usesIngredient a owl:ObjectProperty ;
     rdfs:label "uses Ingredient"@en,
         "使用食材"@zh ;
@@ -27877,11 +27787,6 @@ rec:usesIngredient a owl:ObjectProperty ;
     rdfs:range rec:Ingredient ;
     owl:inverseOf rec:usedInRecipe ;
     owl:propertyChainAxiom ( rec:hasIngredientUsage rec:refersToIngredient ) .
-
-rec:UnitX5d58d41913d9fe a rec:Unit,
-        owl:NamedIndividual ;
-    rdfs:label "UnitX5d58d41913d9fe"@en,
-        "ml"@zh .
 
 rec:MethodCut a rec:CookingMethod,
         owl:NamedIndividual ;
@@ -27995,15 +27900,6 @@ rec:UnitXcd0aa9856147b6 a rec:Unit,
     rdfs:label "UnitXcd0aa9856147b6"@en,
         "g"@zh .
 
-rec:Equipment a owl:Class ;
-    rdfs:label "Equipment"@en,
-        "设备"@zh ;
-    rdfs:comment "制作中使用的器具"@zh ;
-    owl:disjointWith rec:Allergen,
-        rec:Assessment,
-        rec:EquipmentPlan,
-        rec:Unit .
-
 rec:PlantIngredient a owl:Class ;
     rdfs:label "Plant Ingredient"@en,
         "植物原料"@zh ;
@@ -28013,12 +27909,13 @@ rec:PlantIngredient a owl:Class ;
         rec:FungiIngredient,
         rec:MineralOrWaterIngredient .
 
-rec:EquipmentPlan a owl:Class ;
-    rdfs:label "Equipment Plan"@en,
-        "设备方案"@zh ;
-    rdfs:comment "同一做法下共同需要的器具组合"@zh ;
+rec:Equipment a owl:Class ;
+    rdfs:label "Equipment"@en,
+        "设备"@zh ;
+    rdfs:comment "制作中使用的器具"@zh ;
     owl:disjointWith rec:Allergen,
         rec:Assessment,
+        rec:EquipmentPlan,
         rec:Unit .
 
 rec:CompoundIngredient a owl:Class ;
@@ -28026,6 +27923,14 @@ rec:CompoundIngredient a owl:Class ;
         "复合配料"@zh ;
     rdfs:comment "组成可能包含多项的制品"@zh ;
     rdfs:subClassOf rec:Ingredient .
+
+rec:EquipmentPlan a owl:Class ;
+    rdfs:label "Equipment Plan"@en,
+        "设备方案"@zh ;
+    rdfs:comment "同一做法下共同需要的器具组合"@zh ;
+    owl:disjointWith rec:Allergen,
+        rec:Assessment,
+        rec:Unit .
 
 rec:Recipe a owl:Class ;
     rdfs:label "Recipe"@en,
@@ -28127,3 +28032,8 @@ rec:Assessment a owl:Class ;
     rdfs:label "Assessment"@en,
         "筛查记录"@zh ;
     rdfs:comment "针对一个对象和目标的证据判断"@zh .
+
+[] a owl:Restriction ;
+    rdfs:subClassOf rec:NonVeganRecipe ;
+    owl:onProperty x:declaresIngredient ;
+    owl:someValuesFrom rec:AnimalIngredient .

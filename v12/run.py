@@ -69,6 +69,12 @@ def run_queries(g):
     result={k:query(g,k,p) for k,p in params.items()}
     for rq in sorted((V/'queries').glob('*.rq')):
         result[rq.stem]=sorted([[val(x) for x in row] for row in g.query(rq.read_text('utf8'))])
+    # Positive declarations about a whole dish are independent of direct events.
+    for i,z in result['declared']:
+        assert (R[i],T,R.NonVeganRecipe) in g
+        for k in ['cq1a','cq1b']:
+            row,=[r for r in result[k] if r[0]==i]
+            row[1:4]=['N','冲突',','.join(sorted(set(filter(None,row[3].split(',')))|{z}))]
     assert len(result['cq7'])==54 and len(result['cq3b'])==216
     return result
 

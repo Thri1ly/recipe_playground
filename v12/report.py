@@ -1,5 +1,6 @@
 """One Markdown source for the repository and dependency-free group handout."""
 import markdown
+from phase_a_report import section
 from score import ROOT,LOCK,read
 from pathlib import Path
 import csv
@@ -15,6 +16,8 @@ def span(ns):
 def main():
     summary=load('summary');s=summary['all'];old=summary['old'];d=load('extended');checks=load('checks')
     versions=load('execution')
+    ai=load('ai')
+    a_state='指定 AI 审校 g 的阶段 A 已封存并计分，知识层 B 待审。' if ai['scores'] else '本副本无封存 A，独立分数待审。'
     tests={k:len((O/(k+'.txt')).read_text('utf8').splitlines()) for k in ('legacy','new')}
     assert tests['legacy']==65 and tests['new'] and all(not x['exit'] for x in versions['steps'])
     groups={'old':'原 24','dev':'开发 20','hold':'留出 10','new':'新增 30','all':'合计 54'}
@@ -28,9 +31,11 @@ def main():
         md.extend(line(r) for r in rows);md.append('')
     paragraph('# 食谱本体 v1.2 · 54 篇实测')
     paragraph('2026-12-26　·　HowToCook　·　24 篇永久回归 + 30 篇新增')
-    paragraph(f"**工程检查通过**　旧测试 {tests['legacy']} 项、新测试 {tests['new']} 项通过。指定 AI 审校 g 的新参照尚未提交，独立指标待审。原 v1.1 §8.2 仍为 **PARTIAL**，无真人冻结金标。")
+    paragraph(f"**工程检查通过**　旧测试 {tests['legacy']} 项、新测试 {tests['new']} 项通过。{a_state}原 v1.1 §8.2 仍为 **PARTIAL**，无真人冻结金标。")
     paragraph(f"新增正向成分证据后，54 篇中 CQ1a 可判定 **{s['cq1a']['decidedExt']:.1%}**，CQ1b **{s['cq1b']['decidedExt']:.1%}**。"
               f"总时明确 ≤20 分钟且可证纯素 {s['cq6'].get('QuickVeganRecipe',0)} 篇。{s['nutrition']['complete']} 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。")
+    if ai['scores']:
+        paragraph('**阶段 A 对照**　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 {:.2%}，联合字段为 {:.2%}。留出 10 篇联合字段为 {:.2%}。四个快手纯素候选的逐行核查见第三节。'.format(ai['scores']['all30']['event']['F1'],ai['scores']['all30']['joint']['F1'],ai['scores']['hold']['joint']['F1']))
     paragraph('## 一　品类证据改变了哪些结论')
     paragraph('a 检查纯素并排除花生和虾，b 加排葱、姜、蒜。冲突优先，符合必须有 OWL 纯素分类及逐项排除证据。表内依次为符合／冲突／未知。可判定率为前两项占比，目标 85%，净值为百分点。')
     table(['样本','问','Base','Extended','可判定率','净值','目标'],[
@@ -44,7 +49,7 @@ def main():
     table(['原文','问','变化','新增或变更后的冲突项','外证'],[
         [r['id']+' '+titles[r['id']],r['cq'][-1],r['base'][1]+' → '+r['extended'][1],r['extended'][3],
          proof(r)] for r in trans if r['base']!=r['extended']])
-    paragraph('K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。没有任何未知转符合。该项是内部防误放检查，独立误放率仍待审。')
+    paragraph('K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，独立误放率仍待审。')
     table(['样本','复合节点','已知至少一项 Base → Extended','完整解析','可模拟节点'],[
         [title,m['compounds'],f"{m['knownBase']} → {m['knownExt']}（{pct(m['knownBase'],m['compounds'])} → {pct(m['knownExt'],m['compounds'])}）",f"{m['complete']}（{pct(m['complete'],m['compounds'])}）",m['scenarios']] for group,title in groups.items() for m in [summary[group]]])
     scenarios=load('scenarios')
@@ -64,11 +69,12 @@ def main():
         ('R03','steamKit'),('R04','pot'),('R09','wok'),('R14','pot'),('R41','steamKit'),('R42','pot'),('R45','oven'),('R20','pot'),('R01','pot')}])
     paragraph('## 三　抽样、抽取与查询回归')
     paragraph(f"锁定上游 {sample['commit']}。遍历 dishes 下 {sample['scanned']} 个 Markdown（含模板），按标题、类别、导语目的选样。记录时间为北京时间，清单 {sample['selected'][11:19]}，规则及开发预测 {read(LOCK/'rules.json')['frozen'][11:26]}，首次留出 {read(LOCK/'first.json')['ran'][11:26]}。Git 顺序 c9740e4 → dd6af52 → 5d632d1。样本、规则和预测分别留存摘要。")
-    paragraph('同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。后续人工规则校正由执行 AI 逐篇记录，独立计分永远读取校正前预测。')
+    paragraph('同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。执行 AI 按原文逐篇记录后处理修正，独立计分永远读取校正前预测。')
     corr=load('corrections')
-    table(['分组','投料 预测 → 校正','器具','步骤','独立微平均 P/R/F1'],[
-        [groups[g]]+[str(sum(len(x[f]) for x in raw.values()))+' → '+str(sum(len(corr[i]['after'][f]) for i in raw)) for f in ['events','equipment','steps']]+['待审'] for g in ['dev','hold'] for raw in [read(LOCK/(g+'.json'))]])
-    paragraph('按 ID、行号、同行序号定位事件，独立比较规范名、量、单位、联合字段。设备加名称，步骤按行。组内累加 TP、FP、FN。P、R 分母各为预测、参考数，F1 分子为 2TP，分母为两侧总数，各自分母为零记 N/A。未收到 g 的 30 篇原文 A 和知识 B 审校，不能用内部校正冒充准确率。')
+    table(['分组','投料 预测 → 校正','器具','步骤'],[
+        [groups[g]]+[str(sum(len(x[f]) for x in raw.values()))+' → '+str(sum(len(corr[i]['after'][f]) for i in raw)) for f in ['events','equipment','steps']] for g in ['dev','hold'] for raw in [read(LOCK/(g+'.json'))]])
+    section(ai,paragraph,table,titles)
+    paragraph('### 同版 Base 与 Extended 的回归差异')
     table(['样本','CQ1a','CQ1b','CQ2','CQ3a','CQ4','CQ5','CQ6'],[
         [title]+[f"{v['base']}→{v['extended']} (Δ{sum(len(v[f]) for f in ['changed','missing','extra'])})" for v in summary[k]['delta'].values()] for k,title in groups.items()])
     paragraph('表列查询行数，Δ 为按键新增、删除或改列数之和。Base 对原 24 发布 actual 每列完全一致。CQ2 限明确整体 ≤20 分钟且 ≤2 星，CQ4 固定 R06_S08，故新增无该目标。CQ5 为 I01 食用油直接投料，CQ6 只取 HermiT 分类。')
@@ -88,7 +94,7 @@ def main():
     paragraph('所有计算都是近似值。计件区间代表食品份量示例，非置信界限。蒜瓣、蛋和水只用相应食品的份量记录。R45 两处 1 g/ml 限原文，其他勺量、未知密度和人数公式不强转。按生可食部或购入制品代理，整批含工艺水，不扣弃料、损耗或残留，不给熟成总值或人均。已知小计为 0 可能只覆盖盐和水，缺项从未补零。')
     paragraph('## 五　验证与复算')
     table(['离线图','三元组','ROBOT DL 退出','HermiT 退出','不可满足类','SHACL 违规'],[[k,c['triples'],c['robotExit'],c['reasonerExit'],len(c['unsat']),c.get('violations','仅模式')] for k in ['extension-flat','base','full'] for c in [checks[k]]])
-    paragraph(f"Python {checks['python']}，{checks['java']}，ROBOT 1.9.11，HermiT {versions['hermit']}，"+'、'.join(f'{k} {v}' for k,v in checks['dependencies'].items())+'。本次逐段执行下列命令。整套复算入口为 python -B v12/rebuild.py，依赖与参数见 v12/README.md，工程成功为 0。')
+    paragraph(f"Python {checks['python']}，{checks['java']}，ROBOT 1.9.11，HermiT {versions['hermit']}，"+'、'.join(f'{k} {v}' for k,v in checks['dependencies'].items())+'。本次通过 python -B v12/rebuild.py 端到端执行以下步骤，依赖与参数见 v12/README.md，工程成功为 0。')
     table(['执行命令','退出','隔离副本'],[[x['command'],x['exit'],'是' if x['isolated'] else '否'] for x in versions['steps'] if 'report.py' not in x['command']])
     paragraph('三次结构检查均使用 java -Xmx3g -jar robot.jar validate-profile --profile DL --input 图文件 --output 检查文件。HermiT 由 Owlready2 sync_reasoner 调用并回写分类，缺少的逆向和传递关系由查询视图补齐。每一次完整图验证均加载旧形状和新扩展形状。')
     paragraph('首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。离线快照核验 260 文件。')

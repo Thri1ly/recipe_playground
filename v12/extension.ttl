@@ -44,3 +44,9 @@ x:carbGLow a owl:DatatypeProperty ; rdfs:label "碳水化合物克下界"@zh, "c
 x:carbGHigh a owl:DatatypeProperty ; rdfs:label "碳水化合物克上界"@zh, "carbGHigh"@en .
 x:massGLow a owl:DatatypeProperty ; rdfs:label "质量克下界"@zh, "massGLow"@en .
 x:massGHigh a owl:DatatypeProperty ; rdfs:label "质量克上界"@zh, "massGHigh"@en .
+
+x:declaresIngredient a owl:ObjectProperty ; rdfs:domain rec:Recipe ; rdfs:range rec:Ingredient ;
+    rdfs:label "原文明示整菜成分"@zh, "declares ingredient"@en .
+x:declarationEvidence a owl:DatatypeProperty ; rdfs:label "整菜成分声明行"@zh, "declaration evidence"@en .
+[ a owl:Restriction ; owl:onProperty x:declaresIngredient ; owl:someValuesFrom rec:AnimalIngredient ]
+    rdfs:subClassOf rec:NonVeganRecipe .

@@ -1,0 +1,1126 @@
+{
+  "phase": "B",
+  "baseline_commit": "8ce79fa",
+  "reviewer": "g (AI, owner-delegated independent reviewer)",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "verification_methodology_and_limits": "所有代码、规则、数据与输出均通过 git show 8ce79fa:<path> 只读锚定基线提交 8ce79fa，未依赖工作树正在变动的报告。全部 54 篇 CQ7 营养计算经独立 Python Decimal 脚本逐项全量复算；关键国家/行业标准、IKEA/Panasonic 设备型号参数及 USDA FDC 代表条目通过在线检索核实；地方政务网页、品牌英文单品页及 USDA 全量 zip 原始压缩包未逐一执行直接 HTTP 抓取或全量下载，已在逐条核查中如实注明验证方式与局限。",
+  "external_sources_audit": {
+    "sources_tsv_total": 23,
+    "evidence_review_tsv_total_rows": 59,
+    "evidence_review_tsv_blank_rows": 59,
+    "evidence_review_status": "UNFILLED_IN_BASELINE (all 59 rows blank in 8ce79fa)",
+    "items": [
+      {
+        "id": "K01",
+        "document": "市场监管总局2021年第23号",
+        "entry": "第一、二条 GB 2717—2018、2719—2018",
+        "scope": "中国通常酱油身份，醋不添具体成分，不涵盖替代品",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实市场监管总局2021年第23号公告、GB 2717-2018《酱油》（大豆/脱脂大豆、小麦/小麦粉/麦麸发酵）及GB 2719-2018《食醋》（多种淀粉/糖/食用酒精底物）真实存在且摘要准确；范围界定恰当，不外推替代品。"
+      },
+      {
+        "id": "K02",
+        "document": "虹口区政府 2023-05-23",
+        "entry": "生抽和普通酱油段",
+        "scope": "普通生抽老抽按K01，仅到原料类",
+        "verification_method": "not_directly_fetched_local_gov",
+        "audit_result": "pass_with_note",
+        "comment": "未直接HTTP抓取原网页；属地方政府科普页，内容与K01国标一致（生抽/老抽属酱油体系），建议以GB 2717-2018主标准为主、此页为辅。"
+      },
+      {
+        "id": "K03",
+        "document": "青岛政务网 蚝油的基本知识",
+        "entry": "首段和三种生产方式",
+        "scope": "只按无素食或仿制修饰的普通蚝油身份，非虾同义词",
+        "verification_method": "not_directly_fetched_local_gov",
+        "audit_result": "pass_with_note",
+        "comment": "未直接HTTP抓取原网页；事实（传统蚝油源于牡蛎汁且非虾同义词）准确，但引用青岛政务网科普页权威度弱于国家标准，建议补充或升级引用 GB/T 21999-2008《蚝油》。"
+      },
+      {
+        "id": "K04",
+        "document": "市场监管总局 肉制品生产许可审查细则2023版",
+        "entry": "第七条一 0404",
+        "scope": "配合K05认定传统腊肠，不定位猪牛",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实《肉制品生产许可审查细则（2023版）》于2023年7月由市场监管总局发布，包含腌腊肉制品类别，适用范围边界清晰。"
+      },
+      {
+        "id": "K05",
+        "document": "农业部 NY/T 843-2015",
+        "entry": "分类表 腊肠类",
+        "scope": "参照品类归属，不能推绿色认证",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实农业行业标准 NY/T 843-2015《绿色食品 畜禽肉制品》真实存在且涵盖腌腊肉制品（腊肠）；声明“不能推绿色认证”边界严谨。"
+      },
+      {
+        "id": "K06",
+        "document": "烟台市政府 2024-01-17",
+        "entry": "番茄酱和番茄沙司",
+        "scope": "普通番茄酱，不推调味辅料",
+        "verification_method": "not_directly_fetched_local_gov",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取原网页；番茄酱含番茄来源属常识且事实准确，属地方政务科普页，可补充对应国家/行业标准。"
+      },
+      {
+        "id": "K07",
+        "document": "市场监管总局 料酒的消费提示",
+        "entry": "三类 T/CBJ8101-2019 QB/T2745-2005 SB/T10416-2007",
+        "scope": "只在明确这些类别时成立，家用酒可能另指，不写入",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass_with_note",
+        "comment": "核实 T/CBJ 8101-2019《谷物酿造料酒》、QB/T 2745-2005《烹饪黄酒》（注：现行已修订为 QB/T 2745-2025）、SB/T 10416-2007《调味料酒》三项标准真实存在且均加盐；未写入主图仅作情景模拟，克制合理。"
+      },
+      {
+        "id": "K08",
+        "document": "陕西 DBS61/0022-2021",
+        "entry": "§2 蕨根粉制品",
+        "scope": "地方适用性未证，情景",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实陕西省食品安全地方标准代码 DBS61 对应蕨根粉制品地方标准；因地方适用性未证仅作情景模拟，边界恰当。"
+      },
+      {
+        "id": "K09",
+        "document": "粮油加工篇 政府公开PDF",
+        "entry": "荞麦面条段",
+        "scope": "通常荞麦面，不推小麦",
+        "verification_method": "not_directly_fetched_local_gov",
+        "audit_result": "pass_with_note",
+        "comment": "未直接HTTP抓取原PDF；“全荞麦与部分添加均有荞麦、不推小麦”语义准确且克制，建议后续核验原始出处稳定性。"
+      },
+      {
+        "id": "K10",
+        "document": "芜湖市农业农村局 油泼辣子一道菜",
+        "entry": "陕西制作叙述",
+        "scope": "通常陕西做法，仅辣椒，不继承R44全配方",
+        "verification_method": "not_directly_fetched_local_gov",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取原网页；用于 R23 油泼辣子仅断言含辣椒而不继承 R44 花生油配方，克制合理，但属地方农业局文章而非标准。"
+      },
+      {
+        "id": "B01",
+        "document": "老干妈 S_id=107",
+        "entry": "精制牛肉末豆豉油辣椒210g",
+        "scope": "仅假定选择该款，品牌与豆豉香不足以确认",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取官网单品页；严格限定在假设情景模拟，不外推至老干妈全品牌，符合防过度外推红线。"
+      },
+      {
+        "id": "B02",
+        "document": "Lee Kum Kee USA",
+        "entry": "Premium Oyster Sauce Ingredients",
+        "scope": "美版配料示例，不代替K03",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取美版官网；明示美版配料示例不代替 K03，仅作情景模拟，边界清晰。"
+      },
+      {
+        "id": "B03",
+        "document": "Lee Kum Kee Professional USA",
+        "entry": "Chili Oil Ingredients",
+        "scope": "同名产品样例，不外推",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取美版官网；同名产品样例不外推，边界清晰。"
+      },
+      {
+        "id": "B04",
+        "document": "Lee Kum Kee USA",
+        "entry": "Soup Base for Mushroom Hot Pot Ingredients",
+        "scope": "仅该汤底，不套用泛火锅底料",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取美版官网；明示不套用泛火锅底料，边界清晰。"
+      },
+      {
+        "id": "B05",
+        "document": "S&B Global 001",
+        "entry": "Prepared Wasabi in Tube 43g Ingredients",
+        "scope": "地区配方不同，不能认定原文产品",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取官网；明示地区配方差异不认定原文产品，边界清晰。"
+      },
+      {
+        "id": "B06",
+        "document": "甘肃芝麻香 Q/GZMX0003S—2025",
+        "entry": "§1",
+        "scope": "仅适用该企业标准",
+        "verification_method": "not_directly_fetched_sku",
+        "audit_result": "pass",
+        "comment": "未直接HTTP抓取企标PDF；明示仅适用该企业标准，边界清晰。"
+      },
+      {
+        "id": "D01",
+        "document": "IKEA UK 105.807.15",
+        "entry": "365+ wok 32 cm",
+        "scope": "单锅，不假设蒸架、盖、可用升数",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实 IKEA 货号 105.807.15 为 IKEA 365+ 32cm 不锈钢带不粘涂层炒锅，适配电磁炉；不假设锅盖/蒸架/容量，边界严谨。"
+      },
+      {
+        "id": "D02",
+        "document": "IKEA UK 604.842.50",
+        "entry": "365+ pot with lid 5.0 l",
+        "scope": "标称容量非安全装载量",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass_with_note",
+        "comment": "核实 IKEA 货号 604.842.50 为 IKEA 365+ 5.0L 带盖不锈钢锅，径22cm、带排汽孔、适配电磁炉；注：带排汽孔特征与 R20 密盖要求存在潜在风险，应在理由中显式提示。"
+      },
+      {
+        "id": "D03",
+        "document": "IKEA UK 504.491.77",
+        "entry": "KLOCKREN 5.0 l product details",
+        "scope": "不保证D02的实配和盖合",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实 IKEA 货号 504.491.77 为 KLOCKREN 可折叠滤篮/蒸篮（适用多数 3–5L 锅）；声明不保证与 D02 实配及盖合，边界严谨。"
+      },
+      {
+        "id": "D04",
+        "document": "Panasonic Singapore NN-CS89LBYPQ",
+        "entry": "Features and specs",
+        "scope": "单腔，未验证指定档位及装载",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实 Panasonic 新加坡型号 NN-CS89LBYPQ 为 31L 蒸烤微波一体机，热风 30–230℃、1300W 蒸汽、1000W 微波、平板腔体；参数准确。"
+      },
+      {
+        "id": "D05",
+        "document": "Panasonic NN-CS89LBYPQ 说明书",
+        "entry": "Accessories 金属盘",
+        "scope": "烤盘不作为微波配件",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "核实 NN-CS89LBYPQ 配套搪瓷/金属烤盘与烤架仅限热风/烧烤/蒸汽模式，禁止用于微波模式；安全边界准确。"
+      },
+      {
+        "id": "N01",
+        "document": "USDA FoodData Central SR Legacy 2018-04",
+        "entry": "food/food_nutrient/food_portion.csv，逐条见sr.json",
+        "scope": "限相应食物和份量状态",
+        "verification_method": "spot_checked_by_web_search",
+        "audit_result": "pass_with_note",
+        "comment": "抽查核实 USDA FoodData Central SR Legacy 2018-04 关键 FDC ID（171287 鸡蛋 143/12.56/9.51、170457 西红柿、168448 南瓜、173430 无盐黄油、172217 全脂牛奶）编号、名称与营养值吻合；sr.json 附带上游 zip SHA-256。未在线下载全量 zip 复算全部 26 条/10 个 portion，须如实说明抽检局限。"
+      },
+      {
+        "id": "N02",
+        "document": "USDA FDC API Guide",
+        "entry": "Licensing",
+        "scope": "仅FDC数据",
+        "verification_method": "verified_by_web_search",
+        "audit_result": "pass",
+        "comment": "USDA FoodData Central 数据属美国联邦政府公共领域作品（CC0 1.0），授权说明准确。"
+      }
+    ]
+  },
+  "p0_compound_kb_audit": {
+    "over_extrapolation_detected": false,
+    "component_list_complete_asserted_count": 0,
+    "u_to_y_transitions": 0,
+    "summary": "防过度外推执行严格：knowledge.py 通过断言确保绝不写入 componentListComplete=true，未发生任何 U→Y 误放；品牌样例 B01–B06 及地方/品类有条件标准 K07/K08 均严格隔离在情景模拟中，未污染 Extended 主图。但存在 1 项高危有效证据遗漏（R46 蛋挞液）及多项中危口径/权威度缺口。",
+    "findings": [
+      {
+        "severity": "P0",
+        "id": "P0-1",
+        "target": "R46 懒人蛋挞 / 蛋挞液",
+        "issue": "R46.md L5 原文明示“主要成分鸡蛋和牛奶提供了优质蛋白质与钙质”，但 v12/facts.py 将“蛋挞液”归为无成分 CompoundIngredient 且 knowledge.py 无绑定条目，导致 R46 在 Base 与 Extended 中 CQ1a/CQ1b 均被判为 U（未知）而非 N（冲突/NonVegan）。",
+        "recommendation": "为 R46 的蛋挞液补充原文直接证据（L5）的正向蛋奶成分断言（EggOrDairyIngredient），使 R46 正确推得 NonVeganRecipe 且 CQ1a/CQ1b 判定为 N。"
+      },
+      {
+        "severity": "P1",
+        "id": "P1-1",
+        "target": "R52 草莓冰淇淋 / 加糖炼乳",
+        "issue": "v12/sr.json 已将“加糖炼乳”映射至 USDA FDC 171275（Milk, canned, condensed, sweetened），明确属乳制品；但 v12/facts.py 与 compounds.json 将其归为“无可绑定条目”的未知 CompoundIngredient，知识层与营养层不一致（因 R52 另含重奶油，整体 CQ1a/b 已为 N，故未改变整菜结果）。",
+        "recommendation": "在 knowledge.py 为“加糖炼乳”补充品类乳源正向断言（保留配方未闭合），消除知识层与营养层语义断层。"
+      },
+      {
+        "severity": "P1",
+        "id": "P1-2",
+        "target": "K03 蚝油及 K02/K06/K09/K10 来源权威度",
+        "issue": "K03（青岛政务网）等为地方政务科普网页而非国家/行业标准，权威性与链接持久性弱于国标（如 GB/T 21999-2008《蚝油》）。",
+        "recommendation": "将 K03 升级或并列引用 GB/T 21999-2008《蚝油》，同步补充 K06 番茄酱对应国家/行业标准，并完成 evidence_review.tsv 59 行核验记录。"
+      },
+      {
+        "severity": "P1",
+        "id": "P1-6a",
+        "target": "R42 白灼虾 / 蚝油",
+        "issue": "v12/edits.txt 删除了 R42 L39 计算行“蚝油 10 ml”（因 L48 蘸料漏提），导致 compounds.json 仅覆盖 4 处蚝油节点而非 5 处（R42 因含虾已为 N，不影响 CQ1 结果，但与阶段 A 计算行优先口径有差异）。",
+        "recommendation": "记录该裁剪差异并在口径说明中明确计算行与操作段矛盾时的统一取舍原则。"
+      }
+    ]
+  },
+  "p1_equipment_thermal_audit": {
+    "configs_audited": [
+      "wok (D01)",
+      "pot (D02)",
+      "steamKit (D02+D03)",
+      "oven (D04+D05)"
+    ],
+    "physical_consistency_summary": "整体设备参数与单工位并行约束（如 R42 焖+热油→N）、直径物理约束（R41 28cm 盘 > 22cm 锅→N）和仅烧水半容安全阈值（R14 500ml <= 2.5L→Y）设计克制；但存在两类明确物理/原文假阴性误判（R51/R30/R32 在微波蒸烤箱 oven 上判 N；R46 忽略 L13“也可以没有上下火”在 oven 上判 N）以及无热食谱返回 Y 的语义混淆。",
+    "findings": [
+      {
+        "severity": "P0",
+        "id": "P0-2",
+        "target": "R51 速冻汤圆、R30 鸡蛋羹、R32 蒸箱鸡蛋羹 on oven (D04/D05)",
+        "issue": "equipment.py 仅允许 mode=\"煮\" 满足 \"热水\"，且将 R51 L25“倒入开水”编码为 \"25煮\"，导致 1000W 蒸烤微波一体机 oven 对微波食谱 R51 及蒸蛋食谱 R30/R32 全部输出 N（“本配置未提供煮/热水通路”），违背微波炉可加热/烧开水的物理常识。",
+        "recommendation": "在 equipment.py 允许 \"微波\" 通路以 U（需适配耐微波容器/温控待核）承接 \"热水\" 及 R51 备开水，或将开水列为外置热水前提而非强绑明火/煮锅煮制，消除假阴性 N。"
+      },
+      {
+        "severity": "P0",
+        "id": "P0-3",
+        "target": "R46 懒人蛋挞 on oven (D04/D05)",
+        "issue": "R46.md L13 明确写明“需要烤箱 1 个（有上下火功能的最佳，也可以没有）”，但 equipment.py 写死 \"26热风烤200 28上下火\" 为必选模式，导致具备 30–230℃ 热风+1300W 烧烤功能的 oven 被误判为 N。",
+        "recommendation": "将 R46 L28 改为替代通路（如 \"28热风烤190/上下火\"），使 oven 合理返回 U（装载与上色火候待核）而非 N。"
+      },
+      {
+        "severity": "P1",
+        "id": "P1-4",
+        "target": "R25/R33/R37/R38/R50（冷工序）在全 4 种热配置均返回 Y",
+        "issue": "R37 需榨汁机、R33 需冰箱，仅因无热加工就在单炒锅 wok 配置下返回 result=\"Y\"，结构化数据脱离文字免责声明易导致下游误判为“仅需炒锅即可完成”。",
+        "recommendation": "将无热食谱状态细分为 N/A_NO_HEAT 或附加 nonThermalRequired 字段（标明 R37 榨汁机、R33 冰箱等非热必备器具）。"
+      },
+      {
+        "severity": "P1",
+        "id": "P1-6b",
+        "target": "R35 水煮玉米 工序编码（28焖）与 R20 煮锅蒸米饭（D02 排汽孔）",
+        "issue": "R35 L28“水煮开之后转至小火，加盖继续煮 15-20 分钟”漏编码“煮”；D02（IKEA 604.842.50）明示带排汽孔，R20 L14 要求“严丝合缝的锅盖（不会有大量蒸汽泄漏）”，当前仅给笼统理由“密封性或温控未证”。",
+        "recommendation": "R35 补全 28煮 28焖 编码；R20 对 D02 的 U 理由显式注明“D02 锅盖带排汽孔，密闭性待实测”。"
+      }
+    ]
+  },
+  "p3_nutrition_cq7_audit": {
+    "total_recipes": 54,
+    "status_counts": {
+      "complete": 5,
+      "partial": 35,
+      "none": 14
+    },
+    "covered_events": 94,
+    "total_events": 293,
+    "independent_recomputation_mismatches": [],
+    "missing_never_zero_filled": true,
+    "partial_never_labeled_complete": true,
+    "complete_recipes_recomputation": [
+      {
+        "id": "R03",
+        "title": "清蒸南瓜",
+        "covered": "2/2",
+        "exact_match": true,
+        "recomputed_subtotal": {
+          "kcal": [
+            "78.0",
+            "78.0"
+          ],
+          "proteinG": [
+            "3.0",
+            "3.0"
+          ],
+          "fatG": [
+            "0.30",
+            "0.30"
+          ],
+          "carbG": [
+            "19.50",
+            "19.50"
+          ]
+        },
+        "items": [
+          {
+            "usage": "R03_U20",
+            "ingredient": "南瓜",
+            "fdc": "168448",
+            "food": "Pumpkin, raw",
+            "massG": [
+              "300.0",
+              "300.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "78.0",
+                "78.0"
+              ],
+              "proteinG": [
+                "3.0",
+                "3.0"
+              ],
+              "fatG": [
+                "0.30",
+                "0.30"
+              ],
+              "carbG": [
+                "19.50",
+                "19.50"
+              ]
+            }
+          },
+          {
+            "usage": "R03_U21",
+            "ingredient": "水",
+            "fdc": "174158",
+            "food": "Water, bottled, generic",
+            "massG": [
+              "1000.0",
+              "1000.0"
+            ],
+            "via": "N01 portion 93847",
+            "recomputed_values": {
+              "kcal": [
+                "0.0",
+                "0.0"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "0.0",
+                "0.0"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "R04",
+        "title": "糖拌西红柿",
+        "covered": "2/2",
+        "exact_match": true,
+        "recomputed_subtotal": {
+          "kcal": [
+            "113.4",
+            "113.4"
+          ],
+          "proteinG": [
+            "1.760",
+            "1.760"
+          ],
+          "fatG": [
+            "0.40",
+            "0.40"
+          ],
+          "carbG": [
+            "27.776",
+            "27.776"
+          ]
+        },
+        "items": [
+          {
+            "usage": "R04_U23",
+            "ingredient": "西红柿",
+            "fdc": "170457",
+            "food": "Tomatoes, red, ripe, raw, year round average",
+            "massG": [
+              "200.0",
+              "200.0"
+            ],
+            "via": "R04:23 原文约100g/个",
+            "recomputed_values": {
+              "kcal": [
+                "36.0",
+                "36.0"
+              ],
+              "proteinG": [
+                "1.760",
+                "1.760"
+              ],
+              "fatG": [
+                "0.40",
+                "0.40"
+              ],
+              "carbG": [
+                "7.780",
+                "7.780"
+              ]
+            }
+          },
+          {
+            "usage": "R04_U24",
+            "ingredient": "白砂糖",
+            "fdc": "169655",
+            "food": "Sugars, granulated",
+            "massG": [
+              "20.0",
+              "20.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "77.4",
+                "77.4"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "19.996",
+                "19.996"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "R13",
+        "title": "小米粥",
+        "covered": "2/2",
+        "exact_match": true,
+        "recomputed_subtotal": {
+          "kcal": [
+            "378.0",
+            "378.0"
+          ],
+          "proteinG": [
+            "11.020",
+            "11.020"
+          ],
+          "fatG": [
+            "4.220",
+            "4.220"
+          ],
+          "carbG": [
+            "72.850",
+            "72.850"
+          ]
+        },
+        "items": [
+          {
+            "usage": "R13_U16",
+            "ingredient": "小米",
+            "fdc": "169702",
+            "food": "Millet, raw",
+            "massG": [
+              "100.0",
+              "100.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "378.0",
+                "378.0"
+              ],
+              "proteinG": [
+                "11.020",
+                "11.020"
+              ],
+              "fatG": [
+                "4.220",
+                "4.220"
+              ],
+              "carbG": [
+                "72.850",
+                "72.850"
+              ]
+            }
+          },
+          {
+            "usage": "R13_U17",
+            "ingredient": "水",
+            "fdc": "174158",
+            "food": "Water, bottled, generic",
+            "massG": [
+              "2000.0",
+              "2000.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "0.0",
+                "0.0"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "0.0",
+                "0.0"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "R33",
+        "title": "蔗糖糖浆",
+        "covered": "2/2",
+        "exact_match": true,
+        "recomputed_subtotal": {
+          "kcal": [
+            "387.0",
+            "387.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "99.980",
+            "99.980"
+          ]
+        },
+        "items": [
+          {
+            "usage": "R33_U26",
+            "ingredient": "水",
+            "fdc": "174158",
+            "food": "Water, bottled, generic",
+            "massG": [
+              "100.0",
+              "100.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "0.0",
+                "0.0"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "0.0",
+                "0.0"
+              ]
+            }
+          },
+          {
+            "usage": "R33_U27",
+            "ingredient": "白砂糖",
+            "fdc": "169655",
+            "food": "Sugars, granulated",
+            "massG": [
+              "100.0",
+              "100.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "387.0",
+                "387.0"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "99.980",
+                "99.980"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "R48",
+        "title": "美式炒蛋",
+        "covered": "4/4",
+        "exact_match": true,
+        "recomputed_subtotal": {
+          "kcal": [
+            "204.97",
+            "312.22"
+          ],
+          "proteinG": [
+            "14.6759",
+            "24.0959"
+          ],
+          "fatG": [
+            "15.2239",
+            "22.3564"
+          ],
+          "carbG": [
+            "1.3018",
+            "1.8418"
+          ]
+        },
+        "items": [
+          {
+            "usage": "R48_U21",
+            "ingredient": "鸡蛋",
+            "fdc": "171287",
+            "food": "Egg, whole, raw, fresh",
+            "massG": [
+              "114.0",
+              "189.0"
+            ],
+            "via": "N01 portion 88379,88376",
+            "recomputed_values": {
+              "kcal": [
+                "163.02",
+                "270.27"
+              ],
+              "proteinG": [
+                "14.3184",
+                "23.7384"
+              ],
+              "fatG": [
+                "10.8414",
+                "17.9739"
+              ],
+              "carbG": [
+                "0.8208",
+                "1.3608"
+              ]
+            }
+          },
+          {
+            "usage": "R48_U22",
+            "ingredient": "全脂牛奶",
+            "fdc": "172217",
+            "food": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+            "massG": [
+              "10.0",
+              "10.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "6.1",
+                "6.1"
+              ],
+              "proteinG": [
+                "0.315",
+                "0.315"
+              ],
+              "fatG": [
+                "0.327",
+                "0.327"
+              ],
+              "carbG": [
+                "0.478",
+                "0.478"
+              ]
+            }
+          },
+          {
+            "usage": "R48_U23",
+            "ingredient": "黄油",
+            "fdc": "173430",
+            "food": "Butter, without salt",
+            "massG": [
+              "5.0",
+              "5.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "35.85",
+                "35.85"
+              ],
+              "proteinG": [
+                "0.0425",
+                "0.0425"
+              ],
+              "fatG": [
+                "4.0555",
+                "4.0555"
+              ],
+              "carbG": [
+                "0.003",
+                "0.003"
+              ]
+            }
+          },
+          {
+            "usage": "R48_U24",
+            "ingredient": "盐",
+            "fdc": "173468",
+            "food": "Salt, table",
+            "massG": [
+              "1.0",
+              "1.0"
+            ],
+            "via": "原文g",
+            "recomputed_values": {
+              "kcal": [
+                "0.0",
+                "0.0"
+              ],
+              "proteinG": [
+                "0.0",
+                "0.0"
+              ],
+              "fatG": [
+                "0.0",
+                "0.0"
+              ],
+              "carbG": [
+                "0.0",
+                "0.0"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "zero_kcal_partial_recipes": [
+      {
+        "id": "R01",
+        "status": "partial",
+        "covered_events": [
+          "水",
+          "盐"
+        ],
+        "omitted_events": [
+          "叶菜",
+          "食用油"
+        ]
+      },
+      {
+        "id": "R12",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "黔式腊肠",
+          "娃娃菜"
+        ]
+      },
+      {
+        "id": "R18",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "银耳",
+          "莲子",
+          "红枣",
+          "枸杞",
+          "冰糖",
+          "冰糖"
+        ]
+      },
+      {
+        "id": "R24",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "荞麦面",
+          "娃娃菜",
+          "生菜",
+          "火锅底料",
+          "花生酱",
+          "全脂牛奶",
+          "生抽",
+          "辣椒油",
+          "醋",
+          "花椒油"
+        ]
+      },
+      {
+        "id": "R34",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "牛奶",
+          "鸡蛋",
+          "燕麦",
+          "油"
+        ]
+      },
+      {
+        "id": "R35",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "玉米",
+          "水",
+          "盐",
+          "糖"
+        ]
+      },
+      {
+        "id": "R41",
+        "status": "partial",
+        "covered_events": [
+          "水"
+        ],
+        "omitted_events": [
+          "冷冻花卷"
+        ]
+      }
+    ],
+    "unit_density_raw_cooked_audit": "独立逐项复算全部 54 篇（94/293 投料事件，含 5 篇 complete：R03/R04/R13/R33/R48），热量与三大营养素区间上下界 0 算术误差；缺失项全部通过 omitted 记录且从未补 0；部分核算绝不冒充整菜总值。R13 小米粥按 100g 干生小米（FDC 169702）核算整批原料热量合理（煮粥加水不改变整批总热量）。R45 两处 1 g/ml 换算严格溯源至原文 L39/L41 限定，未擅自跨单位推算勺量或未知密度。",
+    "findings": [
+      {
+        "severity": "P1",
+        "id": "P1-5",
+        "target": "单点计件代理（R45 蛋黄 17g、R37 奇异果 69g、蒜瓣 3g）与 R04 约 100g/个",
+        "issue": "鸡蛋采用了 small(38g)–jumbo(63g) 区间，而蛋黄仅用单点 large(17g) 导致 R45 呈现伪精确单值 2399.52 kcal；奇异果、蒜瓣同理；R04 原文“约 100g”被处理为精确单值 200g。",
+        "recommendation": "在 contributions.json 为单点计件代理补充 singlePointPortionProxy 标记，或为蛋黄/奇异果补充大小规格区间以保持口径一致。"
+      },
+      {
+        "severity": "P2",
+        "id": "P2-1",
+        "target": "7 篇仅覆盖水/盐的 partial 食谱（R01/R12/R18/R24/R34/R35/R41）",
+        "issue": "仅水或盐被折算导致 partial subtotal.kcal=[0,0]（且 R34 煮燕麦水在 L30 被弃用），下游若不检查 covered 成分可能误读为 0 大卡。",
+        "recommendation": "新增 nutritiveCoveredCount 字段或 water_salt_only_partial 子状态标志。"
+      },
+      {
+        "severity": "P2",
+        "id": "P2-2",
+        "target": "R52 草莓冰淇淋 R52_U30 重奶油 6 克",
+        "issue": "原文 L30“重奶油 6 克”相对 400g 炼乳极可能为笔误/翻译误差；当前照录 6g（20.4 kcal）正确，但 JSON 输出缺少异常提示。",
+        "recommendation": "在 R52_U30 贡献项添加 sourceAnomaly 标注（保留 6g 不篡改）。"
+      },
+      {
+        "severity": "P2",
+        "id": "P2-4",
+        "target": "R03/R04 去皮去瓤籽可食部与 R03/R34 工艺水",
+        "issue": "R03 蒸锅 1000ml 工艺水及去瓤籽、R04 去皮去蒂、R34 弃用煮燕麦水均未在 JSON 项级标注，仅在报告末尾统一声明。",
+        "recommendation": "在 contributions.json 增加项级 ediblePortionCaveat / processWaterFlag 字段。"
+      }
+    ]
+  },
+  "special_review_1_four_quick_vegan_candidates": {
+    "baseline_rules": {
+      "section_4_3_quick": "QuickRecipe 要求可信、无冲突、含等待与备菜的原文明确单一总耗时 totalTimeMinutes ≤ 20（区间、估算词如“预计/约/大概”仅存候选，不入 CQ2/CQ6 主结果）。",
+      "section_6_1_vegan": "VeganRecipe 要求清单完整（ListedRecipe，无未决可选料）且全部采用投料均属 VeganAllowed（原子植物/真菌/矿物水，或配料清单完整闭合且成员全为 VeganAllowed 的 CompleteCompound）。"
+    },
+    "overall_verdict": "严格对照基线 §4.3 与 §6.1，4 篇阶段 A 候选中 0 篇可进入 QuickVeganRecipe 主结果，确认 8ce79fa 报告“QuickVeganRecipe = 0 篇”在严格基线口径下完全正确；其中 R37 是唯一严格纯素已证且物理耗时高度可信的估算快手纯素候选（仅因 L3 含“预计”估算词不入主结果），应单独列于估算候选表，严禁放宽门槛凑配额。",
+    "phase_a_vs_baseline_explanation": "阶段 A 仅依据 blank_v1.2 原文按烹饪常识标记“快手纯素候选”（未引入 v1.1/v1.2 开放世界复合调料闭合公理，亦未按正则剔除“预计/约需”估算词）；阶段 B 严格套用 §4.3 与 §6.1 后，R25/R26/R49 因未闭合商业复合调料或未知来源香油无法闭合纯素，R37/R49 因“预计/约需”估算词不入确定 totalTimeMinutes。",
+    "recipes": {
+      "R25": {
+        "title": "乾隆白菜",
+        "vegan_evidence_sufficient": false,
+        "vegan_detail": "L26 大白菜、L29 白糖、L31 盐、L32 熟白芝麻为明确植物/矿物源，但 L27 芝麻酱（CompoundIngredient 未闭合，市售调和麻酱可能含花生等）、L28 陈醋（K01 食醋底物可选且未闭合）、L30 香油（I41 来源未知 U，非“纯芝麻香油”）均无法闭合为 VeganAllowed，故严格 §6.1 下不入 VeganRecipe（CQ1a/b=U）。",
+        "time_evidence_sufficient": true,
+        "time_detail": "L3“全程不炒不煮，调酱拌匀即可……一般仅需 10 分钟便能端上餐桌”覆盖全程且为单值 10 ≤ 20、难度 2★，基线入 QuickRecipe/CQ2；边界备注：L3 含“一般”修饰词、L41 含可选静置 5 分钟（即使计入仍为 15 ≤ 20）。",
+        "strict_verdict": "NOT_QuickVeganRecipe (QuickRecipe=YES, VeganRecipe=NO/UNKNOWN)"
+      },
+      "R26": {
+        "title": "凉拌豆腐",
+        "vegan_evidence_sufficient": false,
+        "vegan_detail": "双重不充分：(1) L31 醋、L32 白糖、L33 辣椒油在操作段 L43/L48 仍标可选，未决选料导致 ingredientListComplete=false（不入 ListedRecipe）；(2) L26 豆腐（加工制品未闭合）、L29 生抽（K01/K02 仅正向证据未闭合）、L30 香油（I41 未知来源 U）均不满足 VeganAllowed；另含小葱/蒜在 CQ1b 触发冲突 N。",
+        "time_evidence_sufficient": true,
+        "time_detail": "L3“一般初学者只需要 10 分钟即可完成”，操作仅切块、煮 1-2 分钟、调汁拌匀，无串行冲突，难度 2★，基线入 QuickRecipe/CQ2。",
+        "strict_verdict": "NOT_QuickVeganRecipe (QuickRecipe=YES, VeganRecipe=NO/UNKNOWN)"
+      },
+      "R37": {
+        "title": "奇异果菠菜特调",
+        "vegan_evidence_sufficient": true,
+        "vegan_detail": "完全充分：清单完整（无未决可选料），全部 5 项原料 L22 饮用水(W)、L23 奇异果(P)、L24 苹果(P)、L25 菠菜叶(P)、L26 白砂糖(P) 均为明确原子植物或水，基线 HermiT 已正式推得 VeganRecipe 且 CQ1a=Y、CQ1b=Y。",
+        "time_evidence_sufficient": false,
+        "time_detail": "L3“全程预计只需 10 分钟”虽涵盖全程且实质操作仅切配与搅拌 4×15秒=1分钟（L37）、难度 1★，但明含估算词“预计”；依 §4.3“估算另存、不入主结果”及 curate.py 统一规则，仅可入 estimatedTimeMinutes=10 估算候选，不入确定 totalTimeMinutes 主结果（另备注 curate.py 未滤“一般仅需”却滤“预计只需”之词面边界，建议文档冻结明示）。",
+        "strict_verdict": "NOT_QuickVeganRecipe_in_main_result (VeganRecipe=YES, QuickRecipe=NO_estimated_only; top estimated QuickVegan candidate)"
+      },
+      "R49": {
+        "title": "糖醋汁",
+        "vegan_evidence_sufficient": false,
+        "vegan_detail": "不充分：除 L19 清水(W)、L21 白糖(P) 外，L20 生抽（K01/K02 未闭合）、L22 白醋（K01 未定底物未闭合）、L23 料酒（K07 仅情景未闭合）三项均属未闭合商业复合调料，严格 §6.1 下无法入 VeganRecipe（CQ1a/b=U）。",
+        "time_evidence_sufficient": false,
+        "time_detail": "双重不充分：(1) L3“从备料到完成约需 10 分钟”明含估算词“约需”；(2) 作为调味汁，操作段 L28–L29 依附外部不同菜肴处理与烹制 5–10 分钟，并非独立成菜的确定完整总时长。",
+        "strict_verdict": "NOT_QuickVeganRecipe (QuickRecipe=NO, VeganRecipe=NO/UNKNOWN)"
+      }
+    }
+  },
+  "special_review_2_multi_variant_dish_groups": {
+    "new_30_groups_count": 2,
+    "all_54_groups_count": 3,
+    "explanation": "阶段 A 严格隔离在 review/blank_v1.2/（新增 30 篇 R25–R54），该子集内确仅有 2 组同菜多做法（鸡蛋羹 R30/R31/R32 与 蛋挞 R45/R46）；跨新旧全部 54 篇（对照 8ce79fa:data/corpus_manifest.json 与 v12/lock/sample.json）则共存在 3 组严格同菜多做法，第 3 组位于原 24 篇（old 组）内的 R20《煮锅蒸米饭》与 R21《电饭煲蒸米饭》（同属 dishes/staple/米饭/ 目录，dish=蒸米饭）。",
+    "strict_dish_groups_all_54": [
+      {
+        "dish": "蒸米饭",
+        "group": "old",
+        "recipes": [
+          "R20 煮锅蒸米饭",
+          "R21 电饭煲蒸米饭"
+        ],
+        "verdict": "strict_same_dish",
+        "basis": "上游同属 dishes/staple/米饭/，成品同为白米饭，仅热器具与水量控制方法不同。"
+      },
+      {
+        "dish": "鸡蛋羹",
+        "group": "dev",
+        "recipes": [
+          "R30 鸡蛋羹",
+          "R31 微波炉鸡蛋羹",
+          "R32 蒸箱鸡蛋羹"
+        ],
+        "verdict": "strict_same_dish",
+        "basis": "上游同属 dishes/vegetable_dish/鸡蛋羹/，成品同为蒸蛋羹，器具分别为锅/微波炉/蒸箱（对应 3 个同菜配对）。"
+      },
+      {
+        "dish": "蛋挞",
+        "group": "hold",
+        "recipes": [
+          "R45 烤蛋挞",
+          "R46 懒人蛋挞"
+        ],
+        "verdict": "strict_same_dish",
+        "basis": "成品同为烤蛋挞，差异在自制蛋液与市售半成品蛋液。"
+      }
+    ],
+    "checked_non_same_dish_similar_pairs": [
+      {
+        "recipes": [
+          "R13 小米粥",
+          "R15 米粥",
+          "R18 银耳莲子粥",
+          "R39 桂圆红枣粥"
+        ],
+        "verdict": "similar_not_same_dish",
+        "reason": "主料不同（小米/大米/银耳莲子/糯米桂圆红枣），属同大类不同菜品。"
+      },
+      {
+        "recipes": [
+          "R36 太阳蛋",
+          "R47 溏心蛋",
+          "R48 美式炒蛋"
+        ],
+        "verdict": "similar_not_same_dish",
+        "reason": "虽同以鸡蛋为主料，但成品形态与烹调目标截然不同。"
+      },
+      {
+        "recipes": [
+          "R43 空气炸锅面包片",
+          "R54 吐司果酱"
+        ],
+        "verdict": "similar_not_same_dish",
+        "reason": "纯烤面包片 vs 果酱夹心吐司，成品不同。"
+      },
+      {
+        "recipes": [
+          "R22 老干妈拌面",
+          "R29 葱油拌面"
+        ],
+        "verdict": "similar_not_same_dish",
+        "reason": "核心风味酱料与菜名不同。"
+      },
+      {
+        "recipes": [
+          "R34 牛奶燕麦",
+          "R40 燕麦鸡蛋饼"
+        ],
+        "verdict": "similar_not_same_dish",
+        "reason": "虽共用牛奶/燕麦/鸡蛋，但前者为燕麦奶配煎蛋、后者为混合煎饼，成品不同。"
+      }
+    ],
+    "cross_split_leakage": false
+  },
+  "prioritized_revision_list": {
+    "P0": [
+      {
+        "id": "P0-1",
+        "area": "P0 复合调料 / 原文证据",
+        "title": "补齐 R46 懒人蛋挞（蛋挞液）的原文 L5 蛋奶正向成分断言，修正 CQ1a/b 由 U 改为 N"
+      },
+      {
+        "id": "P0-2",
+        "area": "P1 设备热加工能力",
+        "title": "修正 equipment.py 对 oven（1000W 微蒸烤一体机）处理热水与 R51 开水时的假阴性 N（影响 R30/R32/R51）"
+      },
+      {
+        "id": "P0-3",
+        "area": "P1 设备热加工能力",
+        "title": "修正 equipment.py 中 R46 懒人蛋挞忽略 L13“也可以没有上下火”导致 oven 误判为 N 的问题"
+      },
+      {
+        "id": "P0-4",
+        "area": "外部证据审计链",
+        "title": "补填 v12/evidence_review.tsv 全部 59 行的核验结论、可达性、适用范围与审核元信息"
+      }
+    ],
+    "P1": [
+      {
+        "id": "P1-1",
+        "area": "P0 复合调料一致性",
+        "title": "为 R52 加糖炼乳补充乳源正向成分断言，对齐 sr.json（FDC 171275）与知识层"
+      },
+      {
+        "id": "P1-2",
+        "area": "外部证据权威度",
+        "title": "将 K03 蚝油升级/并列引用国家标准 GB/T 21999-2008（并核查 K06 番茄酱对应国标/行标）"
+      },
+      {
+        "id": "P1-3",
+        "area": "§4.3 耗时口径边界",
+        "title": "在规则文档冻结“一般仅需”（R25–R27）与“预计/约需”（R37/R49）的区分口径，并在报告估算候选表显式突出 R37"
+      },
+      {
+        "id": "P1-4",
+        "area": "P1 设备热加工能力",
+        "title": "对无热工序食谱（R25/R33/R37/R38/R50）在 CQ3b 结构化输出中区分 N/A_NO_HEAT 或注明非热必备器具（榨汁机/冰箱）"
+      },
+      {
+        "id": "P1-5",
+        "area": "P3 营养换算区间",
+        "title": "为 R45 蛋黄（17g）、R37 奇异果（69g）、蒜瓣（3g）等单点计件代理标注局限或补充大小规格区间"
+      },
+      {
+        "id": "P1-6",
+        "area": "语料与工序编码一致性",
+        "title": "说明 R42 L39 蚝油裁剪依据，并补全 R35 L28 煮+焖工序编码及 R20 对 D02 排汽孔的 U 理由"
+      }
+    ],
+    "P2": [
+      {
+        "id": "P2-1",
+        "area": "CQ7 零热量部分小计防护",
+        "title": "为 7 篇仅覆盖水/盐的 partial 食谱（R01/R12/R18/R24/R34/R35/R41）增加 water_salt_only_partial 标记防止误读为 0 大卡"
+      },
+      {
+        "id": "P2-2",
+        "area": "CQ7 原文异常值提示",
+        "title": "在 contributions.json 为 R52_U30“重奶油 6 克”添加 sourceAnomaly 提示（保持 6g 原文不篡改）"
+      },
+      {
+        "id": "P2-3",
+        "area": "外部标准版本更新",
+        "title": "在 K07 备注 QB/T 2745-2005 已更新为现行版本 QB/T 2745-2025"
+      },
+      {
+        "id": "P2-4",
+        "area": "CQ7 可食部与工艺水项级标注",
+        "title": "为 R03（蒸锅工艺水/去瓤籽）、R04（去皮蒂）、R34（弃用煮燕麦水）增加 JSON 项级标注"
+      },
+      {
+        "id": "P2-5",
+        "area": "过敏原扩展预留",
+        "title": "注明 K01 大豆/小麦正向成分当前未接入 hasAllergen（v1.2 仅限花生/虾），供 v1.3 扩展"
+      }
+    ]
+  }
+}

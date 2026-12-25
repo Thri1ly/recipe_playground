@@ -1,0 +1,357 @@
+{
+  "source": "USDA FoodData Central SR Legacy April 2018 / per 100 g",
+  "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "columns": {
+    "1003": "Protein (G)",
+    "1004": "Total lipid (fat) (G)",
+    "1005": "Carbohydrate, by difference (G)",
+    "1008": "Energy (KCAL)"
+  },
+  "names": {
+    "柠檬": 167746,
+    "草莓": 167762,
+    "奇异果": 168153,
+    "南瓜": 168448,
+    "糯米": 168883,
+    "蒜": 169230,
+    "姜": 169231,
+    "西葫芦": 169291,
+    "金针菇": 169382,
+    "白砂糖": 169655,
+    "小米": 169702,
+    "大白菜": 169979,
+    "花菜": 169986,
+    "土豆": 170026,
+    "胡萝卜": 170393,
+    "西红柿": 170457,
+    "重奶油": 170859,
+    "黑胡椒": 170931,
+    "加糖炼乳": 171275,
+    "鸡蛋": 171287,
+    "苹果": 171688,
+    "蛋黄": 172184,
+    "全脂牛奶": 172217,
+    "黄油": 173430,
+    "盐": 173468,
+    "水": 174158
+  },
+  "foods": {
+    "167746": {
+      "food": "Lemons, raw, without peel",
+      "nutrients": {
+        "1003": "1.1",
+        "1004": "0.3",
+        "1005": "9.32",
+        "1008": "29"
+      },
+      "portions": {}
+    },
+    "167762": {
+      "food": "Strawberries, raw",
+      "nutrients": {
+        "1004": "0.3",
+        "1003": "0.67",
+        "1005": "7.68",
+        "1008": "32"
+      },
+      "portions": {}
+    },
+    "168153": {
+      "food": "Kiwifruit, green, raw",
+      "nutrients": {
+        "1003": "1.14",
+        "1004": "0.52",
+        "1005": "14.66",
+        "1008": "61"
+      },
+      "portions": {
+        "82567": {
+          "amount": "1",
+          "modifier": "fruit (2\" dia)",
+          "gram_weight": "69"
+        }
+      }
+    },
+    "168448": {
+      "food": "Pumpkin, raw",
+      "nutrients": {
+        "1005": "6.5",
+        "1008": "26",
+        "1004": "0.1",
+        "1003": "1"
+      },
+      "portions": {}
+    },
+    "168883": {
+      "food": "Rice, white, glutinous, unenriched, uncooked",
+      "nutrients": {
+        "1003": "6.81",
+        "1004": "0.55",
+        "1005": "81.68",
+        "1008": "370"
+      },
+      "portions": {}
+    },
+    "169230": {
+      "food": "Garlic, raw",
+      "nutrients": {
+        "1005": "33.06",
+        "1008": "149",
+        "1003": "6.36",
+        "1004": "0.5"
+      },
+      "portions": {
+        "84480": {
+          "amount": "1",
+          "modifier": "clove",
+          "gram_weight": "3"
+        }
+      }
+    },
+    "169231": {
+      "food": "Ginger root, raw",
+      "nutrients": {
+        "1004": "0.75",
+        "1003": "1.82",
+        "1005": "17.77",
+        "1008": "80"
+      },
+      "portions": {}
+    },
+    "169291": {
+      "food": "Squash, summer, zucchini, includes skin, raw",
+      "nutrients": {
+        "1004": "0.32",
+        "1005": "3.11",
+        "1008": "17",
+        "1003": "1.21"
+      },
+      "portions": {}
+    },
+    "169382": {
+      "food": "Mushrooms, enoki, raw",
+      "nutrients": {
+        "1005": "7.81",
+        "1008": "37",
+        "1004": "0.29",
+        "1003": "2.66"
+      },
+      "portions": {}
+    },
+    "169655": {
+      "food": "Sugars, granulated",
+      "nutrients": {
+        "1003": "0",
+        "1004": "0",
+        "1008": "387",
+        "1005": "99.98"
+      },
+      "portions": {}
+    },
+    "169702": {
+      "food": "Millet, raw",
+      "nutrients": {
+        "1004": "4.22",
+        "1005": "72.85",
+        "1008": "378",
+        "1003": "11.02"
+      },
+      "portions": {}
+    },
+    "169979": {
+      "food": "Cabbage, chinese (pe-tsai), raw",
+      "nutrients": {
+        "1005": "3.23",
+        "1003": "1.2",
+        "1004": "0.2",
+        "1008": "16"
+      },
+      "portions": {}
+    },
+    "169986": {
+      "food": "Cauliflower, raw",
+      "nutrients": {
+        "1005": "4.97",
+        "1008": "25",
+        "1003": "1.92",
+        "1004": "0.28"
+      },
+      "portions": {}
+    },
+    "170026": {
+      "food": "Potatoes, flesh and skin, raw",
+      "nutrients": {
+        "1004": "0.09",
+        "1008": "77",
+        "1003": "2.05",
+        "1005": "17.49"
+      },
+      "portions": {}
+    },
+    "170393": {
+      "food": "Carrots, raw",
+      "nutrients": {
+        "1003": "0.93",
+        "1004": "0.24",
+        "1005": "9.58",
+        "1008": "41"
+      },
+      "portions": {}
+    },
+    "170457": {
+      "food": "Tomatoes, red, ripe, raw, year round average",
+      "nutrients": {
+        "1005": "3.89",
+        "1008": "18",
+        "1004": "0.2",
+        "1003": "0.88"
+      },
+      "portions": {
+        "86685": {
+          "amount": "1",
+          "modifier": "large whole (3\" dia)",
+          "gram_weight": "182"
+        },
+        "86689": {
+          "amount": "1",
+          "modifier": "small whole (2-2/5\" dia)",
+          "gram_weight": "91"
+        }
+      }
+    },
+    "170859": {
+      "food": "Cream, fluid, heavy whipping",
+      "nutrients": {
+        "1004": "36.08",
+        "1008": "340",
+        "1003": "2.84",
+        "1005": "2.84"
+      },
+      "portions": {}
+    },
+    "170931": {
+      "food": "Spices, pepper, black",
+      "nutrients": {
+        "1004": "3.26",
+        "1005": "63.95",
+        "1008": "251",
+        "1003": "10.39"
+      },
+      "portions": {}
+    },
+    "171275": {
+      "food": "Milk, canned, condensed, sweetened",
+      "nutrients": {
+        "1008": "321",
+        "1004": "8.7",
+        "1005": "54.4",
+        "1003": "7.91"
+      },
+      "portions": {}
+    },
+    "171287": {
+      "food": "Egg, whole, raw, fresh",
+      "nutrients": {
+        "1008": "143",
+        "1003": "12.56",
+        "1004": "9.51",
+        "1005": "0.72"
+      },
+      "portions": {
+        "88376": {
+          "amount": "1",
+          "modifier": "jumbo",
+          "gram_weight": "63"
+        },
+        "88379": {
+          "amount": "1",
+          "modifier": "small",
+          "gram_weight": "38"
+        }
+      }
+    },
+    "171688": {
+      "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "nutrients": {
+        "1005": "13.81",
+        "1008": "52",
+        "1004": "0.17",
+        "1003": "0.26"
+      },
+      "portions": {
+        "89192": {
+          "amount": "1",
+          "modifier": "large (3-1/4\" dia)",
+          "gram_weight": "223"
+        },
+        "89195": {
+          "amount": "1",
+          "modifier": "extra small (2-1/2\" dia)",
+          "gram_weight": "101"
+        }
+      }
+    },
+    "172184": {
+      "food": "Egg, yolk, raw, fresh",
+      "nutrients": {
+        "1004": "26.54",
+        "1003": "15.86",
+        "1005": "3.59",
+        "1008": "322"
+      },
+      "portions": {
+        "90045": {
+          "amount": "1",
+          "modifier": "large",
+          "gram_weight": "17"
+        }
+      }
+    },
+    "172217": {
+      "food": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+      "nutrients": {
+        "1005": "4.78",
+        "1008": "61",
+        "1004": "3.27",
+        "1003": "3.15"
+      },
+      "portions": {}
+    },
+    "173430": {
+      "food": "Butter, without salt",
+      "nutrients": {
+        "1008": "717",
+        "1004": "81.11",
+        "1005": "0.06",
+        "1003": "0.85"
+      },
+      "portions": {}
+    },
+    "173468": {
+      "food": "Salt, table",
+      "nutrients": {
+        "1003": "0",
+        "1004": "0",
+        "1005": "0",
+        "1008": "0"
+      },
+      "portions": {}
+    },
+    "174158": {
+      "food": "Water, bottled, generic",
+      "nutrients": {
+        "1003": "0",
+        "1004": "0",
+        "1005": "0",
+        "1008": "0"
+      },
+      "portions": {
+        "93847": {
+          "amount": "1",
+          "modifier": "ml",
+          "gram_weight": "1"
+        }
+      }
+    }
+  }
+}

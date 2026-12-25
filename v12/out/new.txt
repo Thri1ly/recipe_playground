@@ -28,3 +28,15 @@ v12/test_release.py::test_shapes[line]
 v12/test_release.py::test_shapes[configuration]
 v12/test_release.py::test_shapes[vector]
 v12/test_release.py::test_shapes[subtotal]
+v12/test_release.py::test_candidate_boundaries[R25-True-False-U-U]
+v12/test_release.py::test_candidate_boundaries[R26-True-False-U-N]
+v12/test_release.py::test_candidate_boundaries[R37-False-True-Y-Y]
+v12/test_release.py::test_candidate_boundaries[R49-False-False-U-U]
+v12/test_release.py::test_candidate_boundaries[R33-False-True-Y-Y]
+v12/test_release.py::test_candidate_boundaries[R35-False-True-Y-Y]
+v12/test_release.py::test_declared_ingredients_not_additional_events
+v12/test_release.py::test_time_estimate_not_substituted
+v12/test_release.py::test_no_duplicate_batch_or_brine
+v12/test_release.py::test_dishes_by_population
+v12/test_release.py::test_scoring_negative_controls
+v12/test_release.py::test_no_unknown_promotions_from_knowledge

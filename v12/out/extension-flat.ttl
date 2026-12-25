@@ -420,6 +420,10 @@ x:covered a owl:DatatypeProperty ;
     rdfs:label "covered"@en,
         "可折算投料数"@zh .
 
+x:declarationEvidence a owl:DatatypeProperty ;
+    rdfs:label "declaration evidence"@en,
+        "整菜成分声明行"@zh .
+
 x:diameter a owl:DatatypeProperty ;
     rdfs:label "diameter"@en,
         "直径厘米"@zh .
@@ -682,6 +686,12 @@ rec:usedInRecipe a owl:ObjectProperty ;
     rdfs:domain rec:Ingredient ;
     rdfs:range rec:Recipe .
 
+x:declaresIngredient a owl:ObjectProperty ;
+    rdfs:label "declares ingredient"@en,
+        "原文明示整菜成分"@zh ;
+    rdfs:domain rec:Recipe ;
+    rdfs:range rec:Ingredient .
+
 rec:AnimalFleshIngredient a owl:Class ;
     rdfs:label "Animal Flesh Ingredient"@en,
         "肉及水产"@zh ;
@@ -743,16 +753,6 @@ rec:ListedRecipe a owl:Class ;
                         owl:onProperty rec:ingredientListComplete ] [ a owl:Restriction ;
                         owl:onProperty rec:usesIngredient ;
                         owl:someValuesFrom rec:Ingredient ] ) ] .
-
-rec:NonVeganRecipe a owl:Class ;
-    rdfs:label "Non Vegan Recipe"@en,
-        "含动物食谱"@zh ;
-    rdfs:comment "至少一项含动物成分"@zh ;
-    rdfs:subClassOf rec:Recipe ;
-    owl:equivalentClass [ a owl:Class ;
-            owl:intersectionOf ( rec:Recipe [ a owl:Restriction ;
-                        owl:onProperty rec:usesIngredient ;
-                        owl:someValuesFrom rec:ContainsAnimal ] ) ] .
 
 rec:NutritionalProfile a owl:Class ;
     rdfs:label "Nutritional Profile"@en,
@@ -818,6 +818,16 @@ rec:MineralOrWaterIngredient a owl:Class ;
     rdfs:comment "有证据的水或矿物原料"@zh ;
     rdfs:subClassOf rec:AtomicIngredient ;
     owl:disjointWith rec:AnimalIngredient .
+
+rec:NonVeganRecipe a owl:Class ;
+    rdfs:label "Non Vegan Recipe"@en,
+        "含动物食谱"@zh ;
+    rdfs:comment "至少一项含动物成分"@zh ;
+    rdfs:subClassOf rec:Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( rec:Recipe [ a owl:Restriction ;
+                        owl:onProperty rec:usesIngredient ;
+                        owl:someValuesFrom rec:ContainsAnimal ] ) ] .
 
 rec:VeganBase a owl:Class ;
     rdfs:label "Vegan Base"@en,
@@ -994,3 +1004,8 @@ rec:Recipe a owl:Class ;
         rec:IngredientUsage,
         rec:QuantitySpecification,
         rec:Unit .
+
+[] a owl:Restriction ;
+    rdfs:subClassOf rec:NonVeganRecipe ;
+    owl:onProperty x:declaresIngredient ;
+    owl:someValuesFrom rec:AnimalIngredient .

@@ -66,6 +66,11 @@ def facts():
         if not complete:props(g,x,candidate=d['basis'][1:])
         if time:props(g,x,totalTimeMinutes=Decimal(time))
         else:props(g,x,timeUnknown='非无冲突单一总时长，见导语及台账')
+        if d['estimate']:props(g,x,estimatedTimeMinutes=Decimal(d['estimate']))
+        for n,z in d['declared']:
+            assert z in ls[n]
+            put(g,x,X.declaresIngredient,ingredient(g,z,i,n))
+            put(g,x,X.declarationEvidence,f'{i}:{n}:{z}')
         if d['peoplePerBatch']:props(g,x,servingSize=d['peoplePerBatch'][1])
         else:props(g,x,servingUnknown='人数未定')
         st={}

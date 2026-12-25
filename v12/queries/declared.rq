@@ -1,0 +1,8 @@
+PREFIX x: <http://example.org/ontology/recipe/v12#>
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?id ?name WHERE {
+ ?id x:declaresIngredient ?i .
+ ?i a/rdfs:subClassOf* rec:AnimalIngredient ; rdfs:label ?name .
+ FILTER(lang(?name)="zh")
+}

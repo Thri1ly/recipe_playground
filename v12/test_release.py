@@ -128,3 +128,67 @@ def test_shapes(error):
     if error in ['hash','line','configuration','subtotal']:
         assert dict(hash=X.sha256,line=R.usageEvidence,configuration=X.slots,subtotal=X.covered)[error] in sg.objects(None,SH.resultPath)
     else:assert SH.XoneConstraintComponent in sg.objects(None,SH.sourceConstraintComponent)
+
+@pytest.mark.parametrize("i,strict,vegan,a,b", [
+    ("R25",True,False,"U","U"),("R26",True,False,"U","N"),
+    ("R37",False,True,"Y","Y"),("R49",False,False,"U","U"),
+    ("R33",False,True,"Y","Y"),("R35",False,True,"Y","Y")])
+def test_candidate_boundaries(results,i,strict,vegan,a,b):
+    assert any(row[0]==i for row in results["cq2"])==strict
+    assert ([i,"VeganRecipe"] in results["cq6"])==vegan
+    assert [i,"QuickVeganRecipe"] not in results["cq6"]
+    for k,expected in [("cq1a",a),("cq1b",b)]:
+        assert next(r[1] for r in results[k] if r[0]==i)==expected
+
+def test_declared_ingredients_not_additional_events(results):
+    g=graph().parse(OUT/"base.ttl")
+    assert sorted(results["declared"])==sorted([["R46","鸡蛋"],["R46","牛奶"]])
+    assert set(g.objects(R.R46,X.declarationEvidence))=={L("R46:5:鸡蛋"),L("R46:5:牛奶")}
+    assert len(list(g.objects(R.R46,R.hasIngredientUsage)))==2
+    assert (R.R46,T,R.NonVeganRecipe) not in g
+    assert "R46" in read(OUT/"checks.json")["full"]["classes"]["NonVeganRecipe"]
+    assert not any(g.objects(R.R51,X.declaresIngredient))
+    for k in ["cq1a","cq1b"]:
+        assert next(r[1] for r in results[k] if r[0]=="R46")=="N"
+        assert next(r[1] for r in results[k] if r[0]=="R51")=="U"
+
+def test_time_estimate_not_substituted():
+    g=graph().parse(OUT/"full.ttl")
+    for x,n in [(R.R37,10),(R.R49,10),(R.R35,15)]:
+        assert g.value(x,R.estimatedTimeMinutes).toPython()==n
+        assert g.value(x,R.totalTimeMinutes) is None
+    assert g.value(R.R33,R.estimatedTimeMinutes) is None
+    assert g.value(R.R41,R.totalTimeMinutes).toPython()==30
+    assert g.value(R.R26,R.ingredientListComplete)==L(False)
+    assert g.value(R.R35,R.ingredientListComplete)==L(True)
+
+def test_no_duplicate_batch_or_brine():
+    raw=read(OUT/"corrections.json")
+    assert not any(e[2]=="葱油酱汁" for e in raw["R29"]["after"]["events"])
+    assert [e[0] for e in raw["R35"]["after"]["events"] if e[2]=="水"]==[20]
+    assert read(OUT/"contributions.json")["R35"]["subtotal"] is None
+    assert [27] not in raw["R51"]["after"]["steps"]
+    assert [28] in raw["R51"]["after"]["steps"]
+
+def test_dishes_by_population(results):
+    pairs=results["dishes"]
+    new=[r for r in pairs if r[1]>"R24" and r[2]>"R24"]
+    assert (len(pairs),len(new))==(5,4)
+    assert {r[0] for r in new}=={"鸡蛋羹","蛋挞"}
+    assert [r for r in pairs if r not in new]==[["蒸米饭","R20","R21"]]
+
+def test_scoring_negative_controls(tmp_path):
+    from phase_a import index,verify
+    ex={"R25":{"events":[[26,1,"大白菜","","g"],[27,1,"芝麻酱","30",""]]}}
+    assert len(index(ex,ex,"joint"))==2
+    assert len(index(ex,ex,"unit"))==len(index(ex,ex,"quantity"))==1
+    (tmp_path/"annotations.json").write_text("{}")
+    with pytest.raises(AssertionError,match="annotations.json"):verify(tmp_path)
+
+def test_no_unknown_promotions_from_knowledge(results):
+    old=read(V/"before_A.json")["queries"]
+    for k in ("cq1a","cq1b"):
+        changes={(a[0],a[1],b[1]) for a,b in zip(old[k],results[k],strict=True) if a[1]!=b[1]}
+        assert changes=={("R35","U","Y"),("R46","U","N")}
+    for k in ("cq2","cq3","cq3b","cq4","cq5","dishes"):
+        assert old[k]==results[k]
