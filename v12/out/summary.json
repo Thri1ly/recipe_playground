@@ -1,0 +1,1086 @@
+{
+  "old": {
+    "size": 24,
+    "compounds": 28,
+    "knownBase": 1,
+    "knownExt": 15,
+    "complete": 0,
+    "scenarios": 11,
+    "delta": {
+      "cq1a": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R12",
+              "U",
+              "证据不足",
+              "",
+              "E12"
+            ],
+            [
+              "R12",
+              "N",
+              "冲突",
+              "黔式腊肠",
+              "E12"
+            ]
+          ],
+          [
+            [
+              "R07",
+              "N",
+              "冲突",
+              "鸡肉",
+              "E07"
+            ],
+            [
+              "R07",
+              "N",
+              "冲突",
+              "蚝油,鸡肉",
+              "E07"
+            ]
+          ],
+          [
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,黄油",
+              "E11"
+            ],
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蚝油,黄油",
+              "E11"
+            ]
+          ]
+        ],
+        "base": 24,
+        "extended": 24
+      },
+      "cq1b": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R12",
+              "U",
+              "证据不足",
+              "",
+              "E12"
+            ],
+            [
+              "R12",
+              "N",
+              "冲突",
+              "黔式腊肠",
+              "E12"
+            ]
+          ],
+          [
+            [
+              "R07",
+              "N",
+              "冲突",
+              "姜,鸡肉",
+              "E07"
+            ],
+            [
+              "R07",
+              "N",
+              "冲突",
+              "姜,蚝油,鸡肉",
+              "E07"
+            ]
+          ],
+          [
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蒜,黄油",
+              "E11"
+            ],
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蒜,蚝油,黄油",
+              "E11"
+            ]
+          ]
+        ],
+        "base": 24,
+        "extended": 24
+      },
+      "cq2": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 4,
+        "extended": 4
+      },
+      "cq3": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 24,
+        "extended": 24
+      },
+      "cq4": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 7,
+        "extended": 7
+      },
+      "cq5": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 7,
+        "extended": 7
+      },
+      "cq6": {
+        "missing": [],
+        "extra": [
+          [
+            "R12",
+            "MeatRecipe"
+          ]
+        ],
+        "changed": [],
+        "base": 22,
+        "extended": 23
+      }
+    },
+    "cq1a": {
+      "base": {
+        "Y": 5,
+        "N": 11,
+        "U": 8
+      },
+      "extended": {
+        "Y": 5,
+        "N": 12,
+        "U": 7
+      },
+      "net": 1,
+      "netPP": 4.166666666666667,
+      "decidedBase": 0.6666666666666666,
+      "decidedExt": 0.7083333333333334
+    },
+    "cq1b": {
+      "base": {
+        "Y": 5,
+        "N": 13,
+        "U": 6
+      },
+      "extended": {
+        "Y": 5,
+        "N": 14,
+        "U": 5
+      },
+      "net": 1,
+      "netPP": 4.166666666666667,
+      "decidedBase": 0.75,
+      "decidedExt": 0.7916666666666666
+    },
+    "cq3a": {
+      "Y": 2,
+      "N": 6,
+      "U": 16
+    },
+    "cq3b": {
+      "oven": {
+        "Y": 0,
+        "N": 20,
+        "U": 4
+      },
+      "pot": {
+        "Y": 1,
+        "N": 12,
+        "U": 11
+      },
+      "steamKit": {
+        "Y": 1,
+        "N": 9,
+        "U": 14
+      },
+      "wok": {
+        "Y": 0,
+        "N": 11,
+        "U": 13
+      }
+    },
+    "cq6": {
+      "QuickRecipe": 4,
+      "VeganRecipe": 5,
+      "VegetarianRecipe": 6,
+      "MeatRecipe": 8
+    },
+    "nutrition": {
+      "partial": 14,
+      "complete": 3,
+      "none": 7
+    },
+    "events": 132,
+    "mapped": 38
+  },
+  "dev": {
+    "size": 20,
+    "compounds": 21,
+    "knownBase": 0,
+    "knownExt": 7,
+    "complete": 0,
+    "scenarios": 2,
+    "delta": {
+      "cq1a": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R27",
+              "U",
+              "证据不足",
+              "",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 20,
+        "extended": 20
+      },
+      "cq1b": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜,蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 20,
+        "extended": 20
+      },
+      "cq2": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 4,
+        "extended": 4
+      },
+      "cq3": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 20,
+        "extended": 20
+      },
+      "cq4": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 0,
+        "extended": 0
+      },
+      "cq5": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 4,
+        "extended": 4
+      },
+      "cq6": {
+        "missing": [],
+        "extra": [
+          [
+            "R27",
+            "MeatRecipe"
+          ]
+        ],
+        "changed": [],
+        "base": 12,
+        "extended": 13
+      }
+    },
+    "cq1a": {
+      "base": {
+        "Y": 3,
+        "N": 8,
+        "U": 9
+      },
+      "extended": {
+        "Y": 3,
+        "N": 9,
+        "U": 8
+      },
+      "net": 1,
+      "netPP": 5.0,
+      "decidedBase": 0.55,
+      "decidedExt": 0.6
+    },
+    "cq1b": {
+      "base": {
+        "Y": 3,
+        "N": 12,
+        "U": 5
+      },
+      "extended": {
+        "Y": 3,
+        "N": 12,
+        "U": 5
+      },
+      "net": 0,
+      "netPP": 0.0,
+      "decidedBase": 0.75,
+      "decidedExt": 0.75
+    },
+    "cq3a": {
+      "Y": 0,
+      "N": 7,
+      "U": 13
+    },
+    "cq3b": {
+      "oven": {
+        "Y": 4,
+        "N": 12,
+        "U": 4
+      },
+      "pot": {
+        "Y": 4,
+        "N": 14,
+        "U": 2
+      },
+      "steamKit": {
+        "Y": 4,
+        "N": 12,
+        "U": 4
+      },
+      "wok": {
+        "Y": 4,
+        "N": 10,
+        "U": 6
+      }
+    },
+    "cq6": {
+      "QuickRecipe": 4,
+      "MeatRecipe": 3,
+      "VeganRecipe": 3,
+      "VegetarianRecipe": 3
+    },
+    "nutrition": {
+      "partial": 17,
+      "none": 2,
+      "complete": 1
+    },
+    "events": 120,
+    "mapped": 39
+  },
+  "hold": {
+    "size": 10,
+    "compounds": 14,
+    "knownBase": 0,
+    "knownExt": 3,
+    "complete": 0,
+    "scenarios": 2,
+    "delta": {
+      "cq1a": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R50",
+              "U",
+              "证据不足",
+              "",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蚝油",
+              "E50"
+            ]
+          ]
+        ],
+        "base": 10,
+        "extended": 10
+      },
+      "cq1b": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜,蚝油",
+              "E50"
+            ]
+          ]
+        ],
+        "base": 10,
+        "extended": 10
+      },
+      "cq2": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 0,
+        "extended": 0
+      },
+      "cq3": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 10,
+        "extended": 10
+      },
+      "cq4": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 0,
+        "extended": 0
+      },
+      "cq5": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 0,
+        "extended": 0
+      },
+      "cq6": {
+        "missing": [],
+        "extra": [
+          [
+            "R50",
+            "MeatRecipe"
+          ]
+        ],
+        "changed": [],
+        "base": 2,
+        "extended": 3
+      }
+    },
+    "cq1a": {
+      "base": {
+        "Y": 0,
+        "N": 4,
+        "U": 6
+      },
+      "extended": {
+        "Y": 0,
+        "N": 5,
+        "U": 5
+      },
+      "net": 1,
+      "netPP": 10.0,
+      "decidedBase": 0.4,
+      "decidedExt": 0.5
+    },
+    "cq1b": {
+      "base": {
+        "Y": 0,
+        "N": 5,
+        "U": 5
+      },
+      "extended": {
+        "Y": 0,
+        "N": 5,
+        "U": 5
+      },
+      "net": 0,
+      "netPP": 0.0,
+      "decidedBase": 0.5,
+      "decidedExt": 0.5
+    },
+    "cq3a": {
+      "Y": 0,
+      "N": 5,
+      "U": 5
+    },
+    "cq3b": {
+      "oven": {
+        "Y": 1,
+        "N": 8,
+        "U": 1
+      },
+      "pot": {
+        "Y": 1,
+        "N": 6,
+        "U": 3
+      },
+      "steamKit": {
+        "Y": 1,
+        "N": 6,
+        "U": 3
+      },
+      "wok": {
+        "Y": 1,
+        "N": 5,
+        "U": 4
+      }
+    },
+    "cq6": {
+      "VegetarianRecipe": 2,
+      "MeatRecipe": 1
+    },
+    "nutrition": {
+      "partial": 4,
+      "none": 5,
+      "complete": 1
+    },
+    "events": 41,
+    "mapped": 17
+  },
+  "new": {
+    "size": 30,
+    "compounds": 35,
+    "knownBase": 0,
+    "knownExt": 10,
+    "complete": 0,
+    "scenarios": 4,
+    "delta": {
+      "cq1a": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R50",
+              "U",
+              "证据不足",
+              "",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蚝油",
+              "E50"
+            ]
+          ],
+          [
+            [
+              "R27",
+              "U",
+              "证据不足",
+              "",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 30,
+        "extended": 30
+      },
+      "cq1b": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜,蚝油",
+              "E50"
+            ]
+          ],
+          [
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜,蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 30,
+        "extended": 30
+      },
+      "cq2": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 4,
+        "extended": 4
+      },
+      "cq3": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 30,
+        "extended": 30
+      },
+      "cq4": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 0,
+        "extended": 0
+      },
+      "cq5": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 4,
+        "extended": 4
+      },
+      "cq6": {
+        "missing": [],
+        "extra": [
+          [
+            "R27",
+            "MeatRecipe"
+          ],
+          [
+            "R50",
+            "MeatRecipe"
+          ]
+        ],
+        "changed": [],
+        "base": 14,
+        "extended": 16
+      }
+    },
+    "cq1a": {
+      "base": {
+        "Y": 3,
+        "N": 12,
+        "U": 15
+      },
+      "extended": {
+        "Y": 3,
+        "N": 14,
+        "U": 13
+      },
+      "net": 2,
+      "netPP": 6.666666666666667,
+      "decidedBase": 0.5,
+      "decidedExt": 0.5666666666666667
+    },
+    "cq1b": {
+      "base": {
+        "Y": 3,
+        "N": 17,
+        "U": 10
+      },
+      "extended": {
+        "Y": 3,
+        "N": 17,
+        "U": 10
+      },
+      "net": 0,
+      "netPP": 0.0,
+      "decidedBase": 0.6666666666666666,
+      "decidedExt": 0.6666666666666666
+    },
+    "cq3a": {
+      "Y": 0,
+      "N": 12,
+      "U": 18
+    },
+    "cq3b": {
+      "oven": {
+        "Y": 5,
+        "N": 20,
+        "U": 5
+      },
+      "pot": {
+        "Y": 5,
+        "N": 20,
+        "U": 5
+      },
+      "steamKit": {
+        "Y": 5,
+        "N": 18,
+        "U": 7
+      },
+      "wok": {
+        "Y": 5,
+        "N": 15,
+        "U": 10
+      }
+    },
+    "cq6": {
+      "QuickRecipe": 4,
+      "MeatRecipe": 4,
+      "VeganRecipe": 3,
+      "VegetarianRecipe": 5
+    },
+    "nutrition": {
+      "partial": 21,
+      "none": 7,
+      "complete": 2
+    },
+    "events": 161,
+    "mapped": 56
+  },
+  "all": {
+    "size": 54,
+    "compounds": 63,
+    "knownBase": 1,
+    "knownExt": 25,
+    "complete": 0,
+    "scenarios": 15,
+    "delta": {
+      "cq1a": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R12",
+              "U",
+              "证据不足",
+              "",
+              "E12"
+            ],
+            [
+              "R12",
+              "N",
+              "冲突",
+              "黔式腊肠",
+              "E12"
+            ]
+          ],
+          [
+            [
+              "R50",
+              "U",
+              "证据不足",
+              "",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蚝油",
+              "E50"
+            ]
+          ],
+          [
+            [
+              "R07",
+              "N",
+              "冲突",
+              "鸡肉",
+              "E07"
+            ],
+            [
+              "R07",
+              "N",
+              "冲突",
+              "蚝油,鸡肉",
+              "E07"
+            ]
+          ],
+          [
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,黄油",
+              "E11"
+            ],
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蚝油,黄油",
+              "E11"
+            ]
+          ],
+          [
+            [
+              "R27",
+              "U",
+              "证据不足",
+              "",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 54,
+        "extended": 54
+      },
+      "cq1b": {
+        "missing": [],
+        "extra": [],
+        "changed": [
+          [
+            [
+              "R12",
+              "U",
+              "证据不足",
+              "",
+              "E12"
+            ],
+            [
+              "R12",
+              "N",
+              "冲突",
+              "黔式腊肠",
+              "E12"
+            ]
+          ],
+          [
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜",
+              "E50"
+            ],
+            [
+              "R50",
+              "N",
+              "冲突",
+              "蒜,蚝油",
+              "E50"
+            ]
+          ],
+          [
+            [
+              "R07",
+              "N",
+              "冲突",
+              "姜,鸡肉",
+              "E07"
+            ],
+            [
+              "R07",
+              "N",
+              "冲突",
+              "姜,蚝油,鸡肉",
+              "E07"
+            ]
+          ],
+          [
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蒜,黄油",
+              "E11"
+            ],
+            [
+              "R11",
+              "N",
+              "冲突",
+              "罗氏虾,蒜,蚝油,黄油",
+              "E11"
+            ]
+          ],
+          [
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜",
+              "E27"
+            ],
+            [
+              "R27",
+              "N",
+              "冲突",
+              "姜,洋葱,蒜,蚝油",
+              "E27"
+            ]
+          ]
+        ],
+        "base": 54,
+        "extended": 54
+      },
+      "cq2": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 8,
+        "extended": 8
+      },
+      "cq3": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 54,
+        "extended": 54
+      },
+      "cq4": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 7,
+        "extended": 7
+      },
+      "cq5": {
+        "missing": [],
+        "extra": [],
+        "changed": [],
+        "base": 11,
+        "extended": 11
+      },
+      "cq6": {
+        "missing": [],
+        "extra": [
+          [
+            "R12",
+            "MeatRecipe"
+          ],
+          [
+            "R27",
+            "MeatRecipe"
+          ],
+          [
+            "R50",
+            "MeatRecipe"
+          ]
+        ],
+        "changed": [],
+        "base": 36,
+        "extended": 39
+      }
+    },
+    "cq1a": {
+      "base": {
+        "Y": 8,
+        "N": 23,
+        "U": 23
+      },
+      "extended": {
+        "Y": 8,
+        "N": 26,
+        "U": 20
+      },
+      "net": 3,
+      "netPP": 5.555555555555555,
+      "decidedBase": 0.5740740740740741,
+      "decidedExt": 0.6296296296296297
+    },
+    "cq1b": {
+      "base": {
+        "Y": 8,
+        "N": 30,
+        "U": 16
+      },
+      "extended": {
+        "Y": 8,
+        "N": 31,
+        "U": 15
+      },
+      "net": 1,
+      "netPP": 1.8518518518518519,
+      "decidedBase": 0.7037037037037037,
+      "decidedExt": 0.7222222222222222
+    },
+    "cq3a": {
+      "Y": 2,
+      "N": 18,
+      "U": 34
+    },
+    "cq3b": {
+      "oven": {
+        "Y": 5,
+        "N": 40,
+        "U": 9
+      },
+      "pot": {
+        "Y": 6,
+        "N": 32,
+        "U": 16
+      },
+      "steamKit": {
+        "Y": 6,
+        "N": 27,
+        "U": 21
+      },
+      "wok": {
+        "Y": 5,
+        "N": 26,
+        "U": 23
+      }
+    },
+    "cq6": {
+      "QuickRecipe": 8,
+      "VeganRecipe": 8,
+      "VegetarianRecipe": 11,
+      "MeatRecipe": 12
+    },
+    "nutrition": {
+      "partial": 35,
+      "complete": 5,
+      "none": 14
+    },
+    "events": 293,
+    "mapped": 94
+  }
+}

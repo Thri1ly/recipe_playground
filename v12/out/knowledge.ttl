@@ -1,0 +1,460 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix x: <http://example.org/ontology/recipe/v12#> .
+
+rec:I19_R07 rec:hasComponent x:Source85d2aa97ad6b3c ;
+    x:citation "K03" .
+
+rec:I19_R11 rec:hasComponent x:Source85d2aa97ad6b3c ;
+    x:citation "K03" .
+
+rec:I19_R27 rec:hasComponent x:Source85d2aa97ad6b3c ;
+    x:citation "K03" .
+
+rec:I19_R50 rec:hasComponent x:Source85d2aa97ad6b3c ;
+    x:citation "K03" .
+
+rec:I26_R08 rec:hasComponent x:Sourced52a2eb413b644 ;
+    x:citation "K06" .
+
+rec:I37_R12 rec:hasComponent x:Sourceec73b2580cf4d3 ;
+    x:citation "K04",
+        "K05" .
+
+rec:I55_R23 rec:hasComponent x:Sourcefc12e809f63553 ;
+    x:citation "K10" .
+
+rec:I57_R24 rec:hasComponent x:Sourcea2cbfd0a9d12f7 ;
+    x:citation "K09" .
+
+rec:LightSoy_R07 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R10 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R11 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R24 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R26 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R27 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R29 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R30 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:LightSoy_R49 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:New9448ba88200ada_R29 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01",
+        "K02" .
+
+rec:SoySauce_R08 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+rec:SoySauce_R09 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+rec:SoySauce_R22 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+rec:SoySauce_R23 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+rec:SoySauce_R42 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+rec:SoySauce_R50 rec:hasComponent x:Source0b4623d8229dae,
+        x:Sourcef4abc15830d0ff ;
+    x:citation "K01" .
+
+x:0b4623d8229daegarlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "0b4623d8229daegarlic"@en,
+        "大豆系garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:0b4623d8229daeginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "0b4623d8229daeginger"@en,
+        "大豆系ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:0b4623d8229daeonion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "0b4623d8229daeonion"@en,
+        "大豆系onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:0b4623d8229daepeanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "0b4623d8229daepeanut"@en,
+        "大豆系peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:0b4623d8229daeshrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "0b4623d8229daeshrimp"@en,
+        "大豆系shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:85d2aa97ad6b3cgarlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "85d2aa97ad6b3cgarlic"@en,
+        "牡蛎汁garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:85d2aa97ad6b3cginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "85d2aa97ad6b3cginger"@en,
+        "牡蛎汁ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:85d2aa97ad6b3conion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "85d2aa97ad6b3conion"@en,
+        "牡蛎汁onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:85d2aa97ad6b3cpeanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "85d2aa97ad6b3cpeanut"@en,
+        "牡蛎汁peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:85d2aa97ad6b3cshrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "85d2aa97ad6b3cshrimp"@en,
+        "牡蛎汁shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:Sourcea2cbfd0a9d12f7 a rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Sourcea2cbfd0a9d12f7"@en,
+        "荞麦"@zh ;
+    rec:hasAssessment x:a2cbfd0a9d12f7garlic,
+        x:a2cbfd0a9d12f7ginger,
+        x:a2cbfd0a9d12f7onion,
+        x:a2cbfd0a9d12f7peanut,
+        x:a2cbfd0a9d12f7shrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:Sourced52a2eb413b644 a rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Sourced52a2eb413b644"@en,
+        "番茄原料"@zh ;
+    rec:hasAssessment x:d52a2eb413b644garlic,
+        x:d52a2eb413b644ginger,
+        x:d52a2eb413b644onion,
+        x:d52a2eb413b644peanut,
+        x:d52a2eb413b644shrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:Sourceec73b2580cf4d3 a rec:AnimalFleshIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Sourceec73b2580cf4d3"@en,
+        "畜禽肉类"@zh ;
+    rec:hasAssessment x:ec73b2580cf4d3garlic,
+        x:ec73b2580cf4d3ginger,
+        x:ec73b2580cf4d3onion,
+        x:ec73b2580cf4d3peanut,
+        x:ec73b2580cf4d3shrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:Sourcefc12e809f63553 a rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Sourcefc12e809f63553"@en,
+        "辣椒"@zh ;
+    rec:hasAssessment x:fc12e809f63553garlic,
+        x:fc12e809f63553ginger,
+        x:fc12e809f63553onion,
+        x:fc12e809f63553peanut,
+        x:fc12e809f63553shrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:a2cbfd0a9d12f7garlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "a2cbfd0a9d12f7garlic"@en,
+        "荞麦garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:a2cbfd0a9d12f7ginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "a2cbfd0a9d12f7ginger"@en,
+        "荞麦ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:a2cbfd0a9d12f7onion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "a2cbfd0a9d12f7onion"@en,
+        "荞麦onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:a2cbfd0a9d12f7peanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "a2cbfd0a9d12f7peanut"@en,
+        "荞麦peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:a2cbfd0a9d12f7shrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "a2cbfd0a9d12f7shrimp"@en,
+        "荞麦shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:d52a2eb413b644garlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "d52a2eb413b644garlic"@en,
+        "番茄原料garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:d52a2eb413b644ginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "d52a2eb413b644ginger"@en,
+        "番茄原料ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:d52a2eb413b644onion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "d52a2eb413b644onion"@en,
+        "番茄原料onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:d52a2eb413b644peanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "d52a2eb413b644peanut"@en,
+        "番茄原料peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:d52a2eb413b644shrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "d52a2eb413b644shrimp"@en,
+        "番茄原料shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:ec73b2580cf4d3garlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "ec73b2580cf4d3garlic"@en,
+        "畜禽肉类garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:ec73b2580cf4d3ginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "ec73b2580cf4d3ginger"@en,
+        "畜禽肉类ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:ec73b2580cf4d3onion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "ec73b2580cf4d3onion"@en,
+        "畜禽肉类onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:ec73b2580cf4d3peanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "ec73b2580cf4d3peanut"@en,
+        "畜禽肉类peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:ec73b2580cf4d3shrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "ec73b2580cf4d3shrimp"@en,
+        "畜禽肉类shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:f4abc15830d0ffgarlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "f4abc15830d0ffgarlic"@en,
+        "小麦系garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:f4abc15830d0ffginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "f4abc15830d0ffginger"@en,
+        "小麦系ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:f4abc15830d0ffonion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "f4abc15830d0ffonion"@en,
+        "小麦系onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:f4abc15830d0ffpeanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "f4abc15830d0ffpeanut"@en,
+        "小麦系peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:f4abc15830d0ffshrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "f4abc15830d0ffshrimp"@en,
+        "小麦系shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:fc12e809f63553garlic a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "fc12e809f63553garlic"@en,
+        "辣椒garlic"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "garlic" .
+
+x:fc12e809f63553ginger a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "fc12e809f63553ginger"@en,
+        "辣椒ginger"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "ginger" .
+
+x:fc12e809f63553onion a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "fc12e809f63553onion"@en,
+        "辣椒onion"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "onion" .
+
+x:fc12e809f63553peanut a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "fc12e809f63553peanut"@en,
+        "辣椒peanut"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "peanut" .
+
+x:fc12e809f63553shrimp a rec:Assessment,
+        owl:NamedIndividual ;
+    rdfs:label "fc12e809f63553shrimp"@en,
+        "辣椒shrimp"@zh ;
+    rec:basis "仅正向原料来源，不核排除" ;
+    rec:status "unknown" ;
+    rec:target "shrimp" .
+
+x:Source85d2aa97ad6b3c a rec:AnimalFleshIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Source85d2aa97ad6b3c"@en,
+        "牡蛎汁"@zh ;
+    rec:hasAssessment x:85d2aa97ad6b3cgarlic,
+        x:85d2aa97ad6b3cginger,
+        x:85d2aa97ad6b3conion,
+        x:85d2aa97ad6b3cpeanut,
+        x:85d2aa97ad6b3cshrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:Source0b4623d8229dae a rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Source0b4623d8229dae"@en,
+        "大豆系"@zh ;
+    rec:hasAssessment x:0b4623d8229daegarlic,
+        x:0b4623d8229daeginger,
+        x:0b4623d8229daeonion,
+        x:0b4623d8229daepeanut,
+        x:0b4623d8229daeshrimp ;
+    rec:originStatus "品类原料来源" .
+
+x:Sourcef4abc15830d0ff a rec:PlantIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "Sourcef4abc15830d0ff"@en,
+        "小麦系"@zh ;
+    rec:hasAssessment x:f4abc15830d0ffgarlic,
+        x:f4abc15830d0ffginger,
+        x:f4abc15830d0ffonion,
+        x:f4abc15830d0ffpeanut,
+        x:f4abc15830d0ffshrimp ;
+    rec:originStatus "品类原料来源" .

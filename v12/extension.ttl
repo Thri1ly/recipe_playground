@@ -1,0 +1,46 @@
+@prefix x: <http://example.org/ontology/recipe/v12#> .
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/ontology/recipe/v12> a owl:Ontology ;
+    owl:versionInfo "1.2" ; owl:imports <http://example.org/ontology/recipe/nutrition> .
+x:Batch rdfs:subClassOf rec:NutritionalProfile .
+x:Configuration a owl:Class ; rdfs:label "设备配置"@zh, "Configuration"@en .
+x:Fit a owl:Class ; rdfs:label "热加工适配记录"@zh, "Fit"@en .
+x:Contribution a owl:Class ; rdfs:label "投料贡献"@zh, "Contribution"@en .
+x:Batch a owl:Class ; rdfs:label "原料批次估计"@zh, "Batch"@en .
+x:recipe a owl:ObjectProperty ; rdfs:label "所属食谱"@zh, "recipe"@en .
+x:config a owl:ObjectProperty ; rdfs:label "选定配置"@zh, "config"@en .
+x:usage a owl:ObjectProperty ; rdfs:label "投料事件"@zh, "usage"@en .
+x:sha256 a owl:DatatypeProperty ; rdfs:label "来源摘要"@zh, "sha256"@en .
+x:source_path a owl:DatatypeProperty ; rdfs:label "上游路径"@zh, "source_path"@en .
+x:group a owl:DatatypeProperty ; rdfs:label "样本分组"@zh, "group"@en .
+x:toolEvidence a owl:DatatypeProperty ; rdfs:label "设备行证据"@zh, "toolEvidence"@en .
+x:citation a owl:DatatypeProperty ; rdfs:label "外证编号"@zh, "citation"@en .
+x:mode a owl:DatatypeProperty ; rdfs:label "支持模式"@zh, "mode"@en .
+x:accessory a owl:DatatypeProperty ; rdfs:label "配件"@zh, "accessory"@en .
+x:source a owl:DatatypeProperty ; rdfs:label "热源假设"@zh, "source"@en .
+x:litres a owl:DatatypeProperty ; rdfs:label "标称升数"@zh, "litres"@en .
+x:diameter a owl:DatatypeProperty ; rdfs:label "直径厘米"@zh, "diameter"@en .
+x:maxC a owl:DatatypeProperty ; rdfs:label "最高热风摄氏度"@zh, "maxC"@en .
+x:slots a owl:DatatypeProperty ; rdfs:label "并行工位数"@zh, "slots"@en .
+x:result a owl:DatatypeProperty ; rdfs:label "判定状态"@zh, "result"@en .
+x:requirement a owl:DatatypeProperty ; rdfs:label "热工序需求"@zh, "requirement"@en .
+x:reason a owl:DatatypeProperty ; rdfs:label "判定理由"@zh, "reason"@en .
+x:omitted a owl:DatatypeProperty ; rdfs:label "未计原因"@zh, "omitted"@en .
+x:fdc a owl:DatatypeProperty ; rdfs:label "食品条目编号"@zh, "fdc"@en .
+x:via a owl:DatatypeProperty ; rdfs:label "换算依据"@zh, "via"@en .
+x:approx a owl:DatatypeProperty ; rdfs:label "近似标志"@zh, "approx"@en .
+x:covered a owl:DatatypeProperty ; rdfs:label "可折算投料数"@zh, "covered"@en .
+x:total a owl:DatatypeProperty ; rdfs:label "总投料数"@zh, "total"@en .
+x:kcalLow a owl:DatatypeProperty ; rdfs:label "能量千卡下界"@zh, "kcalLow"@en .
+x:kcalHigh a owl:DatatypeProperty ; rdfs:label "能量千卡上界"@zh, "kcalHigh"@en .
+x:proteinGLow a owl:DatatypeProperty ; rdfs:label "蛋白质克下界"@zh, "proteinGLow"@en .
+x:proteinGHigh a owl:DatatypeProperty ; rdfs:label "蛋白质克上界"@zh, "proteinGHigh"@en .
+x:fatGLow a owl:DatatypeProperty ; rdfs:label "脂肪克下界"@zh, "fatGLow"@en .
+x:fatGHigh a owl:DatatypeProperty ; rdfs:label "脂肪克上界"@zh, "fatGHigh"@en .
+x:carbGLow a owl:DatatypeProperty ; rdfs:label "碳水化合物克下界"@zh, "carbGLow"@en .
+x:carbGHigh a owl:DatatypeProperty ; rdfs:label "碳水化合物克上界"@zh, "carbGHigh"@en .
+x:massGLow a owl:DatatypeProperty ; rdfs:label "质量克下界"@zh, "massGLow"@en .
+x:massGHigh a owl:DatatypeProperty ; rdfs:label "质量克上界"@zh, "massGHigh"@en .

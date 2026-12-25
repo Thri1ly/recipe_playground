@@ -1,0 +1,1615 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>食谱本体 v1.2 实测</title>
+<style>body{color:#163331;background:#f2f6f3;margin:0;font:16px/1.8 system-ui,sans-serif}main{max-width:960px;margin:auto;background:white;padding:4vw;overflow-wrap:anywhere}h1{line-height:1.25;letter-spacing:-.03em}h2{border-top:2px solid #237667;margin-top:2em;padding-top:.8em;color:#16634e}h3{font-size:1.1em}div{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}th,td{text-align:left;padding:.6em;border-bottom:1px solid #d7e5df;min-width:4em}th{background:#1d5248;color:white}tr:nth-child(even){background:#f4f8f5}a,strong{color:#006e58}main>p:first-of-type{color:#516863}main>p:nth-of-type(2){background:#e4f3ec;padding:1em;border-left:4px solid #008465}@media print{main{padding:0}table{font-size:10px}tr{break-inside:avoid}}</style><main><h1>食谱本体 v1.2 · 54 篇实测</h1>
+<p>2026-12-26　·　HowToCook　·　24 篇永久回归 + 30 篇新增</p>
+<p><strong>工程检查通过</strong>　旧测试 65 项、新测试 30 项通过。指定 AI 审校 g 的新参照尚未提交，独立指标待审。原 v1.1 §8.2 仍为 <strong>PARTIAL</strong>，无真人冻结金标。</p>
+<p>新增正向成分证据后，54 篇中 CQ1a 可判定 <strong>63.0%</strong>，CQ1b <strong>72.2%</strong>。总时明确 ≤20 分钟且可证纯素 0 篇。5 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。</p>
+<h2>一　品类证据改变了哪些结论</h2>
+<p>a 检查纯素并排除花生和虾，b 加排葱、姜、蒜。冲突优先，符合必须有 OWL 纯素分类及逐项排除证据。表内依次为符合／冲突／未知。可判定率为前两项占比，目标 85%，净值为百分点。</p>
+<div><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>问</th>
+<th>Base</th>
+<th>Extended</th>
+<th>可判定率</th>
+<th>净值</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 24</td>
+<td>a</td>
+<td>5/11/8</td>
+<td>5/12/7</td>
+<td>66.7% → 70.8%</td>
+<td>+4.2</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>原 24</td>
+<td>b</td>
+<td>5/13/6</td>
+<td>5/14/5</td>
+<td>75.0% → 79.2%</td>
+<td>+4.2</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>开发 20</td>
+<td>a</td>
+<td>3/8/9</td>
+<td>3/9/8</td>
+<td>55.0% → 60.0%</td>
+<td>+5.0</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>开发 20</td>
+<td>b</td>
+<td>3/12/5</td>
+<td>3/12/5</td>
+<td>75.0% → 75.0%</td>
+<td>+0.0</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>a</td>
+<td>0/4/6</td>
+<td>0/5/5</td>
+<td>40.0% → 50.0%</td>
+<td>+10.0</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>b</td>
+<td>0/5/5</td>
+<td>0/5/5</td>
+<td>50.0% → 50.0%</td>
+<td>+0.0</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>新增 30</td>
+<td>a</td>
+<td>3/12/15</td>
+<td>3/14/13</td>
+<td>50.0% → 56.7%</td>
+<td>+6.7</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>新增 30</td>
+<td>b</td>
+<td>3/17/10</td>
+<td>3/17/10</td>
+<td>66.7% → 66.7%</td>
+<td>+0.0</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>合计 54</td>
+<td>a</td>
+<td>8/23/23</td>
+<td>8/26/20</td>
+<td>57.4% → 63.0%</td>
+<td>+5.6</td>
+<td>未达</td>
+</tr>
+<tr>
+<td>合计 54</td>
+<td>b</td>
+<td>8/30/16</td>
+<td>8/31/15</td>
+<td>70.4% → 72.2%</td>
+<td>+1.9</td>
+<td>未达</td>
+</tr>
+</tbody>
+</table></div>
+<div><table>
+<thead>
+<tr>
+<th>原文</th>
+<th>问</th>
+<th>变化</th>
+<th>新增或变更后的冲突项</th>
+<th>外证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R07 冬瓜桑拿鸡</td>
+<td>a</td>
+<td>N → N</td>
+<td>蚝油,鸡肉</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R11 芥末罗氏虾</td>
+<td>a</td>
+<td>N → N</td>
+<td>罗氏虾,蚝油,黄油</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R12 黔式腊肠娃娃菜</td>
+<td>a</td>
+<td>U → N</td>
+<td>黔式腊肠</td>
+<td>K04 K05</td>
+</tr>
+<tr>
+<td>R07 冬瓜桑拿鸡</td>
+<td>b</td>
+<td>N → N</td>
+<td>姜,蚝油,鸡肉</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R11 芥末罗氏虾</td>
+<td>b</td>
+<td>N → N</td>
+<td>罗氏虾,蒜,蚝油,黄油</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R12 黔式腊肠娃娃菜</td>
+<td>b</td>
+<td>U → N</td>
+<td>黔式腊肠</td>
+<td>K04 K05</td>
+</tr>
+<tr>
+<td>R27 白灼菜心</td>
+<td>a</td>
+<td>U → N</td>
+<td>蚝油</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R27 白灼菜心</td>
+<td>b</td>
+<td>N → N</td>
+<td>姜,洋葱,蒜,蚝油</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R50 凉拌黄瓜</td>
+<td>a</td>
+<td>U → N</td>
+<td>蚝油</td>
+<td>K03</td>
+</tr>
+<tr>
+<td>R50 凉拌黄瓜</td>
+<td>b</td>
+<td>N → N</td>
+<td>蒜,蚝油</td>
+<td>K03</td>
+</tr>
+</tbody>
+</table></div>
+<p>K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。没有任何未知转符合。该项是内部防误放检查，独立误放率仍待审。</p>
+<div><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>复合节点</th>
+<th>已知至少一项 Base → Extended</th>
+<th>完整解析</th>
+<th>可模拟节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 24</td>
+<td>28</td>
+<td>1 → 15（3.6% → 53.6%）</td>
+<td>0（0.0%）</td>
+<td>11</td>
+</tr>
+<tr>
+<td>开发 20</td>
+<td>21</td>
+<td>0 → 7（0.0% → 33.3%）</td>
+<td>0（0.0%）</td>
+<td>2</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>14</td>
+<td>0 → 3（0.0% → 21.4%）</td>
+<td>0（0.0%）</td>
+<td>2</td>
+</tr>
+<tr>
+<td>新增 30</td>
+<td>35</td>
+<td>0 → 10（0.0% → 28.6%）</td>
+<td>0（0.0%）</td>
+<td>4</td>
+</tr>
+<tr>
+<td>合计 54</td>
+<td>63</td>
+<td>1 → 25（1.6% → 39.7%）</td>
+<td>0（0.0%）</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p>分母按食谱内复合节点去重，已知包括明确原料来源类。外证不添加否定判断，不闭合整张配方。单独模拟 30 个节点×问次，其中改变状态 4 次。譬如 R22 若选择 B01 牛肉末款则冲突，原文只写老干妈，品牌不能锁定单品。</p>
+<h3>原 28 个节点的适用性</h3>
+<div><table>
+<thead>
+<tr>
+<th>节点</th>
+<th>名称</th>
+<th>已知及增量</th>
+<th>来源</th>
+<th>仅情景</th>
+<th>仍缺</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I19_R07</td>
+<td>蚝油</td>
+<td>牡蛎汁</td>
+<td>K03</td>
+<td>B02</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>LightSoy_R07</td>
+<td>生抽</td>
+<td>大豆系、小麦系</td>
+<td>K01 K02</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I26_R08</td>
+<td>番茄酱</td>
+<td>番茄原料</td>
+<td>K06</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I27_R08</td>
+<td>料酒</td>
+<td>未知</td>
+<td>—</td>
+<td>K07</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>SoySauce_R08</td>
+<td>酱油</td>
+<td>大豆系、小麦系</td>
+<td>K01</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I27_R09</td>
+<td>料酒</td>
+<td>未知</td>
+<td>—</td>
+<td>K07</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>SoySauce_R09</td>
+<td>酱油</td>
+<td>大豆系、小麦系</td>
+<td>K01</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I27_R10</td>
+<td>料酒</td>
+<td>未知</td>
+<td>—</td>
+<td>K07</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>LightSoy_R10</td>
+<td>生抽</td>
+<td>大豆系、小麦系</td>
+<td>K01 K02</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I19_R11</td>
+<td>蚝油</td>
+<td>牡蛎汁</td>
+<td>K03</td>
+<td>B02</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I32_R11</td>
+<td>青芥末</td>
+<td>未知</td>
+<td>—</td>
+<td>B05</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>LightSoy_R11</td>
+<td>生抽</td>
+<td>大豆系、小麦系</td>
+<td>K01 K02</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I37_R12</td>
+<td>黔式腊肠</td>
+<td>畜禽肉类</td>
+<td>K04 K05</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I51_R19</td>
+<td>有盐牛油</td>
+<td>未知</td>
+<td>—</td>
+<td>—</td>
+<td>乳脂与动物油名称歧义，未绑定产品</td>
+</tr>
+<tr>
+<td>I52_R22</td>
+<td>面</td>
+<td>未知</td>
+<td>—</td>
+<td>—</td>
+<td>不明面种或配方</td>
+</tr>
+<tr>
+<td>I53_R22</td>
+<td>老干妈</td>
+<td>未知</td>
+<td>—</td>
+<td>B01</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>SoySauce_R22</td>
+<td>酱油</td>
+<td>大豆系、小麦系</td>
+<td>K01</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I54_R23</td>
+<td>蕨根粉</td>
+<td>未知</td>
+<td>—</td>
+<td>K08</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I55_R23</td>
+<td>油泼辣子</td>
+<td>辣椒</td>
+<td>K10</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I56_R23</td>
+<td>香醋</td>
+<td>未知</td>
+<td>—</td>
+<td>—</td>
+<td>K01不确定具体底物</td>
+</tr>
+<tr>
+<td>SoySauce_R23</td>
+<td>酱油</td>
+<td>大豆系、小麦系</td>
+<td>K01</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I57_R24</td>
+<td>荞麦面</td>
+<td>荞麦</td>
+<td>K09</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I59_R24</td>
+<td>火锅底料</td>
+<td>未知</td>
+<td>—</td>
+<td>B04</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I60_R24</td>
+<td>花生酱</td>
+<td>花生</td>
+<td>原文</td>
+<td>—</td>
+<td>沿用原文花生，余料未知</td>
+</tr>
+<tr>
+<td>I62_R24</td>
+<td>辣椒油</td>
+<td>未知</td>
+<td>—</td>
+<td>B03</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>I63_R24</td>
+<td>醋</td>
+<td>未知</td>
+<td>—</td>
+<td>—</td>
+<td>K01不确定具体底物</td>
+</tr>
+<tr>
+<td>I64_R24</td>
+<td>花椒油</td>
+<td>未知</td>
+<td>—</td>
+<td>B06</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+<tr>
+<td>LightSoy_R24</td>
+<td>生抽</td>
+<td>大豆系、小麦系</td>
+<td>K01 K02</td>
+<td>—</td>
+<td>未锁定商品和完整配方</td>
+</tr>
+</tbody>
+</table></div>
+<h2>二　明示设备与热加工能力</h2>
+<p>CQ3a 沿用完整兼容方案中热设备仅有炒锅的口径。CQ3b 单独考察热工序。每项工作先选最有利的替代通路，再取整谱最严格结果。N 表示列明的配置未提供所需路径，U 包含可行但装载、配件或档位待查。Y 的无热工序情形不代表已具备冷藏或搅打条件。</p>
+<div><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>设备条件</th>
+<th>原 24 Y/N/U</th>
+<th>新增 30</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CQ3a</td>
+<td>原文明示</td>
+<td>2/6/16</td>
+<td>0/12/18</td>
+<td>2/18/34</td>
+</tr>
+<tr>
+<td>wok</td>
+<td>D01 · 假设一眼适配电磁炉 · 炒,煮,煎,热油</td>
+<td>0/11/13</td>
+<td>5/15/10</td>
+<td>5/26/23</td>
+</tr>
+<tr>
+<td>pot</td>
+<td>D02 · 假设一眼适配电磁炉 · 煮,焖</td>
+<td>1/12/11</td>
+<td>5/20/5</td>
+<td>6/32/16</td>
+</tr>
+<tr>
+<td>steamKit</td>
+<td>D02 D03 · 假设一眼适配电磁炉 · 煮,焖,蒸</td>
+<td>1/9/14</td>
+<td>5/18/7</td>
+<td>6/27/21</td>
+</tr>
+<tr>
+<td>oven</td>
+<td>D04 D05 · 假设有匹配市电 · 热风烤,蒸,微波</td>
+<td>0/20/4</td>
+<td>5/20/5</td>
+<td>5/40/9</td>
+</tr>
+</tbody>
+</table></div>
+<p>四种配置分别只给一个并行工位。32 cm 炒锅场景未配盖，容量未知，5 L 带盖锅直径 22 cm，可增配半展开蒸篮但配合待核。31 L 单腔热风蒸烤微波炉含金属烤盘，热风上限 230℃，金属盘不用于微波。供电和单眼电磁炉是场景输入。仅烧水用标称半容作为保守筛选线，非厂商安全额定。只判热加工，附属器具和真实烹调效果不在范围内。</p>
+<div><table>
+<thead>
+<tr>
+<th>例</th>
+<th>配置</th>
+<th>状态</th>
+<th>判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>pot</td>
+<td>U</td>
+<td>25煮:U 有相应模式，装载、档位或配件适配未证 / 29焖:U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>steamKit</td>
+<td>U</td>
+<td>30蒸:U 需核蒸篮、锅盖和盘配合</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>pot</td>
+<td>U</td>
+<td>29明火/煮:N 本配置未提供明火通路,U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>wok</td>
+<td>N</td>
+<td>37热风烤200:N 本配置未提供热风烤通路</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>pot</td>
+<td>Y</td>
+<td>28煮:500:Y 仅烧水，低于或等于标称半容的筛选阈值</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>pot</td>
+<td>U</td>
+<td>25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 密封性或温控未证</td>
+</tr>
+<tr>
+<td>R41</td>
+<td>steamKit</td>
+<td>N</td>
+<td>27蒸:盘28:N 盘大于锅径，无法内置</td>
+</tr>
+<tr>
+<td>R42</td>
+<td>pot</td>
+<td>N</td>
+<td>46焖+热油:N 并行工位不足</td>
+</tr>
+<tr>
+<td>R45</td>
+<td>oven</td>
+<td>U</td>
+<td>45热风烤220:U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+</tbody>
+</table></div>
+<h2>三　抽样、抽取与查询回归</h2>
+<p>锁定上游 060a7433067336951686c23c9c9c0cf0bc87a32b。遍历 dishes 下 375 个 Markdown（含模板），按标题、类别、导语目的选样。记录时间为北京时间，清单 01:04:34，规则及开发预测 01:07:32.212656，首次留出 01:07:32.540945。Git 顺序 c9740e4 → dd6af52 → 5d632d1。样本、规则和预测分别留存摘要。</p>
+<p>同菜不跨组。作者接触标题和候选导语，词表可含留出菜相关词，不能声称完全盲审。自动版以章节、词典和数量模式抽取，容易合并分次或误识别中间料。后续人工规则校正由执行 AI 逐篇记录，独立计分永远读取校正前预测。</p>
+<div><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>投料 预测 → 校正</th>
+<th>器具</th>
+<th>步骤</th>
+<th>独立微平均 P/R/F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开发 20</td>
+<td>119 → 120</td>
+<td>52 → 49</td>
+<td>156 → 146</td>
+<td>待审</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>42 → 41</td>
+<td>19 → 26</td>
+<td>55 → 50</td>
+<td>待审</td>
+</tr>
+</tbody>
+</table></div>
+<p>按 ID、行号、同行序号定位事件，独立比较规范名、量、单位、联合字段。设备加名称，步骤按行。组内累加 TP、FP、FN。P、R 分母各为预测、参考数，F1 分子为 2TP，分母为两侧总数，各自分母为零记 N/A。未收到 g 的 30 篇原文 A 和知识 B 审校，不能用内部校正冒充准确率。</p>
+<div><table>
+<thead>
+<tr>
+<th>样本</th>
+<th>CQ1a</th>
+<th>CQ1b</th>
+<th>CQ2</th>
+<th>CQ3a</th>
+<th>CQ4</th>
+<th>CQ5</th>
+<th>CQ6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 24</td>
+<td>24→24 (Δ3)</td>
+<td>24→24 (Δ3)</td>
+<td>4→4 (Δ0)</td>
+<td>24→24 (Δ0)</td>
+<td>7→7 (Δ0)</td>
+<td>7→7 (Δ0)</td>
+<td>22→23 (Δ1)</td>
+</tr>
+<tr>
+<td>开发 20</td>
+<td>20→20 (Δ1)</td>
+<td>20→20 (Δ1)</td>
+<td>4→4 (Δ0)</td>
+<td>20→20 (Δ0)</td>
+<td>0→0 (Δ0)</td>
+<td>4→4 (Δ0)</td>
+<td>12→13 (Δ1)</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>10→10 (Δ1)</td>
+<td>10→10 (Δ1)</td>
+<td>0→0 (Δ0)</td>
+<td>10→10 (Δ0)</td>
+<td>0→0 (Δ0)</td>
+<td>0→0 (Δ0)</td>
+<td>2→3 (Δ1)</td>
+</tr>
+<tr>
+<td>新增 30</td>
+<td>30→30 (Δ2)</td>
+<td>30→30 (Δ2)</td>
+<td>4→4 (Δ0)</td>
+<td>30→30 (Δ0)</td>
+<td>0→0 (Δ0)</td>
+<td>4→4 (Δ0)</td>
+<td>14→16 (Δ2)</td>
+</tr>
+<tr>
+<td>合计 54</td>
+<td>54→54 (Δ5)</td>
+<td>54→54 (Δ5)</td>
+<td>8→8 (Δ0)</td>
+<td>54→54 (Δ0)</td>
+<td>7→7 (Δ0)</td>
+<td>11→11 (Δ0)</td>
+<td>36→39 (Δ3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>表列查询行数，Δ 为按键新增、删除或改列数之和。Base 对原 24 发布 actual 每列完全一致。CQ2 限明确整体 ≤20 分钟且 ≤2 星，CQ4 固定 R06_S08，故新增无该目标。CQ5 为 I01 食用油直接投料，CQ6 只取 HermiT 分类。</p>
+<p>CQ2 命中 R01、R02、R06、R23、R25、R26、R27、R28。同菜查询得到 蒸米饭 R20 R21、蛋挞 R45 R46、鸡蛋羹 R30 R31、鸡蛋羹 R30 R32、鸡蛋羹 R31 R32。</p>
+<div><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>快手</th>
+<th>纯素</th>
+<th>蛋奶素含纯素</th>
+<th>含肉</th>
+<th>快手纯素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 24</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>开发 20</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>留出 10</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>新增 30</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>合计 54</td>
+<td>8</td>
+<td>8</td>
+<td>11</td>
+<td>12</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>两篇快手纯素目标未达到。R25–R28 虽有 10–20 分钟单值，仍有酱料、油种或炒菜料缺口。R29 需另制酱、放凉和煮面，总时口径有疑。R03 是 15–20 分钟区间，R33 只写几分钟，R37 写预计，未放宽旧门槛。检索覆盖标题和导语，未对全库逐篇建立纯素证明，也未按结果换样。</p>
+<h2>四　CQ7 原料批次估计</h2>
+<p>以投料为分母，全量折算 94/293（32.1%）。全部可算 5 篇，仅部分可算 35 篇，没有数值 14 篇。按 FDC SR Legacy 每 100 克 × 入料克重 ÷ 100，分上下界求和，表内仅展示全部可算的批次。</p>
+<div><table>
+<thead>
+<tr>
+<th>批次</th>
+<th>事件</th>
+<th>千卡</th>
+<th>蛋白质 g</th>
+<th>脂肪 g</th>
+<th>碳水 g</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R03 清蒸南瓜</td>
+<td>2/2</td>
+<td>78</td>
+<td>3</td>
+<td>0.3</td>
+<td>19.5</td>
+</tr>
+<tr>
+<td>R04 糖拌西红柿</td>
+<td>2/2</td>
+<td>113.4</td>
+<td>1.76</td>
+<td>0.4</td>
+<td>27.78</td>
+</tr>
+<tr>
+<td>R13 小米粥</td>
+<td>2/2</td>
+<td>378</td>
+<td>11.02</td>
+<td>4.22</td>
+<td>72.85</td>
+</tr>
+<tr>
+<td>R33 蔗糖糖浆</td>
+<td>2/2</td>
+<td>387</td>
+<td>0</td>
+<td>0</td>
+<td>99.98</td>
+</tr>
+<tr>
+<td>R48 美式炒蛋</td>
+<td>4/4</td>
+<td>204.97–312.22</td>
+<td>14.68–24.1</td>
+<td>15.22–22.36</td>
+<td>1.3–1.84</td>
+</tr>
+</tbody>
+</table></div>
+<h3>五个批次的贡献明细</h3>
+<p>原文行号见投料编号 U 后的数字。食品编号对应 N01，四项值取两位小数，批次汇总用未舍入值。</p>
+<div><table>
+<thead>
+<tr>
+<th>投料</th>
+<th>食品编号</th>
+<th>克重</th>
+<th>换算依据</th>
+<th>千卡</th>
+<th>蛋白质 g</th>
+<th>脂肪 g</th>
+<th>碳水 g</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R03_U20 南瓜</td>
+<td>168448</td>
+<td>300</td>
+<td>原文g</td>
+<td>78</td>
+<td>3</td>
+<td>0.3</td>
+<td>19.5</td>
+</tr>
+<tr>
+<td>R03_U21 水</td>
+<td>174158</td>
+<td>1000</td>
+<td>N01 portion 93847</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R04_U23 西红柿</td>
+<td>170457</td>
+<td>200</td>
+<td>R04:23 原文约100g/个</td>
+<td>36</td>
+<td>1.76</td>
+<td>0.4</td>
+<td>7.78</td>
+</tr>
+<tr>
+<td>R04_U24 白砂糖</td>
+<td>169655</td>
+<td>20</td>
+<td>原文g</td>
+<td>77.4</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr>
+<td>R13_U16 小米</td>
+<td>169702</td>
+<td>100</td>
+<td>原文g</td>
+<td>378</td>
+<td>11.02</td>
+<td>4.22</td>
+<td>72.85</td>
+</tr>
+<tr>
+<td>R13_U17 水</td>
+<td>174158</td>
+<td>2000</td>
+<td>原文g</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R33_U26 水</td>
+<td>174158</td>
+<td>100</td>
+<td>原文g</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R33_U27 白砂糖</td>
+<td>169655</td>
+<td>100</td>
+<td>原文g</td>
+<td>387</td>
+<td>0</td>
+<td>0</td>
+<td>99.98</td>
+</tr>
+<tr>
+<td>R48_U21 鸡蛋</td>
+<td>171287</td>
+<td>114–189</td>
+<td>N01 portion 88379,88376</td>
+<td>163.02–270.27</td>
+<td>14.32–23.74</td>
+<td>10.84–17.97</td>
+<td>0.82–1.36</td>
+</tr>
+<tr>
+<td>R48_U22 全脂牛奶</td>
+<td>172217</td>
+<td>10</td>
+<td>原文g</td>
+<td>6.1</td>
+<td>0.32</td>
+<td>0.33</td>
+<td>0.48</td>
+</tr>
+<tr>
+<td>R48_U23 黄油</td>
+<td>173430</td>
+<td>5</td>
+<td>原文g</td>
+<td>35.85</td>
+<td>0.04</td>
+<td>4.06</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R48_U24 盐</td>
+<td>173468</td>
+<td>1</td>
+<td>原文g</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>以 R48 为例，3 枚鸡蛋按 171287 的 88379 与 88376 两种规格合计 114–189 g，另加全脂牛奶 10 g、无盐黄油代理 5 g 和盐 1 g。能量为 143 × (1.14–1.89) + 61 × 0.1 + 717 × 0.05，即 204.97–312.22 千卡。R04 原文单果约 100 g 优先。R17 金针菇 400–500 g 贡献 148–185 千卡，味精和水未折算，不能称为全汤总值。</p>
+<p>所有计算都是近似值。计件区间代表食品份量示例，非置信界限。蒜瓣、蛋和水只用相应食品的份量记录。R45 两处 1 g/ml 限原文，其他勺量、未知密度和人数公式不强转。按生可食部或购入制品代理，整批含工艺水，不扣弃料、损耗或残留，不给熟成总值或人均。已知小计为 0 可能只覆盖盐和水，缺项从未补零。</p>
+<h2>五　验证与复算</h2>
+<div><table>
+<thead>
+<tr>
+<th>离线图</th>
+<th>三元组</th>
+<th>ROBOT DL 退出</th>
+<th>HermiT 退出</th>
+<th>不可满足类</th>
+<th>SHACL 违规</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>extension-flat</td>
+<td>965</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>仅模式</td>
+</tr>
+<tr>
+<td>base</td>
+<td>25405</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>full</td>
+<td>25795</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Python 3.12.13，openjdk version "21.0.13.1" 2026-11-17 LTS，ROBOT 1.9.11，HermiT 1.3.8.1099，pyshacl 0.40.2、rdflib 7.6.0、owlready2 0.51、pytest 9.2.0。本次逐段执行下列命令。整套复算入口为 python -B v12/rebuild.py，依赖与参数见 v12/README.md，工程成功为 0。</p>
+<div><table>
+<thead>
+<tr>
+<th>执行命令</th>
+<th>退出</th>
+<th>隔离副本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>python -B verify_snapshot.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python -B v12/extract.py check</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python -B -m pytest -p no:cacheprovider -v tests/test_ontology.py</td>
+<td>0</td>
+<td>是</td>
+</tr>
+<tr>
+<td>python v12/run.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python v12/summary.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python -B -m pytest -p no:cacheprovider -v v12/test_release.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
+<td>python -B verify_snapshot.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p>三次结构检查均使用 java -Xmx3g -jar robot.jar validate-profile --profile DL --input 图文件 --output 检查文件。HermiT 由 Owlready2 sync_reasoner 调用并回写分类，缺少的逆向和传递关系由查询视图补齐。每一次完整图验证均加载旧形状和新扩展形状。</p>
+<p>首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。离线快照核验 260 文件。</p>
+<p>复查入口为 v12/out/ 下的 checks.json、execution.json、base.json、extended.json、summary.json、transitions.json、compounds.json、scenarios.json、thermal.json、contributions.json 及 corrections.json。旧 PLAN §8.2 的人工冻结与待裁决事项保留。首次独立审校只交 review/blank_v1.2/，封存后另交 v12/sources.tsv 及 sr.json。</p>
+<h2>附录　逐篇状态</h2>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>原文</th>
+<th>a</th>
+<th>b</th>
+<th>炒锅</th>
+<th>营养已算/事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>水油焖蔬菜</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>清炒花菜</td>
+<td>U→U</td>
+<td>N→N</td>
+<td>U</td>
+<td>4/6</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>清蒸南瓜</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>N</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>糖拌西红柿</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>U</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>蒜蓉炒芹菜</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>Y</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>西葫芦炒鸡蛋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>4/6</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>冬瓜桑拿鸡</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>2/9</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>洋葱炒猪肉</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>Y</td>
+<td>3/10</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>烤鸡翅</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>0/5</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>肉饼炖蛋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>1/8</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>芥末罗氏虾</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>3/13</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>黔式腊肠娃娃菜</td>
+<td>U→N</td>
+<td>U→N</td>
+<td>U</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>小米粥</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>U</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>朱雀汤</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>3/4</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>米粥</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>西红柿鸡蛋汤</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>3/10</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>金针菇汤</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>银耳莲子粥</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>U</td>
+<td>1/7</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>电饭煲三文鱼炊饭</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>0/4</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>煮锅蒸米饭</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>N</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R21</td>
+<td>电饭煲蒸米饭</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>N</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R22</td>
+<td>老干妈拌面</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>0/4</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>酸辣蕨根粉</td>
+<td>U→U</td>
+<td>N→N</td>
+<td>U</td>
+<td>0/8</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>麻辣减脂荞麦面</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>1/11</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>乾隆白菜</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>3/7</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>凉拌豆腐</td>
+<td>U→U</td>
+<td>N→N</td>
+<td>U</td>
+<td>2/6</td>
+</tr>
+<tr>
+<td>R27</td>
+<td>白灼菜心</td>
+<td>U→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>5/13</td>
+</tr>
+<tr>
+<td>R28</td>
+<td>炒土豆和胡萝卜蒸菜</td>
+<td>U→U</td>
+<td>N→N</td>
+<td>N</td>
+<td>3/10</td>
+</tr>
+<tr>
+<td>R29</td>
+<td>葱油拌面</td>
+<td>U→U</td>
+<td>N→N</td>
+<td>U</td>
+<td>2/8</td>
+</tr>
+<tr>
+<td>R30</td>
+<td>鸡蛋羹</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>3/6</td>
+</tr>
+<tr>
+<td>R31</td>
+<td>微波炉鸡蛋羹</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>0/6</td>
+</tr>
+<tr>
+<td>R32</td>
+<td>蒸箱鸡蛋羹</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R33</td>
+<td>蔗糖糖浆</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>U</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>R34</td>
+<td>牛奶燕麦</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>R35</td>
+<td>水煮玉米</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>1/5</td>
+</tr>
+<tr>
+<td>R36</td>
+<td>太阳蛋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>2/3</td>
+</tr>
+<tr>
+<td>R37</td>
+<td>奇异果菠菜特调</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>U</td>
+<td>4/5</td>
+</tr>
+<tr>
+<td>R38</td>
+<td>柠檬水</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>R39</td>
+<td>桂圆红枣粥</td>
+<td>Y→Y</td>
+<td>Y→Y</td>
+<td>N</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R40</td>
+<td>燕麦鸡蛋饼</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>2/4</td>
+</tr>
+<tr>
+<td>R41</td>
+<td>蒸花卷</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td>R42</td>
+<td>白灼虾</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>1/10</td>
+</tr>
+<tr>
+<td>R43</td>
+<td>空气炸锅面包片</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>N</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td>R44</td>
+<td>油泼辣子</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>2/16</td>
+</tr>
+<tr>
+<td>R45</td>
+<td>烤蛋挞</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>4/5</td>
+</tr>
+<tr>
+<td>R46</td>
+<td>懒人蛋挞</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>N</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R47</td>
+<td>溏心蛋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R48</td>
+<td>美式炒蛋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>4/4</td>
+</tr>
+<tr>
+<td>R49</td>
+<td>糖醋汁</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>2/5</td>
+</tr>
+<tr>
+<td>R50</td>
+<td>凉拌黄瓜</td>
+<td>U→N</td>
+<td>N→N</td>
+<td>U</td>
+<td>1/8</td>
+</tr>
+<tr>
+<td>R51</td>
+<td>速冻汤圆</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>R52</td>
+<td>草莓冰淇淋</td>
+<td>N→N</td>
+<td>N→N</td>
+<td>N</td>
+<td>6/8</td>
+</tr>
+<tr>
+<td>R53</td>
+<td>油酥</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>U</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>R54</td>
+<td>吐司果酱</td>
+<td>U→U</td>
+<td>U→U</td>
+<td>N</td>
+<td>0/2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>附录　外证索引</h2>
+<p>查验日期 2026-12-26。USDA 数据为 CC0 1.0，其他来源仅列事实与原链接，未假定开放授权。外链只用于人工核查，显示本报告无需联网。</p>
+<div><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>条目</th>
+<th>依据及适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2023/art_a080738bd2dd457aa30d4a4fbdf53a98.html">K01</a></td>
+<td>市场监管总局2021年第23号 第一、二条 GB 2717—2018、2719—2018</td>
+<td>酱油原料涉及大豆系与小麦系，食醋用料可选，不能指定一种。中国通常酱油身份，醋不添具体成分，不涵盖替代品</td>
+</tr>
+<tr>
+<td><a href="https://www.shhk.gov.cn/xwzx/002008/002008040/20230523/1a8bdbb6-35dd-44a3-bd0b-bd18e7b9f84b.html">K02</a></td>
+<td>虹口区政府 2023-05-23 生抽和普通酱油段</td>
+<td>生抽以黄豆小麦盐等为主要原料，生抽老抽属酱油体系。普通生抽老抽按K01，仅到原料类</td>
+</tr>
+<tr>
+<td><a href="https://www.qingdao.gov.cn/lslm/zt/spaq/spjb/twp/202111/t20211126_3875620.shtml">K03</a></td>
+<td>青岛政务网 蚝油的基本知识 首段和三种生产方式</td>
+<td>传统蚝油源于牡蛎汁。只按无素食或仿制修饰的普通蚝油身份，非虾同义词</td>
+</tr>
+<tr>
+<td><a href="https://www.samr.gov.cn/spscs/tzgg/art/2024/art_c494e262d17c40ba8bd58158fb508c9f.html">K04</a></td>
+<td>市场监管总局 肉制品生产许可审查细则2023版 第七条一 0404</td>
+<td>腌腊肉灌制品主料为畜禽产品。配合K05认定传统腊肠，不定位猪牛</td>
+</tr>
+<tr>
+<td><a href="https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/P020250626504912955693.pdf#page=5">K05</a></td>
+<td>农业部 NY/T 843-2015 分类表 腊肠类</td>
+<td>肉制品列举腊肠为代表产品。参照品类归属，不能推绿色认证</td>
+</tr>
+<tr>
+<td><a href="https://www.yantai.gov.cn/art/2024/1/17/art_86570_3186738.html">K06</a></td>
+<td>烟台市政府 2024-01-17 番茄酱和番茄沙司</td>
+<td>两类均有番茄来源。普通番茄酱，不推调味辅料</td>
+</tr>
+<tr>
+<td><a href="https://www.samr.gov.cn/spcjs/yjjl/art/2024/art_793417ecff0242c18b9f3119da51d1df.html">K07</a></td>
+<td>市场监管总局 料酒的消费提示 三类 T/CBJ8101-2019 QB/T2745-2005 SB/T10416-2007</td>
+<td>列举三类均加盐。只在明确这些类别时成立，家用酒可能另指，不写入</td>
+</tr>
+<tr>
+<td><a href="https://sxwjw.shaanxi.gov.cn/sy/tzgg/202111/P020211117587663085864.pdf#page=3">K08</a></td>
+<td>陕西 DBS61/0022-2021 §2 蕨根粉制品</td>
+<td>含蕨根粉、食用淀粉、食用油。地方适用性未证，情景</td>
+</tr>
+<tr>
+<td><a href="https://www.by.gov.cn/gzbyfg/attachment/6/6811/6811506/7310131.pdf#page=12">K09</a></td>
+<td>粮油加工篇 政府公开PDF 荞麦面条段</td>
+<td>全荞麦与部分添加均有荞麦。通常荞麦面，不推小麦</td>
+</tr>
+<tr>
+<td><a href="https://nync.wuhu.gov.cn/nyzx/rdxwen/8286404.html">K10</a></td>
+<td>芜湖市农业农村局 油泼辣子一道菜 陕西制作叙述</td>
+<td>辣椒面用油泼制。通常陕西做法，仅辣椒，不继承R44全配方</td>
+</tr>
+<tr>
+<td><a href="https://www.laoganma.com.cn/?S_id=107&amp;type=productinfo">B01</a></td>
+<td>老干妈 S_id=107 精制牛肉末豆豉油辣椒210g</td>
+<td>品名明确牛肉末。仅假定选择该款，品牌与豆豉香不足以确认</td>
+</tr>
+<tr>
+<td><a href="https://usa.lkk.com/en/products/premium-oyster-flavored-sauce">B02</a></td>
+<td>Lee Kum Kee USA Premium Oyster Sauce Ingredients</td>
+<td>牡蛎提取物、小麦粉等。美版配料示例，不代替K03</td>
+</tr>
+<tr>
+<td><a href="https://usa.lkk.com/en/foodservices/products/chili-oil">B03</a></td>
+<td>Lee Kum Kee Professional USA Chili Oil Ingredients</td>
+<td>大豆油和干辣椒。同名产品样例，不外推</td>
+</tr>
+<tr>
+<td><a href="https://usa.lkk.com/en/products/soup-base-for-mushroom-hot-pot">B04</a></td>
+<td>Lee Kum Kee USA Soup Base for Mushroom Hot Pot Ingredients</td>
+<td>蘑菇粉及其他调料。仅该汤底，不套用泛火锅底料</td>
+</tr>
+<tr>
+<td><a href="https://www.sbfoods-worldwide.com/products/search/001.html">B05</a></td>
+<td>S&amp;B Global 001 Prepared Wasabi in Tube 43g Ingredients</td>
+<td>示例配方有辣根和山葵。地区配方不同，不能认定原文产品</td>
+</tr>
+<tr>
+<td><a href="https://wsjk.gansu.gov.cn/wsjk/c113471/202508/174188111/files/6442606bbace478c805d1df72f739b0f.pdf#page=5">B06</a></td>
+<td>甘肃芝麻香 Q/GZMX0003S—2025 §1</td>
+<td>植物油加花椒。仅适用该企业标准</td>
+</tr>
+<tr>
+<td><a href="https://www.ikea.com/gb/en/p/ikea-365-wok-stainless-steel-non-stick-coating-10580715/">D01</a></td>
+<td>IKEA UK 105.807.15 365+ wok 32 cm</td>
+<td>32厘米，适合电磁炉。单锅，不假设蒸架、盖、可用升数</td>
+</tr>
+<tr>
+<td><a href="https://www.ikea.com/gb/en/p/ikea-365-pot-with-lid-stainless-steel-60484250/">D02</a></td>
+<td>IKEA UK 604.842.50 365+ pot with lid 5.0 l</td>
+<td>锅径22厘米、带盖、有排汽孔、适配电磁炉。标称容量非安全装载量</td>
+</tr>
+<tr>
+<td><a href="https://www.ikea.com/gb/en/p/klockren-colander-50449177/">D03</a></td>
+<td>IKEA UK 504.491.77 KLOCKREN 5.0 l product details</td>
+<td>半展开可蒸，多数3至5升锅可用，径24厘米。不保证D02的实配和盖合</td>
+</tr>
+<tr>
+<td><a href="https://www.panasonic.com/sg/consumer/kitchen-appliance/oven/steam-grill-convection-microwave-oven/nn-cs89lbypq.html">D04</a></td>
+<td>Panasonic Singapore NN-CS89LBYPQ Features and specs</td>
+<td>31L、热风30至230℃、蒸汽、微波1000W。单腔，未验证指定档位及装载</td>
+</tr>
+<tr>
+<td><a href="https://www.panasonic.com/content/dam/panasonic/sg/en/PDF/Operating-Instructions-NN-CS89LBYPQ.pdf#page=8">D05</a></td>
+<td>Panasonic NN-CS89LBYPQ 说明书 Accessories 金属盘</td>
+<td>仅热风、烧烤、蒸汽模式使用金属盘。烤盘不作为微波配件</td>
+</tr>
+<tr>
+<td><a href="https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip">N01</a></td>
+<td>USDA FoodData Central SR Legacy 2018-04 food/food_nutrient/food_portion.csv，逐条见sr.json</td>
+<td>每100g，1008 kcal及1003/1004/1005 g，portion id及克重。限相应食物和份量状态</td>
+</tr>
+<tr>
+<td><a href="https://fdc.nal.usda.gov/api-guide/">N02</a></td>
+<td>USDA FDC API Guide Licensing</td>
+<td>公共领域 CC0 1.0。仅FDC数据</td>
+</tr>
+</tbody>
+</table></div></main></html>

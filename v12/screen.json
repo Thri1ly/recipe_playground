@@ -1,0 +1,2530 @@
+[
+  {
+    "path": "dishes/aquatic/咖喱炒蟹.md",
+    "object": "cc1fcc072033aa4b6920919b47ac9b68ed254775",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/响油鳝丝.md",
+    "object": "acca9edb60bdc81d8ff73aaaeb33e992c9d9ff9e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/小龙虾/小龙虾.md",
+    "object": "b982dde225c7be380acf80601cf8b2bb4f637b65",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/干煎阿根廷红虾/干煎阿根廷红虾.md",
+    "object": "ea32ad88303e36677d940640c73334d148046828",
+    "selected": null,
+    "shortTimeMentions": [
+      "来也能成功。预计 大约 20 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/微波葱姜黑鳕鱼.md",
+    "object": "6a9a48bbd49a4664dc75746f77465ee917e35b53",
+    "selected": null,
+    "shortTimeMentions": [
+      "友。从备料到上桌大约只需二十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/水煮鱼.md",
+    "object": "497b3c521b0d0a9db7e09962f49198a000632028",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/油焖大虾/油焖大虾.md",
+    "object": "feae7a30d591fdfeb063e9ea917ea6fc1e7cca9a",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/混合烤鱼/烤鱼.md",
+    "object": "081f96f48684be161f6619214b97675040085228",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/清蒸生蚝.md",
+    "object": "67814417fc762dae214d77e43a24d261bbac6eda",
+    "selected": null,
+    "shortTimeMentions": [
+      "。从刷洗到出锅，大约只需二十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
+    "object": "838927818ef70f2f294fe9cdfa5163182993c38b",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从备料到出锅大约只需三十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/白灼虾/白灼虾.md",
+    "object": "23ec3e757a720c61e30f6297a6c08c6650f7173d",
+    "selected": "R42",
+    "shortTimeMentions": [
+      "，从备料到出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/糖醋鲤鱼/糖醋鲤鱼.md",
+    "object": "970692aea22cacc5b50b2afc69a7717783e93c50",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/红烧鱼.md",
+    "object": "dc3fcbdbd0eccee886697958953d6121f3bf83c3",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/红烧鱼头.md",
+    "object": "41bddee09473ee7fc5fcc413b619b7d766c12dea",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/红烧鲤鱼.md",
+    "object": "ae5e8a11932634ab220578da150d98119d10a313",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/肉蟹煲.md",
+    "object": "f4993130f386becec7f8ec948c11b676a3c6bff9",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/芥末黄油罗氏虾/芥末黄油罗氏虾.md",
+    "object": "a60fad3b50b4e244a5fe98c07a3c9a503aafbfe5",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/葱油桂鱼/葱油桂鱼.md",
+    "object": "d03888c339528c5ac27680cdc74be221dff8400a",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/葱烧海参/葱烧海参.md",
+    "object": "493e05d1985936bc6ce7c07f585a360f125027aa",
+    "selected": null,
+    "shortTimeMentions": [
+      "充分泡发，实际烧制过程约三十分钟即可完成，"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/蒜蓉虾/蒜蓉虾.md",
+    "object": "318d762f322537d1a79820027a10309f69667378",
+    "selected": null,
+    "shortTimeMentions": [
+      "也能轻松驾驭，全程约需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/蒜香黄油虾/蒜香黄油虾.md",
+    "object": "5cbf0061d5934f6cfaeeecbce3bb8ba3182b3dbc",
+    "selected": null,
+    "shortTimeMentions": [
+      "松上手，从备料到出锅大约二十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/aquatic/蛏抱蛋/蛏抱蛋.md",
+    "object": "8a005dc7dbbf22b554a205107842da8033b6e26f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/酱炖蟹.md",
+    "object": "fcfeea858b88f271b4afbda5a394238477db5794",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+    "object": "3f20a5ccb4e913d9cb831e9485afaa7bed6458a3",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/香煎翘嘴鱼/香煎翘嘴鱼.md",
+    "object": "6495c2bd9e2795aa3fecb372a17af1e635eb9a3e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+    "object": "5f4896434c045fc29037dfd826767674eefda7c4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+    "object": "26c7bced59a7a9d25492a62657d3627e63ec9ad4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/aquatic/黄油煎虾/黄油煎虾.md",
+    "object": "164cd9d74913b478ac3373a6241641badd3f395d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/吐司果酱.md",
+    "object": "200c3800de02633b617135481c841fe5ea6f1e9a",
+    "selected": "R54",
+    "shortTimeMentions": [
+      "。从准备到完成只需大约 2 分钟，无需开火"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/太阳蛋.md",
+    "object": "5776eebdbf2eff5964f727e1966ef10865de7f23",
+    "selected": "R36",
+    "shortTimeMentions": [
+      "使用可控火候微波炉只需 3 分钟就能完成，"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/完美水煮蛋.md",
+    "object": "1c38efef70cee4d8e61f0e66471f37882f87ac4e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/微波炉荷包蛋.md",
+    "object": "7420231dc3bcdfb352f42a8425cad9becc1b99ad",
+    "selected": null,
+    "shortTimeMentions": [
+      "握，从准备到出锅仅需约 2 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/微波炉蒸蛋.md",
+    "object": "d7d6e5449be7410e24461fa775d76b928fe48947",
+    "selected": null,
+    "shortTimeMentions": [
+      "手也能轻松上手，全程约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/微波炉蛋糕.md",
+    "object": "a42ea50aa38f04eb1d18a1c7e768aa4b705cd5b7",
+    "selected": null,
+    "shortTimeMentions": [
+      "少数材料，借助微波炉高火一分钟即可完成，",
+      "从备料到品尝最快仅需 2 分钟，新手约 ",
+      "20 分钟即可搞定。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/意式香肠北非蛋.md",
+    "object": "09b0314278878e71b8d2226bad882202f54b04b4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/手抓饼.md",
+    "object": "9a66fe5f6d060af87e3f29318538a7035d446d38",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/桂圆红枣粥.md",
+    "object": "63da5ca4cd6201583ab6fedeaece6d2fe5fe57da",
+    "selected": "R39",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/水煮玉米.md",
+    "object": "d6f46391d75e2fc662eba8023b2d6f4fbaeac178",
+    "selected": "R35",
+    "shortTimeMentions": [
+      "，从准备到上桌只需大约 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/温泉蛋/温泉蛋.md",
+    "object": "fcf62cd27d172659f1711500caae477ad8d7b528",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/溏心蛋.md",
+    "object": "e40fb9920759536e07715e3323fc172c85b0222c",
+    "selected": "R47",
+    "shortTimeMentions": [
+      "速上手，全程仅需 大约 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/煎饺.md",
+    "object": "2ec80388a10cae4c9084aa958e6060efd007449a",
+    "selected": null,
+    "shortTimeMentions": [
+      "新手非常友好，总共约需 15 分钟就能端上桌"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/燕麦鸡蛋饼.md",
+    "object": "c83906d94f0a55d0a836251a4eeb43000467baec",
+    "selected": "R40",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/牛奶燕麦.md",
+    "object": "b977b832412acddb757bc7d62b6a46aaf5a6e178",
+    "selected": "R34",
+    "shortTimeMentions": [
+      "，对新手极为友好，全程约三分钟即可完成，"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/空气炸锅面包片.md",
+    "object": "5def3fb885059bb2c68c756034ebe0fe051cfe44",
+    "selected": "R43",
+    "shortTimeMentions": [
+      "好，从准备到完成仅需大约五分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/美式炒蛋.md",
+    "object": "4eb85b9785d575ca16ac8f3306ac60e989768f14",
+    "selected": "R48",
+    "shortTimeMentions": [
+      "，从准备到出锅大约只需 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/苏格兰蛋/苏格兰蛋.md",
+    "object": "bda1753358769c4e7d388d0c42ddcf402f894bae",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/茶叶蛋.md",
+    "object": "3ef3fee2daa833948ae954e268d11d02099500dc",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/蒸水蛋.md",
+    "object": "1e5a44e03b3f2cd94f5cb610c8da5671c425a8ce",
+    "selected": null,
+    "shortTimeMentions": [
+      "从准备到出锅通常 大约 15 分钟就能完成。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/蒸花卷.md",
+    "object": "c5f3502ab8d5e76b5e2b43dd0628541ca544d2da",
+    "selected": "R41",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/蛋煎糍粑.md",
+    "object": "a233da8af1a81de3be18aa931a945c4baea8a2d9",
+    "selected": null,
+    "shortTimeMentions": [
+      "能轻松驾驭，全程仅需大约十 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/金枪鱼酱三明治.md",
+    "object": "4c79ceaa1726683c13ebf8acdf0f60656ce8a510",
+    "selected": null,
+    "shortTimeMentions": [
+      "轻食机加热，新手也能在 5 分钟里轻松搞定"
+    ]
+  },
+  {
+    "path": "dishes/breakfast/韩国麻药鸡蛋.md",
+    "object": "1cb7c8d77fb1567ea6fa3ec5aedc440abd2ca668",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/breakfast/鸡蛋三明治.md",
+    "object": "0f425955a2593ab87584bb98751434d3bec1fd44",
+    "selected": null,
+    "shortTimeMentions": [
+      "松驾驭，全程只需 大约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/condiment/山西炒西红柿酱.md",
+    "object": "799ae17bc59703aa06c4aad84acecabab606621a",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/condiment/油泼辣子/油泼辣子.md",
+    "object": "deab016e2a3a5d0581763a78c9817ceb2ad1ac62",
+    "selected": "R44",
+    "shortTimeMentions": [
+      "部就班即可成功。全程约 10 分钟完成，是家"
+    ]
+  },
+  {
+    "path": "dishes/condiment/油酥.md",
+    "object": "83bf148326a2a00539e11eaa73ff37b441a40c9f",
+    "selected": "R53",
+    "shortTimeMentions": [
+      "单，新手友好，预计只需 3 分钟就能调好。"
+    ]
+  },
+  {
+    "path": "dishes/condiment/炸串酱料.md",
+    "object": "4fc4e544c373c6638089c1702cae04cb8ae47b52",
+    "selected": null,
+    "shortTimeMentions": [
+      "毫无压力，全程只需大约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/condiment/简易版炒糖色.md",
+    "object": "6f8d60bbb315418f863ea86a7e6c857fb47eb96d",
+    "selected": null,
+    "shortTimeMentions": [
+      "发苦或发甜，整体制作约需十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/condiment/糖醋汁.md",
+    "object": "31f4fb949baf77f3cea06812b8a6238b9a4a6da7",
+    "selected": "R49",
+    "shortTimeMentions": [
+      "上手，从备料到完成约需 10 分钟。糖分能提"
+    ]
+  },
+  {
+    "path": "dishes/condiment/草莓酱/草莓酱.md",
+    "object": "fdab957e3fd8ccba59048411f80397eb64f76568",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/condiment/葱油.md",
+    "object": "33d36ecd5a9d6b4fd1a0e5e1d49f5dd246006c6f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/condiment/蒜香酱油.md",
+    "object": "fab1be7b31e7f622acef2a4626da0c13bbcadadf",
+    "selected": null,
+    "shortTimeMentions": [
+      "非常友好，全程只需大约 5 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/condiment/蔗糖糖浆/蔗糖糖浆.md",
+    "object": "731da627a404397178d20f556a6d173a9141d391",
+    "selected": "R33",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/反沙芋头/反沙芋头.md",
+    "object": "2b9d156e2e95c5a45d58f2389ec2cd16e3616360",
+    "selected": null,
+    "shortTimeMentions": [
+      "的初学者尝试，全程大约 20 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/dessert/咖啡椰奶冻/咖啡椰奶冻.md",
+    "object": "9ca4ab238ed1437c5aa09616d43906f3ba5694fd",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/奥利奥冰淇淋/奥利奥冰淇淋.md",
+    "object": "349275dd17ebe86b6aa4d63aeb73fdaf667e5bcf",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/戚风蛋糕/戚风蛋糕.md",
+    "object": "a732aa2cbc20fbc3e345f233c9652a3ee6892681",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/提拉米苏/提拉米苏.md",
+    "object": "18b1e289835fb9eb2a8071519643265cec737c4e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/无厨师机蜂蜜面包/无厨师机蜂蜜面包.md",
+    "object": "05fe231019c66ca9cdcc8795f78956d419972d1e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/炸鲜奶/炸鲜奶.md",
+    "object": "c8145c2badd38cce414f5e96001d7ed861ac9d68",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/烤箱版巴斯克芝士蛋糕/烤箱版巴斯克芝士蛋糕.md",
+    "object": "829dd500e12617a12cab575b2a5139c3de013317",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/烤蛋挞/烤蛋挞.md",
+    "object": "91e55373e84f2b24043c2f13b80f5d9be1351d98",
+    "selected": "R45",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/玛格丽特饼干/玛格丽特饼干.md",
+    "object": "e72e51646e85f5099887ef1602e5d3a9fcf2ea53",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/红柚蛋糕/红柚蛋糕.md",
+    "object": "3fec24d5896c2340cf6a805af1e086679a9b083c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/胡萝卜甜糕.md",
+    "object": "10122a9c902a0ee8c778389fe65ce8ffba019496",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/芋泥雪媚娘/芋泥雪媚娘.md",
+    "object": "e4705d5ffa9449d9aafefba0dd3d3761798edb31",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/英式司康/英式司康.md",
+    "object": "4eb6a976920d8829d5de8b337f86d73672d40ba0",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+    "object": "83775bd3f167590a545cf971b15ec3f59c057cbf",
+    "selected": "R52",
+    "shortTimeMentions": [
+      "时间，实际动手只需短短几十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/dessert/酸奶意式奶冻/酸奶意式奶冻.md",
+    "object": "882b41f9030a67a0ae02af397fbfdce837b89c40",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/雪花酥/雪花酥.md",
+    "object": "5042dd62ae20fd084c976e880dacd80bec4d0ca0",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/魔芋蛋糕/魔芋蛋糕.md",
+    "object": "c9932de9ad366a6a0727c20b68f15d957d8824c7",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/dessert/龟苓膏/龟苓膏.md",
+    "object": "84796622216fee32caac48ec4d0bfbf5a7fc8ff3",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/B52轰炸机.md",
+    "object": "2bf0c8a7dd0f43f1d8dcb20b34e21d05c743a38b",
+    "selected": null,
+    "shortTimeMentions": [
+      "难度，整个过程大约只需 5 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/Mojito莫吉托.md",
+    "object": "29f392474987d37828acace17d98fa9a9b4fb392",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从备料到完成只需大约十 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/冬瓜茶.md",
+    "object": "7ca7c5ee649d4cd4b1e1808891ac092f926f0aef",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/冰粉/冰粉.md",
+    "object": "7efba74e04eab4bdf67c5c6d6f761c769f17958e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/印度奶茶.md",
+    "object": "fa1488340710ec74734a57b74b0702e90d369102",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到入口只需大约 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/可乐桶.md",
+    "object": "2be3e6641663d0db1bf3195daafe9851af1715f5",
+    "selected": null,
+    "shortTimeMentions": [
+      " C。整个调配过程只需 5 分钟即可完成，"
+    ]
+  },
+  {
+    "path": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+    "object": "2e288e1de21002c98b2753228b3b55e59747b85c",
+    "selected": "R37",
+    "shortTimeMentions": [
+      "一次成功，全程预计只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/奶茶.md",
+    "object": "87580f984c81e592264d00be74b3ef16fc95c26d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/杨枝甘露.md",
+    "object": "fa8ba5b7815fac829991281c11be6ad420516a74",
+    "selected": null,
+    "shortTimeMentions": [
+      "成，从备料到享用只需约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/柠檬水/柠檬水.md",
+    "object": "412d8a13c8e420c79ea41fec8d8dc6f4248d2633",
+    "selected": "R38",
+    "shortTimeMentions": [
+      "、加料、摇晃，新手也能在三五分钟内完成。"
+    ]
+  },
+  {
+    "path": "dishes/drink/泰国手标红茶/泰国手标红茶.md",
+    "object": "15bfe16a6415fbd6d589b67c0bf617a8d5eccfc5",
+    "selected": null,
+    "shortTimeMentions": [
+      "，整体耗时约 4 小时 20 分钟，对新手稍"
+    ]
+  },
+  {
+    "path": "dishes/drink/海边落日/海边落日.md",
+    "object": "34e6c307372fa7136e4794ffe4125215fd5d3be1",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/牛油果拉西.md",
+    "object": "97885471f40662f947482fa8d02989def75c919e",
+    "selected": null,
+    "shortTimeMentions": [
+      "从备料到享用只需 大约 5 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/drink/百香果橙子特调/百香果橙子特调.md",
+    "object": "ba69104a56c892e9a956fa64d9aceda9e7a4a44d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/砂糖椰子冰沙/砂糖椰子冰沙.md",
+    "object": "276a30e5ecd6f65720c5fac329f8f97653fede63",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/耙耙柑茶/耙耙柑茶.md",
+    "object": "453d9b06d5e1437da6156202dfef842682e1aba3",
+    "selected": null,
+    "shortTimeMentions": [
+      "从泡茶到搅拌全程仅需约 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/drink/菠萝咖啡特调/菠萝咖啡特调.md",
+    "object": "5bead162d146a28527da6e03aab662285e4f42f4",
+    "selected": null,
+    "shortTimeMentions": [
+      "奶油并混合液体，全程约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/drink/酒酿醪糟/酒酿醪糟.md",
+    "object": "b5004dc0c6456218c861128fffe56513b271b8a2",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/酸梅汤/酸梅汤.md",
+    "object": "b01ca5e4b3da1847a0eb3deb43907900b6a2ceaf",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/drink/酸梅汤（半成品加工）.md",
+    "object": "34d067f92941a8682667b3e13ed499a9c28e9830",
+    "selected": null,
+    "shortTimeMentions": [
+      "对新手毫无难度，全程大约五分钟就能完成。"
+    ]
+  },
+  {
+    "path": "dishes/drink/金汤力/金汤力.md",
+    "object": "b4569dc1ca72f14f2f845b1d805a1c5c893ecb15",
+    "selected": null,
+    "shortTimeMentions": [
+      "也能轻松掌握，预计只需 5 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/drink/金菲士/金菲士.md",
+    "object": "d4c70456d7bd53f88be4341f82cead2954dd8db1",
+    "selected": null,
+    "shortTimeMentions": [
+      "制作非常简单，新手只需 5 分钟即可调制完"
+    ]
+  },
+  {
+    "path": "dishes/drink/长岛冰茶.md",
+    "object": "b6abab2ac73d9bec9e6e3b4d652a2faabf8b705c",
+    "selected": null,
+    "shortTimeMentions": [
+      "从准备到完成仅需 大约 5 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/乡村啤酒鸭.md",
+    "object": "307b87f105f8e3f1fb1db3952cfbd25cc569944f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/农家一碗香/农家一碗香.md",
+    "object": "e55c4fa1addce52cac0a74702e192a6d9422ea3a",
+    "selected": null,
+    "shortTimeMentions": [
+      "练习也能做好。预计备菜 7 分钟，烹饪 1",
+      "0 分钟，总共约 17 分钟就能出锅。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/冬瓜桑拿鸡.md",
+    "object": "a1587d1cb65d60013ff98ac92cf69fa47666b115",
+    "selected": "R07",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/冬瓜酿肉/冬瓜酿肉.md",
+    "object": "c37712087ad6cd79b853e29b3d4602abf14af2ca",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/冷吃兔.md",
+    "object": "7f2c429a65729e1fa55aae316feca8f754f5dee1",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+    "object": "733d08d9fe538d185d87446ffddb57c650a1e913",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/卤菜/卤菜.md",
+    "object": "0633372c29632cc4dbc906719e74e6ce605e313d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/口水鸡/口水鸡.md",
+    "object": "826eb3098499e8ddc0836200b57c7d37a54422ee",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/可乐鸡翅.md",
+    "object": "e1b65f28a8e1a5530755db257237b37d648fb2a9",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/台式卤肉饭/台式卤肉饭.md",
+    "object": "7433154301834227ab2f80f55a1d5a2411475e3f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/咕噜肉.md",
+    "object": "31645d38c76e42a7e62977294d6111a7dec32562",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/咖喱肥牛/咖喱肥牛.md",
+    "object": "ba1bcd7eee1fb76c318f87ff45eddce2943366f5",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/商芝肉.md",
+    "object": "6527e1533b6dcd99c4eb312a4a8ab26c0f5e3838",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+    "object": "206268175aacc8561fc4174720e7fbeb16cef73b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/回锅肉/回锅肉.md",
+    "object": "90414f1f719a9278a85e188d8668497ca4c5ea5d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/土豆炖排骨/土豆炖排骨.md",
+    "object": "9e9b93587d5ea4c77c4e2004298fb8d86049f41e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md",
+    "object": "131eff2c44c8a6a2202540aadfaeb525f0454aaf",
+    "selected": null,
+    "shortTimeMentions": [
+      "时，其中手动操作时间约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/奶酪培根通心粉/奶酪培根通心粉.md",
+    "object": "48c9fddaedac136004f853215b0a81cdff592643",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/姜炒鸡/姜炒鸡.md",
+    "object": "109797654c3fb06b9607fc0167561c9b532b79a6",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/姜葱捞鸡/姜葱捞鸡.md",
+    "object": "d7ef718ab3a59f0903a3396b1fde109a4b8cbacb",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/孜然牛肉.md",
+    "object": "6c0218f69116cc7843d7996bc6b35af5a88fe31d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/宫保鸡丁/宫保鸡丁.md",
+    "object": "2aeba3a2514b49a4313f14dda0f3d88cb5b52e40",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/小炒肉.md",
+    "object": "032eb327d45dbb8b9f774376853bb5e5208c3942",
+    "selected": null,
+    "shortTimeMentions": [
+      "30 分钟，炒制过程约 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/小炒鸡肝/小炒鸡肝.md",
+    "object": "e1775ca60d4422edbeee1e006153380c0c332d23",
+    "selected": null,
+    "shortTimeMentions": [
+      "战，从备料到出锅大约需要四十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/小炒黄牛肉/小炒黄牛肉.md",
+    "object": "f059412462b2ca52b276cee79d19e76f19742436",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/小米辣炒肉.md",
+    "object": "db852ca46beae323e9ee5e2c50861ffc0dc03914",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/小酥肉.md",
+    "object": "756ba83e15fde38c56f7742a30b25123a91a2a2e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/尖叫牛蛙/尖叫牛蛙.md",
+    "object": "043a00ebb61ee648dcccb5e5eab5487425ee4bd8",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/尖椒炒牛肉.md",
+    "object": "64b69098f2d25f8fc28c8f2cbaed22a745a54ead",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/山西过油肉.md",
+    "object": "2876c606d7cc697ae40bfc20649863492ba3e69d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/巴基斯坦牛肉咖喱/巴基斯坦牛肉咖喱.md",
+    "object": "bb8946ab4c0612c3179adf32dd5ee47276962a92",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/带把肘子.md",
+    "object": "5bc88f1945b1b00e243f17696e7edcbefe3815bc",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/干煸仔鸡/干煸仔鸡.md",
+    "object": "5f118516fefc80906f7ea75ce5ac7490ae9a5789",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/广式萝卜牛腩/广式萝卜牛腩.md",
+    "object": "3ec053f89785559e1fac94bcc44f342a79895b6e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/徽派红烧肉/徽派红烧肉.md",
+    "object": "3e2dd83f499226d2ab4d900f989a755b0db19be2",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/意式烤鸡.md",
+    "object": "131d89d8d5d107fb70b02ab0ad4ca7b4783024f5",
+    "selected": null,
+    "shortTimeMentions": [
+      "完成，从腌制到出炉总计约五十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/新疆大盘鸡/新疆大盘鸡.md",
+    "object": "19c9f5e6bcdf69b72ef619d0c160dc42c113c89d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/无骨鸡爪/无骨鸡爪.md",
+    "object": "9d4f292b2b8cf84e82281b02087e654d66ca6490",
+    "selected": null,
+    "shortTimeMentions": [
+      "。全程耗时约 8 小时 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/杀猪菜.md",
+    "object": "70020b8cde06c6f4e3fb0b516816da3998e6ebd6",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/枝竹羊腩煲/枝竹羊腩煲.md",
+    "object": "823fa6fac2e83331c80bb3b8621184fad9c4496b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/柱候牛腩/柱候牛腩.md",
+    "object": "5ee9c968209f0e6847761373d752e21ca39e986c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/桂林十八酿/桂林十八酿.md",
+    "object": "b2cd082bcaea53f1185886506d5bb90d80a21a23",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/梅菜扣肉/梅菜扣肉.md",
+    "object": "16872a22917d4608246000169c9c9617bd624510",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/椒盐排条.md",
+    "object": "a628a83fd8ed966168e06636973e8449ae884f73",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/水煮牛肉/水煮牛肉.md",
+    "object": "691de678723614821214af6e7d695fa77c12d8ea",
+    "selected": null,
+    "shortTimeMentions": [
+      "和泼油安全，整体制作约需四十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/水煮肉片.md",
+    "object": "4f44dab7a37ec809d87280caee13b4d7c9c3f923",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "object": "2976081c7990a1bf186571942c188729682c0d79",
+    "selected": "R08",
+    "shortTimeMentions": [
+      "上手，预计制作时长仅需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/淄博烧烤/淄博烧烤.md",
+    "object": "e99fbd5938927aa5821b2c1a67d1c67ac5e523e2",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/清蒸鳜鱼/清蒸鳜鱼.md",
+    "object": "f9f2300e698bba342b8ad926152d20b16065ecb7",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+    "object": "df7db63202d39b6e86b445ddf3a1025d641f6c97",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
+    "object": "21dbacc0a6dba51c0285a63cbde0efcbb821ea80",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/澳门湿版免治牛肉饭/澳门湿版免治牛肉饭.md",
+    "object": "d54078f11e8731e65b54d6d3120fe2fa0d76140b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/烤鸡翅.md",
+    "object": "54c23da5aa319fc340e46efd6f7273d945225985",
+    "selected": "R09",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/煎烤羊排/煎烤羊排.md",
+    "object": "4acbe8b2c4684610af7f984fa703ad9f376313eb",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/牛排/牛排.md",
+    "object": "711fd6b21e4cc355b768d6ba27bd078aa4285243",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/猪皮冻/猪皮冻.md",
+    "object": "18383cb0ac58d7a829be2c3e44314d86887e3a66",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/猪肉烩酸菜.md",
+    "object": "fb84de53221ef01417bf0f65c91c45bb495a848e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/甜辣烤全翅.md",
+    "object": "21afe40096e4c864902155ae91ab95c88b48a429",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/田螺酿/田螺酿.md",
+    "object": "09a9c321e7d7c6a74732cc2efb2566023c363394",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/番茄红酱.md",
+    "object": "fbd38d64d8d67b2fc78d249cc37f627dd74086ab",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/瘦肉土豆片/瘦肉土豆片.md",
+    "object": "ec1224a448a9d0749efdaaf21b5621045e627321",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/白菜猪肉炖粉条.md",
+    "object": "c61a7d67d0268977f412bbb05f5ccf9ff820cd63",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/空气炸锅脆皮现腌炸鸡/空气炸锅脆皮现腌炸鸡.md",
+    "object": "e6193e6411c0857511888272bb2132d11e814474",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/粉蒸肉.md",
+    "object": "cc128c93dd4e44c87f2e858d8686ec13427681a6",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/糖醋排骨/糖醋排骨.md",
+    "object": "9d059bfbcaf6c17427a5e65f7eed8f3a125d69ad",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/糖醋里脊.md",
+    "object": "977766f9fa27a6e49da515e77825e0c54ef338c7",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/红烧猪蹄/红烧猪蹄.md",
+    "object": "68eae994906029ab26d16da8b5f19a1c92bf15d5",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/红烧肉/南派红烧肉.md",
+    "object": "443d9123cfba318ba19fe1e6bcba5621250df39c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/红烧肉/简易红烧肉.md",
+    "object": "e0507ea528d22c0b5fa7dc112d72d48ff0bb5d5f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/红烧鸡翅.md",
+    "object": "f88f6bb44a749c9c63296228c3c1a6a522fa3164",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/羊排焖面/羊排焖面.md",
+    "object": "1e9d638595b870131d4f0436fe6b8977845ee7ab",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/老妈蹄花/老妈蹄花.md",
+    "object": "e3c72f8c8aca4329334b7c97f3b1efd15c7214a3",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/老式锅包肉/老式锅包肉.md",
+    "object": "82281bad09afbefff6f2ac26d81cc921640d628c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/肉饼炖蛋.md",
+    "object": "957998f3d733a8d957d96103c149c231c27309ec",
+    "selected": "R10",
+    "shortTimeMentions": [
+      "从备料到出锅大约只需要 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/腐乳肉.md",
+    "object": "4e81d9b1359c4ab6bae83e3f52ef68315c30e0ba",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+    "object": "6e501f80e7db1f86c2cfdc15b41f2fc447eaf875",
+    "selected": "R11",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/茭白炒肉/茭白炒肉.md",
+    "object": "4b28fc45d5f9e064b65ae8f803daa55e400dae3f",
+    "selected": null,
+    "shortTimeMentions": [
+      "可掌握，预计制作时长约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/荔枝肉/荔枝肉.md",
+    "object": "38d9e3f096de22b9620c063a2f42c7b158222a89",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/荷兰豆炒腊肠/荷兰豆炒腊肠.md",
+    "object": "89fa058581d6bf298296d37ac3ef649a87ce8d92",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/萝卜炖羊排.md",
+    "object": "8cf8ed3af9a0bb2b2cedcb8ded5c708210c83648",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/葱烧鸡腿.md",
+    "object": "73e279646e508d3390a13a835c77f64c9966273e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/蒜苔炒肉末.md",
+    "object": "b1ccf0ffe4f2c98f8df20d276ed2ac848b8f5fc1",
+    "selected": null,
+    "shortTimeMentions": [
+      "。从切配到出锅大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/虎皮肘子.md",
+    "object": "6bc8e3beb264a430c93d53a309a4ca4e20fb6484",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/蚂蚁上树.md",
+    "object": "84735336b91371df608b18d6ca7fcc0f62ee976f",
+    "selected": null,
+    "shortTimeMentions": [
+      "新手比较友好，全程约需 20 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/血浆鸭/血浆鸭.md",
+    "object": "d461f8bda6d69cc1032ddffc4b73c237c794641e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/西红柿土豆炖牛肉/西红柿土豆炖牛肉.md",
+    "object": "c0f4b1168036b999953cc5dec7c41234f69297ac",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+    "object": "f1403bd14e18415baa7833c801e202feb05a8c0c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜.md",
+    "object": "cc11a3fd3e799826844d348cccd2472b1b40f6fc",
+    "selected": null,
+    "shortTimeMentions": [
+      "单，对新手十分友好，一般十五分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/meat_dish/豉汁排骨.md",
+    "object": "e3bd4a0557d282d3bb313ceadab3f92f15868764",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/豉汁蒸白鱔/豉汁蒸白鱔.md",
+    "object": "67393161044689424c621720ec99d619dca56acb",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/贵州辣子鸡/贵州辣子鸡.md",
+    "object": "0b2d1552dd52c2c6600aafc1d8c6105280bcca13",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/辣椒炒肉.md",
+    "object": "065144c2ce26dc0123e75a77fd9044eb8ffe1eec",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/酱排骨/酱排骨.md",
+    "object": "3e327ad7e26c4207e50d0bd73ce15a67483d469b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/酱牛肉/酱牛肉.md",
+    "object": "666a6648c2060cc692387577941f8ec74426a3d4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/醉排骨/醉排骨.md",
+    "object": "cc65c2283c72be26252eee8a44a8586cc596d5d5",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/青椒土豆炒肉/青椒土豆炒肉.md",
+    "object": "68295bb40e403bbf8a317919a8d554dfcf4a4ade",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/青椒酿/青椒酿.md",
+    "object": "ea40b07d5ce3aeb707aaa0089a39521f23d5cd5f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/香干肉丝.md",
+    "object": "fb415437be8012d647bad7c08bf3e361a247ab1d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+    "object": "f04de8ed8a039041a69e8b6ab88d95cb147fc035",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/香煎五花肉/香煎五花肉.md",
+    "object": "c773822d5820a6fcd87cc6efb01047a8f407864d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/香菇滑鸡/香菇滑鸡.md",
+    "object": "c633b84bcc8c81d4d83b226cc9865f6f3f12942f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/香辣鸡爪煲/香辣鸡爪煲.md",
+    "object": "d70e7587ecb95013ad404939135a216e94e75995",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/鱼香肉丝.md",
+    "object": "f9b84da094a61b32fbfae1bcb0547daf3b8552ca",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/鱼香茄子/鱼香茄子.md",
+    "object": "f2530db1845c3726c2ab7d38479a2af5055a5c37",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/麻婆豆腐/麻婆豆腐.md",
+    "object": "202fdaa3ebccf73b0d420d32c5440aed26e19e02",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/麻辣香锅.md",
+    "object": "c8227d12d16329bd3bede20222b717401cf04a78",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/黄油鸡.md",
+    "object": "5e2996e3e6b4488d42ce3dafa286b5bc1c595163",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/黄焖鸡.md",
+    "object": "a401fa295500c4668901258ffeac33d6717a446b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/黄瓜炒肉.md",
+    "object": "52dee75b02990f9342ebfdbc722530122150e080",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/黑椒牛柳/黑椒牛柳.md",
+    "object": "34513cbd5d1122332acab284a09260e857dc8eb1",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/meat_dish/黔式腊肠娃娃菜/黔式腊肠娃娃菜.md",
+    "object": "5c84be631f024e0ea2263f12a14d96ae27fad172",
+    "selected": "R12",
+    "shortTimeMentions": [
+      "调味，从备料到出锅仅需 15 分钟，非常适合"
+    ]
+  },
+  {
+    "path": "dishes/semi-finished/凉皮.md",
+    "object": "62974b1c331c086d13524cadb6384c8a8f251749",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/semi-finished/半成品意面.md",
+    "object": "3e96e465f03c75269acd676aa000f7cb3f29d10c",
+    "selected": null,
+    "shortTimeMentions": [
+      "误，从开火到装盘仅需约 2 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/semi-finished/懒人蛋挞/懒人蛋挞.md",
+    "object": "5e5b0e0ed181326576dd3f1af9ff192b8f52d68a",
+    "selected": "R46",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/semi-finished/炸薯条/炸薯条.md",
+    "object": "011f4544179c1aa755c8a9fb474912f2cf49b18c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/semi-finished/牛油火锅底料.md",
+    "object": "e18171098915e0f103750b5e3aa6257ff620da78",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/semi-finished/空气炸锅羊排/空气炸锅羊排.md",
+    "object": "2412138770beb4477164f6e74f0ba54cca7f08e4",
+    "selected": null,
+    "shortTimeMentions": [
+      "上手，实际动手操作仅需 10 分钟，算上腌制"
+    ]
+  },
+  {
+    "path": "dishes/semi-finished/空气炸锅鸡翅中/空气炸锅鸡翅中.md",
+    "object": "a971fb0fb3fc60c82a84baeedf014fbe178bea07",
+    "selected": null,
+    "shortTimeMentions": [
+      "操作只需几分钟，全程大约四十分钟就能吃上。"
+    ]
+  },
+  {
+    "path": "dishes/semi-finished/速冻水饺.md",
+    "object": "cfc879d69e8e4d44f6592bc3e62583130a1d3942",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/semi-finished/速冻汤圆/速冻汤圆.md",
+    "object": "0f694eeba7654a95e02c2cfe0d1a1327099d737c",
+    "selected": "R51",
+    "shortTimeMentions": [
+      "，从准备到出锅仅需大约 6 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/semi-finished/速冻馄饨.md",
+    "object": "619bd27cfb9d3c0f716678717004bb04cefdafd4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/勾芡香菇汤/勾芡香菇汤.md",
+    "object": "aea4d80ccd64320590d872c0aecf79d9fe9af689",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/奶油蘑菇汤.md",
+    "object": "2599b54e2f74d063112a14797c9460eabc1b9043",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/小米粥.md",
+    "object": "47f06d2eb3e9e5455ba2952ad5a21fe601070347",
+    "selected": "R13",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/山药南瓜炖鸡汤.md",
+    "object": "87fbd6fb79eb5644b00fbb103d40359fff02559c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+    "object": "7c7283231a31a2fd7d68463c53df056b382f4234",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+    "object": "d05287238a0835abaf5610b603743a5c76c8b923",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+    "object": "6db1be8816aaa576d3785d67c2e498f9d983bdcf",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/朱雀汤/朱雀汤.md",
+    "object": "e99d2ec13f5e70917d1c15db3a01da003a0fff04",
+    "selected": "R14",
+    "shortTimeMentions": [
+      "蛋几步就能完成，前后不到十分钟即可上桌，"
+    ]
+  },
+  {
+    "path": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+    "object": "48de302d012374f0861907c0ed7d129a22e50c52",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/生汆丸子汤.md",
+    "object": "e37e0c0ed51fa030c2ccdaf07138f52c9f420ee2",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/番茄牛肉蛋花汤.md",
+    "object": "f64ba96dc00ef69af2bd836af7229200f2a2cdde",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/白萝卜丝清汤.md",
+    "object": "e6bc551ec6cf35fc12ebeea971c25ada7ec1a331",
+    "selected": null,
+    "shortTimeMentions": [
+      "制作难度极低，烹饪大约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/soup/皮蛋瘦肉粥.md",
+    "object": "b5a763e6a6555d44a83ee1f401fd452b0b726fae",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/米粥.md",
+    "object": "56e60b6054bbac432d5e256e1104a7946be15666",
+    "selected": "R15",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/紫菜蛋花汤.md",
+    "object": "5afa5e0bc863a3fd23c4508a0e21da7141397fd5",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从准备到出锅仅需约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/soup/罗宋汤.md",
+    "object": "5d6bc310b28bc1eb21102d31308963e236e86768",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/羊肉汤/羊肉汤.md",
+    "object": "dd3f84e54df68bcc16ba18fa17738b1e93658923",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/腊八粥.md",
+    "object": "aff4fc3be029058a5dbd47f9afbcbd525faa3e50",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/菌菇炖乳鸽/菌菇炖乳鸽.md",
+    "object": "e660e79f44af7650e76eb1a89776f6f9b0494641",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/西红柿鸡蛋汤.md",
+    "object": "2377562bd9defdadd52a6102f255f78fd0ad167a",
+    "selected": "R16",
+    "shortTimeMentions": [
+      "时，预计制作时长 大约 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/soup/金针菇汤.md",
+    "object": "c3a32452b490dd300d181e8fdc2c41928a0bc702",
+    "selected": "R17",
+    "shortTimeMentions": [
+      "，从备菜到出锅大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "object": "f2a17610c8fb76c74dd9f2625c08e6e04c97b3be",
+    "selected": "R18",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/陈皮排骨汤/陈皮排骨汤.md",
+    "object": "c8a92c1ecfd0dabadf634bcf7403807de6f83d92",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/soup/黄瓜皮蛋汤.md",
+    "object": "0f62ca07d36263020a719f73f1edc112bf34c1de",
+    "selected": null,
+    "shortTimeMentions": [
+      "成，从备料到出锅只需大约十 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/中式馅饼/中式馅饼.md",
+    "object": "ad83b8c7bfb895094dc7c3afaf514774735ab052",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/凉粉/凉粉.md",
+    "object": "bf33beb11fca547ace97492247459f772ebd9cea",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/利提巧卡.md",
+    "object": "b8ef970a4cb7a32cb4edff5bd3895c641ebcd4f7",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/印度烤饼.md",
+    "object": "b480c5dedbd7d5d30c5069cd7ffc506c2f0474f4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/印度焖饭.md",
+    "object": "795c7fa6f5c66a8e2f0f4e1cc2e9771d7ecb8a9c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/可乐炒饭.md",
+    "object": "cdad43de95664a045bb2ac2ab0b7cfcaedd9fcee",
+    "selected": null,
+    "shortTimeMentions": [
+      "合新手尝试，一般 大约 20 分钟便可端上桌"
+    ]
+  },
+  {
+    "path": "dishes/staple/咸肉菜饭.md",
+    "object": "19c097b89606e4574d3dca4061a140285b107287",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/基础牛奶面包/基础牛奶面包.md",
+    "object": "40d993c3b49f2de82720d4e7fc68ec1bc28663bd",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/微波炉腊肠煲仔饭/微波炉腊肠煲仔饭.md",
+    "object": "9ef5975e18cfd3bb68a153f563a589cde042eb70",
+    "selected": null,
+    "shortTimeMentions": [
+      "十分友好，预计全程仅需 15 分钟即可享用。"
+    ]
+  },
+  {
+    "path": "dishes/staple/意式肉酱面/意式肉酱面.md",
+    "object": "d2483f5e09e4aa0f9ff4f6894a054789126e9aaf",
+    "selected": null,
+    "shortTimeMentions": [
+      "程只需简单切炒，熟练后 15 分钟就能端上桌"
+    ]
+  },
+  {
+    "path": "dishes/staple/手工水饺.md",
+    "object": "a939d6eaa92221ee70e3492c0ae431bb7263c26d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/扬州炒饭/扬州炒饭.md",
+    "object": "44d59fad8f232c0f273930badb92197e5ba06ee6",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/披萨饼皮/披萨饼皮.md",
+    "object": "370441def2a24312d53bc28c5c4dbb45a21bd35f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/日式咖喱饭/日式咖喱饭.md",
+    "object": "03c1f22af6ef9185d7fe3080e249a517b23c9440",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/日式肥牛丼饭/日式肥牛丼饭.md",
+    "object": "593b4af755d13a4c9bded40f0992f72cb5e0d30c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/汤面.md",
+    "object": "af5efae6db27362040de06859c8847a44bec7eb6",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/河南蒸面条/河南蒸面条.md",
+    "object": "fe3364390fbb87e442a3b946e1f56c17a9eed18a",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/滕州菜煎饼.md",
+    "object": "5906ce27c2a662a8cd36f4296073aff2807bf630",
+    "selected": null,
+    "shortTimeMentions": [
+      "早餐，从备料到出锅大约 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/staple/火腿饭团/火腿饭团.md",
+    "object": "fb8a37b899375167be04900fd5e831acf2bd0d16",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/炒凉粉/炒凉粉.md",
+    "object": "b8f5e506e9be130130f5449cd91e4744820bb72e",
+    "selected": null,
+    "shortTimeMentions": [
+      "尝试，全程制作大约需要 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/炒年糕.md",
+    "object": "dd506eb2fc7789664d53f3bf91f44bd7823eb7bc",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/炒意大利面/炒意大利面.md",
+    "object": "4c0fece04941ca75a4994792f83bfef8fbb82c9d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/炒方便面/炒方便面.md",
+    "object": "73cf334540d90dfa389a7933233da5228084adfa",
+    "selected": null,
+    "shortTimeMentions": [
+      "也能轻松完成，全程大约 15 分钟即可出锅。"
+    ]
+  },
+  {
+    "path": "dishes/staple/炒河粉.md",
+    "object": "70ce1de0d617dc1ae557561da6b81663cf22f1bc",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/炒馍.md",
+    "object": "84d4b88ab404a940ebca3aac3aec865a3791c88b",
+    "selected": null,
+    "shortTimeMentions": [
+      "能很快上手，预计 大约 15 分钟即可出锅享"
+    ]
+  },
+  {
+    "path": "dishes/staple/炸酱面.md",
+    "object": "67d383075c6dd1629ea36b21d74b54156a0a452d",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/烙饼/烙饼.md",
+    "object": "d9c445b00d420752685b67fa55d3dfa8c02c735e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/烧饼/芝麻烧饼.md",
+    "object": "42aa4f39abd83f2cb40e0efa582923c48eddd094",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/热干面.md",
+    "object": "314e73018a8323d162d4435dbe1fd81ec22117f2",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/照烧鸡腿饭.md",
+    "object": "103bec9939b7ddbf90a80d8941b885b0c8cdc61b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/煮泡面加蛋.md",
+    "object": "c0d1979d8a8699cf82e551c9aa39941b56d9ac59",
+    "selected": null,
+    "shortTimeMentions": [
+      "也能轻松掌握，全程大约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/staple/猪油拌饭.md",
+    "object": "bf6552e0b85983719914c766ac6895a244814ed4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+    "object": "b82eacd686b894d531f4168f42872b2a9c268857",
+    "selected": "R19",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/空气炸锅照烧鸡饭/空气炸锅照烧鸡饭.md",
+    "object": "ba80e05177eb9ef22d447d17e42789c32b6fbc11",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/米饭/煮锅蒸米饭.md",
+    "object": "089a8bbc9bdcb7ba57aa071cb94c51d23d2a2c8a",
+    "selected": "R20",
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/米饭/电饭煲蒸米饭.md",
+    "object": "19722f4be732dcf0718673b1db6d6636bb645157",
+    "selected": "R21",
+    "shortTimeMentions": [
+      "手，从洗米到焖好大约需要四十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/红芸豆拌饭.md",
+    "object": "3919943c174d96c794ace3c7e4fb1e33cc2dc02f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+    "object": "04541cb0ba7e967f16601d58cd53d8978d5c6a3b",
+    "selected": null,
+    "shortTimeMentions": [
+      "提前泡发米粉，熟练后大约四十分钟就能端上桌"
+    ]
+  },
+  {
+    "path": "dishes/staple/老干妈拌面.md",
+    "object": "83c5a7d48d7d4844286f7e997f0bababca46cdeb",
+    "selected": "R22",
+    "shortTimeMentions": [
+      "驭，从烧水到出锅只需大约十 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/肉蛋盖饭.md",
+    "object": "fc663af5a50f738e679f72f041b96c6a4df898bb",
+    "selected": null,
+    "shortTimeMentions": [
+      "手，从备料到出锅大约只需十五分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/茄子肉煎饼/茄子肉煎饼.md",
+    "object": "d80c08ef9de8243fe88c0de9e545e32a86e4faa0",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/葱油拌面.md",
+    "object": "1552e056e9bff35cdf266038e391f99852687f31",
+    "selected": "R29",
+    "shortTimeMentions": [
+      "充能量。一般初学者只需 20 分钟即可完成，"
+    ]
+  },
+  {
+    "path": "dishes/staple/蒸卤面.md",
+    "object": "20e7eb538ab98efc388d0d8249c95c4255f3fa86",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/蛋包饭.md",
+    "object": "f753e89e4d49e71b03ccd0ca45a6bae143203083",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/蛋炒饭.md",
+    "object": "fe50d9c74b669551c0edb9f6f54f6d0fa14e421f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/螺蛳粉.md",
+    "object": "c3d67a8907994d2c984858fbc19a63a7cddf07d0",
+    "selected": null,
+    "shortTimeMentions": [
+      "好。从烧水到出锅，最快约十分钟就能端上餐"
+    ]
+  },
+  {
+    "path": "dishes/staple/西红柿鸡蛋挂面/西红柿鸡蛋挂面.md",
+    "object": "93ee3cd64fcf074c7f6a3555952729cf39fde538",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到完成大约只需 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/豆角焖面/豆角焖面.md",
+    "object": "39c9cdb053438a80c8e089f9abb4841eae1973a7",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+    "object": "26221a137d0384889dcc9b08bbface8761d78dd6",
+    "selected": null,
+    "shortTimeMentions": [
+      "对新手非常友好，一般约 20 分钟便可完成。"
+    ]
+  },
+  {
+    "path": "dishes/staple/酸辣蕨根粉.md",
+    "object": "fbeaeb525d6eed1196b385c7e8eb12a6dbb83979",
+    "selected": "R23",
+    "shortTimeMentions": [
+      "友好，从准备到完成只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/醪糟小汤圆.md",
+    "object": "1ad0403f9abf4ab83cb6b87be04545bdd9abe82d",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从烧水到出锅只需约 15 分钟，是一碗随"
+    ]
+  },
+  {
+    "path": "dishes/staple/陕西油泼面/陕西油泼面.md",
+    "object": "f457d026173810e10e569e7c6a5196fabd022157",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/韩式拌饭/韩式拌饭.md",
+    "object": "97fbfe69ad884ec4ad599f5dc8379c6f1d47437f",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/韭菜盒子.md",
+    "object": "67e65ec69c58dffc8da4675aebbc7f5b840db414",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/鲜肉烧卖.md",
+    "object": "ff07997e4c138c19119ea4590b7870e9dd467b4b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/鲣鱼海苔玉米饭/鲣鱼海苔玉米饭.md",
+    "object": "8275ffad6a3ca0d002df5948d501393f7a8062fb",
+    "selected": null,
+    "shortTimeMentions": [
+      "轻松完成，实际动手仅需 5 分钟，加上煮饭"
+    ]
+  },
+  {
+    "path": "dishes/staple/鹰嘴豆炸饼.md",
+    "object": "69ea7d3d7d38aff27f0b7f251dffd5d474a5a95e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/staple/麻油拌面.md",
+    "object": "d202394686396f7eb159b66c541f59b3ddf1ca88",
+    "selected": null,
+    "shortTimeMentions": [
+      "手，从煮水到拌好只需大约十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/staple/麻辣减脂荞麦面.md",
+    "object": "ed1c4e6665209554c82a878b4ce326de9373e988",
+    "selected": "R24",
+    "shortTimeMentions": [
+      "，无需厨艺基础，全程约 20 分钟即可端锅开"
+    ]
+  },
+  {
+    "path": "dishes/template/示例菜/示例菜.md",
+    "object": "cf120d4e7e4a125cef30e0a27ddaf6fa9f3d38a3",
+    "selected": null,
+    "shortTimeMentions": [
+      "料简单混合烹饪即可。大约5分钟即可完成。",
+      "照步骤进行操作即可。大约10分钟即可完成。",
+      "间、材料组合的技巧。大约15分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/上汤娃娃菜/上汤娃娃菜.md",
+    "object": "0fc840dc4c02fd39c21ef307e63b9d8078dff57e",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备菜到出锅大约只需 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+    "object": "6ed9095b7bbc66f66b4711e0aa0e7c0324774fbc",
+    "selected": "R25",
+    "shortTimeMentions": [
+      "新手十分友好，一般仅需 10 分钟便能端上餐"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+    "object": "db140ded46e338fa433c8bc1a64f3f25cb3fd753",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌油麦菜.md",
+    "object": "0bc4b13c341a9eb6b8ddaa21528ea868401041b0",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌莴笋/凉拌莴笋.md",
+    "object": "238f179e31d1880ac43ece4d7349c2c11ae04693",
+    "selected": null,
+    "shortTimeMentions": [
+      "很友好，从备料到上桌大约二十分钟，冰镇后风"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌豆腐.md",
+    "object": "fcc6d5a55244c21e4bc54bca18f55c8a079d57db",
+    "selected": "R26",
+    "shortTimeMentions": [
+      "快捷，一般初学者只需要 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌金针菇.md",
+    "object": "193b4d2d6426e63f04542c5efea6d8051a064d2d",
+    "selected": null,
+    "shortTimeMentions": [
+      "。从备菜到完成大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/凉拌黄瓜.md",
+    "object": "2c16a64c5bd977ff3dafcd6079b816586f207f7f",
+    "selected": "R50",
+    "shortTimeMentions": [
+      "，只需拍碎、调味、腌制 15 分钟，全程约 ",
+      "20 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/包菜炒鸡蛋粉丝/包菜炒鸡蛋粉丝.md",
+    "object": "39e33e97d11038e5e07a85a52caaf55b43838994",
+    "selected": null,
+    "shortTimeMentions": [
+      "锅，大约需要 1 小时 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/印度土豆花菜.md",
+    "object": "84efe5374aa74aba989d767aca1b2a8b8707d645",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/印度葫芦丸子.md",
+    "object": "b86a63a57a274c74689700b910fc1408da0c884c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+    "object": "db9a049cfbb4288a2a950e732322c8c62ed9973b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/家常日本豆腐.md",
+    "object": "4d1d4ff394448c7177c46d20dbd745f85616aad4",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/小炒藕丁/小炒藕丁.md",
+    "object": "dfa3227764e2c59cee92e3666e6b4f940d5437f1",
+    "selected": null,
+    "shortTimeMentions": [
+      "也能轻松完成。全程大约 20 分钟就能端上餐"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/干锅花菜/干锅花菜.md",
+    "object": "37fcbd6b93c9a0f322a35bcceeebed1151b945ab",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/手撕包菜/手撕包菜.md",
+    "object": "32b3dd4915b946994ba5275c3deece4fce339d0d",
+    "selected": null,
+    "shortTimeMentions": [
+      "成功。从备料到出锅大约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+    "object": "259eb2a3851886beb9b66672ed6a2f6b8b532242",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/松仁玉米.md",
+    "object": "2e85ac7a5b5f7c8cd824c3bc0a4f57d2c88a1d23",
+    "selected": null,
+    "shortTimeMentions": [
+      "从备料到出锅一般只需大约十五 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+    "object": "19a884282ccd7e9c083bfc17aca1d58ad4f67e60",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/榄菜肉末四季豆/榄菜肉末四季豆.md",
+    "object": "755c794d6642e71073643eaf7642b4c04fa9cefe",
+    "selected": null,
+    "shortTimeMentions": [
+      "炒熟。从备料到出锅，大约三十分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/水油焖蔬菜.md",
+    "object": "843a13bf18da320a3a70727a9c81db8802f848b3",
+    "selected": "R01",
+    "shortTimeMentions": [
+      "，从洗菜到出锅一般只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/油醋爆蛋.md",
+    "object": "a85df3c49f7467a8faa1ad9cc0581e1d2e139b6e",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从准备到出锅仅需大约十分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/洋葱炒鸡蛋/洋葱炒鸡蛋.md",
+    "object": "4c62abfc66f4f2188f82ada2cd045a1a88d1fedd",
+    "selected": null,
+    "shortTimeMentions": [
+      "好，从备料到出锅只需约 5 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/清炒花菜.md",
+    "object": "4ab91b2c89cf0ef299377e643dba34f8012c98b6",
+    "selected": "R02",
+    "shortTimeMentions": [
+      "单快捷，一般初学者仅需 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/清蒸南瓜.md",
+    "object": "a969be9c575ad16ee6f0330e20b98dca3b0428f8",
+    "selected": "R03",
+    "shortTimeMentions": [
+      "从切配到出锅仅需 15-20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+    "object": "9d5bd6b59b3506ee37819b04879d9e0b37ccbf5c",
+    "selected": "R28",
+    "shortTimeMentions": [
+      "上手，从备料到出锅仅需 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/炒滑蛋/炒滑蛋.md",
+    "object": "1546c0dc3ae5e6c4683ff27485d27cd73d3ee465",
+    "selected": null,
+    "shortTimeMentions": [
+      "握，从备料到出锅只需约 5 分钟，是忙碌时"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/炒茄子.md",
+    "object": "d3ca32c1b1f5fb28acb51c50f6b7f6ac8317cc4f",
+    "selected": null,
+    "shortTimeMentions": [
+      "火快炒，从备料到出锅大约二十分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/炒青菜.md",
+    "object": "3b0afc2ffcf75a9bd544f7cffdce05683f1022b4",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备菜到出锅大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/炸洋葱花/炸洋葱花.md",
+    "object": "f218a7c015de3ecbf3e849a4b210ebf23bd654d0",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+    "object": "98eba33f33f69e39257ca3c5f34feb720284319b",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+    "object": "c45e61ea554cfb8e4b520a58fa722b435166d056",
+    "selected": "R27",
+    "shortTimeMentions": [
+      "仅两星，一般初学者只需 15 分钟即可完成，"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/皮蛋豆腐.md",
+    "object": "062eec9181019751744d103978b7343f6069f4e8",
+    "selected": null,
+    "shortTimeMentions": [
+      "从备料到上桌仅需 大约 5 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md",
+    "object": "972a72a0affc9754026e14ba92217754cebe890c",
+    "selected": "R04",
+    "shortTimeMentions": [
+      "整个过程（包含冷藏）约 15 分钟即可上桌。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/素炒豆角.md",
+    "object": "89615bbe1fc3706f80ea3f096543bccacd549e93",
+    "selected": null,
+    "shortTimeMentions": [
+      "上手，从备菜到出锅大约 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/红烧冬瓜/红烧冬瓜.md",
+    "object": "3dc0c705c6ba23555adb811af707d4be5d56a5ba",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/红烧茄子.md",
+    "object": "e7f48f396da6c008df9d694f768c728bb7f76662",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/脆皮豆腐.md",
+    "object": "18ca70d7ae187d6f2d05c6aca27fc69b44e5d411",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/芹菜拌茶树菇/芹菜拌茶树菇.md",
+    "object": "7fdb3a6c3de0f3940cc9052f53e227ea543c60a3",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/茄子炖土豆.md",
+    "object": "a91ef7e59dc8a1fae10a05f53d0b410ef4991283",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/莴笋叶煎饼/莴笋叶煎饼.md",
+    "object": "7b079c1c2678fc66c9ff9a2bce169f21001db614",
+    "selected": null,
+    "shortTimeMentions": [
+      "从备料到出锅仅需 大约 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.md",
+    "object": "5bd71d3b27ed568014bcfd054db4995dc5440d80",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/葱煎豆腐.md",
+    "object": "17bf935f916ec6fe045de83d4e5b1124a86f4116",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/蒜蓉炒芹菜/蒜蓉炒芹菜.md",
+    "object": "0f5146096c20f031a51664a5d57755a2ad161d3d",
+    "selected": "R05",
+    "shortTimeMentions": [
+      "。从备料到出锅大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+    "object": "620782bc52c65e24614f23c076bc40ac3bf56073",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/蒜蓉西兰花.md",
+    "object": "1ee282e1c472bff777b82885e0e0779bdcef6375",
+    "selected": null,
+    "shortTimeMentions": [
+      "握，从备料到出锅一般约 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/蒲烧茄子.md",
+    "object": "02a9e54816bfcecf809e92c5348bf1844a7b728e",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.md",
+    "object": "60e491995a8bc20c179f3f5bf6fcfa8e1bf16ce2",
+    "selected": null,
+    "shortTimeMentions": [
+      "新手也比较友好，一般约 15 分钟就能完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/蚝油三鲜菇/蚝油三鲜菇.md",
+    "object": "32b874f770c9b93a1af18dc68a6380662073255e",
+    "selected": null,
+    "shortTimeMentions": [
+      "从备料到出锅仅需 大约 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/蚝油生菜.md",
+    "object": "7cf38ee91354f5f053482f3101d9cfdce24d38d9",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从洗菜到出锅大约只需 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
+    "object": "c94b0ca05505ac47e509235ed2b4c5bd4e079370",
+    "selected": null,
+    "shortTimeMentions": [
+      "备菜到盛盘出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹.md",
+    "object": "102344245c7f401f5bfe09ee33e8245cbf34690c",
+    "selected": null,
+    "shortTimeMentions": [
+      "掌握，从准备到出锅大约 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "object": "b2153d1964d9ef9e30035b99ebf814d7ec9d1ef2",
+    "selected": "R06",
+    "shortTimeMentions": [
+      "料到出锅一般初学者只需 15 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+    "object": "d5af011210667cac3ed2107c5e6e5432ce3b901c",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/酸辣土豆丝.md",
+    "object": "f93bb62fdb625738e7414c6374df97e94864fde6",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到出锅大约只需 20 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/金针菇日本豆腐煲.md",
+    "object": "cf295e24fd331c312b618e455bee1099a16d2571",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/金钱蛋.md",
+    "object": "15673bf12024b4c4e9bb1a8a37653ed2942c7876",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/陕北熬豆角.md",
+    "object": "ef0979b573bd86d521074f5985446bdc719d87bb",
+    "selected": null,
+    "shortTimeMentions": []
+  },
+  {
+    "path": "dishes/vegetable_dish/雷椒皮蛋.md",
+    "object": "532cb0d5ee6fc75b74acfe11ee1f77b7dd8e1af3",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从备料到完成大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/韭菜炒蛋/韭菜炒蛋.md",
+    "object": "841c8e104317f48a7deb5daacc87841099f1c710",
+    "selected": null,
+    "shortTimeMentions": [
+      "备菜到盛盘出锅大约只需 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/鸡蛋火腿炒黄瓜.md",
+    "object": "222a05cdb18ee8939ad9fdd9cb193982a25502f5",
+    "selected": null,
+    "shortTimeMentions": [
+      "备菜到出锅，全程只需约 10 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+    "object": "3f62d790b82d6aab20f557af99c66c16d2734289",
+    "selected": "R31",
+    "shortTimeMentions": [
+      "调味到出炉，全程仅需约 10 分钟即可完成。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/鸡蛋羹/蒸箱鸡蛋羹.md",
+    "object": "dec7b2962e6c5c71274d56eedae8c08437542393",
+    "selected": "R32",
+    "shortTimeMentions": [
+      "，从准备到出锅大约只需 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+    "object": "98a0fc1d854f8720bda64d459a886cfbc91488ad",
+    "selected": "R30",
+    "shortTimeMentions": [
+      "腻的蛋羹，全程大约需要 15 分钟。"
+    ]
+  },
+  {
+    "path": "dishes/vegetable_dish/鸡蛋花/鸡蛋花.md",
+    "object": "33db1d0fd8b25563b233817e57bfe38a57fd692c",
+    "selected": null,
+    "shortTimeMentions": [
+      "，从烧水到完成大约只需 5 分钟。"
+    ]
+  }
+]

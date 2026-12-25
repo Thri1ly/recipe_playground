@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-26T01:19:19.969130+08:00",
+  "hermit": "1.3.8.1099",
+  "hermitJar": "97e53f519720a0a2e328556e03b806aa239347c85e57637a935e6433ed2ad3a8",
+  "steps": [
+    {
+      "command": "python -B verify_snapshot.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/extract.py check",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -v tests/test_ontology.py",
+      "exit": 0,
+      "isolated": true,
+      "passed": 65
+    },
+    {
+      "command": "python v12/run.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python v12/summary.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -v v12/test_release.py",
+      "exit": 0,
+      "isolated": false,
+      "passed": 30
+    },
+    {
+      "command": "python -B verify_snapshot.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/report.py",
+      "exit": 0,
+      "isolated": false
+    }
+  ]
+}

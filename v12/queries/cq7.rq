@@ -1,0 +1,8 @@
+PREFIX x: <http://example.org/ontology/recipe/v12#>
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?id ?status ?covered ?total ?kmin ?kmax ?pmin ?pmax ?fmin ?fmax ?cmin ?cmax WHERE {
+ ?b a x:Batch ; x:recipe ?id ; x:result ?status ; x:covered ?covered ; x:total ?total .
+ OPTIONAL { ?b x:kcalLow ?kmin ; x:kcalHigh ?kmax ; x:proteinGLow ?pmin ; x:proteinGHigh ?pmax ;
+   x:fatGLow ?fmin ; x:fatGHigh ?fmax ; x:carbGLow ?cmin ; x:carbGHigh ?cmax }
+}

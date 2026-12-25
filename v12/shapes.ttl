@@ -1,0 +1,47 @@
+@prefix x: <http://example.org/ontology/recipe/v12#> .
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+x:Origin a sh:NodeShape ; sh:targetClass rec:Recipe ;
+ sh:property [ sh:path rec:realizesDish ; sh:class rec:Dish ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path x:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[a-f0-9]{64}$" ] ;
+ sh:property [ sh:path x:group ; sh:minCount 1 ; sh:in ("dev" "old" "hold") ] ;
+ sh:property [ sh:path x:source_path ; sh:minCount 1 ; sh:pattern "^dishes/" ] .
+x:Line a sh:NodeShape ; sh:targetClass rec:IngredientUsage ;
+ sh:property [ sh:path rec:usageEvidence ; sh:pattern "^R[0-9]{2}:[1-9][0-9]*$" ] ;
+ sh:property [ sh:path [ sh:inversePath x:usage ] ; sh:class x:Contribution ; sh:minCount 1 ; sh:maxCount 1 ] .
+x:Provenance a sh:NodeShape ; sh:targetSubjectsOf x:citation ;
+ sh:property [ sh:path x:citation ; sh:pattern "^[KBDN][0-9]{2}$" ] .
+x:Hardware a sh:NodeShape ; sh:targetClass x:Configuration ;
+ sh:property [ sh:path x:slots ; sh:minCount 1 ; sh:minInclusive 1 ] ;
+ sh:property [ sh:path x:mode ; sh:minCount 1 ] ;
+ sh:property [ sh:path x:citation ; sh:minCount 1 ] .
+x:Thermal a sh:NodeShape ; sh:targetClass x:Fit ;
+ sh:property [ sh:path x:recipe ; sh:class rec:Recipe ; sh:minCount 1 ] ;
+ sh:property [ sh:path x:config ; sh:class x:Configuration ; sh:minCount 1 ] ;
+ sh:property [ sh:path x:reason ; sh:minCount 1 ] ;
+ sh:property [ sh:path x:result ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("N" "U" "Y") ] .
+x:Vector a sh:NodeShape ; sh:property [ sh:path x:kcalLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:kcalHigh ] ;
+    sh:property [ sh:path x:kcalHigh ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path x:proteinGLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:proteinGHigh ] ;
+    sh:property [ sh:path x:proteinGHigh ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path x:fatGLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:fatGHigh ] ;
+    sh:property [ sh:path x:fatGHigh ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path x:carbGLow ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:lessThanOrEquals x:carbGHigh ] ;
+    sh:property [ sh:path x:carbGHigh ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] .
+x:Empty a sh:NodeShape ; sh:property [ sh:path x:kcalLow ; sh:maxCount 0 ] ; sh:property [ sh:path x:kcalHigh ; sh:maxCount 0 ] ; sh:property [ sh:path x:proteinGLow ; sh:maxCount 0 ] ; sh:property [ sh:path x:proteinGHigh ; sh:maxCount 0 ] ; sh:property [ sh:path x:fatGLow ; sh:maxCount 0 ] ; sh:property [ sh:path x:fatGHigh ; sh:maxCount 0 ] ; sh:property [ sh:path x:carbGLow ; sh:maxCount 0 ] ; sh:property [ sh:path x:carbGHigh ; sh:maxCount 0 ] .
+x:Nutrient a sh:NodeShape ; sh:targetClass x:Contribution ;
+ sh:property [ sh:path x:usage ; sh:class rec:IngredientUsage ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:xone (
+  [ sh:node x:Empty ; sh:property [ sh:path x:omitted ; sh:minCount 1 ] ]
+  [ sh:node x:Vector ; sh:property [ sh:path x:omitted ; sh:maxCount 0 ] ;
+    sh:property [ sh:path x:fdc ; sh:minCount 1 ] ;
+    sh:property [ sh:path x:via ; sh:minCount 1 ] ;
+    sh:property [ sh:path x:approx ; sh:hasValue true ] ;
+    sh:property [ sh:path x:massGLow ; sh:minCount 1 ; sh:minExclusive 0 ; sh:lessThanOrEquals x:massGHigh ] ;
+    sh:property [ sh:path x:massGHigh ; sh:minCount 1 ] ] ) .
+x:Totals a sh:NodeShape ; sh:targetClass x:Batch ;
+ sh:property [ sh:path x:covered ; sh:minCount 1 ; sh:lessThanOrEquals x:total ] ;
+ sh:property [ sh:path x:total ; sh:minCount 1 ; sh:minInclusive 1 ] ;
+ sh:or ( [ sh:node x:Empty ; sh:property [ sh:path x:result ; sh:hasValue "none" ] ; sh:property [ sh:path x:covered ; sh:hasValue 0 ] ]
+         [ sh:node x:Vector ; sh:property [ sh:path x:result ; sh:minCount 1 ; sh:in ("complete" "partial") ] ; sh:property [ sh:path x:covered ; sh:minInclusive 1 ] ] ) .

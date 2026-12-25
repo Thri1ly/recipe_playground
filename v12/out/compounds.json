@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "R07",
+    "node": "I19_R07",
+    "term": "蚝油",
+    "lines": [
+      "R07:29"
+    ],
+    "base": [],
+    "added": [
+      "牡蛎汁"
+    ],
+    "source": [
+      "K03"
+    ],
+    "scenario": "B02",
+    "if_selected": [
+      "牡蛎汁",
+      "小麦粉"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R11",
+    "node": "I19_R11",
+    "term": "蚝油",
+    "lines": [
+      "R11:37"
+    ],
+    "base": [],
+    "added": [
+      "牡蛎汁"
+    ],
+    "source": [
+      "K03"
+    ],
+    "scenario": "B02",
+    "if_selected": [
+      "牡蛎汁",
+      "小麦粉"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R27",
+    "node": "I19_R27",
+    "term": "蚝油",
+    "lines": [
+      "R27:26"
+    ],
+    "base": [],
+    "added": [
+      "牡蛎汁"
+    ],
+    "source": [
+      "K03"
+    ],
+    "scenario": "B02",
+    "if_selected": [
+      "牡蛎汁",
+      "小麦粉"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R50",
+    "node": "I19_R50",
+    "term": "蚝油",
+    "lines": [
+      "R50:28"
+    ],
+    "base": [],
+    "added": [
+      "牡蛎汁"
+    ],
+    "source": [
+      "K03"
+    ],
+    "scenario": "B02",
+    "if_selected": [
+      "牡蛎汁",
+      "小麦粉"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R08",
+    "node": "I26_R08",
+    "term": "番茄酱",
+    "lines": [
+      "R08:33"
+    ],
+    "base": [],
+    "added": [
+      "番茄原料"
+    ],
+    "source": [
+      "K06"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R08",
+    "node": "I27_R08",
+    "term": "料酒",
+    "lines": [
+      "R08:34"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K07",
+    "if_selected": [
+      "盐"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R09",
+    "node": "I27_R09",
+    "term": "料酒",
+    "lines": [
+      "R09:24"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K07",
+    "if_selected": [
+      "盐"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R10",
+    "node": "I27_R10",
+    "term": "料酒",
+    "lines": [
+      "R10:22"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K07",
+    "if_selected": [
+      "盐"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R42",
+    "node": "I27_R42",
+    "term": "料酒",
+    "lines": [
+      "R42:35"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K07",
+    "if_selected": [
+      "盐"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R49",
+    "node": "I27_R49",
+    "term": "料酒",
+    "lines": [
+      "R49:23"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K07",
+    "if_selected": [
+      "盐"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R11",
+    "node": "I32_R11",
+    "term": "青芥末",
+    "lines": [
+      "R11:32"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "B05",
+    "if_selected": [
+      "辣根",
+      "山葵"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R12",
+    "node": "I37_R12",
+    "term": "黔式腊肠",
+    "lines": [
+      "R12:20"
+    ],
+    "base": [],
+    "added": [
+      "畜禽肉类"
+    ],
+    "source": [
+      "K04",
+      "K05"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R19",
+    "node": "I51_R19",
+    "term": "有盐牛油",
+    "lines": [
+      "R19:29"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "乳脂与动物油名称歧义，未绑定产品"
+  },
+  {
+    "id": "R22",
+    "node": "I52_R22",
+    "term": "面",
+    "lines": [
+      "R22:22"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "不明面种或配方"
+  },
+  {
+    "id": "R22",
+    "node": "I53_R22",
+    "term": "老干妈",
+    "lines": [
+      "R22:23"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "B01",
+    "if_selected": [
+      "牛肉末"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R23",
+    "node": "I54_R23",
+    "term": "蕨根粉",
+    "lines": [
+      "R23:11"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "K08",
+    "if_selected": [
+      "蕨根粉原料",
+      "食用淀粉",
+      "食用油"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R23",
+    "node": "I55_R23",
+    "term": "油泼辣子",
+    "lines": [
+      "R23:26"
+    ],
+    "base": [],
+    "added": [
+      "辣椒"
+    ],
+    "source": [
+      "K10"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R23",
+    "node": "I56_R23",
+    "term": "香醋",
+    "lines": [
+      "R23:26"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R42",
+    "node": "I56_R42",
+    "term": "香醋",
+    "lines": [
+      "R42:38"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R24",
+    "node": "I57_R24",
+    "term": "荞麦面",
+    "lines": [
+      "R24:26"
+    ],
+    "base": [],
+    "added": [
+      "荞麦"
+    ],
+    "source": [
+      "K09"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R24",
+    "node": "I59_R24",
+    "term": "火锅底料",
+    "lines": [
+      "R24:29"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "B04",
+    "if_selected": [
+      "蘑菇粉"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R24",
+    "node": "I60_R24",
+    "term": "花生酱",
+    "lines": [
+      "R24:30"
+    ],
+    "base": [
+      "花生"
+    ],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "沿用原文花生，余料未知"
+  },
+  {
+    "id": "R24",
+    "node": "I62_R24",
+    "term": "辣椒油",
+    "lines": [
+      "R24:33"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "B03",
+    "if_selected": [
+      "大豆油",
+      "干辣椒"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R24",
+    "node": "I63_R24",
+    "term": "醋",
+    "lines": [
+      "R24:34"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R50",
+    "node": "I63_R50",
+    "term": "醋",
+    "lines": [
+      "R50:23"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R24",
+    "node": "I64_R24",
+    "term": "花椒油",
+    "lines": [
+      "R24:35"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "B06",
+    "if_selected": [
+      "花椒"
+    ],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R07",
+    "node": "LightSoy_R07",
+    "term": "生抽",
+    "lines": [
+      "R07:28"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R10",
+    "node": "LightSoy_R10",
+    "term": "生抽",
+    "lines": [
+      "R10:23"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R11",
+    "node": "LightSoy_R11",
+    "term": "生抽",
+    "lines": [
+      "R11:34"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R24",
+    "node": "LightSoy_R24",
+    "term": "生抽",
+    "lines": [
+      "R24:32"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R26",
+    "node": "LightSoy_R26",
+    "term": "生抽",
+    "lines": [
+      "R26:29"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R27",
+    "node": "LightSoy_R27",
+    "term": "生抽",
+    "lines": [
+      "R27:25"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R29",
+    "node": "LightSoy_R29",
+    "term": "生抽",
+    "lines": [
+      "R29:25"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R30",
+    "node": "LightSoy_R30",
+    "term": "生抽",
+    "lines": [
+      "R30:27"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R49",
+    "node": "LightSoy_R49",
+    "term": "生抽",
+    "lines": [
+      "R49:20"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R54",
+    "node": "New0a6a7439ce266e_R54",
+    "term": "果酱",
+    "lines": [
+      "R54:18"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R28",
+    "node": "New1d32ad33cef1b7_R28",
+    "term": "肉香味",
+    "lines": [
+      "R28:31"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R43",
+    "node": "New206730e1ea7126_R43",
+    "term": "面包片",
+    "lines": [
+      "R43:18"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R52",
+    "node": "New39db4c3890e376_R52",
+    "term": "加糖炼乳",
+    "lines": [
+      "R52:31"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R28",
+    "node": "New3b6d3a68157f82_R28",
+    "term": "炒菜料",
+    "lines": [
+      "R28:30"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R38",
+    "node": "New3dc9574a935933_R38",
+    "term": "果蜜",
+    "lines": [
+      "R38:25"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R29",
+    "node": "New4a07eedbce5f50_R29",
+    "term": "干面条",
+    "lines": [
+      "R29:31"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R44",
+    "node": "New4d54e486157051_R44",
+    "term": "五香粉",
+    "lines": [
+      "R44:41"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R44",
+    "node": "New4efe95ac94c449_R44",
+    "term": "白醋",
+    "lines": [
+      "R44:46"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R49",
+    "node": "New4efe95ac94c449_R49",
+    "term": "白醋",
+    "lines": [
+      "R49:22"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R26",
+    "node": "New4fc10d8f397780_R26",
+    "term": "豆腐",
+    "lines": [
+      "R26:26"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R41",
+    "node": "New7c59920695bcc9_R41",
+    "term": "冷冻花卷",
+    "lines": [
+      "R41:18"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R51",
+    "node": "New802f40cd0b61ee_R51",
+    "term": "速冻汤圆",
+    "lines": [
+      "R51:20"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R54",
+    "node": "New921acd914acd6c_R54",
+    "term": "吐司",
+    "lines": [
+      "R54:17"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R29",
+    "node": "New9448ba88200ada_R29",
+    "term": "老抽",
+    "lines": [
+      "R29:26"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01",
+      "K02"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R29",
+    "node": "Newa8e1d2e0e8f85f_R29",
+    "term": "葱油酱汁",
+    "lines": [
+      "R29:32"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R45",
+    "node": "Newa9f3ccaaf46b45_R45",
+    "term": "蛋挞皮",
+    "lines": [
+      "R45:31"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R46",
+    "node": "Newa9f3ccaaf46b45_R46",
+    "term": "蛋挞皮",
+    "lines": [
+      "R46:21"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R25",
+    "node": "Newbe783e4dc068e1_R25",
+    "term": "芝麻酱",
+    "lines": [
+      "R25:27"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R46",
+    "node": "Newcfd4081ad3df8a_R46",
+    "term": "蛋挞液",
+    "lines": [
+      "R46:22"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R25",
+    "node": "Newd6257ee80e27f4_R25",
+    "term": "陈醋",
+    "lines": [
+      "R25:28"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "K01不确定具体底物"
+  },
+  {
+    "id": "R52",
+    "node": "Newf19188ec1755fb_R52",
+    "term": "香草精",
+    "lines": [
+      "R52:25",
+      "R52:28"
+    ],
+    "base": [],
+    "added": [],
+    "source": [],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "无可绑定条目"
+  },
+  {
+    "id": "R08",
+    "node": "SoySauce_R08",
+    "term": "酱油",
+    "lines": [
+      "R08:30"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R09",
+    "node": "SoySauce_R09",
+    "term": "酱油",
+    "lines": [
+      "R09:23"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R22",
+    "node": "SoySauce_R22",
+    "term": "酱油",
+    "lines": [
+      "R22:24"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R23",
+    "node": "SoySauce_R23",
+    "term": "酱油",
+    "lines": [
+      "R23:26"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R42",
+    "node": "SoySauce_R42",
+    "term": "酱油",
+    "lines": [
+      "R42:36"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  },
+  {
+    "id": "R50",
+    "node": "SoySauce_R50",
+    "term": "酱油",
+    "lines": [
+      "R50:24"
+    ],
+    "base": [],
+    "added": [
+      "大豆系",
+      "小麦系"
+    ],
+    "source": [
+      "K01"
+    ],
+    "scenario": "",
+    "if_selected": [],
+    "complete": false,
+    "gap": "未锁定商品和完整配方"
+  }
+]

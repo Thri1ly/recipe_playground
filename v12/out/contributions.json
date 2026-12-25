@@ -1,0 +1,6812 @@
+{
+  "R01": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R01_U20",
+        "ingredient": "叶菜",
+        "raw": "* 叶菜类蔬菜：300g ~ 500g",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "300.0",
+          "500.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R01_U25",
+        "ingredient": "水",
+        "raw": "2. 锅中加入 150ml 水，并烧开。（水不需要能完全没过蔬菜）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "150.0",
+          "150.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "150.0",
+          "150.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R01_U26",
+        "ingredient": "盐",
+        "raw": "3. 加入 3g 盐",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R01_U28",
+        "ingredient": "食用油",
+        "raw": "5. 加入 2ml 食用油",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R02": {
+    "status": "partial",
+    "covered": 4,
+    "total": 6,
+    "ratio": 0.6666666666666666,
+    "subtotal": {
+      "kcal": [
+        "8.94",
+        "13.41"
+      ],
+      "proteinG": [
+        "0.3816",
+        "0.5724"
+      ],
+      "fatG": [
+        "0.03",
+        "0.045"
+      ],
+      "carbG": [
+        "1.9836",
+        "2.9754"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R02_U21",
+        "ingredient": "花菜",
+        "raw": "- 花菜 约 300 g （约 1/2 中等大小的花菜）",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R02_U22",
+        "ingredient": "蒜",
+        "raw": "- 大蒜 2-3 瓣",
+        "unit": "瓣",
+        "kind": "Range",
+        "quantity": [
+          "2.0",
+          "3.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "6.0",
+          "9.0"
+        ],
+        "values": {
+          "kcal": [
+            "8.94",
+            "13.41"
+          ],
+          "proteinG": [
+            "0.3816",
+            "0.5724"
+          ],
+          "fatG": [
+            "0.03",
+            "0.045"
+          ],
+          "carbG": [
+            "1.9836",
+            "2.9754"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R02_U23",
+        "ingredient": "盐",
+        "raw": "- 盐 3 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R02_U24",
+        "ingredient": "食用油",
+        "raw": "- 食用油 15 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R02_U25",
+        "ingredient": "水",
+        "raw": "- 饮用水 50 ml （用于炒制过程）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "50.0",
+          "50.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "50.0",
+          "50.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R02_U31",
+        "ingredient": "水",
+        "raw": "3. 锅中加入 1000 ml 饮用水，大火烧开。",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "1000.0",
+          "1000.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "1000.0",
+          "1000.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R03": {
+    "status": "complete",
+    "covered": 2,
+    "total": 2,
+    "ratio": 1.0,
+    "subtotal": {
+      "kcal": [
+        "78.0",
+        "78.0"
+      ],
+      "proteinG": [
+        "3.0",
+        "3.0"
+      ],
+      "fatG": [
+        "0.30",
+        "0.30"
+      ],
+      "carbG": [
+        "19.50",
+        "19.50"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R03_U20",
+        "ingredient": "南瓜",
+        "raw": "- 南瓜 300 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "fdc": "168448",
+        "food": "Pumpkin, raw",
+        "via": "原文g",
+        "massG": [
+          "300.0",
+          "300.0"
+        ],
+        "values": {
+          "kcal": [
+            "78.0",
+            "78.0"
+          ],
+          "proteinG": [
+            "3.0",
+            "3.0"
+          ],
+          "fatG": [
+            "0.30",
+            "0.30"
+          ],
+          "carbG": [
+            "19.50",
+            "19.50"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R03_U21",
+        "ingredient": "水",
+        "raw": "- 饮用水 1000 ml （用于蒸锅）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "1000.0",
+          "1000.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "1000.0",
+          "1000.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R04": {
+    "status": "complete",
+    "covered": 2,
+    "total": 2,
+    "ratio": 1.0,
+    "subtotal": {
+      "kcal": [
+        "113.4",
+        "113.4"
+      ],
+      "proteinG": [
+        "1.760",
+        "1.760"
+      ],
+      "fatG": [
+        "0.40",
+        "0.40"
+      ],
+      "carbG": [
+        "27.776",
+        "27.776"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R04_U23",
+        "ingredient": "西红柿",
+        "raw": "- 西红柿 2 个（每个西红柿约 100g，共 200g）",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "fdc": "170457",
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "via": "R04:23 原文约100g/个",
+        "massG": [
+          "200.0",
+          "200.0"
+        ],
+        "values": {
+          "kcal": [
+            "36.0",
+            "36.0"
+          ],
+          "proteinG": [
+            "1.760",
+            "1.760"
+          ],
+          "fatG": [
+            "0.40",
+            "0.40"
+          ],
+          "carbG": [
+            "7.780",
+            "7.780"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R04_U24",
+        "ingredient": "白砂糖",
+        "raw": "- 白砂糖 20g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "20.0",
+          "20.0"
+        ],
+        "values": {
+          "kcal": [
+            "77.4",
+            "77.4"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "19.996",
+            "19.996"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R05": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "17.88",
+        "17.88"
+      ],
+      "proteinG": [
+        "0.7632",
+        "0.7632"
+      ],
+      "fatG": [
+        "0.06",
+        "0.06"
+      ],
+      "carbG": [
+        "3.9672",
+        "3.9672"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R05_U22",
+        "ingredient": "香芹",
+        "raw": "* 香芹 300 g（约 2 大把）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R05_U23",
+        "ingredient": "蒜",
+        "raw": "* 蒜 4 瓣，切末",
+        "unit": "瓣",
+        "kind": "Exact",
+        "quantity": [
+          "4.0",
+          "4.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "12.0",
+          "12.0"
+        ],
+        "values": {
+          "kcal": [
+            "17.88",
+            "17.88"
+          ],
+          "proteinG": [
+            "0.7632",
+            "0.7632"
+          ],
+          "fatG": [
+            "0.06",
+            "0.06"
+          ],
+          "carbG": [
+            "3.9672",
+            "3.9672"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R05_U24",
+        "ingredient": "猪油",
+        "raw": "* 猪油 15 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R05_U25",
+        "ingredient": "盐",
+        "raw": "* 盐 2 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "2.0",
+          "2.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R06": {
+    "status": "partial",
+    "covered": 4,
+    "total": 6,
+    "ratio": 0.6666666666666666,
+    "subtotal": {
+      "kcal": [
+        "266.02",
+        "373.27"
+      ],
+      "proteinG": [
+        "21.2484",
+        "30.6684"
+      ],
+      "fatG": [
+        "12.6414",
+        "19.7739"
+      ],
+      "carbG": [
+        "20.2608",
+        "20.8008"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R06_U23",
+        "ingredient": "西葫芦",
+        "raw": "- 西葫芦 500g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "169291",
+        "food": "Squash, summer, zucchini, includes skin, raw",
+        "via": "原文g",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "85.0",
+            "85.0"
+          ],
+          "proteinG": [
+            "6.050",
+            "6.050"
+          ],
+          "fatG": [
+            "1.600",
+            "1.600"
+          ],
+          "carbG": [
+            "15.550",
+            "15.550"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R06_U24",
+        "ingredient": "西红柿",
+        "raw": "- 西红柿 100g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "170457",
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "18.0",
+            "18.0"
+          ],
+          "proteinG": [
+            "0.880",
+            "0.880"
+          ],
+          "fatG": [
+            "0.20",
+            "0.20"
+          ],
+          "carbG": [
+            "3.890",
+            "3.890"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R06_U25",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 3 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "114.0",
+          "189.0"
+        ],
+        "values": {
+          "kcal": [
+            "163.02",
+            "270.27"
+          ],
+          "proteinG": [
+            "14.3184",
+            "23.7384"
+          ],
+          "fatG": [
+            "10.8414",
+            "17.9739"
+          ],
+          "carbG": [
+            "0.8208",
+            "1.3608"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R06_U27",
+        "ingredient": "盐",
+        "raw": "- 食用盐 6g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "6.0",
+          "6.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "6.0",
+          "6.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R06_U34",
+        "ingredient": "食用油",
+        "raw": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R06_U36",
+        "ingredient": "食用油",
+        "raw": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R07": {
+    "status": "partial",
+    "covered": 2,
+    "total": 9,
+    "ratio": 0.2222222222222222,
+    "subtotal": {
+      "kcal": [
+        "8.0",
+        "8.0"
+      ],
+      "proteinG": [
+        "0.182",
+        "0.182"
+      ],
+      "fatG": [
+        "0.075",
+        "0.075"
+      ],
+      "carbG": [
+        "1.777",
+        "1.777"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R07_U24",
+        "ingredient": "鸡肉",
+        "raw": "- 鸡肉 400 g（切块）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "400.0",
+          "400.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U25",
+        "ingredient": "冬瓜",
+        "raw": "- 冬瓜 300 g（切薄片）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U26",
+        "ingredient": "虫草花",
+        "raw": "- 虫草花 30 g（提前冲洗泡软）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U27",
+        "ingredient": "姜",
+        "raw": "- 姜丝 10 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "fdc": "169231",
+        "food": "Ginger root, raw",
+        "via": "原文g",
+        "massG": [
+          "10.0",
+          "10.0"
+        ],
+        "values": {
+          "kcal": [
+            "8.0",
+            "8.0"
+          ],
+          "proteinG": [
+            "0.182",
+            "0.182"
+          ],
+          "fatG": [
+            "0.075",
+            "0.075"
+          ],
+          "carbG": [
+            "1.777",
+            "1.777"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R07_U28",
+        "ingredient": "生抽",
+        "raw": "- 生抽 15 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U29",
+        "ingredient": "蚝油",
+        "raw": "- 蚝油 10 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U30",
+        "ingredient": "盐",
+        "raw": "- 盐 3 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R07_U31",
+        "ingredient": "食用油",
+        "raw": "- 食用油 10 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R07_U39",
+        "ingredient": "水",
+        "raw": "5. 水烧开后放入蒸锅，上汽后蒸 15 分钟，出锅即可",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R08": {
+    "status": "partial",
+    "covered": 3,
+    "total": 10,
+    "ratio": 0.3,
+    "subtotal": {
+      "kcal": [
+        "74.5975",
+        "74.5975"
+      ],
+      "proteinG": [
+        "0.702275",
+        "0.702275"
+      ],
+      "fatG": [
+        "0.08575",
+        "0.08575"
+      ],
+      "carbG": [
+        "18.771775",
+        "18.771775"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R08_U22",
+        "ingredient": "洋葱",
+        "raw": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）",
+        "unit": "颗",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U23",
+        "ingredient": "猪肉",
+        "raw": "- 猪肉 (250g)",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "250.0",
+          "250.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U24",
+        "ingredient": "蒜",
+        "raw": "- 蒜头 （3 瓣）",
+        "unit": "瓣",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "9.0",
+          "9.0"
+        ],
+        "values": {
+          "kcal": [
+            "13.41",
+            "13.41"
+          ],
+          "proteinG": [
+            "0.5724",
+            "0.5724"
+          ],
+          "fatG": [
+            "0.045",
+            "0.045"
+          ],
+          "carbG": [
+            "2.9754",
+            "2.9754"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R08_U28",
+        "ingredient": "食用油",
+        "raw": "- 食用油 (15ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U29",
+        "ingredient": "黑胡椒",
+        "raw": "- 黑胡椒 (1.25g)",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.25",
+          "1.25"
+        ],
+        "fdc": "170931",
+        "food": "Spices, pepper, black",
+        "via": "原文g",
+        "massG": [
+          "1.25",
+          "1.25"
+        ],
+        "values": {
+          "kcal": [
+            "3.1375",
+            "3.1375"
+          ],
+          "proteinG": [
+            "0.129875",
+            "0.129875"
+          ],
+          "fatG": [
+            "0.04075",
+            "0.04075"
+          ],
+          "carbG": [
+            "0.799375",
+            "0.799375"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R08_U30",
+        "ingredient": "酱油",
+        "raw": "- 酱油 (30ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U31",
+        "ingredient": "糖",
+        "raw": "- 糖 (15g)",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "15.0",
+          "15.0"
+        ],
+        "values": {
+          "kcal": [
+            "58.05",
+            "58.05"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "14.997",
+            "14.997"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R08_U32",
+        "ingredient": "麻油",
+        "raw": "- 麻油 (5ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U33",
+        "ingredient": "番茄酱",
+        "raw": "- 番茄酱 (15ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R08_U34",
+        "ingredient": "料酒",
+        "raw": "- 料酒 (15ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R09": {
+    "status": "none",
+    "covered": 0,
+    "total": 5,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R09_U20",
+        "ingredient": "鸡翅",
+        "raw": "- 鸡翅用量为 3-4 个/人",
+        "unit": "个",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R09_U21",
+        "ingredient": "盐",
+        "raw": "- 盐的用量为 2 g/人",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R09_U22",
+        "ingredient": "黑胡椒",
+        "raw": "- 黑胡椒粉的用量为 1 g/人",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R09_U23",
+        "ingredient": "酱油",
+        "raw": "- 酱油的用量为 3 ml/人",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R09_U24",
+        "ingredient": "料酒",
+        "raw": "- 料酒的用量为 3 ml/人",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R10": {
+    "status": "partial",
+    "covered": 1,
+    "total": 8,
+    "ratio": 0.125,
+    "subtotal": {
+      "kcal": [
+        "54.34",
+        "90.09"
+      ],
+      "proteinG": [
+        "4.7728",
+        "7.9128"
+      ],
+      "fatG": [
+        "3.6138",
+        "5.9913"
+      ],
+      "carbG": [
+        "0.2736",
+        "0.4536"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R10_U20",
+        "ingredient": "猪肉",
+        "raw": "- 猪肉末 300g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R10_U22",
+        "ingredient": "料酒",
+        "raw": "- 料酒 10ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R10_U23",
+        "ingredient": "生抽",
+        "raw": "- 生抽 20ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R10_U24",
+        "ingredient": "白胡椒粉",
+        "raw": "- 白胡椒粉 5g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R10_U25",
+        "ingredient": "芝麻香油",
+        "raw": "- 芝麻香油 10-15ml",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "10.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R10_U29",
+        "ingredient": "鸡蛋",
+        "raw": "1. 在碗中加入猪肉末、料酒、生抽、白胡椒粉、鸡蛋和芝麻香油，搅拌均匀。",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R10_U30",
+        "ingredient": "鸡蛋",
+        "raw": "2. 将调好味的猪肉末铺在盘子里，肉末中间用勺子挖一个洞，往洞中打入 1 个鸡蛋。",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "38.0",
+          "63.0"
+        ],
+        "values": {
+          "kcal": [
+            "54.34",
+            "90.09"
+          ],
+          "proteinG": [
+            "4.7728",
+            "7.9128"
+          ],
+          "fatG": [
+            "3.6138",
+            "5.9913"
+          ],
+          "carbG": [
+            "0.2736",
+            "0.4536"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R10_U31",
+        "ingredient": "水",
+        "raw": "3. 锅中加水至 1/4 高度，水烧开后，将盘子放入锅中，盖上锅盖，蒸 15 分钟。",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R11": {
+    "status": "partial",
+    "covered": 3,
+    "total": 13,
+    "ratio": 0.23076923076923078,
+    "subtotal": {
+      "kcal": [
+        "155.01",
+        "155.01"
+      ],
+      "proteinG": [
+        "0.170",
+        "0.170"
+      ],
+      "fatG": [
+        "16.222",
+        "16.222"
+      ],
+      "carbG": [
+        "3.0114",
+        "3.0114"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R11_U30",
+        "ingredient": "罗氏虾",
+        "raw": "- 罗氏虾 250g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "250.0",
+          "250.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U31",
+        "ingredient": "蒜",
+        "raw": "- 蒜 1-2 个",
+        "unit": "个",
+        "kind": "Range",
+        "quantity": [
+          "1.0",
+          "2.0"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R11_U32",
+        "ingredient": "青芥末",
+        "raw": "- 青芥末 20g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U33",
+        "ingredient": "生粉",
+        "raw": "- 生粉 10g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U34",
+        "ingredient": "生抽",
+        "raw": "- 生抽 30g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U35",
+        "ingredient": "胡椒粉",
+        "raw": "- 胡椒粉 5g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U36",
+        "ingredient": "白糖",
+        "raw": "- 白糖 3g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "11.61",
+            "11.61"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "2.9994",
+            "2.9994"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R11_U37",
+        "ingredient": "蚝油",
+        "raw": "- 蚝油 15g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U38",
+        "ingredient": "盐",
+        "raw": "- 盐 3g，用于碗汁",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R11_U39",
+        "ingredient": "小米辣",
+        "raw": "- 小米辣 1-2 个",
+        "unit": "个",
+        "kind": "Range",
+        "quantity": [
+          "1.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U40",
+        "ingredient": "黄油",
+        "raw": "- 黄油 20g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "fdc": "173430",
+        "food": "Butter, without salt",
+        "via": "原文g",
+        "massG": [
+          "20.0",
+          "20.0"
+        ],
+        "values": {
+          "kcal": [
+            "143.4",
+            "143.4"
+          ],
+          "proteinG": [
+            "0.170",
+            "0.170"
+          ],
+          "fatG": [
+            "16.222",
+            "16.222"
+          ],
+          "carbG": [
+            "0.012",
+            "0.012"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R11_U41",
+        "ingredient": "食用油",
+        "raw": "- 食用油 80ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "80.0",
+          "80.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R11_U51",
+        "ingredient": "水",
+        "raw": "   - 准备碗汁，放入生抽、蚝油、白糖、胡椒粉、盐，依据个人口味挤入芥末，加清水稀释后加入生粉化开",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R12": {
+    "status": "partial",
+    "covered": 1,
+    "total": 3,
+    "ratio": 0.3333333333333333,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R12_U20",
+        "ingredient": "黔式腊肠",
+        "raw": "- 黔式腊肠 200g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "200.0",
+          "200.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R12_U21",
+        "ingredient": "娃娃菜",
+        "raw": "- 娃娃菜 300g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R12_U22",
+        "ingredient": "水",
+        "raw": "- 水 750ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "750.0",
+          "750.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "750.0",
+          "750.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R13": {
+    "status": "complete",
+    "covered": 2,
+    "total": 2,
+    "ratio": 1.0,
+    "subtotal": {
+      "kcal": [
+        "378.0",
+        "378.0"
+      ],
+      "proteinG": [
+        "11.020",
+        "11.020"
+      ],
+      "fatG": [
+        "4.220",
+        "4.220"
+      ],
+      "carbG": [
+        "72.850",
+        "72.850"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R13_U16",
+        "ingredient": "小米",
+        "raw": "- 小米 100 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "169702",
+        "food": "Millet, raw",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "378.0",
+            "378.0"
+          ],
+          "proteinG": [
+            "11.020",
+            "11.020"
+          ],
+          "fatG": [
+            "4.220",
+            "4.220"
+          ],
+          "carbG": [
+            "72.850",
+            "72.850"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R13_U17",
+        "ingredient": "水",
+        "raw": "- 水（山泉水最佳） 2000 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "2000.0",
+          "2000.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "原文g",
+        "massG": [
+          "2000.0",
+          "2000.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R14": {
+    "status": "partial",
+    "covered": 3,
+    "total": 4,
+    "ratio": 0.75,
+    "subtotal": {
+      "kcal": [
+        "131.74",
+        "167.49"
+      ],
+      "proteinG": [
+        "4.7728",
+        "7.9128"
+      ],
+      "fatG": [
+        "3.6138",
+        "5.9913"
+      ],
+      "carbG": [
+        "20.2696",
+        "20.4496"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R14_U20",
+        "ingredient": "鸡蛋",
+        "raw": "- 一个鸡蛋",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "38.0",
+          "63.0"
+        ],
+        "values": {
+          "kcal": [
+            "54.34",
+            "90.09"
+          ],
+          "proteinG": [
+            "4.7728",
+            "7.9128"
+          ],
+          "fatG": [
+            "3.6138",
+            "5.9913"
+          ],
+          "carbG": [
+            "0.2736",
+            "0.4536"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R14_U21",
+        "ingredient": "水",
+        "raw": "- 500ml 水",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R14_U22",
+        "ingredient": "白糖",
+        "raw": "- 20 克白糖（根据个人口味调整）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "20.0",
+          "20.0"
+        ],
+        "values": {
+          "kcal": [
+            "77.4",
+            "77.4"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "19.996",
+            "19.996"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R14_U23",
+        "ingredient": "芝麻香油",
+        "raw": "- 2ml 香油",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R15": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R15_U17",
+        "ingredient": "大米",
+        "raw": "* 一般一个人可以食用 60ml-110ml 的米。",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R15_U18",
+        "ingredient": "水",
+        "raw": "* 水的体积是米饭的体积的 9-12 倍。",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R16": {
+    "status": "partial",
+    "covered": 3,
+    "total": 10,
+    "ratio": 0.3,
+    "subtotal": {
+      "kcal": [
+        "70.72",
+        "212.94"
+      ],
+      "proteinG": [
+        "5.5736",
+        "17.4272"
+      ],
+      "fatG": [
+        "3.7958",
+        "12.3466"
+      ],
+      "carbG": [
+        "3.8135",
+        "7.9870"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R16_U20",
+        "ingredient": "西红柿",
+        "raw": "- 西红柿 1 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "170457",
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "via": "N01 portion 86689,86685",
+        "massG": [
+          "91.0",
+          "182.0"
+        ],
+        "values": {
+          "kcal": [
+            "16.38",
+            "32.76"
+          ],
+          "proteinG": [
+            "0.8008",
+            "1.6016"
+          ],
+          "fatG": [
+            "0.182",
+            "0.364"
+          ],
+          "carbG": [
+            "3.5399",
+            "7.0798"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R16_U21",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 1-2 个（依照自己的口味而定，喜欢吃鸡蛋就放 2 个，一般就放 1 个）",
+        "unit": "个",
+        "kind": "Range",
+        "quantity": [
+          "1.0",
+          "2.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "38.0",
+          "126.0"
+        ],
+        "values": {
+          "kcal": [
+            "54.34",
+            "180.18"
+          ],
+          "proteinG": [
+            "4.7728",
+            "15.8256"
+          ],
+          "fatG": [
+            "3.6138",
+            "11.9826"
+          ],
+          "carbG": [
+            "0.2736",
+            "0.9072"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R16_U22",
+        "ingredient": "香油",
+        "raw": "- 香油 2 滴",
+        "unit": "滴",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R16_U23",
+        "ingredient": "味精",
+        "raw": "- 味素 5 克（可选）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R16_U24",
+        "ingredient": "盐",
+        "raw": "- 盐 15 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "15.0",
+          "15.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R16_U25",
+        "ingredient": "葱",
+        "raw": "- 葱、姜、蒜共 15 克",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R16_U25a",
+        "ingredient": "姜",
+        "raw": "- 葱、姜、蒜共 15 克",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R16_U25b",
+        "ingredient": "蒜",
+        "raw": "- 葱、姜、蒜共 15 克",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R16_U32",
+        "ingredient": "油",
+        "raw": "4. 热锅，并放入 15 毫升的油，待能从油中看到冒出一丝烟时，放入葱姜蒜翻炒 30 秒。",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R16_U34",
+        "ingredient": "水",
+        "raw": "6. 倒入水，水的高度大约为锅内菜品高度的 1.2 倍，并放入盐。",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R17": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "148.0",
+        "185.0"
+      ],
+      "proteinG": [
+        "10.640",
+        "13.300"
+      ],
+      "fatG": [
+        "1.160",
+        "1.450"
+      ],
+      "carbG": [
+        "31.240",
+        "39.050"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R17_U18",
+        "ingredient": "金针菇",
+        "raw": "- 金针菇 400-500 克 （市场里面售卖的一袋即可）",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "400.0",
+          "500.0"
+        ],
+        "fdc": "169382",
+        "food": "Mushrooms, enoki, raw",
+        "via": "原文g",
+        "massG": [
+          "400.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "148.0",
+            "185.0"
+          ],
+          "proteinG": [
+            "10.640",
+            "13.300"
+          ],
+          "fatG": [
+            "1.160",
+            "1.450"
+          ],
+          "carbG": [
+            "31.240",
+            "39.050"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R17_U19",
+        "ingredient": "盐",
+        "raw": "- 食盐 15 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "15.0",
+          "15.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R17_U20",
+        "ingredient": "味精",
+        "raw": "- 味精 5 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R17_U26",
+        "ingredient": "水",
+        "raw": "3. 将金针菇放入锅中，加水没过约食材总高度 1.1 倍，沸腾后**等待 3 分钟**。",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R18": {
+    "status": "partial",
+    "covered": 1,
+    "total": 7,
+    "ratio": 0.14285714285714285,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R18_U23",
+        "ingredient": "银耳",
+        "raw": "- 银耳 60g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "60.0",
+          "60.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R18_U24",
+        "ingredient": "莲子",
+        "raw": "- 去心莲子 20g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R18_U25",
+        "ingredient": "红枣",
+        "raw": "- 红枣 6g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "6.0",
+          "6.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R18_U26",
+        "ingredient": "枸杞",
+        "raw": "- 枸杞 5-6g",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "6.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R18_U32",
+        "ingredient": "水",
+        "raw": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "600.0",
+          "600.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "600.0",
+          "600.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R18_U34",
+        "ingredient": "冰糖",
+        "raw": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R18_U36",
+        "ingredient": "冰糖",
+        "raw": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R19": {
+    "status": "none",
+    "covered": 0,
+    "total": 4,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R19_U26",
+        "ingredient": "大米",
+        "raw": "- 米 50g / 人",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R19_U27",
+        "ingredient": "三文鱼",
+        "raw": "- 三文鱼 300g / 人",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R19_U29",
+        "ingredient": "有盐牛油",
+        "raw": "- 牛油一汤匙 / 人",
+        "unit": "汤匙",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R19_U38",
+        "ingredient": "水",
+        "raw": "6. 根据电饭煲的刻度放水",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R20": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R20_U18",
+        "ingredient": "大米",
+        "raw": "- 米：100ml-200ml/人",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R20_U19",
+        "ingredient": "水",
+        "raw": "- 水：米的体积的 2 倍",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R21": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R21_U17",
+        "ingredient": "大米",
+        "raw": "* 一般一个人可以食用 100ml-200ml 的米。",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R21_U21",
+        "ingredient": "水",
+        "raw": "* 江南米，米和水放在电饭煲的容器内，食指触及米时，水量能刚好没过食指的第一个指节又第二个指节 1/4 处（即大约 2.6 厘米）。 / * 北方大米，米和水放在电饭煲的容器内，食指触及米，水量能刚好没过食指的第一个指节（即大约 2 厘米处）。",
+        "unit": "",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R22": {
+    "status": "none",
+    "covered": 0,
+    "total": 4,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R22_U21",
+        "ingredient": "水",
+        "raw": "* 水 1 升",
+        "unit": "升",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R22_U22",
+        "ingredient": "面",
+        "raw": "* 面量 120 克 * 份数",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R22_U23",
+        "ingredient": "老干妈",
+        "raw": "* 老干妈 15ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R22_U24",
+        "ingredient": "酱油",
+        "raw": "* 酱油 5ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R23": {
+    "status": "none",
+    "covered": 0,
+    "total": 8,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R23_U11",
+        "ingredient": "蕨根粉",
+        "raw": "* 蕨根粉",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U15",
+        "ingredient": "小米辣",
+        "raw": "* 小米辣（可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U16",
+        "ingredient": "蒜",
+        "raw": "* 蒜（可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U17",
+        "ingredient": "葱",
+        "raw": "* 葱（可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U26",
+        "ingredient": "酱油",
+        "raw": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+        "unit": "份",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U26a",
+        "ingredient": "香醋",
+        "raw": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+        "unit": "份",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U26b",
+        "ingredient": "油泼辣子",
+        "raw": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+        "unit": "份",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R23_U34",
+        "ingredient": "水",
+        "raw": "1. 锅中加入约为深度 3/5 的水，烧开",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R24": {
+    "status": "partial",
+    "covered": 1,
+    "total": 11,
+    "ratio": 0.09090909090909091,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R24_U26",
+        "ingredient": "荞麦面",
+        "raw": "- 半干荞麦面 100g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U27",
+        "ingredient": "娃娃菜",
+        "raw": "- 娃娃菜 8 片（共 150g）",
+        "unit": "片",
+        "kind": "Exact",
+        "quantity": [
+          "8.0",
+          "8.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U28",
+        "ingredient": "生菜",
+        "raw": "- 生菜 6 片（共 80g）",
+        "unit": "片",
+        "kind": "Exact",
+        "quantity": [
+          "6.0",
+          "6.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U29",
+        "ingredient": "火锅底料",
+        "raw": "- 火锅底料 25g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "25.0",
+          "25.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U30",
+        "ingredient": "花生酱",
+        "raw": "- 花生酱 15g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U31",
+        "ingredient": "全脂牛奶",
+        "raw": "- 全脂牛奶 150ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "150.0",
+          "150.0"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R24_U32",
+        "ingredient": "生抽",
+        "raw": "- 生抽 6ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "6.0",
+          "6.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U33",
+        "ingredient": "辣椒油",
+        "raw": "- 辣椒油 10ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U34",
+        "ingredient": "醋",
+        "raw": "- 醋 20ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U35",
+        "ingredient": "花椒油",
+        "raw": "- 花椒油 10ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R24_U36",
+        "ingredient": "水",
+        "raw": "- 水 500ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R25": {
+    "status": "partial",
+    "covered": 3,
+    "total": 7,
+    "ratio": 0.42857142857142855,
+    "subtotal": {
+      "kcal": [
+        "67.35",
+        "67.35"
+      ],
+      "proteinG": [
+        "3.60",
+        "3.60"
+      ],
+      "fatG": [
+        "0.60",
+        "0.60"
+      ],
+      "carbG": [
+        "14.689",
+        "14.689"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R25_U26",
+        "ingredient": "大白菜",
+        "raw": "- 大白菜嫩叶 300g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "300.0",
+          "300.0"
+        ],
+        "fdc": "169979",
+        "food": "Cabbage, chinese (pe-tsai), raw",
+        "via": "原文g",
+        "massG": [
+          "300.0",
+          "300.0"
+        ],
+        "values": {
+          "kcal": [
+            "48.0",
+            "48.0"
+          ],
+          "proteinG": [
+            "3.60",
+            "3.60"
+          ],
+          "fatG": [
+            "0.60",
+            "0.60"
+          ],
+          "carbG": [
+            "9.690",
+            "9.690"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R25_U27",
+        "ingredient": "芝麻酱",
+        "raw": "- 芝麻酱 30g（约 2 汤匙）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R25_U28",
+        "ingredient": "陈醋",
+        "raw": "- 陈醋 45ml（约 3 汤匙，醋与麻酱比例约 3:2）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "45.0",
+          "45.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R25_U29",
+        "ingredient": "白糖",
+        "raw": "- 白糖 5g（约 1 茶匙）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "5.0",
+          "5.0"
+        ],
+        "values": {
+          "kcal": [
+            "19.35",
+            "19.35"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "4.999",
+            "4.999"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R25_U30",
+        "ingredient": "香油",
+        "raw": "- 香油 5ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R25_U31",
+        "ingredient": "盐",
+        "raw": "- 食盐 1g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R25_U32",
+        "ingredient": "熟白芝麻",
+        "raw": "- 熟白芝麻 3g（可选）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R26": {
+    "status": "partial",
+    "covered": 2,
+    "total": 6,
+    "ratio": 0.3333333333333333,
+    "subtotal": {
+      "kcal": [
+        "8.94",
+        "13.41"
+      ],
+      "proteinG": [
+        "0.3816",
+        "0.5724"
+      ],
+      "fatG": [
+        "0.03",
+        "0.045"
+      ],
+      "carbG": [
+        "1.9836",
+        "2.9754"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R26_U26",
+        "ingredient": "豆腐",
+        "raw": "- 豆腐 250 g （约 1 块常见大小的豆腐）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "250.0",
+          "250.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R26_U27",
+        "ingredient": "小葱",
+        "raw": "- 小葱 10 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R26_U28",
+        "ingredient": "蒜",
+        "raw": "- 大蒜 2-3 瓣",
+        "unit": "瓣",
+        "kind": "Range",
+        "quantity": [
+          "2.0",
+          "3.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "6.0",
+          "9.0"
+        ],
+        "values": {
+          "kcal": [
+            "8.94",
+            "13.41"
+          ],
+          "proteinG": [
+            "0.3816",
+            "0.5724"
+          ],
+          "fatG": [
+            "0.03",
+            "0.045"
+          ],
+          "carbG": [
+            "1.9836",
+            "2.9754"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R26_U29",
+        "ingredient": "生抽",
+        "raw": "- 生抽 15 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R26_U30",
+        "ingredient": "香油",
+        "raw": "- 香油 5 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R26_U38",
+        "ingredient": "水",
+        "raw": "2. 锅中加入 500 ml 饮用水，大火烧开。",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R27": {
+    "status": "partial",
+    "covered": 5,
+    "total": 13,
+    "ratio": 0.38461538461538464,
+    "subtotal": {
+      "kcal": [
+        "29.49",
+        "33.96"
+      ],
+      "proteinG": [
+        "0.7632",
+        "0.954"
+      ],
+      "fatG": [
+        "0.06",
+        "0.075"
+      ],
+      "carbG": [
+        "6.9666",
+        "7.9584"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R27_U22",
+        "ingredient": "菜心",
+        "raw": "- 新鲜菜心 250g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "250.0",
+          "250.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R27_U23",
+        "ingredient": "食用油",
+        "raw": "- 食用油 10g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R27_U25",
+        "ingredient": "生抽",
+        "raw": "  - 生抽 5g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R27_U26",
+        "ingredient": "蚝油",
+        "raw": "  - 蚝油 5g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R27_U28",
+        "ingredient": "蒜",
+        "raw": "- 大蒜四五瓣、小米辣一两根",
+        "unit": "瓣",
+        "kind": "Range",
+        "quantity": [
+          "4.0",
+          "5.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "12.0",
+          "15.0"
+        ],
+        "values": {
+          "kcal": [
+            "17.88",
+            "22.35"
+          ],
+          "proteinG": [
+            "0.7632",
+            "0.954"
+          ],
+          "fatG": [
+            "0.06",
+            "0.075"
+          ],
+          "carbG": [
+            "3.9672",
+            "4.959"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R27_U28a",
+        "ingredient": "小米辣",
+        "raw": "- 大蒜四五瓣、小米辣一两根",
+        "unit": "根",
+        "kind": "Range",
+        "quantity": [
+          "1.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R27_U36",
+        "ingredient": "糖",
+        "raw": "3. 调制灵魂料汁：生抽 5g 吧、蚝油 5g，加 3g 糖和 100g 清水半碗成一碗汁儿",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "11.61",
+            "11.61"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "2.9994",
+            "2.9994"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R27_U36a",
+        "ingredient": "水",
+        "raw": "3. 调制灵魂料汁：生抽 5g 吧、蚝油 5g，加 3g 糖和 100g 清水半碗成一碗汁儿",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R27_U39",
+        "ingredient": "水",
+        "raw": "4. 一锅 500ml 清水加 5g 盐和 10g 食用油烧开",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R27_U39a",
+        "ingredient": "盐",
+        "raw": "4. 一锅 500ml 清水加 5g 盐和 10g 食用油烧开",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "5.0",
+          "5.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R27_U43",
+        "ingredient": "洋葱",
+        "raw": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R27_U43a",
+        "ingredient": "姜",
+        "raw": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R27_U43b",
+        "ingredient": "油",
+        "raw": "6. 开另一小锅将兑好的料汁倒入，小火烧开，放入一半的蒜末，一点点姜丝和小米椒碎。在制作时加了一点点洋葱碎和大蒜，先在锅底倒油，五成热后倒入蒜末、洋葱，稍稍爆香后再加入料汁，加入小米辣煮开",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R28": {
+    "status": "partial",
+    "covered": 3,
+    "total": 10,
+    "ratio": 0.3,
+    "subtotal": {
+      "kcal": [
+        "341.81",
+        "341.81"
+      ],
+      "proteinG": [
+        "8.9924",
+        "8.9924"
+      ],
+      "fatG": [
+        "0.813",
+        "0.813"
+      ],
+      "carbG": [
+        "78.1034",
+        "78.1034"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R28_U25",
+        "ingredient": "土豆",
+        "raw": "- 土豆 320 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "320.0",
+          "320.0"
+        ],
+        "fdc": "170026",
+        "food": "Potatoes, flesh and skin, raw",
+        "via": "原文g",
+        "massG": [
+          "320.0",
+          "320.0"
+        ],
+        "values": {
+          "kcal": [
+            "246.4",
+            "246.4"
+          ],
+          "proteinG": [
+            "6.560",
+            "6.560"
+          ],
+          "fatG": [
+            "0.288",
+            "0.288"
+          ],
+          "carbG": [
+            "55.968",
+            "55.968"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R28_U26",
+        "ingredient": "胡萝卜",
+        "raw": "- 胡萝卜 200 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "200.0",
+          "200.0"
+        ],
+        "fdc": "170393",
+        "food": "Carrots, raw",
+        "via": "原文g",
+        "massG": [
+          "200.0",
+          "200.0"
+        ],
+        "values": {
+          "kcal": [
+            "82.0",
+            "82.0"
+          ],
+          "proteinG": [
+            "1.860",
+            "1.860"
+          ],
+          "fatG": [
+            "0.480",
+            "0.480"
+          ],
+          "carbG": [
+            "19.160",
+            "19.160"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R28_U27",
+        "ingredient": "香葱",
+        "raw": "- 香葱 20g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R28_U28",
+        "ingredient": "蒜",
+        "raw": "- 蒜粒 3 瓣",
+        "unit": "瓣",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "9.0",
+          "9.0"
+        ],
+        "values": {
+          "kcal": [
+            "13.41",
+            "13.41"
+          ],
+          "proteinG": [
+            "0.5724",
+            "0.5724"
+          ],
+          "fatG": [
+            "0.045",
+            "0.045"
+          ],
+          "carbG": [
+            "2.9754",
+            "2.9754"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R28_U29",
+        "ingredient": "盐",
+        "raw": "- 食盐 1/2 茶匙",
+        "unit": "茶匙",
+        "kind": "Exact",
+        "quantity": [
+          "0.5",
+          "0.5"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R28_U30",
+        "ingredient": "炒菜料",
+        "raw": "- 李大厨牌子的炒菜料 1/2 茶匙",
+        "unit": "茶匙",
+        "kind": "Exact",
+        "quantity": [
+          "0.5",
+          "0.5"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R28_U31",
+        "ingredient": "肉香味",
+        "raw": "- 李大厨牌子的肉香味 1/2 茶匙",
+        "unit": "茶匙",
+        "kind": "Exact",
+        "quantity": [
+          "0.5",
+          "0.5"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R28_U32",
+        "ingredient": "味精",
+        "raw": "- 味精 1/4 茶匙",
+        "unit": "茶匙",
+        "kind": "Exact",
+        "quantity": [
+          "0.25",
+          "0.25"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R28_U33",
+        "ingredient": "干辣椒",
+        "raw": "- 干辣椒 半根",
+        "unit": "根",
+        "kind": "Exact",
+        "quantity": [
+          "0.5",
+          "0.5"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R28_U38",
+        "ingredient": "面粉",
+        "raw": "2. 给胡萝卜和土豆丝裹上面粉（胡萝卜颜色裹成像个小香肠一样，土豆裹的像是面条一样，根根分明,干手抓起来零散的毫不粘连的掉下）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R29": {
+    "status": "partial",
+    "covered": 2,
+    "total": 8,
+    "ratio": 0.25,
+    "subtotal": {
+      "kcal": [
+        "58.05",
+        "58.05"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "14.997",
+        "14.997"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R29_U23",
+        "ingredient": "小葱",
+        "raw": "- 小葱 100 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R29_U24",
+        "ingredient": "食用油",
+        "raw": "- 食用油 100 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R29_U25",
+        "ingredient": "生抽",
+        "raw": "- 生抽 60 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "60.0",
+          "60.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R29_U26",
+        "ingredient": "老抽",
+        "raw": "- 老抽 20 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R29_U27",
+        "ingredient": "白糖",
+        "raw": "- 白糖 15 g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "15.0",
+          "15.0"
+        ],
+        "values": {
+          "kcal": [
+            "58.05",
+            "58.05"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "14.997",
+            "14.997"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R29_U31",
+        "ingredient": "干面条",
+        "raw": "- 干面条 80 g （约相当于 150 g 湿面条）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "80.0",
+          "80.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R29_U32",
+        "ingredient": "葱油酱汁",
+        "raw": "- 葱油酱汁 15 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "中间分装，不重复累计，酱料按制备批次"
+      },
+      {
+        "usage": "R29_U48",
+        "ingredient": "水",
+        "raw": "2. 锅中加入 1000 ml 饮用水，大火烧开。",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "1000.0",
+          "1000.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "1000.0",
+          "1000.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R30": {
+    "status": "partial",
+    "covered": 3,
+    "total": 6,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "108.68",
+        "180.18"
+      ],
+      "proteinG": [
+        "9.5456",
+        "15.8256"
+      ],
+      "fatG": [
+        "7.2276",
+        "11.9826"
+      ],
+      "carbG": [
+        "0.5472",
+        "0.9072"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R30_U24",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 2 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "76.0",
+          "126.0"
+        ],
+        "values": {
+          "kcal": [
+            "108.68",
+            "180.18"
+          ],
+          "proteinG": [
+            "9.5456",
+            "15.8256"
+          ],
+          "fatG": [
+            "7.2276",
+            "11.9826"
+          ],
+          "carbG": [
+            "0.5472",
+            "0.9072"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R30_U25",
+        "ingredient": "盐",
+        "raw": "- 食用盐 3g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "3.0",
+          "3.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R30_U26",
+        "ingredient": "香油",
+        "raw": "- 香油（或芝麻油） 2-4ml",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "2.0",
+          "4.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R30_U27",
+        "ingredient": "生抽",
+        "raw": "- 生抽 / 味极鲜 8ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "8.0",
+          "8.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R30_U42",
+        "ingredient": "水",
+        "raw": "4. 向碗中加入鸡蛋体积 1-1.5 倍的 70 度纯净水，并且搅拌均匀",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R30_U47",
+        "ingredient": "水",
+        "raw": "6. 向任意一口锅中加入 300-500ml 清水，水烧开后，放入盛有鸡蛋液的碗",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "300.0",
+          "500.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "300.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R31": {
+    "status": "none",
+    "covered": 0,
+    "total": 6,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R31_U23",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 2 个 * 份数",
+        "unit": "个",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R31_U24",
+        "ingredient": "水",
+        "raw": "- 水 200ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R31_U25",
+        "ingredient": "虾皮",
+        "raw": "- 虾皮 10 个 * 份数（可选）",
+        "unit": "个",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R31_U26",
+        "ingredient": "葱",
+        "raw": "- 葱 5g *份数（可选）",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R31_U27",
+        "ingredient": "盐",
+        "raw": "- 盐 3g * 份数",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R31_U29",
+        "ingredient": "芝麻油",
+        "raw": "- 芝麻油（香油） 1ml（可选）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R32": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "54.34",
+        "90.09"
+      ],
+      "proteinG": [
+        "4.7728",
+        "7.9128"
+      ],
+      "fatG": [
+        "3.6138",
+        "5.9913"
+      ],
+      "carbG": [
+        "0.2736",
+        "0.4536"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R32_U21",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 1 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "38.0",
+          "63.0"
+        ],
+        "values": {
+          "kcal": [
+            "54.34",
+            "90.09"
+          ],
+          "proteinG": [
+            "4.7728",
+            "7.9128"
+          ],
+          "fatG": [
+            "3.6138",
+            "5.9913"
+          ],
+          "carbG": [
+            "0.2736",
+            "0.4536"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R32_U22",
+        "ingredient": "盐",
+        "raw": "- 食用盐 1g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R32_U23",
+        "ingredient": "食用油",
+        "raw": "- 食用油 5ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R32_U29",
+        "ingredient": "水",
+        "raw": "2. 向碗中加入鸡蛋体积 1.0-1.5 倍 60 度纯净水，并且搅拌均匀",
+        "unit": "倍",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R33": {
+    "status": "complete",
+    "covered": 2,
+    "total": 2,
+    "ratio": 1.0,
+    "subtotal": {
+      "kcal": [
+        "387.0",
+        "387.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "99.980",
+        "99.980"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R33_U26",
+        "ingredient": "水",
+        "raw": "- 水 100 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R33_U27",
+        "ingredient": "白砂糖",
+        "raw": "- 白砂糖 100 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "387.0",
+            "387.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "99.980",
+            "99.980"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R34": {
+    "status": "partial",
+    "covered": 1,
+    "total": 5,
+    "ratio": 0.2,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R34_U17",
+        "ingredient": "牛奶",
+        "raw": "- 🥛 牛奶 280ml/per",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R34_U18",
+        "ingredient": "鸡蛋",
+        "raw": "- 🍳 鸡蛋 1 个/per",
+        "unit": "个",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R34_U19",
+        "ingredient": "燕麦",
+        "raw": "- 🍚 燕麦 40g/per",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R34_U28",
+        "ingredient": "水",
+        "raw": "2. 准备好 200ml 水，如果是直饮水直接加入燕麦，否则请烧开后加入燕麦",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "200.0",
+          "200.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "200.0",
+          "200.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R34_U41",
+        "ingredient": "油",
+        "raw": "1. 热锅，锅内放一层底油，油热后煎鸡蛋，每面煎 20s，考虑调底味（3g 椒盐，可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R35": {
+    "status": "partial",
+    "covered": 1,
+    "total": 5,
+    "ratio": 0.2,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R35_U19",
+        "ingredient": "玉米",
+        "raw": "- 一个带皮玉米",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R35_U20",
+        "ingredient": "水",
+        "raw": "- 淹过玉米约半节指头的水",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R35_U21",
+        "ingredient": "盐",
+        "raw": "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R35_U21a",
+        "ingredient": "水",
+        "raw": "- 煮玉米的时候，开始和淡盐水，差不多 2 克盐加 50ml 的水",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "50.0",
+          "50.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "50.0",
+          "50.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R35_U22",
+        "ingredient": "糖",
+        "raw": "- 根据口味选择加或者不加糖（可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R36": {
+    "status": "partial",
+    "covered": 2,
+    "total": 3,
+    "ratio": 0.6666666666666666,
+    "subtotal": {
+      "kcal": [
+        "54.34",
+        "90.09"
+      ],
+      "proteinG": [
+        "4.7728",
+        "7.9128"
+      ],
+      "fatG": [
+        "3.6138",
+        "5.9913"
+      ],
+      "carbG": [
+        "0.2736",
+        "0.4536"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R36_U19",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋的用量为 1 个。",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "38.0",
+          "63.0"
+        ],
+        "values": {
+          "kcal": [
+            "54.34",
+            "90.09"
+          ],
+          "proteinG": [
+            "4.7728",
+            "7.9128"
+          ],
+          "fatG": [
+            "3.6138",
+            "5.9913"
+          ],
+          "carbG": [
+            "0.2736",
+            "0.4536"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R36_U20",
+        "ingredient": "盐",
+        "raw": "- 盐的用量为 1 g 每个鸡蛋。",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R36_U21",
+        "ingredient": "油",
+        "raw": "- 油的用量为 5 mL 每个鸡蛋。",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R37": {
+    "status": "partial",
+    "covered": 4,
+    "total": 5,
+    "ratio": 0.8,
+    "subtotal": {
+      "kcal": [
+        "156.88",
+        "188.60"
+      ],
+      "proteinG": [
+        "1.7045",
+        "1.8631"
+      ],
+      "fatG": [
+        "0.80345",
+        "0.90715"
+      ],
+      "carbG": [
+        "39.20245",
+        "47.62655"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R37_U22",
+        "ingredient": "水",
+        "raw": "- 饮用水 700ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "700.0",
+          "700.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "700.0",
+          "700.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R37_U23",
+        "ingredient": "奇异果",
+        "raw": "- 奇异果 2 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "fdc": "168153",
+        "food": "Kiwifruit, green, raw",
+        "via": "N01 portion 82567",
+        "massG": [
+          "138.0",
+          "138.0"
+        ],
+        "values": {
+          "kcal": [
+            "84.18",
+            "84.18"
+          ],
+          "proteinG": [
+            "1.5732",
+            "1.5732"
+          ],
+          "fatG": [
+            "0.7176",
+            "0.7176"
+          ],
+          "carbG": [
+            "20.2308",
+            "20.2308"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R37_U24",
+        "ingredient": "苹果",
+        "raw": "- 苹果 1/2 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "0.5",
+          "0.5"
+        ],
+        "fdc": "171688",
+        "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "via": "N01 portion 89195,89192",
+        "massG": [
+          "50.5",
+          "111.5"
+        ],
+        "values": {
+          "kcal": [
+            "26.26",
+            "57.98"
+          ],
+          "proteinG": [
+            "0.1313",
+            "0.2899"
+          ],
+          "fatG": [
+            "0.08585",
+            "0.18955"
+          ],
+          "carbG": [
+            "6.97405",
+            "15.39815"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R37_U25",
+        "ingredient": "菠菜叶",
+        "raw": "- 菠菜叶 4 叶",
+        "unit": "叶",
+        "kind": "Exact",
+        "quantity": [
+          "4.0",
+          "4.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R37_U26",
+        "ingredient": "白砂糖",
+        "raw": "- 白砂糖 12 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "12.0",
+          "12.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "12.0",
+          "12.0"
+        ],
+        "values": {
+          "kcal": [
+            "46.44",
+            "46.44"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "11.9976",
+            "11.9976"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R38": {
+    "status": "partial",
+    "covered": 1,
+    "total": 3,
+    "ratio": 0.3333333333333333,
+    "subtotal": {
+      "kcal": [
+        "11.6",
+        "13.05"
+      ],
+      "proteinG": [
+        "0.44",
+        "0.495"
+      ],
+      "fatG": [
+        "0.12",
+        "0.135"
+      ],
+      "carbG": [
+        "3.728",
+        "4.194"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R38_U24",
+        "ingredient": "柠檬",
+        "raw": "- 柠檬 40~45 克",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "40.0",
+          "45.0"
+        ],
+        "fdc": "167746",
+        "food": "Lemons, raw, without peel",
+        "via": "原文g",
+        "massG": [
+          "40.0",
+          "45.0"
+        ],
+        "values": {
+          "kcal": [
+            "11.6",
+            "13.05"
+          ],
+          "proteinG": [
+            "0.44",
+            "0.495"
+          ],
+          "fatG": [
+            "0.12",
+            "0.135"
+          ],
+          "carbG": [
+            "3.728",
+            "4.194"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R38_U25",
+        "ingredient": "果蜜",
+        "raw": "- 果蜜 40~45 克",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "40.0",
+          "45.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R38_U33",
+        "ingredient": "水",
+        "raw": "4. 补水",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R39": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "370.0",
+        "370.0"
+      ],
+      "proteinG": [
+        "6.810",
+        "6.810"
+      ],
+      "fatG": [
+        "0.550",
+        "0.550"
+      ],
+      "carbG": [
+        "81.680",
+        "81.680"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R39_U19",
+        "ingredient": "糯米",
+        "raw": "- 糯米 100g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "fdc": "168883",
+        "food": "Rice, white, glutinous, unenriched, uncooked",
+        "via": "原文g",
+        "massG": [
+          "100.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "370.0",
+            "370.0"
+          ],
+          "proteinG": [
+            "6.810",
+            "6.810"
+          ],
+          "fatG": [
+            "0.550",
+            "0.550"
+          ],
+          "carbG": [
+            "81.680",
+            "81.680"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R39_U20",
+        "ingredient": "红枣",
+        "raw": "- 红枣 15 颗",
+        "unit": "颗",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R39_U21",
+        "ingredient": "桂圆",
+        "raw": "- 桂圆 15 颗",
+        "unit": "颗",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R39_U27",
+        "ingredient": "水",
+        "raw": "3. 糯米放入电饭锅中，清水淘米两次后，加入 2000ml 水",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "2000.0",
+          "2000.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "2000.0",
+          "2000.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R40": {
+    "status": "partial",
+    "covered": 2,
+    "total": 4,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "139.18",
+        "241.18"
+      ],
+      "proteinG": [
+        "11.1206",
+        "18.9756"
+      ],
+      "fatG": [
+        "8.8626",
+        "15.2526"
+      ],
+      "carbG": [
+        "2.9372",
+        "5.6872"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R40_U13",
+        "ingredient": "牛奶",
+        "raw": "- 牛奶 50-100g，能够将燕麦搅拌粘稠即可",
+        "unit": "g",
+        "kind": "Range",
+        "quantity": [
+          "50.0",
+          "100.0"
+        ],
+        "fdc": "172217",
+        "food": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+        "via": "原文g",
+        "massG": [
+          "50.0",
+          "100.0"
+        ],
+        "values": {
+          "kcal": [
+            "30.5",
+            "61.0"
+          ],
+          "proteinG": [
+            "1.575",
+            "3.150"
+          ],
+          "fatG": [
+            "1.635",
+            "3.270"
+          ],
+          "carbG": [
+            "2.390",
+            "4.780"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R40_U18",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋两个，亦可选择两个蛋清，一个蛋黄。",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "76.0",
+          "126.0"
+        ],
+        "values": {
+          "kcal": [
+            "108.68",
+            "180.18"
+          ],
+          "proteinG": [
+            "9.5456",
+            "15.8256"
+          ],
+          "fatG": [
+            "7.2276",
+            "11.9826"
+          ],
+          "carbG": [
+            "0.5472",
+            "0.9072"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R40_U19",
+        "ingredient": "燕麦片",
+        "raw": "- 纯干燕麦片 50g （大约等同一个鸡蛋的量）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "50.0",
+          "50.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R40_U28",
+        "ingredient": "黄油",
+        "raw": "4. 平底锅中加入一层黄油并覆盖均匀。",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R41": {
+    "status": "partial",
+    "covered": 1,
+    "total": 2,
+    "ratio": 0.5,
+    "subtotal": {
+      "kcal": [
+        "0.0",
+        "0.0"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R41_U18",
+        "ingredient": "冷冻花卷",
+        "raw": "- 冷冻花卷 5 个（女生分量 3 个即可）（可以在超市、各种买菜平台购买）",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R41_U21",
+        "ingredient": "水",
+        "raw": "- 水 400ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "400.0",
+          "400.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "400.0",
+          "400.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R42": {
+    "status": "partial",
+    "covered": 1,
+    "total": 10,
+    "ratio": 0.1,
+    "subtotal": {
+      "kcal": [
+        "22.35",
+        "35.76"
+      ],
+      "proteinG": [
+        "0.954",
+        "1.5264"
+      ],
+      "fatG": [
+        "0.075",
+        "0.12"
+      ],
+      "carbG": [
+        "4.959",
+        "7.9344"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R42_U29",
+        "ingredient": "虾",
+        "raw": "- 虾 250g * 份数（建议 1-2 人份）",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R42_U30",
+        "ingredient": "葱",
+        "raw": "- 葱 一根",
+        "unit": "根",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U31",
+        "ingredient": "姜",
+        "raw": "- 姜 一块",
+        "unit": "块",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R42_U32",
+        "ingredient": "洋葱",
+        "raw": "- 洋葱 一头",
+        "unit": "头",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U33",
+        "ingredient": "蒜",
+        "raw": "- 蒜 5-8 瓣",
+        "unit": "瓣",
+        "kind": "Range",
+        "quantity": [
+          "5.0",
+          "8.0"
+        ],
+        "fdc": "169230",
+        "food": "Garlic, raw",
+        "via": "N01 portion 84480",
+        "massG": [
+          "15.0",
+          "24.0"
+        ],
+        "values": {
+          "kcal": [
+            "22.35",
+            "35.76"
+          ],
+          "proteinG": [
+            "0.954",
+            "1.5264"
+          ],
+          "fatG": [
+            "0.075",
+            "0.12"
+          ],
+          "carbG": [
+            "4.959",
+            "7.9344"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R42_U34",
+        "ingredient": "食用油",
+        "raw": "- 食用油 10-15ml",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "10.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U35",
+        "ingredient": "料酒",
+        "raw": "- 料酒 20 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U36",
+        "ingredient": "酱油",
+        "raw": "- 酱油 10-15ml",
+        "unit": "ml",
+        "kind": "Range",
+        "quantity": [
+          "10.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U37",
+        "ingredient": "芝麻",
+        "raw": "- 芝麻 一把",
+        "unit": "把",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R42_U38",
+        "ingredient": "香醋",
+        "raw": "- 香醋 10 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R43": {
+    "status": "none",
+    "covered": 0,
+    "total": 1,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R43_U18",
+        "ingredient": "面包片",
+        "raw": "- 面包片（两片）",
+        "unit": "片",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R44": {
+    "status": "partial",
+    "covered": 2,
+    "total": 16,
+    "ratio": 0.125,
+    "subtotal": {
+      "kcal": [
+        "116.1",
+        "116.1"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "29.994",
+        "29.994"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R44_U35",
+        "ingredient": "蒜",
+        "raw": "- 蒜头 1 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无该食材及单位的换算依据"
+      },
+      {
+        "usage": "R44_U36",
+        "ingredient": "干辣椒面",
+        "raw": "- 干辣椒面 100 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "100.0",
+          "100.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U37",
+        "ingredient": "盐",
+        "raw": "- 盐 5 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "5.0",
+          "5.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R44_U38",
+        "ingredient": "熟白芝麻",
+        "raw": "- 熟白芝麻 15 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "15.0",
+          "15.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U39",
+        "ingredient": "小米辣",
+        "raw": "- 小米椒 1 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U40",
+        "ingredient": "花生油",
+        "raw": "- 花生油 150 毫升 （可用菜籽油替换）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "150.0",
+          "150.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U41",
+        "ingredient": "五香粉",
+        "raw": "- 五香粉 10 克（可选）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U42",
+        "ingredient": "草寇",
+        "raw": "- 草寇 1 个（可选）",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U43",
+        "ingredient": "小葱",
+        "raw": "- 小葱 3-5 根（可选）",
+        "unit": "根",
+        "kind": "Range",
+        "quantity": [
+          "3.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U44",
+        "ingredient": "八角",
+        "raw": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R44_U44a",
+        "ingredient": "花椒",
+        "raw": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）",
+        "unit": "粒",
+        "kind": "Range",
+        "quantity": [
+          "20.0",
+          "50.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U44b",
+        "ingredient": "香叶",
+        "raw": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）",
+        "unit": "片",
+        "kind": "Range",
+        "quantity": [
+          "2.0",
+          "3.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U44c",
+        "ingredient": "白芷",
+        "raw": "- 其他配料：八角(1)、花椒（20-50 粒都可，看个人口味）、香叶（2-3 片）、白芷（2-3 片）、姜片（大拇指粗细的姜切片）（可选）",
+        "unit": "片",
+        "kind": "Range",
+        "quantity": [
+          "2.0",
+          "3.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U45",
+        "ingredient": "糖",
+        "raw": "- 糖 30 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "30.0",
+          "30.0"
+        ],
+        "values": {
+          "kcal": [
+            "116.1",
+            "116.1"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "29.994",
+            "29.994"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R44_U46",
+        "ingredient": "白醋",
+        "raw": "- 白醋 5 ml（大概就是小铁勺子的量）",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R44_U60",
+        "ingredient": "味精",
+        "raw": "11. 油泼辣子冷却到温热放白糖和味精，白糖可以使辣味柔和，不会那么地呛口",
+        "unit": "",
+        "kind": "Unknown",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R45": {
+    "status": "partial",
+    "covered": 4,
+    "total": 5,
+    "ratio": 0.8,
+    "subtotal": {
+      "kcal": [
+        "2399.52",
+        "2399.52"
+      ],
+      "proteinG": [
+        "40.6496",
+        "40.6496"
+      ],
+      "fatG": [
+        "204.9944",
+        "204.9944"
+      ],
+      "carbG": [
+        "107.2064",
+        "107.2064"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R45_U31",
+        "ingredient": "蛋挞皮",
+        "raw": "- 蛋挞皮 品牌不限 整包蛋挞皮约为 30 只",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R45_U33",
+        "ingredient": "牛奶",
+        "raw": "- 牛奶 200 毫升 普通袋装牛奶即可",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "200.0",
+          "200.0"
+        ],
+        "fdc": "172217",
+        "food": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+        "via": "原文限定1g/ml R45:41",
+        "massG": [
+          "200.0",
+          "200.0"
+        ],
+        "values": {
+          "kcal": [
+            "122.0",
+            "122.0"
+          ],
+          "proteinG": [
+            "6.300",
+            "6.300"
+          ],
+          "fatG": [
+            "6.540",
+            "6.540"
+          ],
+          "carbG": [
+            "9.560",
+            "9.560"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R45_U34",
+        "ingredient": "淡奶油",
+        "raw": "- 淡奶油 450 毫升 烘焙店或超市即有售",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "450.0",
+          "450.0"
+        ],
+        "fdc": "170859",
+        "food": "Cream, fluid, heavy whipping",
+        "via": "原文限定1g/ml R45:39",
+        "massG": [
+          "450.0",
+          "450.0"
+        ],
+        "values": {
+          "kcal": [
+            "1530.0",
+            "1530.0"
+          ],
+          "proteinG": [
+            "12.780",
+            "12.780"
+          ],
+          "fatG": [
+            "162.360",
+            "162.360"
+          ],
+          "carbG": [
+            "12.780",
+            "12.780"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R45_U35",
+        "ingredient": "白砂糖",
+        "raw": "- 白砂糖 80 克 普通砂糖即可 细砂糖更优 易于融化",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "80.0",
+          "80.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "80.0",
+          "80.0"
+        ],
+        "values": {
+          "kcal": [
+            "309.6",
+            "309.6"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "79.984",
+            "79.984"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R45_U42",
+        "ingredient": "蛋黄",
+        "raw": "4. 取 8 个蛋黄加入 蛋清可留作他用",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "8.0",
+          "8.0"
+        ],
+        "fdc": "172184",
+        "food": "Egg, yolk, raw, fresh",
+        "via": "N01 portion 90045",
+        "massG": [
+          "136.0",
+          "136.0"
+        ],
+        "values": {
+          "kcal": [
+            "437.92",
+            "437.92"
+          ],
+          "proteinG": [
+            "21.5696",
+            "21.5696"
+          ],
+          "fatG": [
+            "36.0944",
+            "36.0944"
+          ],
+          "carbG": [
+            "4.8824",
+            "4.8824"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R46": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R46_U21",
+        "ingredient": "蛋挞皮",
+        "raw": "- 蛋挞皮 1 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R46_U22",
+        "ingredient": "蛋挞液",
+        "raw": "- 蛋挞液约 10ml，到达挞皮的 4/5 最佳",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R47": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R47_U18",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 1 颗或更多（只要您的电锅装得下，不管有几颗鸡蛋都可以）",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R47_U19",
+        "ingredient": "水",
+        "raw": "- 淹过鸡蛋约 2 公分的冷水",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R48": {
+    "status": "complete",
+    "covered": 4,
+    "total": 4,
+    "ratio": 1.0,
+    "subtotal": {
+      "kcal": [
+        "204.97",
+        "312.22"
+      ],
+      "proteinG": [
+        "14.6759",
+        "24.0959"
+      ],
+      "fatG": [
+        "15.2239",
+        "22.3564"
+      ],
+      "carbG": [
+        "1.3018",
+        "1.8418"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R48_U21",
+        "ingredient": "鸡蛋",
+        "raw": "- 鸡蛋 3 个",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "3.0",
+          "3.0"
+        ],
+        "fdc": "171287",
+        "food": "Egg, whole, raw, fresh",
+        "via": "N01 portion 88379,88376",
+        "massG": [
+          "114.0",
+          "189.0"
+        ],
+        "values": {
+          "kcal": [
+            "163.02",
+            "270.27"
+          ],
+          "proteinG": [
+            "14.3184",
+            "23.7384"
+          ],
+          "fatG": [
+            "10.8414",
+            "17.9739"
+          ],
+          "carbG": [
+            "0.8208",
+            "1.3608"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R48_U22",
+        "ingredient": "全脂牛奶",
+        "raw": "- 全脂牛奶/奶油 10g",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "fdc": "172217",
+        "food": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+        "via": "原文g",
+        "massG": [
+          "10.0",
+          "10.0"
+        ],
+        "values": {
+          "kcal": [
+            "6.1",
+            "6.1"
+          ],
+          "proteinG": [
+            "0.315",
+            "0.315"
+          ],
+          "fatG": [
+            "0.327",
+            "0.327"
+          ],
+          "carbG": [
+            "0.478",
+            "0.478"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R48_U23",
+        "ingredient": "黄油",
+        "raw": "- 黄油 5 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "fdc": "173430",
+        "food": "Butter, without salt",
+        "via": "原文g",
+        "massG": [
+          "5.0",
+          "5.0"
+        ],
+        "values": {
+          "kcal": [
+            "35.85",
+            "35.85"
+          ],
+          "proteinG": [
+            "0.0425",
+            "0.0425"
+          ],
+          "fatG": [
+            "4.0555",
+            "4.0555"
+          ],
+          "carbG": [
+            "0.003",
+            "0.003"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R48_U24",
+        "ingredient": "盐",
+        "raw": "- 盐 1 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R49": {
+    "status": "partial",
+    "covered": 2,
+    "total": 5,
+    "ratio": 0.4,
+    "subtotal": {
+      "kcal": [
+        "116.1",
+        "116.1"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "29.994",
+        "29.994"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R49_U19",
+        "ingredient": "水",
+        "raw": "- 清水(50ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "50.0",
+          "50.0"
+        ],
+        "fdc": "174158",
+        "food": "Water, bottled, generic",
+        "via": "N01 portion 93847",
+        "massG": [
+          "50.0",
+          "50.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R49_U20",
+        "ingredient": "生抽",
+        "raw": "- 生抽(40ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "40.0",
+          "40.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R49_U21",
+        "ingredient": "白糖",
+        "raw": "- 白糖(30g)",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "30.0",
+          "30.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "30.0",
+          "30.0"
+        ],
+        "values": {
+          "kcal": [
+            "116.1",
+            "116.1"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "29.994",
+            "29.994"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R49_U22",
+        "ingredient": "白醋",
+        "raw": "- 白醋(20ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "20.0",
+          "20.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R49_U23",
+        "ingredient": "料酒",
+        "raw": "- 料酒(10ml)",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "10.0",
+          "10.0"
+        ],
+        "missing": "无匹配食品条目"
+      }
+    ]
+  },
+  "R50": {
+    "status": "partial",
+    "covered": 1,
+    "total": 8,
+    "ratio": 0.125,
+    "subtotal": {
+      "kcal": [
+        "19.35",
+        "19.35"
+      ],
+      "proteinG": [
+        "0.0",
+        "0.0"
+      ],
+      "fatG": [
+        "0.0",
+        "0.0"
+      ],
+      "carbG": [
+        "4.999",
+        "4.999"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R50_U22",
+        "ingredient": "黄瓜",
+        "raw": "* 黄瓜 200 克  * 份数",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U23",
+        "ingredient": "醋",
+        "raw": "* 醋 7.5 ml + 4 ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U24",
+        "ingredient": "酱油",
+        "raw": "* 酱油 5 ml + 2.5 ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U25",
+        "ingredient": "蒜",
+        "raw": "* 蒜 3 瓣 * 份数",
+        "unit": "瓣",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U26",
+        "ingredient": "盐",
+        "raw": "* 盐 0.4 克 + 0.2 克 * 份数",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U27",
+        "ingredient": "香油",
+        "raw": "* 香油 5 ml + 2 ml * 份数",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R50_U28",
+        "ingredient": "蚝油",
+        "raw": "* 蚝油 5 ml",
+        "unit": "ml",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R50_U35",
+        "ingredient": "白糖",
+        "raw": "4. 将碗中放入 5 克白糖，搅拌均匀腌制 15 分钟（用糖腌制更好吃，且成色更好不会蔫）",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "5.0",
+          "5.0"
+        ],
+        "values": {
+          "kcal": [
+            "19.35",
+            "19.35"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "4.999",
+            "4.999"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R51": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R51_U20",
+        "ingredient": "速冻汤圆",
+        "raw": "- 速冻汤圆：11 个。数量取决于碗的大小。保证放入的汤圆最高不超过碗高度 - 5mm。",
+        "unit": "个",
+        "kind": "Exact",
+        "quantity": [
+          "11.0",
+          "11.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R51_U25",
+        "ingredient": "水",
+        "raw": "2. 倒入开水，直至浸没汤圆。",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R52": {
+    "status": "partial",
+    "covered": 6,
+    "total": 8,
+    "ratio": 0.75,
+    "subtotal": {
+      "kcal": [
+        "1638.55",
+        "1638.55"
+      ],
+      "proteinG": [
+        "35.1604",
+        "35.1604"
+      ],
+      "fatG": [
+        "38.4648",
+        "38.4648"
+      ],
+      "carbG": [
+        "301.1614",
+        "301.1614"
+      ]
+    },
+    "contributions": [
+      {
+        "usage": "R52_U23",
+        "ingredient": "草莓",
+        "raw": "- 草莓 500 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "500.0",
+          "500.0"
+        ],
+        "fdc": "167762",
+        "food": "Strawberries, raw",
+        "via": "原文g",
+        "massG": [
+          "500.0",
+          "500.0"
+        ],
+        "values": {
+          "kcal": [
+            "160.0",
+            "160.0"
+          ],
+          "proteinG": [
+            "3.350",
+            "3.350"
+          ],
+          "fatG": [
+            "1.50",
+            "1.50"
+          ],
+          "carbG": [
+            "38.400",
+            "38.400"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R52_U24",
+        "ingredient": "白砂糖",
+        "raw": "- 白砂糖 45 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "45.0",
+          "45.0"
+        ],
+        "fdc": "169655",
+        "food": "Sugars, granulated",
+        "via": "原文g",
+        "massG": [
+          "45.0",
+          "45.0"
+        ],
+        "values": {
+          "kcal": [
+            "174.15",
+            "174.15"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "44.991",
+            "44.991"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R52_U25",
+        "ingredient": "香草精",
+        "raw": "- 香草精 1 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R52_U26",
+        "ingredient": "盐",
+        "raw": "- 食盐 1 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R52_U28",
+        "ingredient": "香草精",
+        "raw": "- 香草精 5 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "5.0",
+          "5.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R52_U29",
+        "ingredient": "盐",
+        "raw": "- 食盐 1 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "1.0",
+          "1.0"
+        ],
+        "fdc": "173468",
+        "food": "Salt, table",
+        "via": "原文g",
+        "massG": [
+          "1.0",
+          "1.0"
+        ],
+        "values": {
+          "kcal": [
+            "0.0",
+            "0.0"
+          ],
+          "proteinG": [
+            "0.0",
+            "0.0"
+          ],
+          "fatG": [
+            "0.0",
+            "0.0"
+          ],
+          "carbG": [
+            "0.0",
+            "0.0"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R52_U30",
+        "ingredient": "重奶油",
+        "raw": "- 重奶油 6 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "6.0",
+          "6.0"
+        ],
+        "fdc": "170859",
+        "food": "Cream, fluid, heavy whipping",
+        "via": "原文g",
+        "massG": [
+          "6.0",
+          "6.0"
+        ],
+        "values": {
+          "kcal": [
+            "20.4",
+            "20.4"
+          ],
+          "proteinG": [
+            "0.1704",
+            "0.1704"
+          ],
+          "fatG": [
+            "2.1648",
+            "2.1648"
+          ],
+          "carbG": [
+            "0.1704",
+            "0.1704"
+          ]
+        },
+        "approx": true
+      },
+      {
+        "usage": "R52_U31",
+        "ingredient": "加糖炼乳",
+        "raw": "- 加糖炼乳 400 克",
+        "unit": "g",
+        "kind": "Exact",
+        "quantity": [
+          "400.0",
+          "400.0"
+        ],
+        "fdc": "171275",
+        "food": "Milk, canned, condensed, sweetened",
+        "via": "原文g",
+        "massG": [
+          "400.0",
+          "400.0"
+        ],
+        "values": {
+          "kcal": [
+            "1284.0",
+            "1284.0"
+          ],
+          "proteinG": [
+            "31.640",
+            "31.640"
+          ],
+          "fatG": [
+            "34.80",
+            "34.80"
+          ],
+          "carbG": [
+            "217.60",
+            "217.60"
+          ]
+        },
+        "approx": true
+      }
+    ]
+  },
+  "R53": {
+    "status": "none",
+    "covered": 0,
+    "total": 3,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R53_U17",
+        "ingredient": "油",
+        "raw": "- 油 = （要烙饼的张数 * 10ml）",
+        "unit": "ml",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R53_U18",
+        "ingredient": "盐",
+        "raw": "- 盐 = （要烙饼的张数 / 2）g",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      },
+      {
+        "usage": "R53_U19",
+        "ingredient": "面粉",
+        "raw": "- 面粉 = （要烙饼的张数 / 0.13）g",
+        "unit": "g",
+        "kind": "Conditional",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  },
+  "R54": {
+    "status": "none",
+    "covered": 0,
+    "total": 2,
+    "ratio": 0.0,
+    "subtotal": null,
+    "contributions": [
+      {
+        "usage": "R54_U17",
+        "ingredient": "吐司",
+        "raw": "- 吐司两片",
+        "unit": "片",
+        "kind": "Exact",
+        "quantity": [
+          "2.0",
+          "2.0"
+        ],
+        "missing": "无匹配食品条目"
+      },
+      {
+        "usage": "R54_U18",
+        "ingredient": "果酱",
+        "raw": "- 果酱足够涂满一面吐司的量",
+        "unit": "",
+        "kind": "Qualitative",
+        "quantity": null,
+        "missing": "非独立数值、约数、公式或缺量"
+      }
+    ]
+  }
+}
