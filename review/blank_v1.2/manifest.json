@@ -1,0 +1,275 @@
+{
+  "commit": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "records": [
+    {
+      "id": "R25",
+      "title": "乾隆白菜",
+      "dish": "乾隆白菜",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/乾隆白菜/乾隆白菜.md",
+      "sha256": "cf405213577cf486172da00fd8c157b2a49aa8847574ec753c4d92284cf81783"
+    },
+    {
+      "id": "R26",
+      "title": "凉拌豆腐",
+      "dish": "凉拌豆腐",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/凉拌豆腐.md",
+      "sha256": "82f49ea08a9ea1c7fe51f8175af142ebc3aae480b745244b15302252ecf1688c"
+    },
+    {
+      "id": "R27",
+      "title": "白灼菜心",
+      "dish": "白灼菜心",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/白灼菜心/白灼菜心.md",
+      "sha256": "803779ff7a569d6209f29fc6cf63f5167f15d32c198cd4cd268460f03cadc32f"
+    },
+    {
+      "id": "R28",
+      "title": "炒土豆和胡萝卜蒸菜",
+      "dish": "炒土豆和胡萝卜蒸菜",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/炒土豆和胡萝卜蒸菜.md",
+      "sha256": "32416e2da9dae06fee6ac97ce694194bb9b607e91f35da2fea5a7d71ae0b4c00"
+    },
+    {
+      "id": "R29",
+      "title": "葱油拌面",
+      "dish": "葱油拌面",
+      "category": "staple",
+      "group": "dev",
+      "source_path": "dishes/staple/葱油拌面.md",
+      "sha256": "353b5c30fed110a891282bb890f5690d3a09dcb97edfdee8b67a06dd250a2c5a"
+    },
+    {
+      "id": "R30",
+      "title": "鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/鸡蛋羹/鸡蛋羹.md",
+      "sha256": "315fa22701bdabd3a35de3546f3f3a08fe325ff75b5dc70c1f519d5e8254d248"
+    },
+    {
+      "id": "R31",
+      "title": "微波炉鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/鸡蛋羹/微波炉鸡蛋羹.md",
+      "sha256": "1793b358a8cd30f1f7fcf3a97d0d312f4b1e55a0a17cb57c589d3ae8757f930c"
+    },
+    {
+      "id": "R32",
+      "title": "蒸箱鸡蛋羹",
+      "dish": "鸡蛋羹",
+      "category": "vegetable_dish",
+      "group": "dev",
+      "source_path": "dishes/vegetable_dish/鸡蛋羹/蒸箱鸡蛋羹.md",
+      "sha256": "f69c87e863b0b2bfa01d1241627662d91dc964cb0b4ee1c93a75b05c1b529c56"
+    },
+    {
+      "id": "R33",
+      "title": "蔗糖糖浆",
+      "dish": "蔗糖糖浆",
+      "category": "condiment",
+      "group": "dev",
+      "source_path": "dishes/condiment/蔗糖糖浆/蔗糖糖浆.md",
+      "sha256": "39c41d22e9352849a05d541d7d225091f2e06ffc84fb9a87b72f287b5e83b287"
+    },
+    {
+      "id": "R34",
+      "title": "牛奶燕麦",
+      "dish": "牛奶燕麦",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/牛奶燕麦.md",
+      "sha256": "4eb994012d5ab06ab8b23029746514b442998e64ce8a4236d6d5caabc87fe16e"
+    },
+    {
+      "id": "R35",
+      "title": "水煮玉米",
+      "dish": "水煮玉米",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/水煮玉米.md",
+      "sha256": "675bfc65305cc8da1f9d3ef50c95343d0afc97d293087ad60c2ad13e8e7d2b82"
+    },
+    {
+      "id": "R36",
+      "title": "太阳蛋",
+      "dish": "太阳蛋",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/太阳蛋.md",
+      "sha256": "a6974fd35f7ac1b37657b7dd0c3809ec11b7151cdf02e9a8f8d7e3eca8157bb8"
+    },
+    {
+      "id": "R37",
+      "title": "奇异果菠菜特调",
+      "dish": "奇异果菠菜特调",
+      "category": "drink",
+      "group": "dev",
+      "source_path": "dishes/drink/奇异果菠菜特调/奇异果菠菜特调.md",
+      "sha256": "751a436128405b70ea9f51f51ebebed6399f498101032c5117d62f73c6d5c374"
+    },
+    {
+      "id": "R38",
+      "title": "柠檬水",
+      "dish": "柠檬水",
+      "category": "drink",
+      "group": "dev",
+      "source_path": "dishes/drink/柠檬水/柠檬水.md",
+      "sha256": "616ddb33e28fd5bb741b2de561113ff9478ece9f6e11f49506489eaa5f802a09"
+    },
+    {
+      "id": "R39",
+      "title": "桂圆红枣粥",
+      "dish": "桂圆红枣粥",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/桂圆红枣粥.md",
+      "sha256": "0a732e4d4674dd6d60d5f6f0d9f2d548fc7cb3d6e2f619afc8966998db67909f"
+    },
+    {
+      "id": "R40",
+      "title": "燕麦鸡蛋饼",
+      "dish": "燕麦鸡蛋饼",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/燕麦鸡蛋饼.md",
+      "sha256": "d006d502a2ee2da36da4a6a9252180b7bb4a5fced5bbb8efc5cce42439ae70d6"
+    },
+    {
+      "id": "R41",
+      "title": "蒸花卷",
+      "dish": "蒸花卷",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/蒸花卷.md",
+      "sha256": "927c8c67b3003995bb9a6bf4fa4a5954b67486c8ba0c03f3a4b20f7191fb8eea"
+    },
+    {
+      "id": "R42",
+      "title": "白灼虾",
+      "dish": "白灼虾",
+      "category": "aquatic",
+      "group": "dev",
+      "source_path": "dishes/aquatic/白灼虾/白灼虾.md",
+      "sha256": "6296adcbaaeb2ecd0280c60b22c91d1c4a97b888791320942e4787b9d58f9b43"
+    },
+    {
+      "id": "R43",
+      "title": "空气炸锅面包片",
+      "dish": "空气炸锅面包片",
+      "category": "breakfast",
+      "group": "dev",
+      "source_path": "dishes/breakfast/空气炸锅面包片.md",
+      "sha256": "5c57f5cf967524ec2fab8fc9eaf1d4a90ad45e23d2da9a443d889741d02559f0"
+    },
+    {
+      "id": "R44",
+      "title": "油泼辣子",
+      "dish": "油泼辣子",
+      "category": "condiment",
+      "group": "dev",
+      "source_path": "dishes/condiment/油泼辣子/油泼辣子.md",
+      "sha256": "26944708a607a477ebd802ba611e00391eac905ad38ffb9bfb44b325b9bc5caa"
+    },
+    {
+      "id": "R45",
+      "title": "烤蛋挞",
+      "dish": "蛋挞",
+      "category": "dessert",
+      "group": "hold",
+      "source_path": "dishes/dessert/烤蛋挞/烤蛋挞.md",
+      "sha256": "72577e8341cd47da755241aa8933b9563e0a8866291272061856d181e1691765"
+    },
+    {
+      "id": "R46",
+      "title": "懒人蛋挞",
+      "dish": "蛋挞",
+      "category": "semi-finished",
+      "group": "hold",
+      "source_path": "dishes/semi-finished/懒人蛋挞/懒人蛋挞.md",
+      "sha256": "0c3ba0ff42c7d658dc010e3cb3bb5a17be6b542ca3c11ed72f80df70b8545faf"
+    },
+    {
+      "id": "R47",
+      "title": "溏心蛋",
+      "dish": "溏心蛋",
+      "category": "breakfast",
+      "group": "hold",
+      "source_path": "dishes/breakfast/溏心蛋.md",
+      "sha256": "350fd1bf477f25643d25d3626acd8d54b7a6c227a70237cb4eda375c0fb9b3ec"
+    },
+    {
+      "id": "R48",
+      "title": "美式炒蛋",
+      "dish": "美式炒蛋",
+      "category": "breakfast",
+      "group": "hold",
+      "source_path": "dishes/breakfast/美式炒蛋.md",
+      "sha256": "5e2a165dc354be04e757353654fcb2e849ec34ced081fcbd30caa3aefa5c7571"
+    },
+    {
+      "id": "R49",
+      "title": "糖醋汁",
+      "dish": "糖醋汁",
+      "category": "condiment",
+      "group": "hold",
+      "source_path": "dishes/condiment/糖醋汁.md",
+      "sha256": "f2d9d1c359cc708270406f36e6c2fbfddab7ef6dd91ec627bcb3dbdfa495f37b"
+    },
+    {
+      "id": "R50",
+      "title": "凉拌黄瓜",
+      "dish": "凉拌黄瓜",
+      "category": "vegetable_dish",
+      "group": "hold",
+      "source_path": "dishes/vegetable_dish/凉拌黄瓜.md",
+      "sha256": "2b1798821af132fdaf09cfae8381513dfcdbe2810288e1012137c93d8d82eea7"
+    },
+    {
+      "id": "R51",
+      "title": "速冻汤圆",
+      "dish": "速冻汤圆",
+      "category": "semi-finished",
+      "group": "hold",
+      "source_path": "dishes/semi-finished/速冻汤圆/速冻汤圆.md",
+      "sha256": "3cd44d0a1a36e8a24d63fe03cc160533947f7840c656d8be7db3661b0af16fbe"
+    },
+    {
+      "id": "R52",
+      "title": "草莓冰淇淋",
+      "dish": "草莓冰淇淋",
+      "category": "dessert",
+      "group": "hold",
+      "source_path": "dishes/dessert/草莓冰淇淋/草莓冰淇淋.md",
+      "sha256": "2117137354550b8f49255813c925080d8be30f3ad6f41f02e9c155e7b13c4218"
+    },
+    {
+      "id": "R53",
+      "title": "油酥",
+      "dish": "油酥",
+      "category": "condiment",
+      "group": "hold",
+      "source_path": "dishes/condiment/油酥.md",
+      "sha256": "7b03cb02058bbca9d01ba206735ac06eba6c6f6dd6cc0b65a83e834f37589b54"
+    },
+    {
+      "id": "R54",
+      "title": "吐司果酱",
+      "dish": "吐司果酱",
+      "category": "breakfast",
+      "group": "hold",
+      "source_path": "dishes/breakfast/吐司果酱.md",
+      "sha256": "126205729748a8c6ca005cb973eb35716827d1565a97f941cb187de6ab17788a"
+    }
+  ]
+}
