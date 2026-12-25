@@ -40,3 +40,17 @@ v12/test_release.py::test_no_duplicate_batch_or_brine
 v12/test_release.py::test_dishes_by_population
 v12/test_release.py::test_scoring_negative_controls
 v12/test_release.py::test_no_unknown_promotions_from_knowledge
+v12/test_release.py::test_water_input[\u70ed\u6c34]
+v12/test_release.py::test_water_input[\u5f00\u6c34]
+v12/test_release.py::test_bake_options
+v12/test_release.py::test_evidence_register
+v12/test_release.py::test_milk
+v12/test_release.py::test_standard_dates
+v12/test_release.py::test_time_language
+v12/test_release.py::test_no_heat
+v12/test_release.py::test_single_portion
+v12/test_release.py::test_thermal_consistency
+v12/test_release.py::test_water_totals
+v12/test_release.py::test_cream
+v12/test_release.py::test_preparation
+v12/test_release.py::test_allergen_scope

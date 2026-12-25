@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>食谱本体 v1.2 实测</title>
 <style>body{color:#163331;background:#f2f6f3;margin:0;font:16px/1.8 system-ui,sans-serif}main{max-width:960px;margin:auto;background:white;padding:4vw;overflow-wrap:anywhere}h1{line-height:1.25;letter-spacing:-.03em}h2{border-top:2px solid #237667;margin-top:2em;padding-top:.8em;color:#16634e}h3{font-size:1.1em}div{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}th,td{text-align:left;padding:.6em;border-bottom:1px solid #d7e5df;min-width:4em}th{background:#1d5248;color:white}tr:nth-child(even){background:#f4f8f5}a,strong{color:#006e58}main>p:first-of-type{color:#516863}main>p:nth-of-type(2){background:#e4f3ec;padding:1em;border-left:4px solid #008465}@media print{main{padding:0}table{font-size:10px}tr{break-inside:avoid}}</style><main><h1>食谱本体 v1.2 · 54 篇实测</h1>
 <p>2026-12-26　·　HowToCook　·　24 篇永久回归 + 30 篇新增</p>
-<p><strong>工程检查通过</strong>　旧测试 65 项、新测试 42 项通过。指定 AI 审校 g 的阶段 A 已封存并计分，知识层 B 待审。原 v1.1 §8.2 仍为 <strong>PARTIAL</strong>，无真人冻结金标。</p>
+<p><strong>工程检查通过</strong>　旧测试 65 项、新测试 56 项通过。指定 AI 审校 g 的阶段 A 已封存并计分，B 已审旧版，15 项意见已处理，修订版待 g 终审。原 v1.1 §8.2 仍为 <strong>PARTIAL</strong>，无真人冻结金标。</p>
 <p>新增正向成分证据后，54 篇中 CQ1a 可判定 <strong>66.7%</strong>，CQ1b <strong>75.9%</strong>。总时明确 ≤20 分钟且可证纯素 0 篇。5 篇能折算所有建模投料。筛查只描述配方文本，不能据此保证产品、成品或个人食用安全。</p>
-<p><strong>阶段 A 对照</strong>　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 83.75%，联合字段为 68.75%。留出 10 篇联合字段为 57.83%。四个快手纯素候选的逐行核查见第三节。</p>
+<p><strong>阶段 A 对照</strong>　新增 30 篇的原始预测与 g 参照相比，投料事件 F1 为 83.75%，联合字段为 68.75%。留出 10 篇联合字段为 57.83%。最弱项为器具，整体 F1 52.48%，留出 45.45%。四个候选见第三节。85% 可判定与两篇严格快手纯素目标均未达，同菜异法及五篇投料复算目标已达。</p>
 <h2>一　品类证据改变了哪些结论</h2>
 <p>a 检查纯素并排除花生和虾，b 加排葱、姜、蒜。冲突优先，符合必须有 OWL 纯素分类及逐项排除证据。表内依次为符合／冲突／未知。可判定率为前两项占比，目标 85%，净值为百分点。</p>
 <div><table>
@@ -186,15 +186,29 @@
 <td>K03</td>
 </tr>
 <tr>
+<td>R52 草莓冰淇淋</td>
+<td>a</td>
+<td>N → N</td>
+<td>加糖炼乳,重奶油</td>
+<td>K11</td>
+</tr>
+<tr>
 <td>R50 凉拌黄瓜</td>
 <td>b</td>
 <td>N → N</td>
 <td>蒜,蚝油</td>
 <td>K03</td>
 </tr>
+<tr>
+<td>R52 草莓冰淇淋</td>
+<td>b</td>
+<td>N → N</td>
+<td>加糖炼乳,重奶油</td>
+<td>K11</td>
+</tr>
 </tbody>
 </table></div>
-<p>K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，独立误放率仍待审。</p>
+<p>K03 只对通常的蚝油认定有牡蛎汁，牡蛎不等于虾。K04、K05 以通常腊肠所属肉灌制品为据，未细分畜种。这是品类层正向判读，仿制品或非该品类应退回 Base。本轮从 Base 到 Extended 无未知转符合。该项是内部防误放检查，缺少逐谱独立风险金标，无法估计误放率。</p>
 <div><table>
 <thead>
 <tr>
@@ -223,21 +237,21 @@
 <tr>
 <td>留出 10</td>
 <td>14</td>
-<td>0 → 3（0.0% → 21.4%）</td>
+<td>0 → 4（0.0% → 28.6%）</td>
 <td>0（0.0%）</td>
 <td>2</td>
 </tr>
 <tr>
 <td>新增 30</td>
 <td>34</td>
-<td>0 → 10（0.0% → 29.4%）</td>
+<td>0 → 11（0.0% → 32.4%）</td>
 <td>0（0.0%）</td>
 <td>4</td>
 </tr>
 <tr>
 <td>合计 54</td>
 <td>62</td>
-<td>1 → 25（1.6% → 40.3%）</td>
+<td>1 → 26（1.6% → 41.9%）</td>
 <td>0（0.0%）</td>
 <td>15</td>
 </tr>
@@ -484,7 +498,7 @@
 </tbody>
 </table></div>
 <h2>二　明示设备与热加工能力</h2>
-<p>CQ3a 沿用完整兼容方案中热设备仅有炒锅的口径。CQ3b 单独考察热工序。每项工作先选最有利的替代通路，再取整谱最严格结果。N 表示列明的配置未提供所需路径，U 包含可行但装载、配件或档位待查。Y 的无热工序情形不代表已具备冷藏或搅打条件。</p>
+<p>CQ3a 沿用完整兼容方案中热设备仅有炒锅的口径。CQ3b 单独考察热工序。每项工作先选最有利的替代通路，再取整谱最严格结果。N 表示列明的配置未提供所需路径，U 包含可行但装载、配件或档位待查。表中 Y/N/U 后如有第四项，为无热工序 N/A_NO_HEAT 数。新增 5 篇、共 20 个配置组合从 Y 移出，热适配的有效分母为每配置 49 篇。</p>
 <div><table>
 <thead>
 <tr>
@@ -507,29 +521,29 @@
 <td>wok</td>
 <td>D01 · 假设一眼适配电磁炉 · 炒,煮,煎,热油</td>
 <td>0/11/13</td>
-<td>5/15/10</td>
-<td>5/26/23</td>
+<td>0/15/10/5</td>
+<td>0/26/23/5</td>
 </tr>
 <tr>
 <td>pot</td>
 <td>D02 · 假设一眼适配电磁炉 · 煮,焖</td>
 <td>1/12/11</td>
-<td>5/20/5</td>
-<td>6/32/16</td>
+<td>0/20/5/5</td>
+<td>1/32/16/5</td>
 </tr>
 <tr>
 <td>steamKit</td>
 <td>D02 D03 · 假设一眼适配电磁炉 · 煮,焖,蒸</td>
 <td>1/9/14</td>
-<td>5/18/7</td>
-<td>6/27/21</td>
+<td>0/18/7/5</td>
+<td>1/27/21/5</td>
 </tr>
 <tr>
 <td>oven</td>
 <td>D04 D05 · 假设有匹配市电 · 热风烤,蒸,微波</td>
 <td>0/20/4</td>
-<td>5/20/5</td>
-<td>5/40/9</td>
+<td>0/16/9/5</td>
+<td>0/36/13/5</td>
 </tr>
 </tbody>
 </table></div>
@@ -578,7 +592,25 @@
 <td>R20</td>
 <td>pot</td>
 <td>U</td>
-<td>25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 密封性或温控未证</td>
+<td>25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U D02 有排汽孔，保汽与小火效果未证</td>
+</tr>
+<tr>
+<td>R30</td>
+<td>oven</td>
+<td>U</td>
+<td>42热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 47蒸:U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+<tr>
+<td>R32</td>
+<td>oven</td>
+<td>U</td>
+<td>29热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 42蒸:U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+<tr>
+<td>R37</td>
+<td>oven</td>
+<td>N/A_NO_HEAT</td>
+<td>37冷:N/A_NO_HEAT 无热加工，另核非热用具 榨汁机(L18)、搅拌杯(L34)</td>
 </tr>
 <tr>
 <td>R41</td>
@@ -597,6 +629,18 @@
 <td>oven</td>
 <td>U</td>
 <td>45热风烤220:U 有相应模式，装载、档位或配件适配未证</td>
+</tr>
+<tr>
+<td>R46</td>
+<td>oven</td>
+<td>U</td>
+<td>26热风烤200:U 有相应模式，装载、档位或配件适配未证 / 28上下火190/热风烤190:N 本配置未提供上下火通路，L13 上下火非必需,U 有相应模式，装载、档位或配件适配未证，L13 上下火非必需</td>
+</tr>
+<tr>
+<td>R51</td>
+<td>oven</td>
+<td>U</td>
+<td>25开水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 26微波:U 有相应模式，装载、档位或配件适配未证</td>
 </tr>
 </tbody>
 </table></div>
@@ -1020,7 +1064,7 @@
 <td>是</td>
 <td>未证</td>
 <td>U/U</td>
-<td>L19–23 水和白糖可核，生抽、白醋、料酒不完整。未明示料酒是谷物黄酒，不能沿用该假设。五项排除未核全，L3 另写约需。</td>
+<td>L19–23 水和白糖可核，生抽、白醋、料酒不完整。未明示料酒是谷物黄酒，不能沿用该假设。五项排除未核全，L3 另写约需。L28–29 还取决于搭配菜肴。</td>
 </tr>
 <tr>
 <td>R33 蔗糖糖浆</td>
@@ -1043,6 +1087,23 @@
 </tbody>
 </table></div>
 <p>前四篇是 A 提名，后两篇是 A 边界。原四篇中两篇虽快却缺来源证明，一篇仅缺明确总时长，一篇同时缺两者。R35 的投料清单已按身份修正，仍不能取得快手分类。未将 A 的候选标记作为同口径 CQ 金标，故不把 0/4 当作抽取召回率。</p>
+<p><strong>B 对四篇的严格重判为 0/4</strong>，与系统主结果一致。一般或一般初学者限定使用情境，单一明确的完成时间仍可用。预计、约、大约修饰时间，保留为估算。详见 README 的裁决口径。</p>
+<div><table>
+<thead>
+<tr>
+<th>四篇中仅缺明确时间的估算候选</th>
+<th>导语</th>
+<th>主结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R37 奇异果菠菜特调</td>
+<td>L3 全程预计 10 分钟，1 星</td>
+<td>已证纯素，未证确定时长，不进快手类</td>
+</tr>
+</tbody>
+</table></div>
 <h3>看过 A 后的复核层修订</h3>
 <p>以下对照基线为 8ce79fa，两个版本使用同一份未校正预测。修订只影响后处理、推理或查询，留出复核结果不能再当作独立预测。</p>
 <div><table>
@@ -1120,8 +1181,8 @@
 </tr>
 <tr>
 <td>留出 10</td>
-<td>10→10 (Δ1)</td>
-<td>10→10 (Δ1)</td>
+<td>10→10 (Δ2)</td>
+<td>10→10 (Δ2)</td>
 <td>0→0 (Δ0)</td>
 <td>10→10 (Δ0)</td>
 <td>0→0 (Δ0)</td>
@@ -1130,8 +1191,8 @@
 </tr>
 <tr>
 <td>新增 30</td>
-<td>30→30 (Δ2)</td>
-<td>30→30 (Δ2)</td>
+<td>30→30 (Δ3)</td>
+<td>30→30 (Δ3)</td>
 <td>4→4 (Δ0)</td>
 <td>30→30 (Δ0)</td>
 <td>0→0 (Δ0)</td>
@@ -1140,8 +1201,8 @@
 </tr>
 <tr>
 <td>合计 54</td>
-<td>54→54 (Δ5)</td>
-<td>54→54 (Δ5)</td>
+<td>54→54 (Δ6)</td>
+<td>54→54 (Δ6)</td>
 <td>8→8 (Δ0)</td>
 <td>54→54 (Δ0)</td>
 <td>7→7 (Δ0)</td>
@@ -1403,7 +1464,283 @@
 </table></div>
 <p>以 R48 为例，3 枚鸡蛋按 171287 的 88379 与 88376 两种规格合计 114–189 g，另加全脂牛奶 10 g、无盐黄油代理 5 g 和盐 1 g。能量为 143 × (1.14–1.89) + 61 × 0.1 + 717 × 0.05，即 204.97–312.22 千卡。R04 原文单果约 100 g 优先。R17 金针菇 400–500 g 贡献 148–185 千卡，味精和水未折算，不能称为全汤总值。</p>
 <p>所有计算都是近似值。计件区间代表食品份量示例，非置信界限。蒜瓣、蛋和水只用相应食品的份量记录。R45 两处 1 g/ml 限原文，其他勺量、未知密度和人数公式不强转。按生可食部或购入制品代理，整批含工艺水，不扣弃料、损耗或残留，不给熟成总值或人均。已知小计为 0 可能只覆盖盐和水，缺项从未补零。</p>
-<h2>五　验证与复算</h2>
+<p><strong>仅算水盐的局部小计</strong>　R01、R12、R18、R24、R34、R41 的已知项为 0 千卡，缺项未知，禁止当作整菜能量。R35 修订后无数值。R03、R30、R34、R41 水用于蒸制或尽量弃去。R03、R04 去瓤籽、去皮蒂后的净重不详。</p>
+<p><strong>规格与原文疑点</strong>　蛋黄 17 g 仅为大号规格，奇异果 69 g 对应直径约 2 英寸，蒜瓣 3 g 仅一项参考值。点值不包含大小波动。R52 L30 写重奶油 6 克，L39 要求搅打至软峰，是否漏写数字待核。未按常见做法改量，数值可能低估。</p>
+<h2>五　g 的阶段 B 与执行方复核</h2>
+<p>g 于 2026-12-26T01:49:40+08:00 封存 B，检查的是 <strong>8ce79fa</strong>。本地提交 aeed5a4 收录七份原件及三份原始外证输入。下表记录 x 的事后处理，测试通过指本地工程回归，仍待 g 对修订版终审。</p>
+<div><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>处理</th>
+<th>依据</th>
+<th>实际修改</th>
+<th>通过的测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0-1</td>
+<td>采纳，沿用 A 修订</td>
+<td>R46 L5 明说整菜蛋奶，L21–22 只投挞皮和挞液</td>
+<td>整菜声明令 a/b 从 U 到 N，不指定哪种商品含蛋奶，不重复计量</td>
+<td>test_declared_ingredients_not_additional_events</td>
+</tr>
+<tr>
+<td>P0-2</td>
+<td>采纳，限定为条件未知</td>
+<td>R30 L42 需 70℃、R32 L29 需 60℃、R51 L25 倒开水。D04 的微波功率不能证明水已备好</td>
+<td>投料条件和主动煮制分开，保留蒸或微波要求。oven 三项 N → U，不推 Y</td>
+<td>test_water_input</td>
+</tr>
+<tr>
+<td>P0-3</td>
+<td>采纳</td>
+<td>R46 L13 上下火可无，L26 预热 200℃、L28 烤 190℃</td>
+<td>保留优选与热风替代，缺温区实配和装载证据，oven N → U</td>
+<td>test_bake_options</td>
+</tr>
+<tr>
+<td>P0-4</td>
+<td>采纳</td>
+<td>8ce79fa 原表 23 个文献项、26 个食品和 10 个份量均空</td>
+<td>补 59 行，区分 g 原判与 x 补核，B06 直达待核。新增引用另表</td>
+<td>test_evidence_register</td>
+</tr>
+<tr>
+<td>P1-1</td>
+<td>采纳</td>
+<td>R52 L31、39 加糖炼乳。K11 §2.1.2 直接证乳源，FDC 171275 是另一路数值依据</td>
+<td>新增乳原料，不闭合商品，已有重奶油冲突，a/b 仍 N</td>
+<td>test_milk</td>
+</tr>
+<tr>
+<td>P1-2</td>
+<td>采纳，限版本依据</td>
+<td>K03 并查 GB/T 21999-2008，K06 并查 NY/T 956-2006</td>
+<td>国家平台核状态、日期，地方正文核原料。不以标准题名推条文或认定配方</td>
+<td>test_standard_dates</td>
+</tr>
+<tr>
+<td>P1-3</td>
+<td>采纳</td>
+<td>R25–26 L3 和 R27 L5 为一般情形下明确单值。R37、R49 L3 明示估算</td>
+<td>README 固定口径，R37 单列估算候选，主结果不变</td>
+<td>test_time_language</td>
+</tr>
+<tr>
+<td>P1-4</td>
+<td>采纳</td>
+<td>R25、33、37、38、50 无热加工，R33 L32 冰箱，R37 L18 榨汁机</td>
+<td>20 项 Y 改 N/A_NO_HEAT，附非热用具和行号，不作为设备可行</td>
+<td>test_no_heat</td>
+</tr>
+<tr>
+<td>P1-5</td>
+<td>采纳单点局限</td>
+<td>N01 90045 蛋黄、82567 奇异果、84480 蒜瓣仅选一种规格</td>
+<td>保留份量描述及单点代理警示，不自设大小范围</td>
+<td>test_single_portion</td>
+</tr>
+<tr>
+<td>P1-6</td>
+<td>采纳</td>
+<td>R42 L39 列蚝油，L48 操作未用，L60 蘸料可选。R35 L28 烧开后加盖续煮。R20 L14、27 要求保汽</td>
+<td>蘸汁只计操作所列且清单不闭合。补煮及加盖小火要求，D02 排汽孔使保汽待核</td>
+<td>test_thermal_consistency</td>
+</tr>
+<tr>
+<td>P2-1</td>
+<td>采纳，更新分母</td>
+<td>基线七篇仅算水盐，A 后 R35 配比水非独立投料，水量未知</td>
+<td>六篇 partial 加水盐标志，R35 为 none，无数值，不是零</td>
+<td>test_water_totals</td>
+</tr>
+<tr>
+<td>P2-2</td>
+<td>采纳</td>
+<td>R52 L30 重奶油 6 克，L31 加糖炼乳 400 克，L39 要打至软峰</td>
+<td>保留原值，贡献项标疑，按原文估算可能低估，不替作者纠错</td>
+<td>test_cream</td>
+</tr>
+<tr>
+<td>P2-3</td>
+<td>采纳</td>
+<td>K07 消费提示引用 QB/T 2745-2005</td>
+<td>2025-11-01 起新版替代，旧提示不外推为现行配方</td>
+<td>test_standard_dates</td>
+</tr>
+<tr>
+<td>P2-4</td>
+<td>采纳</td>
+<td>R03 L21、25 蒸锅用水与去瓤籽，R04 L29–31 去皮蒂，R34 L30 尽量弃水</td>
+<td>项级标明可食部与工艺水，未凭空扣重，另标 R30、41 蒸锅和 R52 去叶</td>
+<td>test_preparation</td>
+</tr>
+<tr>
+<td>P2-5</td>
+<td>采纳边界</td>
+<td>K01 为大豆系、小麦系正向原料证据</td>
+<td>未接 hasAllergen，v1.2 过敏原只查花生和虾。大豆小麦留待后续版本</td>
+<td>test_allergen_scope</td>
+</tr>
+</tbody>
+</table></div>
+<h3>来源核验范围</h3>
+<p>v12/evidence_review.tsv 保留原 59 行主键。g 在 23 个来源中检索核对 11 个，另抽查 N01 的 5 个食品，余下 11 个按材料审阅，未直接抓取。g 从旧快照复算了 54 篇。B 的旧数值不含 A 后的 R29、R35 修订。</p>
+<p>x 对 16 个文献或产品链接直接取得 HTTP 200，另 5 个 curl 返回 403，经网页检索读取原网址正文。B06 直连 412，仅查到政府站原 PDF 索引第 1 节，保留条件情景。第 23 项 N01 从 USDA 重新下载 ZIP，重提 26 个食品的四项营养值及 10 个份量记录，与 sr.json 逐字节一致。可达性只描述查验当日。</p>
+<p>ZIP SHA-256 为 b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0。phase_b.py 独立按份量和每百克字段核对 93 项贡献及 54 个批次，另以 CQ7 核对小计、缺值和边界。数字一致只验证运算，不能证明所选规格、可食比例或原文数量准确。</p>
+<div><table>
+<thead>
+<tr>
+<th>条目</th>
+<th>原始来源</th>
+<th>施行日</th>
+<th>使用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K03</td>
+<td><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D75A8FD3A7E05397BE0A0AB82A">GB/T 21999-2008 蚝油</a></td>
+<td>2009-03-01</td>
+<td>现行。2025-07-01 复审结论为修订，计划 20252757-T-601 不等于新标准。平台核版本，牡蛎汁由青岛正文佐证，不声称已核国标全文</td>
+</tr>
+<tr>
+<td>K05</td>
+<td><a href="https://std.samr.gov.cn/hb/search/stdHBDetailed?id=51D65ECF25DC1D34E06397BE0A0AB9D5">NY/T 843-2025 绿色食品 畜禽肉制品</a></td>
+<td>2026-05-01</td>
+<td>全部替代 2015 版。旧表仅佐证传统分类，未沿用为认证条件或推定新表逐字相同</td>
+</tr>
+<tr>
+<td>K06</td>
+<td><a href="https://std.samr.gov.cn/hb/search/stdHBDetailed?id=B82386E15E377214E05397BE0A0AE9BD">NY/T 956-2006 番茄酱</a></td>
+<td>2006-04-01</td>
+<td>平台列现行，仅核名称与版本。食谱未指明罐头或沙司，只用烟台正文的共有番茄原料</td>
+</tr>
+<tr>
+<td>K07</td>
+<td><a href="https://std.samr.gov.cn/hb/search/stdHBDetailed?id=47280894584887C2E06397BE0A0A5B06">QB/T 2745-2025 烹饪黄酒</a></td>
+<td>2025-11-01</td>
+<td>全部替代 2005 版。市场监管总局提示对应旧版，不外推至新版含盐量或泛称料酒</td>
+</tr>
+<tr>
+<td>K07</td>
+<td><a href="https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1C2C9BB19E05397BE0A0AB44A">SB/T 10416-2007 调味料酒</a></td>
+<td>2007-07-01</td>
+<td>平台列现行。T/CBJ 8101-2019 的现行性待核，均不直接写入图</td>
+</tr>
+<tr>
+<td>K11</td>
+<td><a href="https://www.fzmq.gov.cn/xjwz/zwgk/zfxxgkzdgz/spypaq/spaqbz/202210/P020221008625653194915.pdf#page=3">GB 13102-2022 浓缩乳制品</a></td>
+<td>2022-12-30</td>
+<td>政府公开原文封面与 §2.1.2 明列乳来源及食糖，仅补乳来源。FDC 171275 独立作营养代理</td>
+</tr>
+</tbody>
+</table></div>
+<h2>六　验证与复算</h2>
+<h3>离线复算与文件索引</h3>
+<p>实现提交 <strong>0ef822e77e9714aec4de0c9f00a6215d4084fba4</strong>，随后的结果提交收录本报告和输出。使用含报告的版本，根目录按 v12/README.md 配置 Python、Java、ROBOT，执行 python -B v12/rebuild.py。无需联网、上游检出或旧工作区。单算 A 用 python -B v12/score.py review/g_v1.2/annotations.json，仅核 B 用 python -B v12/phase_b.py。后两项不重建图。</p>
+<div><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>相对路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>约定及输入</td>
+<td>PLAN_v1.2.md、v12/README.md、v12/lock/、review/blank_v1.2/</td>
+</tr>
+<tr>
+<td>原始参照和外证</td>
+<td>review/g_v1.2/、v12/original_8ce79fa/、v12/before_A.json</td>
+</tr>
+<tr>
+<td>工作版证据与决定</td>
+<td>v12/ 下 sources.tsv、sr.json、standards.tsv、evidence_review.tsv、decisions.tsv</td>
+</tr>
+<tr>
+<td>原始评分与对照</td>
+<td>v12/out/ 下 ai.json、ai_metrics.tsv、ai_errors.tsv、ai_candidates.tsv、ai_recipes.json</td>
+</tr>
+<tr>
+<td>事后与同版差异</td>
+<td>v12/out/ 下 post_A_changes.json、audit_b.json、transitions.json、summary.json</td>
+</tr>
+<tr>
+<td>验证与证据</td>
+<td>v12/out/ 下 execution.json、checks.json、legacy.txt、new.txt、contributions.json、thermal.json</td>
+</tr>
+<tr>
+<td>交付</td>
+<td>v12/report.md、v12/report.html</td>
+</tr>
+</tbody>
+</table></div>
+<p>审校输入 SHA-256 如下。运行时对照固定摘要，不写回审校目录或证据表。</p>
+<div><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>文件</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>review/g_v1.2/</td>
+<td>annotations.json</td>
+<td>ce93f7b94b2d148f205e3b96da2b01608800eafa29c7b6222a036baabc18c0e5</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>evidence_and_disputes.json</td>
+<td>fe7c00fffcfeeecefb53c548de196690f8d873a4f398ee613d76d3b104496c13</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>disputes.md</td>
+<td>7872b24cca45ab32a31bec17e68eaaf52e6a5c8ac978969ba27be91e1f748ed9</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>meta.json</td>
+<td>eb0d69912330e97023ceca3345d9e6319a485caaa85997037eae1013e994cbde</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>phase_b_review.json</td>
+<td>3fb51e3ad83bfbb9f0af771c93f4d6b779166e73b4fb84e6492d5f1a54719065</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>phase_b_review.md</td>
+<td>0401f4fff0f419d15febc74399fff9618e5c4c51624425d242425e53158e46a4</td>
+</tr>
+<tr>
+<td>review/g_v1.2/</td>
+<td>phase_b_meta.json</td>
+<td>ba7af31e5705baa39034b777a837e421d5681d3fc8cf5ef273a4627fc602808e</td>
+</tr>
+<tr>
+<td>v12/original_8ce79fa/</td>
+<td>sources.tsv</td>
+<td>0c3bc5541f112b269e44a6ac6ea211165e3c254b3dc4ad302c3839ffdd52671e</td>
+</tr>
+<tr>
+<td>v12/original_8ce79fa/</td>
+<td>sr.json</td>
+<td>b8b011488bf20de95e0a8565661bff1b6ad2100acec04a81e379dd95d6fabb28</td>
+</tr>
+<tr>
+<td>v12/original_8ce79fa/</td>
+<td>evidence_review.tsv</td>
+<td>4fb1f8b63aa200e6c9871863a013e39ef2c3646ed32529910354eb95db877809</td>
+</tr>
+</tbody>
+</table></div>
 <div><table>
 <thead>
 <tr>
@@ -1426,7 +1763,7 @@
 </tr>
 <tr>
 <td>base</td>
-<td>25333</td>
+<td>25335</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -1434,7 +1771,7 @@
 </tr>
 <tr>
 <td>full</td>
-<td>25723</td>
+<td>25772</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -1483,6 +1820,11 @@
 <td>否</td>
 </tr>
 <tr>
+<td>python -B v12/phase_b.py</td>
+<td>0</td>
+<td>否</td>
+</tr>
+<tr>
 <td>python -B -m pytest -p no:cacheprovider -v v12/test_release.py</td>
 <td>0</td>
 <td>否</td>
@@ -1495,7 +1837,7 @@
 </tbody>
 </table></div>
 <p>三次结构检查均使用 java -Xmx3g -jar robot.jar validate-profile --profile DL --input 图文件 --output 检查文件。HermiT 由 Owlready2 sync_reasoner 调用并回写分类，缺少的逆向和传递关系由查询视图补齐。每一次完整图验证均加载旧形状和新扩展形状。</p>
-<p>首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。离线快照核验 260 文件。</p>
+<p>首次开发中发现 Turtle 整数形式的小数往返差异，已规范字面量。合图最初有 90 项共享食材依据重复，已核对目标和状态后复用旧记录。另因区间属性与 Python 字符串方法重名中止一次开发推理，改用按键访问后重新构建。旧测试负例写出的日志已恢复，后续仅用临时副本。B 合并时 6.0 与 6 的字符串比较曾使重建退出 1，改用十进制比较后重跑。离线快照核验 260 文件。</p>
 <p>复查入口为 v12/out/ 下的 checks.json、execution.json、base.json、extended.json、summary.json、transitions.json、compounds.json、scenarios.json、thermal.json、contributions.json 及 corrections.json。旧 PLAN §8.2 的人工冻结与待裁决事项保留。首次独立审校只交 review/blank_v1.2/，封存后另交 v12/sources.tsv 及 sr.json。</p>
 <h2>附录　逐篇状态</h2>
 <div><table>
@@ -1967,8 +2309,13 @@
 </tr>
 <tr>
 <td><a href="https://www.qingdao.gov.cn/lslm/zt/spaq/spjb/twp/202111/t20211126_3875620.shtml">K03</a></td>
-<td>青岛政务网 蚝油的基本知识 首段和三种生产方式</td>
+<td>青岛政务网 蚝油的基本知识；并查 GB/T 21999-2008 见 standards.tsv 首段和三种生产方式</td>
 <td>传统蚝油源于牡蛎汁。只按无素食或仿制修饰的普通蚝油身份，非虾同义词</td>
+</tr>
+<tr>
+<td><a href="https://www.fzmq.gov.cn/xjwz/zwgk/zfxxgkzdgz/spypaq/spaqbz/202210/P020221008625653194915.pdf#page=3">K11</a></td>
+<td>GB 13102-2022 食品安全国家标准 浓缩乳制品 §2.1.2 加糖炼乳，2022-12-30 实施</td>
+<td>含牛羊乳或其制品，另含食糖。限普通加糖炼乳，只推乳来源，不推完整配方</td>
 </tr>
 <tr>
 <td><a href="https://www.samr.gov.cn/spscs/tzgg/art/2024/art_c494e262d17c40ba8bd58158fb508c9f.html">K04</a></td>
@@ -1977,18 +2324,18 @@
 </tr>
 <tr>
 <td><a href="https://www.moa.gov.cn/ztzl/sqxzjcgs/xzjcbz/202506/P020250626504912955693.pdf#page=5">K05</a></td>
-<td>农业部 NY/T 843-2015 分类表 腊肠类</td>
+<td>农业部 NY/T 843-2015（历史分类，2026-05-01 被 2025 版替代） 分类表 腊肠类</td>
 <td>肉制品列举腊肠为代表产品。参照品类归属，不能推绿色认证</td>
 </tr>
 <tr>
 <td><a href="https://www.yantai.gov.cn/art/2024/1/17/art_86570_3186738.html">K06</a></td>
-<td>烟台市政府 2024-01-17 番茄酱和番茄沙司</td>
+<td>烟台市政府 2024-01-17 番茄酱和番茄沙司，另见 standards.tsv 的 NY/T 956-2006</td>
 <td>两类均有番茄来源。普通番茄酱，不推调味辅料</td>
 </tr>
 <tr>
 <td><a href="https://www.samr.gov.cn/spcjs/yjjl/art/2024/art_793417ecff0242c18b9f3119da51d1df.html">K07</a></td>
-<td>市场监管总局 料酒的消费提示 三类 T/CBJ8101-2019 QB/T2745-2005 SB/T10416-2007</td>
-<td>列举三类均加盐。只在明确这些类别时成立，家用酒可能另指，不写入</td>
+<td>市场监管总局 料酒的消费提示 三类 T/CBJ8101-2019 QB/T2745-2005（2025-11-01 被 2025 版替代） SB/T10416-2007</td>
+<td>列举三类均加盐。限原提示所列版本和类别，新版配方待核，家用酒可能另指，不写入</td>
 </tr>
 <tr>
 <td><a href="https://sxwjw.shaanxi.gov.cn/sy/tzgg/202111/P020211117587663085864.pdf#page=3">K08</a></td>

@@ -16,7 +16,7 @@
     "unsat": [],
     "reasonerExit": 0,
     "added": 16,
-    "seconds": 2.03,
+    "seconds": 2.05,
     "classes": {
       "QuickRecipe": [],
       "VeganRecipe": [],
@@ -32,12 +32,12 @@
     "stderrBytes": 0,
     "conforms": true,
     "violations": 0,
-    "triples": 25333,
+    "triples": 25335,
     "consistent": true,
     "unsat": [],
     "reasonerExit": 0,
-    "added": 1746,
-    "seconds": 179.31,
+    "added": 1747,
+    "seconds": 173.73,
     "classes": {
       "QuickRecipe": [
         "R01",
@@ -119,12 +119,12 @@
     "stderrBytes": 0,
     "conforms": true,
     "violations": 0,
-    "triples": 25723,
+    "triples": 25772,
     "consistent": true,
     "unsat": [],
     "reasonerExit": 0,
-    "added": 1758,
-    "seconds": 327.39,
+    "added": 1759,
+    "seconds": 270.52,
     "classes": {
       "QuickRecipe": [
         "R01",

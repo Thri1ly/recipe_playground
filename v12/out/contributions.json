@@ -45,6 +45,13 @@
           "150.0",
           "150.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -121,7 +128,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R02": {
     "status": "partial",
@@ -166,6 +174,14 @@
           "2.0",
           "3.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -252,6 +268,13 @@
           "50.0",
           "50.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -289,6 +312,13 @@
           "1000.0",
           "1000.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -316,7 +346,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R03": {
     "status": "complete",
@@ -352,6 +383,7 @@
           "300.0",
           "300.0"
         ],
+        "ediblePortion": "L25 去瓤籽，300g 称重阶段未知，按可食部估算",
         "fdc": "168448",
         "food": "Pumpkin, raw",
         "via": "原文g",
@@ -389,6 +421,14 @@
           "1000.0",
           "1000.0"
         ],
+        "processWater": "L21 蒸锅，仅计投料，不推摄入",
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -416,7 +456,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R04": {
     "status": "complete",
@@ -452,6 +493,7 @@
           "2.0",
           "2.0"
         ],
+        "ediblePortion": "L29–31 去皮蒂，约100g/个未扣损耗",
         "fdc": "170457",
         "food": "Tomatoes, red, ripe, raw, year round average",
         "via": "R04:23 原文约100g/个",
@@ -516,7 +558,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R05": {
     "status": "partial",
@@ -564,6 +607,14 @@
           "4.0",
           "4.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -640,7 +691,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R06": {
     "status": "partial",
@@ -750,6 +802,18 @@
           "3.0",
           "3.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
+        ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
         "via": "N01 portion 88379,88376",
@@ -838,7 +902,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R07": {
     "status": "partial",
@@ -1019,7 +1084,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R08": {
     "status": "partial",
@@ -1079,6 +1145,14 @@
           "3.0",
           "3.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -1240,7 +1314,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R09": {
     "status": "none",
@@ -1294,7 +1369,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R10": {
     "status": "partial",
@@ -1399,6 +1475,18 @@
           "1.0",
           "1.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
+        ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
         "via": "N01 portion 88379,88376",
@@ -1435,7 +1523,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R11": {
     "status": "partial",
@@ -1689,7 +1778,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R12": {
     "status": "partial",
@@ -1749,6 +1839,13 @@
           "750.0",
           "750.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -1776,7 +1873,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R13": {
     "status": "complete",
@@ -1876,7 +1974,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R14": {
     "status": "partial",
@@ -1911,6 +2010,18 @@
         "quantity": [
           "1.0",
           "1.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -1948,6 +2059,13 @@
         "quantity": [
           "500.0",
           "500.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
         ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
@@ -2025,7 +2143,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R15": {
     "status": "none",
@@ -2052,7 +2171,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R16": {
     "status": "partial",
@@ -2087,6 +2207,18 @@
         "quantity": [
           "1.0",
           "1.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small whole (2-2/5\" dia)",
+            "gram_weight": "91"
+          },
+          {
+            "amount": "1",
+            "modifier": "large whole (3\" dia)",
+            "gram_weight": "182"
+          }
         ],
         "fdc": "170457",
         "food": "Tomatoes, red, ripe, raw, year round average",
@@ -2124,6 +2256,18 @@
         "quantity": [
           "1.0",
           "2.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -2261,7 +2405,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R17": {
     "status": "partial",
@@ -2382,7 +2527,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R18": {
     "status": "partial",
@@ -2466,6 +2612,13 @@
           "600.0",
           "600.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -2517,7 +2670,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R19": {
     "status": "none",
@@ -2562,7 +2716,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R20": {
     "status": "none",
@@ -2589,7 +2744,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R21": {
     "status": "none",
@@ -2616,7 +2772,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R22": {
     "status": "none",
@@ -2664,7 +2821,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R23": {
     "status": "none",
@@ -2745,7 +2903,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R24": {
     "status": "partial",
@@ -2901,6 +3060,13 @@
           "500.0",
           "500.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -2928,7 +3094,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R25": {
     "status": "partial",
@@ -3113,7 +3280,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R26": {
     "status": "partial",
@@ -3173,6 +3341,14 @@
           "2.0",
           "3.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -3234,6 +3410,13 @@
           "500.0",
           "500.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -3261,7 +3444,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R27": {
     "status": "partial",
@@ -3345,6 +3529,14 @@
           "4.0",
           "5.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -3468,6 +3660,13 @@
           "500.0",
           "500.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -3559,7 +3758,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R28": {
     "status": "partial",
@@ -3681,6 +3881,14 @@
           "3.0",
           "3.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -3777,7 +3985,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R29": {
     "status": "partial",
@@ -3910,6 +4119,13 @@
           "1000.0",
           "1000.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -3937,7 +4153,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R30": {
     "status": "partial",
@@ -3972,6 +4189,18 @@
         "quantity": [
           "2.0",
           "2.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -4080,6 +4309,14 @@
           "300.0",
           "500.0"
         ],
+        "processWater": "L47 蒸锅，仅计投料，不推摄入",
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -4107,7 +4344,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R31": {
     "status": "none",
@@ -4173,7 +4411,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R32": {
     "status": "partial",
@@ -4208,6 +4447,18 @@
         "quantity": [
           "1.0",
           "1.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -4294,7 +4545,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R33": {
     "status": "complete",
@@ -4394,7 +4646,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R34": {
     "status": "partial",
@@ -4457,6 +4710,14 @@
           "200.0",
           "200.0"
         ],
+        "processWater": "L30 捞出，尽量弃煮水，仅计投料，不推摄入",
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -4493,7 +4754,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R35": {
     "status": "none",
@@ -4541,7 +4803,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R36": {
     "status": "partial",
@@ -4576,6 +4839,18 @@
         "quantity": [
           "1.0",
           "1.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -4653,7 +4928,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R37": {
     "status": "partial",
@@ -4688,6 +4964,13 @@
         "quantity": [
           "700.0",
           "700.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
         ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
@@ -4726,6 +5009,14 @@
           "2.0",
           "2.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "fruit (2\" dia)",
+            "gram_weight": "69"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "168153",
         "food": "Kiwifruit, green, raw",
         "via": "N01 portion 82567",
@@ -4762,6 +5053,18 @@
         "quantity": [
           "0.5",
           "0.5"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "extra small (2-1/2\" dia)",
+            "gram_weight": "101"
+          },
+          {
+            "amount": "1",
+            "modifier": "large (3-1/4\" dia)",
+            "gram_weight": "223"
+          }
         ],
         "fdc": "171688",
         "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
@@ -4839,7 +5142,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R38": {
     "status": "partial",
@@ -4923,7 +5227,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R39": {
     "status": "partial",
@@ -5020,6 +5325,13 @@
           "2000.0",
           "2000.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -5047,7 +5359,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R40": {
     "status": "partial",
@@ -5120,6 +5433,18 @@
           "2.0",
           "2.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
+        ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
         "via": "N01 portion 88379,88376",
@@ -5168,7 +5493,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R41": {
     "status": "partial",
@@ -5216,6 +5542,14 @@
           "400.0",
           "400.0"
         ],
+        "processWater": "L27 蒸制，仅计投料，不推摄入",
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
+        ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
         "via": "N01 portion 93847",
@@ -5243,7 +5577,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": true
   },
   "R42": {
     "status": "partial",
@@ -5324,6 +5659,14 @@
           "5.0",
           "8.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "clove",
+            "gram_weight": "3"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "169230",
         "food": "Garlic, raw",
         "via": "N01 portion 84480",
@@ -5411,7 +5754,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R43": {
     "status": "none",
@@ -5432,7 +5776,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R44": {
     "status": "partial",
@@ -5694,7 +6039,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R45": {
     "status": "partial",
@@ -5850,6 +6196,14 @@
           "8.0",
           "8.0"
         ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "large",
+            "gram_weight": "17"
+          }
+        ],
+        "singlePortionProxy": "仅单一规格，实际大小未知，点值不含大小波动",
         "fdc": "172184",
         "food": "Egg, yolk, raw, fresh",
         "via": "N01 portion 90045",
@@ -5877,7 +6231,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R46": {
     "status": "none",
@@ -5907,7 +6262,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R47": {
     "status": "none",
@@ -5934,7 +6290,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R48": {
     "status": "complete",
@@ -5969,6 +6326,18 @@
         "quantity": [
           "3.0",
           "3.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "small",
+            "gram_weight": "38"
+          },
+          {
+            "amount": "1",
+            "modifier": "jumbo",
+            "gram_weight": "63"
+          }
         ],
         "fdc": "171287",
         "food": "Egg, whole, raw, fresh",
@@ -6108,7 +6477,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R49": {
     "status": "partial",
@@ -6143,6 +6513,13 @@
         "quantity": [
           "50.0",
           "50.0"
+        ],
+        "portionSpecs": [
+          {
+            "amount": "1",
+            "modifier": "ml",
+            "gram_weight": "1"
+          }
         ],
         "fdc": "174158",
         "food": "Water, bottled, generic",
@@ -6244,7 +6621,8 @@
         ],
         "missing": "无匹配食品条目"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R50": {
     "status": "partial",
@@ -6373,7 +6751,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R51": {
     "status": "none",
@@ -6403,7 +6782,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R52": {
     "status": "partial",
@@ -6439,6 +6819,7 @@
           "500.0",
           "500.0"
         ],
+        "ediblePortion": "L35 去叶，未扣损耗",
         "fdc": "167762",
         "food": "Strawberries, raw",
         "via": "原文g",
@@ -6611,6 +6992,7 @@
           "6.0",
           "6.0"
         ],
+        "sourceAnomaly": "L30 仅6g，L39 要求与甜炼乳等搅打至软峰，分量可疑，原值待作者核实",
         "fdc": "170859",
         "food": "Cream, fluid, heavy whipping",
         "via": "原文g",
@@ -6675,7 +7057,8 @@
         },
         "approx": true
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R53": {
     "status": "none",
@@ -6711,7 +7094,8 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   },
   "R54": {
     "status": "none",
@@ -6741,6 +7125,7 @@
         "quantity": null,
         "missing": "非独立数值、约数、公式或缺量"
       }
-    ]
+    ],
+    "water_salt_only_partial": false
   }
 }

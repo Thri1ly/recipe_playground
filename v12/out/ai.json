@@ -4957,5 +4957,5 @@
   "independentRecount": true,
   "command": "python -B v12/score.py review/g_v1.2/annotations.json",
   "exit": 0,
-  "knowledgeB": "PENDING"
+  "knowledgeB": "AI_REVIEWED_8ce79fa"
 }

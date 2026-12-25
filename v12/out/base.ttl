@@ -2681,7 +2681,7 @@ x:R20pot a x:Fit,
     rdfs:label "R20pot"@en,
         "R20pot"@zh ;
     x:config x:pot ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 密封性或温控未证" ;
+    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U D02 有排汽孔，保汽与小火效果未证" ;
     x:recipe rec:R20 ;
     x:requirement "20 25煮 27密盖焖" ;
     x:result "U" .
@@ -2691,7 +2691,7 @@ x:R20steamKit a x:Fit,
     rdfs:label "R20steamKit"@en,
         "R20steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 密封性或温控未证" ;
+    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U D02 有排汽孔，保汽与小火效果未证" ;
     x:recipe rec:R20 ;
     x:requirement "20 25煮 27密盖焖" ;
     x:result "U" .
@@ -2701,7 +2701,7 @@ x:R20wok a x:Fit,
     rdfs:label "R20wok"@en,
         "R20wok"@zh ;
     x:config x:wok ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 密封性或温控未证" ;
+    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 27密盖焖:U 盖合或温控未证" ;
     x:recipe rec:R20 ;
     x:requirement "20 25煮 27密盖焖" ;
     x:result "U" .
@@ -3208,40 +3208,40 @@ x:R25oven a x:Fit,
     rdfs:label "R25oven"@en,
         "R25oven"@zh ;
     x:config x:oven ;
-    x:reason "38冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "38冷:N/A_NO_HEAT 无热加工，另核非热用具 碗(L38)" ;
     x:recipe rec:R25 ;
     x:requirement "25 38冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R25pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R25pot"@en,
         "R25pot"@zh ;
     x:config x:pot ;
-    x:reason "38冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "38冷:N/A_NO_HEAT 无热加工，另核非热用具 碗(L38)" ;
     x:recipe rec:R25 ;
     x:requirement "25 38冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R25steamKit a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R25steamKit"@en,
         "R25steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "38冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "38冷:N/A_NO_HEAT 无热加工，另核非热用具 碗(L38)" ;
     x:recipe rec:R25 ;
     x:requirement "25 38冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R25wok a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R25wok"@en,
         "R25wok"@zh ;
     x:config x:wok ;
-    x:reason "38冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "38冷:N/A_NO_HEAT 无热加工，另核非热用具 碗(L38)" ;
     x:recipe rec:R25 ;
     x:requirement "25 38冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R26Batch a x:Batch,
         owl:NamedIndividual ;
@@ -3982,17 +3982,17 @@ x:R30oven a x:Fit,
     rdfs:label "R30oven"@en,
         "R30oven"@zh ;
     x:config x:oven ;
-    x:reason "42热水:N 本配置未提供热水通路 / 47蒸:U 有相应模式，装载、档位或配件适配未证" ;
+    x:reason "42热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 47蒸:U 有相应模式，装载、档位或配件适配未证" ;
     x:recipe rec:R30 ;
     x:requirement "30 42热水 47蒸" ;
-    x:result "N" .
+    x:result "U" .
 
 x:R30pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R30pot"@en,
         "R30pot"@zh ;
     x:config x:pot ;
-    x:reason "42热水:U 密封性或温控未证 / 47蒸:N 本配置未提供蒸通路" ;
+    x:reason "42热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 47蒸:N 本配置未提供蒸通路" ;
     x:recipe rec:R30 ;
     x:requirement "30 42热水 47蒸" ;
     x:result "N" .
@@ -4002,7 +4002,7 @@ x:R30steamKit a x:Fit,
     rdfs:label "R30steamKit"@en,
         "R30steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "42热水:U 密封性或温控未证 / 47蒸:U 需核蒸篮、锅盖和盘配合" ;
+    x:reason "42热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 47蒸:U 需核蒸篮、锅盖和盘配合" ;
     x:recipe rec:R30 ;
     x:requirement "30 42热水 47蒸" ;
     x:result "U" .
@@ -4012,7 +4012,7 @@ x:R30wok a x:Fit,
     rdfs:label "R30wok"@en,
         "R30wok"@zh ;
     x:config x:wok ;
-    x:reason "42热水:U 密封性或温控未证 / 47蒸:N 本配置未提供蒸通路" ;
+    x:reason "42热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 47蒸:N 本配置未提供蒸通路" ;
     x:recipe rec:R30 ;
     x:requirement "30 42热水 47蒸" ;
     x:result "N" .
@@ -4184,17 +4184,17 @@ x:R32oven a x:Fit,
     rdfs:label "R32oven"@en,
         "R32oven"@zh ;
     x:config x:oven ;
-    x:reason "29热水:N 本配置未提供热水通路 / 42蒸:U 有相应模式，装载、档位或配件适配未证" ;
+    x:reason "29热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 42蒸:U 有相应模式，装载、档位或配件适配未证" ;
     x:recipe rec:R32 ;
     x:requirement "32 29热水 42蒸" ;
-    x:result "N" .
+    x:result "U" .
 
 x:R32pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R32pot"@en,
         "R32pot"@zh ;
     x:config x:pot ;
-    x:reason "29热水:U 密封性或温控未证 / 42蒸:N 本配置未提供蒸通路" ;
+    x:reason "29热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 42蒸:N 本配置未提供蒸通路" ;
     x:recipe rec:R32 ;
     x:requirement "32 29热水 42蒸" ;
     x:result "N" .
@@ -4204,7 +4204,7 @@ x:R32steamKit a x:Fit,
     rdfs:label "R32steamKit"@en,
         "R32steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "29热水:U 密封性或温控未证 / 42蒸:U 需核蒸篮、锅盖和盘配合" ;
+    x:reason "29热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 42蒸:U 需核蒸篮、锅盖和盘配合" ;
     x:recipe rec:R32 ;
     x:requirement "32 29热水 42蒸" ;
     x:result "U" .
@@ -4214,7 +4214,7 @@ x:R32wok a x:Fit,
     rdfs:label "R32wok"@en,
         "R32wok"@zh ;
     x:config x:wok ;
-    x:reason "29热水:U 密封性或温控未证 / 42蒸:N 本配置未提供蒸通路" ;
+    x:reason "29热水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 42蒸:N 本配置未提供蒸通路" ;
     x:recipe rec:R32 ;
     x:requirement "32 29热水 42蒸" ;
     x:result "N" .
@@ -4281,40 +4281,40 @@ x:R33oven a x:Fit,
     rdfs:label "R33oven"@en,
         "R33oven"@zh ;
     x:config x:oven ;
-    x:reason "31冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "31冷:N/A_NO_HEAT 无热加工，另核非热用具 可密封容器(L18)、冰箱(L32)" ;
     x:recipe rec:R33 ;
     x:requirement "33 31冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R33pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R33pot"@en,
         "R33pot"@zh ;
     x:config x:pot ;
-    x:reason "31冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "31冷:N/A_NO_HEAT 无热加工，另核非热用具 可密封容器(L18)、冰箱(L32)" ;
     x:recipe rec:R33 ;
     x:requirement "33 31冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R33steamKit a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R33steamKit"@en,
         "R33steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "31冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "31冷:N/A_NO_HEAT 无热加工，另核非热用具 可密封容器(L18)、冰箱(L32)" ;
     x:recipe rec:R33 ;
     x:requirement "33 31冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R33wok a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R33wok"@en,
         "R33wok"@zh ;
     x:config x:wok ;
-    x:reason "31冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "31冷:N/A_NO_HEAT 无热加工，另核非热用具 可密封容器(L18)、冰箱(L32)" ;
     x:recipe rec:R33 ;
     x:requirement "33 31冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R34Batch a x:Batch,
         owl:NamedIndividual ;
@@ -4463,9 +4463,9 @@ x:R35oven a x:Fit,
     rdfs:label "R35oven"@en,
         "R35oven"@zh ;
     x:config x:oven ;
-    x:reason "28焖:N 本配置未提供焖通路" ;
+    x:reason "28煮:N 本配置未提供煮通路 / 28焖:N 本配置未提供焖通路" ;
     x:recipe rec:R35 ;
-    x:requirement "35 28焖" ;
+    x:requirement "35 28煮 28焖" ;
     x:result "N" .
 
 x:R35pot a x:Fit,
@@ -4473,9 +4473,9 @@ x:R35pot a x:Fit,
     rdfs:label "R35pot"@en,
         "R35pot"@zh ;
     x:config x:pot ;
-    x:reason "28焖:U 有相应模式，装载、档位或配件适配未证" ;
+    x:reason "28煮:U 有相应模式，装载、档位或配件适配未证 / 28焖:U 有相应模式，装载、档位或配件适配未证" ;
     x:recipe rec:R35 ;
-    x:requirement "35 28焖" ;
+    x:requirement "35 28煮 28焖" ;
     x:result "U" .
 
 x:R35steamKit a x:Fit,
@@ -4483,9 +4483,9 @@ x:R35steamKit a x:Fit,
     rdfs:label "R35steamKit"@en,
         "R35steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "28焖:U 有相应模式，装载、档位或配件适配未证" ;
+    x:reason "28煮:U 有相应模式，装载、档位或配件适配未证 / 28焖:U 有相应模式，装载、档位或配件适配未证" ;
     x:recipe rec:R35 ;
-    x:requirement "35 28焖" ;
+    x:requirement "35 28煮 28焖" ;
     x:result "U" .
 
 x:R35wok a x:Fit,
@@ -4493,9 +4493,9 @@ x:R35wok a x:Fit,
     rdfs:label "R35wok"@en,
         "R35wok"@zh ;
     x:config x:wok ;
-    x:reason "28焖:N 本配置未提供焖通路" ;
+    x:reason "28煮:U 有相应模式，装载、档位或配件适配未证 / 28焖:N 本配置未提供焖通路" ;
     x:recipe rec:R35 ;
-    x:requirement "35 28焖" ;
+    x:requirement "35 28煮 28焖" ;
     x:result "N" .
 
 x:R36Batch a x:Batch,
@@ -4711,40 +4711,40 @@ x:R37oven a x:Fit,
     rdfs:label "R37oven"@en,
         "R37oven"@zh ;
     x:config x:oven ;
-    x:reason "37冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "37冷:N/A_NO_HEAT 无热加工，另核非热用具 榨汁机(L18)、搅拌杯(L34)" ;
     x:recipe rec:R37 ;
     x:requirement "37 37冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R37pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R37pot"@en,
         "R37pot"@zh ;
     x:config x:pot ;
-    x:reason "37冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "37冷:N/A_NO_HEAT 无热加工，另核非热用具 榨汁机(L18)、搅拌杯(L34)" ;
     x:recipe rec:R37 ;
     x:requirement "37 37冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R37steamKit a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R37steamKit"@en,
         "R37steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "37冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "37冷:N/A_NO_HEAT 无热加工，另核非热用具 榨汁机(L18)、搅拌杯(L34)" ;
     x:recipe rec:R37 ;
     x:requirement "37 37冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R37wok a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R37wok"@en,
         "R37wok"@zh ;
     x:config x:wok ;
-    x:reason "37冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "37冷:N/A_NO_HEAT 无热加工，另核非热用具 榨汁机(L18)、搅拌杯(L34)" ;
     x:recipe rec:R37 ;
     x:requirement "37 37冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R38Batch a x:Batch,
         owl:NamedIndividual ;
@@ -4802,40 +4802,40 @@ x:R38oven a x:Fit,
     rdfs:label "R38oven"@en,
         "R38oven"@zh ;
     x:config x:oven ;
-    x:reason "34冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "34冷:N/A_NO_HEAT 无热加工，另核非热用具 雪克杯(L18)、盖子(L31)" ;
     x:recipe rec:R38 ;
     x:requirement "38 34冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R38pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R38pot"@en,
         "R38pot"@zh ;
     x:config x:pot ;
-    x:reason "34冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "34冷:N/A_NO_HEAT 无热加工，另核非热用具 雪克杯(L18)、盖子(L31)" ;
     x:recipe rec:R38 ;
     x:requirement "38 34冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R38steamKit a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R38steamKit"@en,
         "R38steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "34冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "34冷:N/A_NO_HEAT 无热加工，另核非热用具 雪克杯(L18)、盖子(L31)" ;
     x:recipe rec:R38 ;
     x:requirement "38 34冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R38wok a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R38wok"@en,
         "R38wok"@zh ;
     x:config x:wok ;
-    x:reason "34冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "34冷:N/A_NO_HEAT 无热加工，另核非热用具 雪克杯(L18)、盖子(L31)" ;
     x:recipe rec:R38 ;
     x:requirement "38 34冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R39Batch a x:Batch,
         owl:NamedIndividual ;
@@ -5706,19 +5706,19 @@ x:R46oven a x:Fit,
     rdfs:label "R46oven"@en,
         "R46oven"@zh ;
     x:config x:oven ;
-    x:reason "26热风烤200:U 有相应模式，装载、档位或配件适配未证 / 28上下火:N 本配置未提供上下火通路" ;
+    x:reason "26热风烤200:U 有相应模式，装载、档位或配件适配未证 / 28上下火190/热风烤190:N 本配置未提供上下火通路，L13 上下火非必需,U 有相应模式，装载、档位或配件适配未证，L13 上下火非必需" ;
     x:recipe rec:R46 ;
-    x:requirement "46 26热风烤200 28上下火" ;
-    x:result "N" .
+    x:requirement "46 26热风烤200 28上下火190/热风烤190" ;
+    x:result "U" .
 
 x:R46pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R46pot"@en,
         "R46pot"@zh ;
     x:config x:pot ;
-    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火:N 本配置未提供上下火通路" ;
+    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火190/热风烤190:N 本配置未提供上下火通路，L13 上下火非必需,N 本配置未提供热风烤通路，L13 上下火非必需" ;
     x:recipe rec:R46 ;
-    x:requirement "46 26热风烤200 28上下火" ;
+    x:requirement "46 26热风烤200 28上下火190/热风烤190" ;
     x:result "N" .
 
 x:R46steamKit a x:Fit,
@@ -5726,9 +5726,9 @@ x:R46steamKit a x:Fit,
     rdfs:label "R46steamKit"@en,
         "R46steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火:N 本配置未提供上下火通路" ;
+    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火190/热风烤190:N 本配置未提供上下火通路，L13 上下火非必需,N 本配置未提供热风烤通路，L13 上下火非必需" ;
     x:recipe rec:R46 ;
-    x:requirement "46 26热风烤200 28上下火" ;
+    x:requirement "46 26热风烤200 28上下火190/热风烤190" ;
     x:result "N" .
 
 x:R46wok a x:Fit,
@@ -5736,9 +5736,9 @@ x:R46wok a x:Fit,
     rdfs:label "R46wok"@en,
         "R46wok"@zh ;
     x:config x:wok ;
-    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火:N 本配置未提供上下火通路" ;
+    x:reason "26热风烤200:N 本配置未提供热风烤通路 / 28上下火190/热风烤190:N 本配置未提供上下火通路，L13 上下火非必需,N 本配置未提供热风烤通路，L13 上下火非必需" ;
     x:recipe rec:R46 ;
-    x:requirement "46 26热风烤200 28上下火" ;
+    x:requirement "46 26热风烤200 28上下火190/热风烤190" ;
     x:result "N" .
 
 x:R47Batch a x:Batch,
@@ -6150,40 +6150,40 @@ x:R50oven a x:Fit,
     rdfs:label "R50oven"@en,
         "R50oven"@zh ;
     x:config x:oven ;
-    x:reason "36冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "36冷:N/A_NO_HEAT 无热加工，另核非热用具 菜刀(L32)、碗(L33)" ;
     x:recipe rec:R50 ;
     x:requirement "50 36冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R50pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R50pot"@en,
         "R50pot"@zh ;
     x:config x:pot ;
-    x:reason "36冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "36冷:N/A_NO_HEAT 无热加工，另核非热用具 菜刀(L32)、碗(L33)" ;
     x:recipe rec:R50 ;
     x:requirement "50 36冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R50steamKit a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R50steamKit"@en,
         "R50steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "36冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "36冷:N/A_NO_HEAT 无热加工，另核非热用具 菜刀(L32)、碗(L33)" ;
     x:recipe rec:R50 ;
     x:requirement "50 36冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R50wok a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R50wok"@en,
         "R50wok"@zh ;
     x:config x:wok ;
-    x:reason "36冷:Y 无热工序，冷藏和搅拌不在本问" ;
+    x:reason "36冷:N/A_NO_HEAT 无热加工，另核非热用具 菜刀(L32)、碗(L33)" ;
     x:recipe rec:R50 ;
     x:requirement "50 36冷" ;
-    x:result "Y" .
+    x:result "N/A_NO_HEAT" .
 
 x:R51Batch a x:Batch,
         owl:NamedIndividual ;
@@ -6213,19 +6213,19 @@ x:R51oven a x:Fit,
     rdfs:label "R51oven"@en,
         "R51oven"@zh ;
     x:config x:oven ;
-    x:reason "25煮:N 本配置未提供煮通路 / 26微波:U 有相应模式，装载、档位或配件适配未证" ;
+    x:reason "25开水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 26微波:U 有相应模式，装载、档位或配件适配未证" ;
     x:recipe rec:R51 ;
-    x:requirement "51 25煮 26微波" ;
-    x:result "N" .
+    x:requirement "51 25开水 26微波" ;
+    x:result "U" .
 
 x:R51pot a x:Fit,
         owl:NamedIndividual ;
     rdfs:label "R51pot"@en,
         "R51pot"@zh ;
     x:config x:pot ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 26微波:N 本配置未提供微波通路" ;
+    x:reason "25开水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 26微波:N 本配置未提供微波通路" ;
     x:recipe rec:R51 ;
-    x:requirement "51 25煮 26微波" ;
+    x:requirement "51 25开水 26微波" ;
     x:result "N" .
 
 x:R51steamKit a x:Fit,
@@ -6233,9 +6233,9 @@ x:R51steamKit a x:Fit,
     rdfs:label "R51steamKit"@en,
         "R51steamKit"@zh ;
     x:config x:steamKit ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 26微波:N 本配置未提供微波通路" ;
+    x:reason "25开水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 26微波:N 本配置未提供微波通路" ;
     x:recipe rec:R51 ;
-    x:requirement "51 25煮 26微波" ;
+    x:requirement "51 25开水 26微波" ;
     x:result "N" .
 
 x:R51wok a x:Fit,
@@ -6243,9 +6243,9 @@ x:R51wok a x:Fit,
     rdfs:label "R51wok"@en,
         "R51wok"@zh ;
     x:config x:wok ;
-    x:reason "25煮:U 有相应模式，装载、档位或配件适配未证 / 26微波:N 本配置未提供微波通路" ;
+    x:reason "25开水:U 投料水温、水量与供给待核，微波功率不能证明备水条件 / 26微波:N 本配置未提供微波通路" ;
     x:recipe rec:R51 ;
-    x:requirement "51 25煮 26微波" ;
+    x:requirement "51 25开水 26微波" ;
     x:result "N" .
 
 x:R52Batch a x:Batch,
@@ -27412,7 +27412,8 @@ x:pot a x:Configuration,
         owl:NamedIndividual ;
     rdfs:label "pot"@en,
         "pot"@zh ;
-    x:accessory "盖" ;
+    x:accessory "排汽孔",
+        "盖" ;
     x:citation "D02" ;
     x:diameter 22 ;
     x:litres 5 ;
@@ -27425,7 +27426,8 @@ x:steamKit a x:Configuration,
         owl:NamedIndividual ;
     rdfs:label "steamKit"@en,
         "steamKit"@zh ;
-    x:accessory "盖",
+    x:accessory "排汽孔",
+        "盖",
         "蒸篮" ;
     x:citation "D02",
         "D03" ;

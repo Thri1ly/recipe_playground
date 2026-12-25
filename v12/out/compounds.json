@@ -704,12 +704,16 @@
       "R52:31"
     ],
     "base": [],
-    "added": [],
-    "source": [],
+    "added": [
+      "乳原料"
+    ],
+    "source": [
+      "K11"
+    ],
     "scenario": "",
     "if_selected": [],
     "complete": false,
-    "gap": "无可绑定条目"
+    "gap": "未锁定商品和完整配方"
   },
   {
     "id": "R28",
