@@ -1,0 +1,16 @@
+{
+  "consistent": true,
+  "unsatisfiable": [],
+  "isomorphic": true,
+  "seconds": 0.953,
+  "exit": 0,
+  "added": 17,
+  "classes": {
+    "QuickRecipe": [],
+    "VeganRecipe": [],
+    "VegetarianRecipe": [],
+    "MeatRecipe": [],
+    "QuickVeganRecipe": [],
+    "NonVeganRecipe": []
+  }
+}

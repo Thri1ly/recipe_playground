@@ -1,0 +1,2 @@
+OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present:
+Use of non-simple property in irreflexive property axiom <http://example.org/ontology/recipe#precedes> [IrreflexiveObjectProperty(<http://example.org/ontology/recipe#precedes>) in OntologyID(OntologyIRI(<http://example.org/ontology/recipe>) VersionIRI(<null>))]

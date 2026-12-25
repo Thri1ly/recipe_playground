@@ -1,0 +1,10 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?evidence ?ingredient ?target ?status ?animal ?vegan WHERE {
+ ?id a rec:Recipe ; rec:sourceId ?evidence ; rec:usesIngredient ?i .
+ ?i rdfs:label ?ingredient . FILTER(lang(?ingredient)="zh")
+ VALUES ?target { "peanut" "shrimp" } # targets
+ OPTIONAL { ?i rec:hasComponent?/rec:hasAssessment ?a . ?a rec:target ?target ; rec:status ?status }
+ BIND(EXISTS { ?i rec:hasComponent? ?z . ?z a/rdfs:subClassOf* rec:AnimalIngredient } AS ?animal)
+ BIND(EXISTS { ?id a rec:VeganRecipe } AS ?vegan)
+}

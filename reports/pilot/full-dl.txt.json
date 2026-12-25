@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".\\.tools\\robot.CMD",
+    "validate-profile",
+    "--profile",
+    "DL",
+    "--input",
+    "reports\\pilot\\ontology\\recipe_full.ttl",
+    "--output",
+    "reports\\pilot\\full-dl.txt"
+  ],
+  "exit": 0,
+  "seconds": 1.031
+}

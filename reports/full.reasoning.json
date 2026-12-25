@@ -1,0 +1,54 @@
+{
+  "consistent": true,
+  "unsatisfiable": [],
+  "isomorphic": true,
+  "seconds": 15.86,
+  "exit": 0,
+  "added": 817,
+  "classes": {
+    "QuickRecipe": [
+      "R01",
+      "R02",
+      "R06",
+      "R23"
+    ],
+    "VeganRecipe": [
+      "R03",
+      "R04",
+      "R13",
+      "R18",
+      "R20"
+    ],
+    "VegetarianRecipe": [
+      "R03",
+      "R04",
+      "R13",
+      "R14",
+      "R18",
+      "R20"
+    ],
+    "MeatRecipe": [
+      "R05",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R19"
+    ],
+    "QuickVeganRecipe": [],
+    "NonVeganRecipe": [
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R14",
+      "R16",
+      "R19",
+      "R24"
+    ]
+  }
+}

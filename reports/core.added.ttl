@@ -1,0 +1,34 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/ontology/recipe#AnimalFleshIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#ContainsFlesh> .
+
+<http://example.org/ontology/recipe#AnimalIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#ContainsAnimal> .
+
+<http://example.org/ontology/recipe#EggOrDairyIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#VegetarianBase> .
+
+<http://example.org/ontology/recipe#FungiIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#VeganBase> .
+
+<http://example.org/ontology/recipe#MineralOrWaterIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#VeganBase> .
+
+<http://example.org/ontology/recipe#PlantIngredient> rdfs:subClassOf <http://example.org/ontology/recipe#VeganBase> .
+
+<http://example.org/ontology/recipe#QuickVeganRecipe> rdfs:subClassOf <http://example.org/ontology/recipe#QuickRecipe>,
+        <http://example.org/ontology/recipe#VeganRecipe> .
+
+<http://example.org/ontology/recipe#VegetarianRecipe> rdfs:subClassOf <http://example.org/ontology/recipe#ListedRecipe> .
+
+<http://example.org/ontology/recipe#directlyDependsOn> rdfs:subPropertyOf <http://example.org/ontology/recipe#dependsOn> .
+
+<http://inferrences> a owl:Ontology .
+
+<http://example.org/ontology/recipe#ContainsFlesh> rdfs:subClassOf <http://example.org/ontology/recipe#ContainsAnimal> .
+
+<http://example.org/ontology/recipe#VeganAllowed> rdfs:subClassOf <http://example.org/ontology/recipe#VegetarianAllowed> .
+
+<http://example.org/ontology/recipe#VegetarianBase> rdfs:subClassOf <http://example.org/ontology/recipe#AtomicIngredient>,
+        <http://example.org/ontology/recipe#VegetarianAllowed> .
+
+<http://example.org/ontology/recipe#VeganBase> rdfs:subClassOf <http://example.org/ontology/recipe#VeganAllowed>,
+        <http://example.org/ontology/recipe#VegetarianBase> .
+

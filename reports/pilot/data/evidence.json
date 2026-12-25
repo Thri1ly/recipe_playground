@@ -1,0 +1,2344 @@
+[
+  {
+    "field": "R06.sourceId",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 西葫芦炒鸡蛋的做法\n\n![西葫芦炒鸡蛋](./西葫芦炒鸡蛋.jpeg)\n\n西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。\n\n预估烹饪难度：★★\n\n预估卡路里：224 大卡\n\n## 必备原料和工具\n\n- 西葫芦\n- 鸡蛋\n- 西红柿（可选）\n- 食用盐\n- 食用油\n\n## 计算\n\n按照 2 人的份量：\n\n- 西葫芦 500g\n- 西红柿 100g\n- 鸡蛋 3 个\n- 食用油 10-20ml\n- 食用盐 6g\n\n## 操作\n\n1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘\n\n## 附加内容\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "E06",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.difficultyLevel",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 7,
+    "line_end": 7,
+    "raw_text": "预估烹饪难度：★★",
+    "normalized_value": 2,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.timeSource",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。",
+    "normalized_value": "R06:5",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.ingredientListComplete",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 西葫芦炒鸡蛋的做法\n\n![西葫芦炒鸡蛋](./西葫芦炒鸡蛋.jpeg)\n\n西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。\n\n预估烹饪难度：★★\n\n预估卡路里：224 大卡\n\n## 必备原料和工具\n\n- 西葫芦\n- 鸡蛋\n- 西红柿（可选）\n- 食用盐\n- 食用油\n\n## 计算\n\n按照 2 人的份量：\n\n- 西葫芦 500g\n- 西红柿 100g\n- 鸡蛋 3 个\n- 食用油 10-20ml\n- 食用盐 6g\n\n## 操作\n\n1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘\n\n## 附加内容\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": true,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.listBasis",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 西葫芦炒鸡蛋的做法\n\n![西葫芦炒鸡蛋](./西葫芦炒鸡蛋.jpeg)\n\n西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。\n\n预估烹饪难度：★★\n\n预估卡路里：224 大卡\n\n## 必备原料和工具\n\n- 西葫芦\n- 鸡蛋\n- 西红柿（可选）\n- 食用盐\n- 食用油\n\n## 计算\n\n按照 2 人的份量：\n\n- 西葫芦 500g\n- 西红柿 100g\n- 鸡蛋 3 个\n- 食用油 10-20ml\n- 食用盐 6g\n\n## 操作\n\n1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘\n\n## 附加内容\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "番茄虽可选但31与36行实用；油按34及36分次，前批蛋盛出后复用锅",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.totalTimeMinutes",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。",
+    "normalized_value": "15",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06.servingSize",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 21,
+    "line_end": 21,
+    "raw_text": "按照 2 人的份量：",
+    "normalized_value": 2,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R06_S01",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "1. 西红柿洗净，切成小块，备用",
+    "normalized_value": {
+      "index": 1,
+      "methods": [
+        "Cut",
+        "Wash"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S02",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用",
+    "normalized_value": {
+      "index": 2,
+      "methods": [
+        "Cut",
+        "Wash"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S03",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "3. 打三个鸡蛋到碗里，打散搅匀，备用",
+    "normalized_value": {
+      "index": 3,
+      "methods": [
+        "Beat"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S04",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+    "normalized_value": {
+      "index": 4,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S05",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 35,
+    "line_end": 35,
+    "raw_text": "5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用",
+    "normalized_value": {
+      "index": 5,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S06",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+    "normalized_value": {
+      "index": 6,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S07",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 37,
+    "line_end": 37,
+    "raw_text": "7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**",
+    "normalized_value": {
+      "index": 7,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S08",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 38,
+    "line_end": 38,
+    "raw_text": "8. 倒入备用的鸡蛋，中火翻炒 15 秒",
+    "normalized_value": {
+      "index": 8,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06_S09",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 39,
+    "line_end": 39,
+    "raw_text": "9. 关火，盛盘",
+    "normalized_value": {
+      "index": 9,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 31,
+    "line_end": 36,
+    "raw_text": "1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+    "normalized_value": "1>6",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 32,
+    "line_end": 37,
+    "raw_text": "2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**",
+    "normalized_value": "2>7",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 33,
+    "line_end": 35,
+    "raw_text": "3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用",
+    "normalized_value": "3>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 34,
+    "line_end": 35,
+    "raw_text": "4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用",
+    "normalized_value": "4>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 35,
+    "line_end": 36,
+    "raw_text": "5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+    "normalized_value": "5>6",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 36,
+    "line_end": 37,
+    "raw_text": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**",
+    "normalized_value": "6>7",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 35,
+    "line_end": 38,
+    "raw_text": "5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒",
+    "normalized_value": "5>8",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 37,
+    "line_end": 38,
+    "raw_text": "7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒",
+    "normalized_value": "7>8",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.edge",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 38,
+    "line_end": 39,
+    "raw_text": "8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘",
+    "normalized_value": "8>9",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R06.equipment",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+    "normalized_value": "Pot",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R06.equipment",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "3. 打三个鸡蛋到碗里，打散搅匀，备用",
+    "normalized_value": "Bowl",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R06.equipment",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 35,
+    "line_end": 35,
+    "raw_text": "5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用",
+    "normalized_value": "Spatula",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R06.planComplete",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 29,
+    "line_end": 39,
+    "raw_text": "## 操作\n\n1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘",
+    "normalized_value": false,
+    "evidence_status": "unknown",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "I12.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 西葫芦 500g",
+    "normalized_value": [
+      "西葫芦",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U23",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 西葫芦 500g",
+    "normalized_value": {
+      "id": "R06_U23",
+      "ingredient": "西葫芦",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 西葫芦 500g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "500"
+      },
+      "steps": "2,7",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "Tomato.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 西红柿 100g",
+    "normalized_value": [
+      "西红柿",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U24",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 西红柿 100g",
+    "normalized_value": {
+      "id": "R06_U24",
+      "ingredient": "西红柿",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 西红柿 100g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "100"
+      },
+      "steps": "1,6",
+      "optional": true
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I13.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 25,
+    "line_end": 25,
+    "raw_text": "- 鸡蛋 3 个",
+    "normalized_value": [
+      "鸡蛋",
+      "E"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U25",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 25,
+    "line_end": 25,
+    "raw_text": "- 鸡蛋 3 个",
+    "normalized_value": {
+      "id": "R06_U25",
+      "ingredient": "鸡蛋",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 鸡蛋 3 个",
+        "hasUnit": "个",
+        "quantityKind": "Exact",
+        "amount": "3"
+      },
+      "steps": "3,5,8",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I01.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+    "normalized_value": [
+      "食用油",
+      "U"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U34",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+    "normalized_value": {
+      "id": "R06_U34",
+      "ingredient": "食用油",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+        "hasUnit": "ml",
+        "quantityKind": "Range",
+        "lower": "5",
+        "upper": "10"
+      },
+      "steps": "4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I01.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+    "normalized_value": [
+      "食用油",
+      "U"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U36",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+    "normalized_value": {
+      "id": "R06_U36",
+      "ingredient": "食用油",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+        "hasUnit": "ml",
+        "quantityKind": "Range",
+        "lower": "5",
+        "upper": "10"
+      },
+      "steps": "6",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I04.origin",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 27,
+    "line_end": 27,
+    "raw_text": "- 食用盐 6g",
+    "normalized_value": [
+      "盐",
+      "W"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R06_U27",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 27,
+    "line_end": 27,
+    "raw_text": "- 食用盐 6g",
+    "normalized_value": {
+      "id": "R06_U27",
+      "ingredient": "盐",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 食用盐 6g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "6"
+      },
+      "steps": "7",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "R06.title",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "line_start": 1,
+    "line_end": 1,
+    "raw_text": "# 西葫芦炒鸡蛋的做法",
+    "normalized_value": "西葫芦炒鸡蛋",
+    "evidence_status": "normalized",
+    "rule_id": "heading"
+  },
+  {
+    "field": "R08.sourceId",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 1,
+    "line_end": 55,
+    "raw_text": "# 洋葱炒猪肉的做法\n\n这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。\n\n预估烹饪难度：★★★\n\n预估卡路里：979 大卡\n\n## 必备原料和工具\n\n- 洋葱\n- 猪肉片\n- 蕃茄酱\n- 麻油\n\n## 计算\n\n每份：\n\n食材\n\n- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）\n- 猪肉 (250g)\n- 蒜头 （3 瓣）\n\n调味料\n\n- 食用油 (15ml)\n- 黑胡椒 (1.25g)\n- 酱油 (30ml)\n- 糖 (15g)\n- 麻油 (5ml)\n- 番茄酱 (15ml)\n- 料酒 (15ml)\n\n备注：可以考虑购买[茶匙，大匙](https://www.sohu.com/a/127293243_570657)来精准确定用料的量。\n\n## 操作\n\n1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后\n6. 待猪肉熟后再翻炒 1、2 分钟即可起锅\n\n## 附加内容\n\n- 猪肉可选猪肩肉片或是切好的肉丝看个人喜好\n\n### 参考资料\n\n- [爱料理](https://icook.tw/)\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "E08",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.difficultyLevel",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "预估烹饪难度：★★★",
+    "normalized_value": 3,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.timeSource",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。",
+    "normalized_value": "R08:3",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.ingredientListComplete",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 1,
+    "line_end": 55,
+    "raw_text": "# 洋葱炒猪肉的做法\n\n这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。\n\n预估烹饪难度：★★★\n\n预估卡路里：979 大卡\n\n## 必备原料和工具\n\n- 洋葱\n- 猪肉片\n- 蕃茄酱\n- 麻油\n\n## 计算\n\n每份：\n\n食材\n\n- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）\n- 猪肉 (250g)\n- 蒜头 （3 瓣）\n\n调味料\n\n- 食用油 (15ml)\n- 黑胡椒 (1.25g)\n- 酱油 (30ml)\n- 糖 (15g)\n- 麻油 (5ml)\n- 番茄酱 (15ml)\n- 料酒 (15ml)\n\n备注：可以考虑购买[茶匙，大匙](https://www.sohu.com/a/127293243_570657)来精准确定用料的量。\n\n## 操作\n\n1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后\n6. 待猪肉熟后再翻炒 1、2 分钟即可起锅\n\n## 附加内容\n\n- 猪肉可选猪肩肉片或是切好的肉丝看个人喜好\n\n### 参考资料\n\n- [爱料理](https://icook.tw/)\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": true,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.listBasis",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 1,
+    "line_end": 55,
+    "raw_text": "# 洋葱炒猪肉的做法\n\n这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。\n\n预估烹饪难度：★★★\n\n预估卡路里：979 大卡\n\n## 必备原料和工具\n\n- 洋葱\n- 猪肉片\n- 蕃茄酱\n- 麻油\n\n## 计算\n\n每份：\n\n食材\n\n- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）\n- 猪肉 (250g)\n- 蒜头 （3 瓣）\n\n调味料\n\n- 食用油 (15ml)\n- 黑胡椒 (1.25g)\n- 酱油 (30ml)\n- 糖 (15g)\n- 麻油 (5ml)\n- 番茄酱 (15ml)\n- 料酒 (15ml)\n\n备注：可以考虑购买[茶匙，大匙](https://www.sohu.com/a/127293243_570657)来精准确定用料的量。\n\n## 操作\n\n1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后\n6. 待猪肉熟后再翻炒 1、2 分钟即可起锅\n\n## 附加内容\n\n- 猪肉可选猪肩肉片或是切好的肉丝看个人喜好\n\n### 参考资料\n\n- [爱料理](https://icook.tw/)\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "调味表油15ml与操作1大匙按同次保留两种原文，不重复计算；原锅复用；40行的洋葱与调味料供43行使用，42行盛起的肉供44行使用",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.timeUnknown",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。",
+    "normalized_value": "原文近似",
+    "evidence_status": "unknown",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.estimatedTimeMinutes",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。",
+    "normalized_value": "15",
+    "evidence_status": "estimated",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08.servingUnknown",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 16,
+    "line_end": 16,
+    "raw_text": "## 计算",
+    "normalized_value": "无确定人数",
+    "evidence_status": "unknown",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R08_S01",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 40,
+    "line_end": 40,
+    "raw_text": "1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用",
+    "normalized_value": {
+      "index": 1,
+      "methods": [
+        "Cut"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08_S02",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 41,
+    "line_end": 41,
+    "raw_text": "2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉",
+    "normalized_value": {
+      "index": 2,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08_S03",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 42,
+    "line_end": 42,
+    "raw_text": "3. 炒至变色后下蒜头炒香盛起备用",
+    "normalized_value": {
+      "index": 3,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08_S04",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 43,
+    "line_end": 43,
+    "raw_text": "4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+    "normalized_value": {
+      "index": 4,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08_S05",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 44,
+    "line_end": 44,
+    "raw_text": "5. 下刚盛起备用的猪肉翻炒至猪肉熟后",
+    "normalized_value": {
+      "index": 5,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08_S06",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 45,
+    "line_end": 45,
+    "raw_text": "6. 待猪肉熟后再翻炒 1、2 分钟即可起锅",
+    "normalized_value": {
+      "index": 6,
+      "methods": [
+        "Fry"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 40,
+    "line_end": 41,
+    "raw_text": "1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉",
+    "normalized_value": "1>2",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 41,
+    "line_end": 42,
+    "raw_text": "2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用",
+    "normalized_value": "2>3",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 42,
+    "line_end": 43,
+    "raw_text": "3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+    "normalized_value": "3>4",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 43,
+    "line_end": 44,
+    "raw_text": "4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后",
+    "normalized_value": "4>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 44,
+    "line_end": 45,
+    "raw_text": "5. 下刚盛起备用的猪肉翻炒至猪肉熟后\n6. 待猪肉熟后再翻炒 1、2 分钟即可起锅",
+    "normalized_value": "5>6",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 40,
+    "line_end": 43,
+    "raw_text": "1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+    "normalized_value": "1>4",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.edge",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 42,
+    "line_end": 44,
+    "raw_text": "3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后",
+    "normalized_value": "3>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R08.equipment",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 41,
+    "line_end": 41,
+    "raw_text": "2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉",
+    "normalized_value": "Wok",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R08.planComplete",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 38,
+    "line_end": 45,
+    "raw_text": "## 操作\n\n1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用\n2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉\n3. 炒至变色后下蒜头炒香盛起备用\n4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀\n5. 下刚盛起备用的猪肉翻炒至猪肉熟后\n6. 待猪肉熟后再翻炒 1、2 分钟即可起锅",
+    "normalized_value": true,
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "I20.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 22,
+    "line_end": 22,
+    "raw_text": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）",
+    "normalized_value": [
+      "洋葱",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U22",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 22,
+    "line_end": 22,
+    "raw_text": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）",
+    "normalized_value": {
+      "id": "R08_U22",
+      "ingredient": "洋葱",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）",
+        "hasUnit": "颗",
+        "quantityKind": "Exact",
+        "amount": "1"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I21.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 猪肉 (250g)",
+    "normalized_value": [
+      "猪肉",
+      "M"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U23",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 猪肉 (250g)",
+    "normalized_value": {
+      "id": "R08_U23",
+      "ingredient": "猪肉",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 猪肉 (250g)",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "250"
+      },
+      "steps": "1,2,3,5",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I06.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 蒜头 （3 瓣）",
+    "normalized_value": [
+      "蒜",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U24",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 蒜头 （3 瓣）",
+    "normalized_value": {
+      "id": "R08_U24",
+      "ingredient": "蒜",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 蒜头 （3 瓣）",
+        "hasUnit": "瓣",
+        "quantityKind": "Exact",
+        "amount": "3"
+      },
+      "steps": "1,3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I01.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 28,
+    "line_end": 28,
+    "raw_text": "- 食用油 (15ml)",
+    "normalized_value": [
+      "食用油",
+      "U"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U28",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 28,
+    "line_end": 28,
+    "raw_text": "- 食用油 (15ml)",
+    "normalized_value": {
+      "id": "R08_U28",
+      "ingredient": "食用油",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "- 食用油 (15ml)",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "15"
+      },
+      "steps": "2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I22.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 29,
+    "line_end": 29,
+    "raw_text": "- 黑胡椒 (1.25g)",
+    "normalized_value": [
+      "黑胡椒",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U29",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 29,
+    "line_end": 29,
+    "raw_text": "- 黑胡椒 (1.25g)",
+    "normalized_value": {
+      "id": "R08_U29",
+      "ingredient": "黑胡椒",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 黑胡椒 (1.25g)",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "1.25"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "SoySauce_R08.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 30,
+    "line_end": 30,
+    "raw_text": "- 酱油 (30ml)",
+    "normalized_value": [
+      "酱油",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U30",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 30,
+    "line_end": 30,
+    "raw_text": "- 酱油 (30ml)",
+    "normalized_value": {
+      "id": "R08_U30",
+      "ingredient": "酱油",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 酱油 (30ml)",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "30"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I24.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "- 糖 (15g)",
+    "normalized_value": [
+      "糖",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U31",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "- 糖 (15g)",
+    "normalized_value": {
+      "id": "R08_U31",
+      "ingredient": "糖",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 糖 (15g)",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "15"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I25.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "- 麻油 (5ml)",
+    "normalized_value": [
+      "麻油",
+      "U"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U32",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "- 麻油 (5ml)",
+    "normalized_value": {
+      "id": "R08_U32",
+      "ingredient": "麻油",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 麻油 (5ml)",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "5"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I26_R08.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "- 番茄酱 (15ml)",
+    "normalized_value": [
+      "番茄酱",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U33",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "- 番茄酱 (15ml)",
+    "normalized_value": {
+      "id": "R08_U33",
+      "ingredient": "番茄酱",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 番茄酱 (15ml)",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "15"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I27_R08.origin",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "- 料酒 (15ml)",
+    "normalized_value": [
+      "料酒",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R08_U34",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "- 料酒 (15ml)",
+    "normalized_value": {
+      "id": "R08_U34",
+      "ingredient": "料酒",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 料酒 (15ml)",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "15"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "R08.title",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "line_start": 1,
+    "line_end": 1,
+    "raw_text": "# 洋葱炒猪肉的做法",
+    "normalized_value": "洋葱炒猪肉",
+    "evidence_status": "normalized",
+    "rule_id": "heading"
+  },
+  {
+    "field": "R18.sourceId",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 银耳莲子粥的做法\n\n![银耳莲子粥](./银耳莲子粥.png)\n\n银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。\n\n预估烹饪难度：★★★★\n\n预估卡路里：282 大卡\n\n## 必备原料和工具\n\n- 银耳\n- 去心莲子\n- 红枣\n- 枸杞（可选）\n- 冰糖\n\n## 计算\n\n按照 1 人的份量：\n\n- 银耳 60g\n- 去心莲子 20g\n- 红枣 6g\n- 枸杞 5-6g\n- 冰糖 10-20g\n\n## 操作\n\n1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用\n2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣\n3. 等待水再次烧开后，盖上锅盖，转至中火继续熬\n4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬\n5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态\n6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟\n7. 关火，用勺子盛出\n\n## 附加内容\n\n- 当银耳呈现粘稠状态时，需要用勺子及时搅拌，防止银耳糊在锅底\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "E18",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.difficultyLevel",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 7,
+    "line_end": 7,
+    "raw_text": "预估烹饪难度：★★★★",
+    "normalized_value": 4,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.timeSource",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。",
+    "normalized_value": "R18:5",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.ingredientListComplete",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 银耳莲子粥的做法\n\n![银耳莲子粥](./银耳莲子粥.png)\n\n银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。\n\n预估烹饪难度：★★★★\n\n预估卡路里：282 大卡\n\n## 必备原料和工具\n\n- 银耳\n- 去心莲子\n- 红枣\n- 枸杞（可选）\n- 冰糖\n\n## 计算\n\n按照 1 人的份量：\n\n- 银耳 60g\n- 去心莲子 20g\n- 红枣 6g\n- 枸杞 5-6g\n- 冰糖 10-20g\n\n## 操作\n\n1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用\n2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣\n3. 等待水再次烧开后，盖上锅盖，转至中火继续熬\n4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬\n5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态\n6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟\n7. 关火，用勺子盛出\n\n## 附加内容\n\n- 当银耳呈现粘稠状态时，需要用勺子及时搅拌，防止银耳糊在锅底\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": true,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.listBasis",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 1,
+    "line_end": 43,
+    "raw_text": "# 银耳莲子粥的做法\n\n![银耳莲子粥](./银耳莲子粥.png)\n\n银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。\n\n预估烹饪难度：★★★★\n\n预估卡路里：282 大卡\n\n## 必备原料和工具\n\n- 银耳\n- 去心莲子\n- 红枣\n- 枸杞（可选）\n- 冰糖\n\n## 计算\n\n按照 1 人的份量：\n\n- 银耳 60g\n- 去心莲子 20g\n- 红枣 6g\n- 枸杞 5-6g\n- 冰糖 10-20g\n\n## 操作\n\n1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用\n2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣\n3. 等待水再次烧开后，盖上锅盖，转至中火继续熬\n4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬\n5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态\n6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟\n7. 关火，用勺子盛出\n\n## 附加内容\n\n- 当银耳呈现粘稠状态时，需要用勺子及时搅拌，防止银耳糊在锅底\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "31和34明确选枸杞；浸泡用水另作过程介质，冰糖分次投",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.timeUnknown",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。",
+    "normalized_value": "原文近似",
+    "evidence_status": "unknown",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.estimatedTimeMinutes",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。",
+    "normalized_value": "210",
+    "evidence_status": "estimated",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18.servingSize",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 21,
+    "line_end": 21,
+    "raw_text": "按照 1 人的份量：",
+    "normalized_value": 1,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R18_S01",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用",
+    "normalized_value": {
+      "index": 1,
+      "methods": [
+        "Wash",
+        "Soak"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S02",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+    "normalized_value": {
+      "index": 2,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S03",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "3. 等待水再次烧开后，盖上锅盖，转至中火继续熬",
+    "normalized_value": {
+      "index": 3,
+      "methods": [
+        "Simmer"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S04",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+    "normalized_value": {
+      "index": 4,
+      "methods": [
+        "Simmer"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S05",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 35,
+    "line_end": 35,
+    "raw_text": "5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态",
+    "normalized_value": {
+      "index": 5,
+      "methods": [
+        "Simmer"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S06",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+    "normalized_value": {
+      "index": 6,
+      "methods": [
+        "Stir"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18_S07",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 37,
+    "line_end": 37,
+    "raw_text": "7. 关火，用勺子盛出",
+    "normalized_value": {
+      "index": 7,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 31,
+    "line_end": 32,
+    "raw_text": "1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用\n2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+    "normalized_value": "1>2",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 32,
+    "line_end": 33,
+    "raw_text": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣\n3. 等待水再次烧开后，盖上锅盖，转至中火继续熬",
+    "normalized_value": "2>3",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 33,
+    "line_end": 34,
+    "raw_text": "3. 等待水再次烧开后，盖上锅盖，转至中火继续熬\n4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+    "normalized_value": "3>4",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 34,
+    "line_end": 35,
+    "raw_text": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬\n5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态",
+    "normalized_value": "4>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 35,
+    "line_end": 36,
+    "raw_text": "5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态\n6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+    "normalized_value": "5>6",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.edge",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 36,
+    "line_end": 37,
+    "raw_text": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟\n7. 关火，用勺子盛出",
+    "normalized_value": "6>7",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R18.equipment",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+    "normalized_value": "Pot",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R18.equipment",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "3. 等待水再次烧开后，盖上锅盖，转至中火继续熬",
+    "normalized_value": "Lid",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R18.equipment",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+    "normalized_value": "Spoon",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R18.planComplete",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 29,
+    "line_end": 37,
+    "raw_text": "## 操作\n\n1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用\n2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣\n3. 等待水再次烧开后，盖上锅盖，转至中火继续熬\n4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬\n5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态\n6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟\n7. 关火，用勺子盛出",
+    "normalized_value": false,
+    "evidence_status": "unknown",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "I45.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 银耳 60g",
+    "normalized_value": [
+      "银耳",
+      "F"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U23",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 23,
+    "line_end": 23,
+    "raw_text": "- 银耳 60g",
+    "normalized_value": {
+      "id": "R18_U23",
+      "ingredient": "银耳",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 银耳 60g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "60"
+      },
+      "steps": "1,2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I46.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 去心莲子 20g",
+    "normalized_value": [
+      "莲子",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U24",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 24,
+    "line_end": 24,
+    "raw_text": "- 去心莲子 20g",
+    "normalized_value": {
+      "id": "R18_U24",
+      "ingredient": "莲子",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "- 去心莲子 20g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "20"
+      },
+      "steps": "1,2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I47.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 25,
+    "line_end": 25,
+    "raw_text": "- 红枣 6g",
+    "normalized_value": [
+      "红枣",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U25",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 25,
+    "line_end": 25,
+    "raw_text": "- 红枣 6g",
+    "normalized_value": {
+      "id": "R18_U25",
+      "ingredient": "红枣",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "- 红枣 6g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "6"
+      },
+      "steps": "1,2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I48.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 26,
+    "line_end": 26,
+    "raw_text": "- 枸杞 5-6g",
+    "normalized_value": [
+      "枸杞",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U26",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 26,
+    "line_end": 26,
+    "raw_text": "- 枸杞 5-6g",
+    "normalized_value": {
+      "id": "R18_U26",
+      "ingredient": "枸杞",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "- 枸杞 5-6g",
+        "hasUnit": "g",
+        "quantityKind": "Range",
+        "lower": "5",
+        "upper": "6"
+      },
+      "steps": "1,4",
+      "optional": true
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I03.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+    "normalized_value": [
+      "水",
+      "W"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U32",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+    "normalized_value": {
+      "id": "R18_U32",
+      "ingredient": "水",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "600"
+      },
+      "steps": "2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I49.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+    "normalized_value": [
+      "冰糖",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U34",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+    "normalized_value": {
+      "id": "R18_U34",
+      "ingredient": "冰糖",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+        "hasUnit": "g",
+        "quantityKind": "Range",
+        "lower": "5",
+        "upper": "10"
+      },
+      "steps": "4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I49.origin",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+    "normalized_value": [
+      "冰糖",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R18_U36",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+    "normalized_value": {
+      "id": "R18_U36",
+      "ingredient": "冰糖",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+        "hasUnit": "g",
+        "quantityKind": "Range",
+        "lower": "5",
+        "upper": "10"
+      },
+      "steps": "6",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "R18.title",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "line_start": 1,
+    "line_end": 1,
+    "raw_text": "# 银耳莲子粥的做法",
+    "normalized_value": "银耳莲子粥",
+    "evidence_status": "normalized",
+    "rule_id": "heading"
+  },
+  {
+    "field": "R24.sourceId",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 1,
+    "line_end": 53,
+    "raw_text": "# 麻辣减脂荞麦面的做法\n\n麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。\n\n预估烹饪难度：★★\n\n预估卡路里：790 大卡\n\n## 必备原料和工具\n\n* 调味料：火锅底料、花生酱、全脂牛奶、生抽、辣椒油、醋、花椒油\n* 原料：半干荞麦面、娃娃菜、生菜\n* 洗菜盆、直径 18cm 的小锅\n\n> 建议购买方案：\n> 荞麦面：pdd买食尚烩荞麦面，一包400g，价格4.9元，可以做4份\n> 火锅底料：某宝小龙坎传统清油火锅底料味道最佳，29.8元一包，可以做20份\n> 花生酱：pdd莺歌花生酱 24.8元两瓶，可以做68份\n> 花椒油：pdd五丰黎红花椒油400ml,32元两瓶，可以做80份\n> 其他：随便，不会影响到口味\n\n## 计算\n\n每份：\n\n- 半干荞麦面 100g\n- 娃娃菜 8 片（共 150g）\n- 生菜 6 片（共 80g）\n- 火锅底料 25g\n- 花生酱 15g\n- 全脂牛奶 150ml\n- 生抽 6ml\n- 辣椒油 10ml\n- 醋 20ml\n- 花椒油 10ml\n- 水 500ml\n\n## 操作\n\n1. 娃娃菜、生菜洗好，备用\n2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾\n3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟\n4. 加入生菜，再煮 2 分钟\n5. 加入醋、花椒油，关火，直接端着小锅开吃。\n\n## 附加内容\n\n* 一定要选半干荞麦面，口感最好\n* 可以随意添加其他东西，比如火锅丸、蛋饺等\n* 火锅底料、花生酱、牛奶一定要加，口味三大巨头\n* 如果不能吃酸，可以不加醋\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "E24",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.difficultyLevel",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 5,
+    "line_end": 5,
+    "raw_text": "预估烹饪难度：★★",
+    "normalized_value": 2,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.timeSource",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。",
+    "normalized_value": "R24:3",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.ingredientListComplete",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 1,
+    "line_end": 53,
+    "raw_text": "# 麻辣减脂荞麦面的做法\n\n麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。\n\n预估烹饪难度：★★\n\n预估卡路里：790 大卡\n\n## 必备原料和工具\n\n* 调味料：火锅底料、花生酱、全脂牛奶、生抽、辣椒油、醋、花椒油\n* 原料：半干荞麦面、娃娃菜、生菜\n* 洗菜盆、直径 18cm 的小锅\n\n> 建议购买方案：\n> 荞麦面：pdd买食尚烩荞麦面，一包400g，价格4.9元，可以做4份\n> 火锅底料：某宝小龙坎传统清油火锅底料味道最佳，29.8元一包，可以做20份\n> 花生酱：pdd莺歌花生酱 24.8元两瓶，可以做68份\n> 花椒油：pdd五丰黎红花椒油400ml,32元两瓶，可以做80份\n> 其他：随便，不会影响到口味\n\n## 计算\n\n每份：\n\n- 半干荞麦面 100g\n- 娃娃菜 8 片（共 150g）\n- 生菜 6 片（共 80g）\n- 火锅底料 25g\n- 花生酱 15g\n- 全脂牛奶 150ml\n- 生抽 6ml\n- 辣椒油 10ml\n- 醋 20ml\n- 花椒油 10ml\n- 水 500ml\n\n## 操作\n\n1. 娃娃菜、生菜洗好，备用\n2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾\n3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟\n4. 加入生菜，再煮 2 分钟\n5. 加入醋、花椒油，关火，直接端着小锅开吃。\n\n## 附加内容\n\n* 一定要选半干荞麦面，口感最好\n* 可以随意添加其他东西，比如火锅丸、蛋饺等\n* 火锅底料、花生酱、牛奶一定要加，口味三大巨头\n* 如果不能吃酸，可以不加醋\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": true,
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.listBasis",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 1,
+    "line_end": 53,
+    "raw_text": "# 麻辣减脂荞麦面的做法\n\n麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。\n\n预估烹饪难度：★★\n\n预估卡路里：790 大卡\n\n## 必备原料和工具\n\n* 调味料：火锅底料、花生酱、全脂牛奶、生抽、辣椒油、醋、花椒油\n* 原料：半干荞麦面、娃娃菜、生菜\n* 洗菜盆、直径 18cm 的小锅\n\n> 建议购买方案：\n> 荞麦面：pdd买食尚烩荞麦面，一包400g，价格4.9元，可以做4份\n> 火锅底料：某宝小龙坎传统清油火锅底料味道最佳，29.8元一包，可以做20份\n> 花生酱：pdd莺歌花生酱 24.8元两瓶，可以做68份\n> 花椒油：pdd五丰黎红花椒油400ml,32元两瓶，可以做80份\n> 其他：随便，不会影响到口味\n\n## 计算\n\n每份：\n\n- 半干荞麦面 100g\n- 娃娃菜 8 片（共 150g）\n- 生菜 6 片（共 80g）\n- 火锅底料 25g\n- 花生酱 15g\n- 全脂牛奶 150ml\n- 生抽 6ml\n- 辣椒油 10ml\n- 醋 20ml\n- 花椒油 10ml\n- 水 500ml\n\n## 操作\n\n1. 娃娃菜、生菜洗好，备用\n2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾\n3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟\n4. 加入生菜，再煮 2 分钟\n5. 加入醋、花椒油，关火，直接端着小锅开吃。\n\n## 附加内容\n\n* 一定要选半干荞麦面，口感最好\n* 可以随意添加其他东西，比如火锅丸、蛋饺等\n* 火锅底料、花生酱、牛奶一定要加，口味三大巨头\n* 如果不能吃酸，可以不加醋\n\n如果您遵循本指南的制作流程而发现有问题或可以改进的流程，请提出 Issue 或 Pull request 。",
+    "normalized_value": "依45行用醋；50行确认花生酱和牛奶，未披露完整配方；49行另加建议不属于基准",
+    "evidence_status": "normalized",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.timeUnknown",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。",
+    "normalized_value": "原文近似",
+    "evidence_status": "unknown",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.estimatedTimeMinutes",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 3,
+    "line_end": 3,
+    "raw_text": "麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。",
+    "normalized_value": "20",
+    "evidence_status": "estimated",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24.servingUnknown",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 22,
+    "line_end": 22,
+    "raw_text": "## 计算",
+    "normalized_value": "无确定人数",
+    "evidence_status": "unknown",
+    "rule_id": "scope-1.1"
+  },
+  {
+    "field": "R24_S01",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 40,
+    "line_end": 40,
+    "raw_text": "1. 娃娃菜、生菜洗好，备用",
+    "normalized_value": {
+      "index": 1,
+      "methods": [
+        "Wash"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R24_S02",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 41,
+    "line_end": 41,
+    "raw_text": "2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾",
+    "normalized_value": {
+      "index": 2,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R24_S03",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 42,
+    "line_end": 42,
+    "raw_text": "3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟",
+    "normalized_value": {
+      "index": 3,
+      "methods": [
+        "Boil"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R24_S04",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 43,
+    "line_end": 43,
+    "raw_text": "4. 加入生菜，再煮 2 分钟",
+    "normalized_value": {
+      "index": 4,
+      "methods": [
+        "Boil"
+      ]
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R24_S05",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 44,
+    "line_end": 44,
+    "raw_text": "5. 加入醋、花椒油，关火，直接端着小锅开吃。",
+    "normalized_value": {
+      "index": 5,
+      "methods": []
+    },
+    "evidence_status": "normalized",
+    "rule_id": "action"
+  },
+  {
+    "field": "R24.edge",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 40,
+    "line_end": 41,
+    "raw_text": "1. 娃娃菜、生菜洗好，备用\n2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾",
+    "normalized_value": "1>2",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R24.edge",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 41,
+    "line_end": 42,
+    "raw_text": "2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾\n3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟",
+    "normalized_value": "2>3",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R24.edge",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 42,
+    "line_end": 43,
+    "raw_text": "3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟\n4. 加入生菜，再煮 2 分钟",
+    "normalized_value": "3>4",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R24.edge",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 43,
+    "line_end": 44,
+    "raw_text": "4. 加入生菜，再煮 2 分钟\n5. 加入醋、花椒油，关火，直接端着小锅开吃。",
+    "normalized_value": "4>5",
+    "evidence_status": "normalized",
+    "rule_id": "dependency"
+  },
+  {
+    "field": "R24.equipment",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 13,
+    "line_end": 13,
+    "raw_text": "* 洗菜盆、直径 18cm 的小锅",
+    "normalized_value": "Pot",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R24.equipment",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 13,
+    "line_end": 13,
+    "raw_text": "* 洗菜盆、直径 18cm 的小锅",
+    "normalized_value": "Basin",
+    "evidence_status": "normalized",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "R24.planComplete",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 38,
+    "line_end": 44,
+    "raw_text": "## 操作\n\n1. 娃娃菜、生菜洗好，备用\n2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾\n3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟\n4. 加入生菜，再煮 2 分钟\n5. 加入醋、花椒油，关火，直接端着小锅开吃。",
+    "normalized_value": false,
+    "evidence_status": "unknown",
+    "rule_id": "equipment"
+  },
+  {
+    "field": "I57_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 26,
+    "line_end": 26,
+    "raw_text": "- 半干荞麦面 100g",
+    "normalized_value": [
+      "荞麦面",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U26",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 26,
+    "line_end": 26,
+    "raw_text": "- 半干荞麦面 100g",
+    "normalized_value": {
+      "id": "R24_U26",
+      "ingredient": "荞麦面",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 半干荞麦面 100g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "100"
+      },
+      "steps": "2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I38.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 27,
+    "line_end": 27,
+    "raw_text": "- 娃娃菜 8 片（共 150g）",
+    "normalized_value": [
+      "娃娃菜",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U27",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 27,
+    "line_end": 27,
+    "raw_text": "- 娃娃菜 8 片（共 150g）",
+    "normalized_value": {
+      "id": "R24_U27",
+      "ingredient": "娃娃菜",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 娃娃菜 8 片（共 150g）",
+        "hasUnit": "片",
+        "quantityKind": "Exact",
+        "amount": "8"
+      },
+      "steps": "1,2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I58.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 28,
+    "line_end": 28,
+    "raw_text": "- 生菜 6 片（共 80g）",
+    "normalized_value": [
+      "生菜",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U28",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 28,
+    "line_end": 28,
+    "raw_text": "- 生菜 6 片（共 80g）",
+    "normalized_value": {
+      "id": "R24_U28",
+      "ingredient": "生菜",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 生菜 6 片（共 80g）",
+        "hasUnit": "片",
+        "quantityKind": "Exact",
+        "amount": "6"
+      },
+      "steps": "1,4",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I59_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 29,
+    "line_end": 29,
+    "raw_text": "- 火锅底料 25g",
+    "normalized_value": [
+      "火锅底料",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U29",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 29,
+    "line_end": 29,
+    "raw_text": "- 火锅底料 25g",
+    "normalized_value": {
+      "id": "R24_U29",
+      "ingredient": "火锅底料",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 火锅底料 25g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "25"
+      },
+      "steps": "3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I66.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 30,
+    "line_end": 30,
+    "raw_text": "- 花生酱 15g",
+    "normalized_value": [
+      "花生",
+      "P"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "I60_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 30,
+    "line_end": 30,
+    "raw_text": "- 花生酱 15g",
+    "normalized_value": [
+      "花生酱",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U30",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 30,
+    "line_end": 30,
+    "raw_text": "- 花生酱 15g",
+    "normalized_value": {
+      "id": "R24_U30",
+      "ingredient": "花生酱",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 花生酱 15g",
+        "hasUnit": "g",
+        "quantityKind": "Exact",
+        "amount": "15"
+      },
+      "steps": "3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I61.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "- 全脂牛奶 150ml",
+    "normalized_value": [
+      "全脂牛奶",
+      "E"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U31",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 31,
+    "line_end": 31,
+    "raw_text": "- 全脂牛奶 150ml",
+    "normalized_value": {
+      "id": "R24_U31",
+      "ingredient": "全脂牛奶",
+      "role": "主料",
+      "quantity": {
+        "rawQuantityText": "- 全脂牛奶 150ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "150"
+      },
+      "steps": "3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "LightSoy_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "- 生抽 6ml",
+    "normalized_value": [
+      "生抽",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U32",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 32,
+    "line_end": 32,
+    "raw_text": "- 生抽 6ml",
+    "normalized_value": {
+      "id": "R24_U32",
+      "ingredient": "生抽",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 生抽 6ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "6"
+      },
+      "steps": "3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I62_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "- 辣椒油 10ml",
+    "normalized_value": [
+      "辣椒油",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U33",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 33,
+    "line_end": 33,
+    "raw_text": "- 辣椒油 10ml",
+    "normalized_value": {
+      "id": "R24_U33",
+      "ingredient": "辣椒油",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 辣椒油 10ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "10"
+      },
+      "steps": "3",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I63_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "- 醋 20ml",
+    "normalized_value": [
+      "醋",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U34",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 34,
+    "line_end": 34,
+    "raw_text": "- 醋 20ml",
+    "normalized_value": {
+      "id": "R24_U34",
+      "ingredient": "醋",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 醋 20ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "20"
+      },
+      "steps": "5",
+      "optional": true
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I64_R24.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 35,
+    "line_end": 35,
+    "raw_text": "- 花椒油 10ml",
+    "normalized_value": [
+      "花椒油",
+      "C"
+    ],
+    "evidence_status": "unknown",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U35",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 35,
+    "line_end": 35,
+    "raw_text": "- 花椒油 10ml",
+    "normalized_value": {
+      "id": "R24_U35",
+      "ingredient": "花椒油",
+      "role": "调料",
+      "quantity": {
+        "rawQuantityText": "- 花椒油 10ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "10"
+      },
+      "steps": "5",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "I03.origin",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "- 水 500ml",
+    "normalized_value": [
+      "水",
+      "W"
+    ],
+    "evidence_status": "normalized",
+    "rule_id": "ingredients.tsv"
+  },
+  {
+    "field": "R24_U36",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 36,
+    "line_end": 36,
+    "raw_text": "- 水 500ml",
+    "normalized_value": {
+      "id": "R24_U36",
+      "ingredient": "水",
+      "role": "辅料",
+      "quantity": {
+        "rawQuantityText": "- 水 500ml",
+        "hasUnit": "ml",
+        "quantityKind": "Exact",
+        "amount": "500"
+      },
+      "steps": "2",
+      "optional": false
+    },
+    "evidence_status": "normalized",
+    "rule_id": "line-event"
+  },
+  {
+    "field": "R24.title",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "line_start": 1,
+    "line_end": 1,
+    "raw_text": "# 麻辣减脂荞麦面的做法",
+    "normalized_value": "麻辣减脂荞麦面",
+    "evidence_status": "normalized",
+    "rule_id": "heading"
+  }
+]

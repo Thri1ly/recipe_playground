@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "scripts/02_build_tbox.py",
+    "--pilot"
+  ],
+  "elapsed": 0.11,
+  "manifest": "b233bf0fc2214d01324a467bb85d9a1e150d947bf242d78ea7d7bfeffb3e6062",
+  "script": "7a1778302567225bc98a4606e9afab91108cbedcc3ee0d3fe8895d6cd1fcbbc2",
+  "exit": 0,
+  "classes": 37,
+  "properties": 63,
+  "core": 840,
+  "shapes": 575,
+  "spec": "4c357d067a6df632b23e877ca51a9f87981f4d8fd713556cee038be18718708b"
+}

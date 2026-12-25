@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.1",
+  "reviewer": "g",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "prior_exposure_disclosure": "审校方 g 为用户委托的 AI 独立审校方，且协调者 g 此前已阅读过 v1.1 执行报告；本轮由全新上下文执行代理严格按两阶段隔离执行（Phase A 仅读规则与 24 篇原始 Markdown 并先完成 independent_review.json 与 evidence.csv 落盘，Phase B 才读取草案、报告、抽取记录与本体实例进行比对裁决），仅提供可程序比对的 AI 独立审校对照，不代替独立真人冻结标准答案。",
+  "corpus_commit_sha": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "review_date": "2026-12-26",
+  "phase_a_completed_before_phase_b": true,
+  "phase_a_verified_utc": "2026-12-25T16:10:13.073818+00:00",
+  "phase_a_locked_hashes": {
+    "review/g/independent_review.json": {
+      "bytes": 181920,
+      "sha256": "cf7a48a13283069c010e464cfb67957b7c9eb331e42e2dca5f6a2079eeeacec4"
+    },
+    "review/g/evidence.csv": {
+      "bytes": 40483,
+      "sha256": "88833181134c62e918a3541787f723e7266504e2692c2854c622d9ca3bb75d18"
+    }
+  },
+  "phase_b_completed_utc": "2026-12-25T16:17:00.073159+00:00",
+  "write_scope": [
+    "review/g/"
+  ],
+  "blank_audit_status": "PASS",
+  "files": [
+    {
+      "relative_path": "review/g/adjudication.json",
+      "bytes": 29484,
+      "sha256": "4a4981a94a105cb146d14ccc4501274619b73af2f06b4d631224a1e9e9ec7252"
+    },
+    {
+      "relative_path": "review/g/adjudication.md",
+      "bytes": 11712,
+      "sha256": "39ff4d4a73b0193b0f8317ea2e57bd45895a62d88d3bd932e1f1b532f404587e"
+    },
+    {
+      "relative_path": "review/g/blank_audit.json",
+      "bytes": 5579,
+      "sha256": "9a457bd5506f379739f2114f55a321481d2c9a0ededc046d6f016ff7df63d35a"
+    },
+    {
+      "relative_path": "review/g/evidence.csv",
+      "bytes": 40483,
+      "sha256": "88833181134c62e918a3541787f723e7266504e2692c2854c622d9ca3bb75d18"
+    },
+    {
+      "relative_path": "review/g/expected_g.json",
+      "bytes": 9160,
+      "sha256": "fbe9740d12fbe2534bde86e1cf7ddc5477549d401caea6dbc0f194e0a72bad4d"
+    },
+    {
+      "relative_path": "review/g/expected_pilot_g.json",
+      "bytes": 2292,
+      "sha256": "a5b5a74590680426185d7f68efbeea04e0c01e01cade9b31cc51b9d47c6609be"
+    },
+    {
+      "relative_path": "review/g/gold_patch_suggestion.json",
+      "bytes": 4041,
+      "sha256": "1198b40840049f3c639dc6630cab052d681ef1506e72e1bc5af13fa27fda8a8e"
+    },
+    {
+      "relative_path": "review/g/independent_review.json",
+      "bytes": 181920,
+      "sha256": "cf7a48a13283069c010e464cfb67957b7c9eb331e42e2dca5f6a2079eeeacec4"
+    },
+    {
+      "relative_path": "review/g/README.md",
+      "bytes": 6148,
+      "sha256": "33980c2811274175b59f6f31810be9fd46d26a37a1f0293e614dbe29a12ca523"
+    }
+  ]
+}

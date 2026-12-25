@@ -1,0 +1,585 @@
+{
+  "audit": {
+    "meta": {
+      "schema_version": "1.1",
+      "reviewer": "g",
+      "reviewer_kind": "ai",
+      "strict_human_blind": false,
+      "prior_exposure_disclosure": "审校方 g 为用户委托的 AI 独立审校方，且协调者 g 此前已阅读过 v1.1 执行报告；本轮由全新上下文执行代理严格按两阶段隔离执行（Phase A 仅读规则与 24 篇原始 Markdown 并先完成 independent_review.json 与 evidence.csv 落盘，Phase B 才读取草案、报告、抽取记录与本体实例进行比对裁决），仅提供可程序比对的 AI 独立审校对照，不代替独立真人冻结标准答案。",
+      "corpus_commit_sha": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+      "review_date": "2026-12-26",
+      "phase_a_completed_before_phase_b": true,
+      "phase_a_verified_utc": "2026-12-25T16:10:13.073818+00:00",
+      "phase_a_locked_hashes": {
+        "review/g/independent_review.json": {
+          "bytes": 181920,
+          "sha256": "cf7a48a13283069c010e464cfb67957b7c9eb331e42e2dca5f6a2079eeeacec4"
+        },
+        "review/g/evidence.csv": {
+          "bytes": 40483,
+          "sha256": "88833181134c62e918a3541787f723e7266504e2692c2854c622d9ca3bb75d18"
+        }
+      },
+      "phase_b_completed_utc": "2026-12-25T16:17:00.073159+00:00",
+      "write_scope": [
+        "review/g/"
+      ],
+      "blank_audit_status": "PASS",
+      "files": [
+        {
+          "relative_path": "review/g/adjudication.json",
+          "bytes": 29484,
+          "sha256": "4a4981a94a105cb146d14ccc4501274619b73af2f06b4d631224a1e9e9ec7252"
+        },
+        {
+          "relative_path": "review/g/adjudication.md",
+          "bytes": 11712,
+          "sha256": "39ff4d4a73b0193b0f8317ea2e57bd45895a62d88d3bd932e1f1b532f404587e"
+        },
+        {
+          "relative_path": "review/g/blank_audit.json",
+          "bytes": 5579,
+          "sha256": "9a457bd5506f379739f2114f55a321481d2c9a0ededc046d6f016ff7df63d35a"
+        },
+        {
+          "relative_path": "review/g/evidence.csv",
+          "bytes": 40483,
+          "sha256": "88833181134c62e918a3541787f723e7266504e2692c2854c622d9ca3bb75d18"
+        },
+        {
+          "relative_path": "review/g/expected_g.json",
+          "bytes": 9160,
+          "sha256": "fbe9740d12fbe2534bde86e1cf7ddc5477549d401caea6dbc0f194e0a72bad4d"
+        },
+        {
+          "relative_path": "review/g/expected_pilot_g.json",
+          "bytes": 2292,
+          "sha256": "a5b5a74590680426185d7f68efbeea04e0c01e01cade9b31cc51b9d47c6609be"
+        },
+        {
+          "relative_path": "review/g/gold_patch_suggestion.json",
+          "bytes": 4041,
+          "sha256": "1198b40840049f3c639dc6630cab052d681ef1506e72e1bc5af13fa27fda8a8e"
+        },
+        {
+          "relative_path": "review/g/independent_review.json",
+          "bytes": 181920,
+          "sha256": "cf7a48a13283069c010e464cfb67957b7c9eb331e42e2dca5f6a2079eeeacec4"
+        },
+        {
+          "relative_path": "review/g/README.md",
+          "bytes": 6148,
+          "sha256": "33980c2811274175b59f6f31810be9fd46d26a37a1f0293e614dbe29a12ca523"
+        }
+      ]
+    },
+    "meta_sha256": "083d5b97f4a25d5d7a43a5e93b54b6c1efa3260114dc98a485ca8059ce3715c6",
+    "review_files_verified": 9,
+    "quotes_verified": 108,
+    "blank_sha256": "f5e94397401db409165fbe5019b4a5cada8aa9e4521c296736ce8ab2022c80f3",
+    "blank_status": "PASS",
+    "parameter_sets_verified": 2,
+    "commit": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "samples_verified": 24,
+    "version": "PLAN.md v1.1 + docs/01_scope_and_cqs.md + review/blank/RULES.md",
+    "baseline_sha256": "93cf64ff563cd5f9dfa4557c1a028669b81b93e5e24e6b47a7ca446a57802f45",
+    "phase_A_nonliteral": [
+      {
+        "id": "R15",
+        "line": 22,
+        "hint": "植物油",
+        "raw": "植物油（可选） / 油的质量 Mo：生米体积 / 10",
+        "source": "* 油的质量 Mo：生米体积 / 10"
+      },
+      {
+        "id": "R16",
+        "line": 25,
+        "hint": "葱",
+        "raw": "葱（葱、姜、蒜共 15 克）",
+        "source": "- 葱、姜、蒜共 15 克"
+      },
+      {
+        "id": "R16",
+        "line": 25,
+        "hint": "姜",
+        "raw": "姜（葱、姜、蒜共 15 克）",
+        "source": "- 葱、姜、蒜共 15 克"
+      },
+      {
+        "id": "R16",
+        "line": 25,
+        "hint": "蒜",
+        "raw": "蒜（葱、姜、蒜共 15 克）",
+        "source": "- 葱、姜、蒜共 15 克"
+      },
+      {
+        "id": "R16",
+        "line": 34,
+        "hint": "水",
+        "raw": "水（水的高度大约为锅内菜品高度的 1.2 倍）",
+        "source": "6. 倒入水，水的高度大约为锅内菜品高度的 1.2 倍，并放入盐。"
+      },
+      {
+        "id": "R17",
+        "line": 26,
+        "hint": "水",
+        "raw": "水（没过约食材总高度 1.1 倍）",
+        "source": "3. 将金针菇放入锅中，加水没过约食材总高度 1.1 倍，沸腾后**等待 3 分钟**。"
+      },
+      {
+        "id": "R21",
+        "line": 17,
+        "hint": "江南米/北方大米",
+        "raw": "江南米或北方大米（100ml-200ml/人）",
+        "source": "* 一般一个人可以食用 100ml-200ml 的米。"
+      },
+      {
+        "id": "R21",
+        "line": 21,
+        "hint": "水",
+        "raw": "水（指尖量水法：约2.6厘米或2厘米）",
+        "source": "* 江南米，米和水放在电饭煲的容器内，食指触及米时，水量能刚好没过食指的第一个指节又第二个指节 1/4 处（即大约 2.6 厘米）。"
+      },
+      {
+        "id": "R23",
+        "line": 26,
+        "hint": "油泼辣子",
+        "raw": "油泼辣子（酱油:醋:油泼辣子=3:2:2）",
+        "source": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）"
+      },
+      {
+        "id": "R23",
+        "line": 26,
+        "hint": "酱油",
+        "raw": "酱油（酱油:醋:油泼辣子=3:2:2）",
+        "source": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）"
+      },
+      {
+        "id": "R23",
+        "line": 26,
+        "hint": "香醋",
+        "raw": "香醋/醋（酱油:醋:油泼辣子=3:2:2）",
+        "source": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）"
+      },
+      {
+        "id": "R23",
+        "line": 27,
+        "hint": "盐",
+        "raw": "盐（如果清淡可加 2 至 5 克）",
+        "source": "* 如果觉得酱料较为清淡，可以加入 2 至 5 克盐"
+      },
+      {
+        "id": "R23",
+        "line": 28,
+        "hint": "糖",
+        "raw": "糖（如果不够鲜可加 2 克）",
+        "source": "* 如果想要酱料鲜一些，可以加入 2 克糖"
+      },
+      {
+        "id": "R23",
+        "line": 34,
+        "hint": "水",
+        "raw": "水（锅中约为深度 3/5 的水）",
+        "source": "1. 锅中加入约为深度 3/5 的水，烧开"
+      },
+      {
+        "id": "R23",
+        "line": 15,
+        "hint": "小米辣",
+        "raw": "小米辣（可选；L52正文撒入）",
+        "source": "* 小米辣（可选）"
+      },
+      {
+        "id": "R23",
+        "line": 16,
+        "hint": "蒜",
+        "raw": "蒜（可选；L52正文撒入）",
+        "source": "* 蒜（可选）"
+      },
+      {
+        "id": "R23",
+        "line": 17,
+        "hint": "葱",
+        "raw": "葱（可选；L52正文撒入）",
+        "source": "* 葱（可选）"
+      }
+    ]
+  },
+  "quotes": {
+    "R06": [
+      {
+        "record": 25,
+        "recipe_id": "R06",
+        "dimension": "diet_allergen_pungent",
+        "judgment": "CQ1a=N(egg);CQ1b=N(egg);NonVegan=T;Veg=F",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "23",
+        "line_end": "27",
+        "raw_quote": "- 西葫芦 500g / - 西红柿 100g / - 鸡蛋 3 个 / - 食用油 10-20ml / - 食用盐 6g",
+        "rationale": "含鸡蛋违反纯素；食用油来源未知故亦不能推得蛋奶素"
+      },
+      {
+        "record": 26,
+        "recipe_id": "R06",
+        "dimension": "time_difficulty",
+        "judgment": "CQ2=Y;exact=15m;stars=2",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "5",
+        "line_end": "7",
+        "raw_quote": "西葫芦炒鸡蛋是一道清爽可口的家常快手菜，西葫芦软嫩多汁、鸡蛋鲜香松软，加入西红柿后更添酸甜风味，十分下饭。鸡蛋提供优质蛋白质和卵磷脂，西葫芦含有丰富的维生素 C 和膳食纤维，搭配食用营养均衡。制作过程简单，对新手非常友好，从备料到出锅一般初学者只需 15 分钟即可完成。 / 预估烹饪难度：★★",
+        "rationale": "明示一般初学者只需15分钟完成且无分步冲突，难度2星"
+      },
+      {
+        "record": 27,
+        "recipe_id": "R06",
+        "dimension": "equipment",
+        "judgment": "CQ3=U",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "34",
+        "line_end": "36",
+        "raw_quote": "4. 热锅，锅内放入 5ml - 10ml 食用油 / 5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用 / 6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+        "rationale": "仅泛称热锅/锅内，未明示锅型"
+      },
+      {
+        "record": 28,
+        "recipe_id": "R06",
+        "dimension": "step_dependency",
+        "judgment": "CQ4_target_R06_S08:direct={S05,S07};indirect={S01,S02,S03,S04,S06}",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "31",
+        "line_end": "39",
+        "raw_quote": "1. 西红柿洗净，切成小块，备用 / 2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用 / 3. 打三个鸡蛋到碗里，打散搅匀，备用 / 4. 热锅，锅内放入 5ml - 10ml 食用油 / 5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用 / 6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软 / 7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟** / 8. 倒入备用的鸡蛋，中火翻炒 15 秒 / 9. 关火，盛盘",
+        "rationale": "蛋分支(S03,S04->S05)与菜分支(S01->S06,S02->S07)在S08合炒汇合"
+      },
+      {
+        "record": 29,
+        "recipe_id": "R06",
+        "dimension": "cq5_oil_I01",
+        "judgment": "R06_U34:Range 5-10ml",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "34",
+        "line_end": "34",
+        "raw_quote": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+        "rationale": "操作第1次投放5ml-10ml食用油"
+      },
+      {
+        "record": 30,
+        "recipe_id": "R06",
+        "dimension": "cq5_oil_I01",
+        "judgment": "R06_U36:Range 5-10ml",
+        "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+        "line_start": "36",
+        "line_end": "36",
+        "raw_quote": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+        "rationale": "操作第2次投放5ml-10ml食用油"
+      }
+    ],
+    "R08": [
+      {
+        "record": 36,
+        "recipe_id": "R08",
+        "dimension": "diet_allergen_pungent",
+        "judgment": "CQ1a=N(pork);CQ1b=N(pork,onion,garlic);Meat=T",
+        "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+        "line_start": "22",
+        "line_end": "24",
+        "raw_quote": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗） / - 猪肉 (250g) / - 蒜头 （3 瓣）",
+        "rationale": "含猪肉(AnimalFlesh)、洋葱(onion)与蒜头(garlic)"
+      },
+      {
+        "record": 37,
+        "recipe_id": "R08",
+        "dimension": "time_difficulty",
+        "judgment": "CQ2=N;estimated=15m;stars=3",
+        "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+        "line_start": "3",
+        "line_end": "5",
+        "raw_quote": "这是一道家常风味小炒，咸中带甜，酱香浓郁，洋葱炒软后滋味温和，搭配嫩滑猪肉片非常下饭。猪肉提供优质蛋白质和 B 族维生素，洋葱含膳食纤维和多种抗氧化物，开胃助消化。操作简单，新手也能轻松上手，预计制作时长仅需 15 分钟。 / 预估烹饪难度：★★★",
+        "rationale": "含“预计”属估算且难度3星"
+      },
+      {
+        "record": 38,
+        "recipe_id": "R08",
+        "dimension": "equipment",
+        "judgment": "CQ3=Y(Wok)",
+        "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+        "line_start": "41",
+        "line_end": "43",
+        "raw_quote": "2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉 / 3. 炒至变色后下蒜头炒香盛起备用 / 4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+        "rationale": "明示炒锅与原锅，唯一主热设备为炒锅"
+      },
+      {
+        "record": 39,
+        "recipe_id": "R08",
+        "dimension": "step_dependency",
+        "judgment": "prep->pork->onion->merge",
+        "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+        "line_start": "40",
+        "line_end": "45",
+        "raw_quote": "1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用 / 2. 炒锅内倒入 1 大匙食用油（等待 10 秒让油温升高），倒入猪肉 / 3. 炒至变色后下蒜头炒香盛起备用 / 4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀 / 5. 下刚盛起备用的猪肉翻炒至猪肉熟后 / 6. 待猪肉熟后再翻炒 1、2 分钟即可起锅",
+        "rationale": "备料后先炒肉盛出，原锅炒洋葱调味后回锅合炒至熟"
+      },
+      {
+        "record": 40,
+        "recipe_id": "R08",
+        "dimension": "cq5_oil_I01",
+        "judgment": "R08_U28:Exact 15ml(L41同事件)",
+        "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+        "line_start": "28",
+        "line_end": "28",
+        "raw_quote": "- 食用油 (15ml)",
+        "rationale": "计算段给食用油15ml，L41操作“1大匙食用油”为同一事件"
+      }
+    ],
+    "R18": [
+      {
+        "record": 81,
+        "recipe_id": "R18",
+        "dimension": "diet_allergen_pungent",
+        "judgment": "CQ1a=Y;CQ1b=Y;Vegan=T",
+        "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+        "line_start": "23",
+        "line_end": "27",
+        "raw_quote": "- 银耳 60g / - 去心莲子 20g / - 红枣 6g / - 枸杞 5-6g / - 冰糖 10-20g",
+        "rationale": "含银耳(菌)、莲子/红枣/枸杞(正文实际采用)/冰糖(植物糖)与水，清单完整纯素且五目标核实排除"
+      },
+      {
+        "record": 82,
+        "recipe_id": "R18",
+        "dimension": "time_difficulty",
+        "judgment": "CQ2=N;estimated=210m;stars=4",
+        "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+        "line_start": "5",
+        "line_end": "7",
+        "raw_quote": "银耳莲子粥清甜润滑，银耳软糯、莲子绵密，是常见的滋补粥品。富含天然胶质、膳食纤维及多种微量元素，有助养心安神。制作需经历浸泡和慢熬，对新手的耐心是个考验，全程大约需要 3.5 小时。 / 预估烹饪难度：★★★★",
+        "rationale": "含“全程大约需要 3.5 小时”且难度4星"
+      },
+      {
+        "record": 83,
+        "recipe_id": "R18",
+        "dimension": "equipment",
+        "judgment": "CQ3=U",
+        "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+        "line_start": "32",
+        "line_end": "33",
+        "raw_quote": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣 / 3. 等待水再次烧开后，盖上锅盖，转至中火继续熬",
+        "rationale": "仅泛称锅中/锅盖，未明示锅型"
+      },
+      {
+        "record": 84,
+        "recipe_id": "R18",
+        "dimension": "step_dependency",
+        "judgment": "CQ4_pilot_R18_S06:direct={S05};indirect={S01..S04}",
+        "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+        "line_start": "31",
+        "line_end": "37",
+        "raw_quote": "1. 把银耳、莲子用清水浸泡 2 个小时，红枣浸泡 10 - 20 分钟，枸杞洗净，备用 / 2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣 / 3. 等待水再次烧开后，盖上锅盖，转至中火继续熬 / 4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬 / 5. 小火继续熬 30 分钟，此时银耳开始呈现粘稠状态 / 6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟 / 7. 关火，用勺子盛出",
+        "rationale": "严格串行7步，S06直接前置为S05，仅间接前置为S01-S04"
+      }
+    ],
+    "R24": [
+      {
+        "record": 106,
+        "recipe_id": "R24",
+        "dimension": "diet_allergen_pungent",
+        "judgment": "CQ1a=N(milk,peanut_butter);CQ1b=N;NonVegan=T",
+        "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+        "line_start": "11",
+        "line_end": "12",
+        "raw_quote": "* 调味料：火锅底料、花生酱、全脂牛奶、生抽、辣椒油、醋、花椒油 / * 原料：半干荞麦面、娃娃菜、生菜",
+        "rationale": "含全脂牛奶(EggOrDairy)与花生酱(peanut:present)，双重违反CQ1a/b"
+      },
+      {
+        "record": 107,
+        "recipe_id": "R24",
+        "dimension": "time_difficulty",
+        "judgment": "CQ2=N;estimated=20m;stars=2",
+        "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+        "line_start": "3",
+        "line_end": "5",
+        "raw_quote": "麻辣汤底融合了火锅底料与花生酱、牛奶，口感浓郁顺滑，带有鲜明麻辣风味。搭配高纤维荞麦面与新鲜蔬菜，低卡饱腹，适合减脂期享用。做法毫无难度，无需厨艺基础，全程约 20 分钟即可端锅开吃。 / 预估烹饪难度：★★",
+        "rationale": "含“全程约 20 分钟”属估算，不入CQ2/CQ6"
+      },
+      {
+        "record": 108,
+        "recipe_id": "R24",
+        "dimension": "equipment",
+        "judgment": "CQ3=U(18cm小锅)",
+        "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+        "line_start": "13",
+        "line_end": "13",
+        "raw_quote": "* 洗菜盆、直径 18cm 的小锅",
+        "rationale": "仅称“直径 18cm 的小锅”，未明示锅具类型，保守判U"
+      },
+      {
+        "record": 109,
+        "recipe_id": "R24",
+        "dimension": "step_dependency",
+        "judgment": "wash->boil_noodle->sauce_5m->lettuce_2m->vinegar",
+        "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+        "line_start": "40",
+        "line_end": "44",
+        "raw_quote": "1. 娃娃菜、生菜洗好，备用 / 2. 锅内倒入 500ml 水，开大火，将荞麦面和娃娃菜放进去，等待水沸腾 / 3. 水沸腾后，转小火，加入火锅底料、花生酱、牛奶、生抽、辣椒油，水开后煮 5 分钟 / 4. 加入生菜，再煮 2 分钟 / 5. 加入醋、花椒油，关火，直接端着小锅开吃。",
+        "rationale": "洗菜后下荞麦面娃娃菜煮沸，加底料煮5分再加生菜煮2分最后加醋花椒油"
+      }
+    ]
+  },
+  "boundary_adjudications": [
+    {
+      "topic": "CQ5 · R01_U28（2ml 食用油）与 R02_U24（15ml 食用油，L34不重计）及全 24 篇含“油”排查",
+      "verdict": "确认系统 7 条正确，原草案遗漏 R01_U28 与 R02_U24 应补录",
+      "evidence_lines": [
+        "R01:11,28",
+        "R02:24,34",
+        "R05:14,24,32,42",
+        "R06:17,26,34,36",
+        "R07:16,31,35",
+        "R08:28,41",
+        "R11:24,41,54",
+        "R15:13,22,29",
+        "R16:32"
+      ],
+      "detail": "逐行排查全 24 篇所有含“油”行：明确作为基准投料的 I01 食用油恰为 7 条事件（R01_U28、R02_U24、R06_U34、R06_U36、R07_U31、R08_U28、R11_U41）。其中 R02 L34 系复述 L24 同一 15ml 投料，绝不重复计数；R08 L41 '1 大匙食用油' 系复述 L28 15ml 同一投料；R05 L14/L42 食用油仅作无猪油时替补非基准；R15 L13/L22/L29 为可选植物油非 I01；R16 L32 仅泛称 '15 毫升的油' 非明确 I01；其余蚝油/酱油/麻油/香油/黄油/牛油/猪油/辣椒油/花椒油/油泼辣子/小米油/虾油均正确排除。"
+    },
+    {
+      "topic": "R12 · 黔式腊肠（配料未公开）与总耗时冲突判定（15 分钟 vs 烧水+13+2+切装）",
+      "verdict": "确认三方一致：CQ1a=U、CQ1b=U、CQ2=不入主结果(conflict)、CQ6=无分类",
+      "evidence_lines": [
+        "R12:5,7,13,20,26,27,28,29,30"
+      ],
+      "detail": "1) 食材层：L13/L20 仅写“黔式腊肠”，未公开具体配方与原料组成，依据 01_scope_and_cqs.md“无法判定的食用油、味精、牛油、腊肠配方保留缺口”及“不按名称猜成分”原则，归为未闭合 CompoundIngredient，故 CQ1a/b 判 U 且不自动归 MeatRecipe（同时注明：日常语义腊肠常含猪肉，若后续真人审校补充外源配方证据则需同步更新）。2) 时间层：L5 宣称“从备料到出锅仅需 15 分钟”，但操作 L27(13分钟) + L28(2分钟) 严格串行已满 15 分钟，完全未计入 L26 烧开 750ml 水与 L29-L30 夹出切段切片装盘，构成严格算术矛盾(conflict)，不入 CQ2/CQ6 主结果。"
+    },
+    {
+      "topic": "R19 · 有盐牛油的动物上位来源归属",
+      "verdict": "食谱层分类一致（CQ1a/b=N, MeatRecipe=T via 三文鱼）；食材层建议为 rec:I51_R19 补充 AnimalIngredient 证据",
+      "evidence_lines": [
+        "R19:13,14,27,29,36,37"
+      ],
+      "detail": "三文鱼(L14/L27)已确定 R19 为 MeatRecipe 且 CQ1a/b=N。就“有盐牛油”本身而言，粤港台语境指乳脂黄油(EggOrDairyIngredient)，内地语境可指牛脂(AnimalFleshIngredient)，所有可信解释均属动物源。系统当前将 rec:I51_R19 仅建模为 unresolvedComposition 复合料而未关联 AnimalIngredient，建议在食材层补充上位 AnimalIngredient 证据（纯素=N、蛋奶素=U、含肉=U），不臆测黄油或牛脂。"
+    },
+    {
+      "topic": "R23 · 酸辣蕨根粉（L52 撒葱蒜小米辣 vs L15-17/L57/L60 可选说明）",
+      "verdict": "存在实质口径分歧：g 基准判 CQ1b=N(hits:葱,蒜)，草案/系统判 U；建议纳入真人裁决并双场景记录",
+      "evidence_lines": [
+        "R23:15,16,17,26,27,28,52,57,60"
+      ],
+      "detail": "R23 在原料表 L15-17 将小米辣、蒜、葱标为可选，计算段未给用量，附注 L57 称“不加也并无大碍”，但操作正文 L52 无条件执行“5. 将准备的葱、蒜、小米辣切碎后撒在粉上”。按 01_scope_and_cqs.md“正文明确实际加入的可选项纳入”口径，与 R06 西红柿、R18 枸杞同向处理时，基准应纳入葱蒜故 CQ1b=N（对忌口葱姜蒜者亦更保守安全）；若以“计算段未列用量+附注明确可不加”为由归入未决候选，则系统/草案判 U（不加葱蒜变体因油泼辣子/酱油/香醋未公开仍为 U，绝不误放行 Y）。CQ1a 三方一致为 U。"
+    },
+    {
+      "topic": "白糖 / 白砂糖 / 冰糖的植物来源口径",
+      "verdict": "确认三方一致：按原料植物来源计（PlantIngredient）",
+      "evidence_lines": [
+        "R04:14,24,33",
+        "R11:19,36",
+        "R14:13,22",
+        "R18:17,27,34,36"
+      ],
+      "detail": "按 v1.1 对齐口径，白砂糖(R04)、白糖(R04/R11/R14)、冰糖(R18)均按原料植物来源归 PlantIngredient，不推断加工脱色助剂，支撑 R04、R18 推得 VeganRecipe 及 R14 推得 VegetarianRecipe。"
+    },
+    {
+      "topic": "R16:32 泛称“15 毫升的油”",
+      "verdict": "确认三方一致：来源未知，且不归入 I01 食用油",
+      "evidence_lines": [
+        "R16:32"
+      ],
+      "detail": "R16 L32 仅写“放入 15 毫升的油”，未明示为食用油、植物油或特定油种，既不计入 CQ5(I01)，也因来源未知阻止 R16 推得 VegetarianRecipe（R16 因含鸡蛋已确定 CQ1a/b=N 与 NonVeganRecipe）。"
+    },
+    {
+      "topic": "CQ3 · 16 篇未明示锅型食谱",
+      "verdict": "确认三方一致：16 篇全部判 U（14 篇泛称锅 Pot + 2 篇未明示主热设备 R04/R14）",
+      "evidence_lines": [
+        "R01:25",
+        "R02:31",
+        "R04:29",
+        "R06:34",
+        "R10:31",
+        "R11:54",
+        "R12:26",
+        "R13:25,31",
+        "R14:28",
+        "R15:31",
+        "R16:32",
+        "R17:26",
+        "R18:32",
+        "R22:28",
+        "R23:20",
+        "R24:13"
+      ],
+      "detail": "仅 R05、R08 明示炒锅(Y)；R03/R07(蒸锅)、R09(烤箱)、R19/R21(电饭煲)、R20(厚底煮锅)明示非炒锅主热设备(N)；其余 16 篇均无充分证据确认或排除炒锅，保守判 U，未知误判率为 0。"
+    },
+    {
+      "topic": "R21 · 江南米或北方大米（未决二选一候选）",
+      "verdict": "确认三方一致：未决候选阻止闭合，CQ1a=U、CQ1b=U、CQ6 不推纯素",
+      "evidence_lines": [
+        "R21:12,17,21,22"
+      ],
+      "detail": "R21 L12/L21-L22 构成互斥二选一且水量规则不同，按 PLAN 4.2.4/6.2 与 01_scope_and_cqs.md“无决定的候选阻止闭合”，不生成闭合枚举，主结果为 U（单支分析两支均纯素无过敏原）。"
+    },
+    {
+      "topic": "新发现边界 · R10 鸡蛋分步事件粒度、R08/R23 依赖边及非动作收尾句",
+      "verdict": "记录供工程与真人审校参考，不影响六组 CQ 主结论",
+      "evidence_lines": [
+        "R10:21,29,30",
+        "R08:40,42,43,44",
+        "R23:40,41,44,53",
+        "R05:35",
+        "R20:29",
+        "R22:35"
+      ],
+      "detail": "1) R10 L21 给鸡蛋总量 2 个，L29 拌肉末用蛋未写数量、L30 明确打入 1 个蛋；系统拆为 R10_U29(Unknown)+R10_U30(Exact 1个) 避免虚构分摊，g 记总量 2 个，两者均无事实编造。2) 依赖边方面，系统在 R08 缺少直接数据流边 S01->S04、S03->S05（传递可达），在 R23 缺少 S05(尝味)->S08(搅匀)；另对 4 个非烹饪动作结束句(R05_S07 出锅标准、R20_S07 Enjoy、R22_S08 吃、R23_S14 完成啦)建立了直接边。"
+    }
+  ],
+  "role_notes": [
+    {
+      "usage": "R06_U34",
+      "phase_A_role": "seasoning",
+      "phase_B_role": "辅料",
+      "phase_A_raw": "5ml - 10ml 食用油",
+      "phase_B_raw": "4. 热锅，锅内放入 5ml - 10ml 食用油"
+    },
+    {
+      "usage": "R06_U36",
+      "phase_A_role": "seasoning",
+      "phase_B_role": "辅料",
+      "phase_A_raw": "5ml - 10ml 食用油",
+      "phase_B_raw": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软"
+    },
+    {
+      "usage": "R08_U28",
+      "phase_A_role": "seasoning",
+      "phase_B_role": "辅料",
+      "phase_A_raw": "食用油 (15ml)",
+      "phase_B_raw": "- 食用油 (15ml)"
+    }
+  ],
+  "alias_table": {
+    "叶菜类蔬菜": "叶菜",
+    "大蒜": "蒜",
+    "饮用水": "水",
+    "清水": "水",
+    "芹菜": "香芹",
+    "食用盐": "盐",
+    "姜丝": "姜",
+    "蒜头": "蒜",
+    "鸡翅中": "鸡翅",
+    "黑胡椒粉": "黑胡椒",
+    "猪肉末": "猪肉",
+    "米": "大米",
+    "味素": "味精",
+    "食盐": "盐",
+    "去心莲子": "莲子",
+    "北方大米": "大米",
+    "半干荞麦面": "荞麦面",
+    "香油（芝麻油）": "芝麻香油",
+    "江南米/北方大米": "大米"
+  },
+  "phase_A_key": "independent_review.json/recipes keyed by id",
+  "source_lines": {
+    "R08": {
+      "40": "1. 洋葱切片，猪肉，蒜头拍碎，以及混合上述调味料备用",
+      "42": "3. 炒至变色后下蒜头炒香盛起备用",
+      "43": "4. 原锅下洋葱翻炒 3~4 分钟后加入调味料炒匀",
+      "44": "5. 下刚盛起备用的猪肉翻炒至猪肉熟后"
+    }
+  }
+}

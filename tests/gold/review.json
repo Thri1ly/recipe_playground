@@ -1,0 +1,18 @@
+{
+  "version": "1.1",
+  "state": "draft",
+  "date": "2026-12-25",
+  "reviewer": null,
+  "frozen": null,
+  "commit": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "draft_sha256": {
+    "checklist.csv": "e456f41f1aed7eff2f1b6e1072c06769b6927e078aaa8f2b9ea28578c910e39f",
+    "evidence.csv": "b908cc7116f79a58390dfaba715305a8b0d85978754bda20d8f688e549ae124d",
+    "expected.json": "89ee87068ee0546cdb0da8da00ec3972dcaf83d0b7824079f4f7bd89d67e628e",
+    "expected_pilot.json": "776c353331e9cb8b4462518a55d2ef717c8fa39036356df0d3a3bf0db5202613",
+    "parameters.json": "a124a3c5aa26ce12c28cfff3c75555afa9ce2bf2e42e053b1bb50a652acbac8d",
+    "parameters_pilot.json": "53f89e1f41b9b7c780122319652ca43affe7c7b43a760cac602eae2f07df677c"
+  },
+  "empty_reason": "快手与可证纯素没有交集。无返回项逐篇查 evidence.csv，时间须单值无冲突，油仅按明确食用油，分类无正证不计入。试建仅四篇。",
+  "history": []
+}

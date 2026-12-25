@@ -1,0 +1,41 @@
+{
+  "ai_review": {
+    "reviewer": "g",
+    "kind": "ai",
+    "human_blind": false,
+    "scope": 24,
+    "status": "AI_REFERENCE_COMPARED",
+    "phase_B_equal_groups": [
+      "cq1a",
+      "cq1b",
+      "cq2",
+      "cq3",
+      "cq4",
+      "cq5",
+      "cq6"
+    ],
+    "human_freeze": false
+  },
+  "result": "PARTIAL",
+  "exit": 2,
+  "checks": {
+    "独立人工审校": "PENDING",
+    "DL core": "PASS",
+    "DL extension": "PASS",
+    "DL full": "PASS",
+    "SHACL": "PASS",
+    "HermiT core": "PASS",
+    "HermiT extension": "PASS",
+    "HermiT full": "PASS",
+    "CQ 比对": "PENDING",
+    "pytest": "PASS"
+  },
+  "seconds": 67.48,
+  "pytest": {
+    "PASSED": 65,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "error": ""
+}

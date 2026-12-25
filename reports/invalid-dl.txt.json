@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".\\.tools\\robot.CMD",
+    "validate-profile",
+    "--profile",
+    "DL",
+    "--input",
+    "TEMP\\test_dl_negative0\\invalid.ttl",
+    "--output",
+    "reports\\invalid-dl.txt"
+  ],
+  "exit": 1,
+  "seconds": 0.89
+}

@@ -1,0 +1,1066 @@
+@prefix ns1: <http://example.org/ontology/recipe#> .
+
+ns1:Basin ns1:usedByPlan ns1:R24_P1 .
+
+ns1:Bowl ns1:usedByPlan ns1:R06_P1,
+        ns1:R09_P1,
+        ns1:R10_P1,
+        ns1:R11_P1,
+        ns1:R13_P1,
+        ns1:R14_P1,
+        ns1:R16_P1,
+        ns1:R22_P1,
+        ns1:R23_P1 .
+
+ns1:Chopsticks ns1:usedByPlan ns1:R22_P1,
+        ns1:R23_P1 .
+
+ns1:Fridge ns1:usedByPlan ns1:R04_P1 .
+
+ns1:Knife ns1:usedByPlan ns1:R04_P1,
+        ns1:R17_P1 .
+
+ns1:Lid ns1:usedByPlan ns1:R01_P1,
+        ns1:R02_P1,
+        ns1:R03_P1,
+        ns1:R10_P1,
+        ns1:R11_P1,
+        ns1:R13_P1,
+        ns1:R18_P1,
+        ns1:R20_P1 .
+
+ns1:Oven ns1:usedByPlan ns1:R09_P1 .
+
+ns1:Plate ns1:usedByPlan ns1:R03_P1,
+        ns1:R04_P1,
+        ns1:R07_P1,
+        ns1:R10_P1 .
+
+ns1:Pot ns1:usedByPlan ns1:R01_P1,
+        ns1:R02_P1,
+        ns1:R06_P1,
+        ns1:R10_P1,
+        ns1:R11_P1,
+        ns1:R12_P1,
+        ns1:R13_P1,
+        ns1:R15_P1,
+        ns1:R16_P1,
+        ns1:R17_P1,
+        ns1:R18_P1,
+        ns1:R22_P1,
+        ns1:R23_P1,
+        ns1:R24_P1 .
+
+ns1:PotBoil ns1:usedByPlan ns1:R20_P1 .
+
+ns1:R01_U20 ns1:usageOfRecipe ns1:R01 .
+
+ns1:R01_U25 ns1:usageOfRecipe ns1:R01 .
+
+ns1:R01_U26 ns1:usageOfRecipe ns1:R01 .
+
+ns1:R01_U28 ns1:usageOfRecipe ns1:R01 .
+
+ns1:R02_U21 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R02_U22 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R02_U23 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R02_U24 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R02_U25 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R02_U31 ns1:usageOfRecipe ns1:R02 .
+
+ns1:R03_U20 ns1:usageOfRecipe ns1:R03 .
+
+ns1:R03_U21 ns1:usageOfRecipe ns1:R03 .
+
+ns1:R04_U23 ns1:usageOfRecipe ns1:R04 .
+
+ns1:R04_U24 ns1:usageOfRecipe ns1:R04 .
+
+ns1:R05_U22 ns1:usageOfRecipe ns1:R05 .
+
+ns1:R05_U23 ns1:usageOfRecipe ns1:R05 .
+
+ns1:R05_U24 ns1:usageOfRecipe ns1:R05 .
+
+ns1:R05_U25 ns1:usageOfRecipe ns1:R05 .
+
+ns1:R06_U23 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R06_U24 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R06_U25 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R06_U27 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R06_U34 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R06_U36 ns1:usageOfRecipe ns1:R06 .
+
+ns1:R07_U24 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U25 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U26 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U27 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U28 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U29 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U30 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U31 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R07_U39 ns1:usageOfRecipe ns1:R07 .
+
+ns1:R08_U22 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U23 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U24 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U28 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U29 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U30 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U31 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U32 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U33 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R08_U34 ns1:usageOfRecipe ns1:R08 .
+
+ns1:R09_U20 ns1:usageOfRecipe ns1:R09 .
+
+ns1:R09_U21 ns1:usageOfRecipe ns1:R09 .
+
+ns1:R09_U22 ns1:usageOfRecipe ns1:R09 .
+
+ns1:R09_U23 ns1:usageOfRecipe ns1:R09 .
+
+ns1:R09_U24 ns1:usageOfRecipe ns1:R09 .
+
+ns1:R10_U20 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U22 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U23 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U24 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U25 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U29 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U30 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R10_U31 ns1:usageOfRecipe ns1:R10 .
+
+ns1:R11_U30 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U31 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U32 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U33 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U34 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U35 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U36 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U37 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U38 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U39 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U40 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U41 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R11_U51 ns1:usageOfRecipe ns1:R11 .
+
+ns1:R12_U20 ns1:usageOfRecipe ns1:R12 .
+
+ns1:R12_U21 ns1:usageOfRecipe ns1:R12 .
+
+ns1:R12_U22 ns1:usageOfRecipe ns1:R12 .
+
+ns1:R13_U16 ns1:usageOfRecipe ns1:R13 .
+
+ns1:R13_U17 ns1:usageOfRecipe ns1:R13 .
+
+ns1:R14_U20 ns1:usageOfRecipe ns1:R14 .
+
+ns1:R14_U21 ns1:usageOfRecipe ns1:R14 .
+
+ns1:R14_U22 ns1:usageOfRecipe ns1:R14 .
+
+ns1:R14_U23 ns1:usageOfRecipe ns1:R14 .
+
+ns1:R15_U17 ns1:usageOfRecipe ns1:R15 .
+
+ns1:R15_U18 ns1:usageOfRecipe ns1:R15 .
+
+ns1:R16_U20 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U21 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U22 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U23 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U24 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U25 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U25a ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U25b ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U32 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R16_U34 ns1:usageOfRecipe ns1:R16 .
+
+ns1:R17_U18 ns1:usageOfRecipe ns1:R17 .
+
+ns1:R17_U19 ns1:usageOfRecipe ns1:R17 .
+
+ns1:R17_U20 ns1:usageOfRecipe ns1:R17 .
+
+ns1:R17_U26 ns1:usageOfRecipe ns1:R17 .
+
+ns1:R18_U23 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U24 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U25 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U26 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U32 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U34 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R18_U36 ns1:usageOfRecipe ns1:R18 .
+
+ns1:R19_S02 ns1:stepOfRecipe ns1:R19 .
+
+ns1:R19_S05 ns1:stepOfRecipe ns1:R19 .
+
+ns1:R19_U26 ns1:usageOfRecipe ns1:R19 .
+
+ns1:R19_U27 ns1:usageOfRecipe ns1:R19 .
+
+ns1:R19_U29 ns1:usageOfRecipe ns1:R19 .
+
+ns1:R19_U38 ns1:usageOfRecipe ns1:R19 .
+
+ns1:R20_U18 ns1:usageOfRecipe ns1:R20 .
+
+ns1:R20_U19 ns1:usageOfRecipe ns1:R20 .
+
+ns1:R21_U17 ns1:usageOfRecipe ns1:R21 .
+
+ns1:R21_U21 ns1:usageOfRecipe ns1:R21 .
+
+ns1:R22_U21 ns1:usageOfRecipe ns1:R22 .
+
+ns1:R22_U22 ns1:usageOfRecipe ns1:R22 .
+
+ns1:R22_U23 ns1:usageOfRecipe ns1:R22 .
+
+ns1:R22_U24 ns1:usageOfRecipe ns1:R22 .
+
+ns1:R23_U11 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U15 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U16 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U17 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U26 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U26a ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U26b ns1:usageOfRecipe ns1:R23 .
+
+ns1:R23_U34 ns1:usageOfRecipe ns1:R23 .
+
+ns1:R24_U26 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U27 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U28 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U29 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U30 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U31 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U32 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U33 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U34 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U35 ns1:usageOfRecipe ns1:R24 .
+
+ns1:R24_U36 ns1:usageOfRecipe ns1:R24 .
+
+ns1:RiceCooker ns1:usedByPlan ns1:R19_P1,
+        ns1:R21_P1 .
+
+ns1:Spatula ns1:usedByPlan ns1:R06_P1 .
+
+ns1:Spoon ns1:usedByPlan ns1:R10_P1,
+        ns1:R18_P1 .
+
+ns1:Steamer ns1:usedByPlan ns1:R03_P1,
+        ns1:R07_P1 .
+
+ns1:Tray ns1:usedByPlan ns1:R09_P1 .
+
+ns1:Wok ns1:usedByPlan ns1:R05_P1,
+        ns1:R08_P1 .
+
+ns1:R01_S04 ns1:dependsOn ns1:R01_S02 ;
+    ns1:directlyDependsOn ns1:R01_S02 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R01_S07 ns1:dependsOn ns1:R01_S06 ;
+    ns1:directlyDependsOn ns1:R01_S06 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R02_S11 ns1:dependsOn ns1:R02_S10 ;
+    ns1:directlyDependsOn ns1:R02_S10 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R03_S07 ns1:dependsOn ns1:R03_S06 ;
+    ns1:directlyDependsOn ns1:R03_S06 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R04_S07 ns1:dependsOn ns1:R04_S06 ;
+    ns1:directlyDependsOn ns1:R04_S06 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R06_S09 ns1:dependsOn ns1:R06_S08 ;
+    ns1:directlyDependsOn ns1:R06_S08 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R07_S05 ns1:dependsOn ns1:R07_S04 ;
+    ns1:directlyDependsOn ns1:R07_S04 ;
+    ns1:stepOfRecipe ns1:R07 .
+
+ns1:R08_S06 ns1:dependsOn ns1:R08_S05 ;
+    ns1:directlyDependsOn ns1:R08_S05 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R09_S06 ns1:dependsOn ns1:R09_S05 ;
+    ns1:directlyDependsOn ns1:R09_S05 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R10_S03 ns1:dependsOn ns1:R10_S02 ;
+    ns1:directlyDependsOn ns1:R10_S02 ;
+    ns1:stepOfRecipe ns1:R10 .
+
+ns1:R11_S10 ns1:dependsOn ns1:R11_S09 ;
+    ns1:directlyDependsOn ns1:R11_S09 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R12_S05 ns1:dependsOn ns1:R12_S04 ;
+    ns1:directlyDependsOn ns1:R12_S04 ;
+    ns1:stepOfRecipe ns1:R12 .
+
+ns1:R13_S05 ns1:dependsOn ns1:R13_S04 ;
+    ns1:directlyDependsOn ns1:R13_S04 ;
+    ns1:stepOfRecipe ns1:R13 .
+
+ns1:R14_S03 ns1:dependsOn ns1:R14_S02 ;
+    ns1:directlyDependsOn ns1:R14_S02 ;
+    ns1:stepOfRecipe ns1:R14 .
+
+ns1:R15_S02 ns1:dependsOn ns1:R15_S01 ;
+    ns1:directlyDependsOn ns1:R15_S01 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R15_S06 ns1:dependsOn ns1:R15_S05 ;
+    ns1:directlyDependsOn ns1:R15_S05 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R16_S08 ns1:dependsOn ns1:R16_S07 ;
+    ns1:directlyDependsOn ns1:R16_S07 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R17_S05 ns1:dependsOn ns1:R17_S04 ;
+    ns1:directlyDependsOn ns1:R17_S04 ;
+    ns1:stepOfRecipe ns1:R17 .
+
+ns1:R18_S07 ns1:dependsOn ns1:R18_S06 ;
+    ns1:directlyDependsOn ns1:R18_S06 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R19_S07 ns1:dependsOn ns1:R19_S06 ;
+    ns1:directlyDependsOn ns1:R19_S06 ;
+    ns1:stepOfRecipe ns1:R19 .
+
+ns1:R20_S06 ns1:dependsOn ns1:R20_S05 ;
+    ns1:directlyDependsOn ns1:R20_S05 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R21_S06 ns1:dependsOn ns1:R21_S05 ;
+    ns1:directlyDependsOn ns1:R21_S05 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R22_S07 ns1:dependsOn ns1:R22_S06 ;
+    ns1:directlyDependsOn ns1:R22_S06 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R23_S06 ns1:dependsOn ns1:R23_S05 ;
+    ns1:directlyDependsOn ns1:R23_S05 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S07 ns1:dependsOn ns1:R23_S05 ;
+    ns1:directlyDependsOn ns1:R23_S05 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S13 ns1:dependsOn ns1:R23_S12 ;
+    ns1:directlyDependsOn ns1:R23_S12 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R24_S05 ns1:dependsOn ns1:R24_S04 ;
+    ns1:directlyDependsOn ns1:R24_S04 ;
+    ns1:stepOfRecipe ns1:R24 .
+
+ns1:R01_S01 ns1:precedes ns1:R01_S06 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R02_S01 ns1:precedes ns1:R02_S04 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S02 ns1:precedes ns1:R02_S07 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S03 ns1:precedes ns1:R02_S04 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S06 ns1:precedes ns1:R02_S07 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R03_S01 ns1:precedes ns1:R03_S02 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R03_S03 ns1:precedes ns1:R03_S05 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R04_S01 ns1:precedes ns1:R04_S02 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R05_S01 ns1:precedes ns1:R05_S03 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R05_S02 ns1:precedes ns1:R05_S05 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R05_S04 ns1:precedes ns1:R05_S05 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R05_S06 ns1:dependsOn ns1:R05_S03,
+        ns1:R05_S05 ;
+    ns1:directlyDependsOn ns1:R05_S03,
+        ns1:R05_S05 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R06_S01 ns1:precedes ns1:R06_S06 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R06_S02 ns1:precedes ns1:R06_S07 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R06_S03 ns1:precedes ns1:R06_S05 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R06_S04 ns1:precedes ns1:R06_S05 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R07_S01 ns1:precedes ns1:R07_S04 ;
+    ns1:stepOfRecipe ns1:R07 .
+
+ns1:R07_S02 ns1:precedes ns1:R07_S03 ;
+    ns1:stepOfRecipe ns1:R07 .
+
+ns1:R09_S01 ns1:precedes ns1:R09_S02 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R09_S03 ns1:precedes ns1:R09_S05 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R10_S01 ns1:precedes ns1:R10_S02 ;
+    ns1:stepOfRecipe ns1:R10 .
+
+ns1:R11_S01 ns1:precedes ns1:R11_S02 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S03 ns1:precedes ns1:R11_S07 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S04 ns1:precedes ns1:R11_S09 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S05 ns1:precedes ns1:R11_S06 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R12_S01 ns1:precedes ns1:R12_S02 ;
+    ns1:stepOfRecipe ns1:R12 .
+
+ns1:R13_S01 ns1:precedes ns1:R13_S03 ;
+    ns1:stepOfRecipe ns1:R13 .
+
+ns1:R13_S02 ns1:precedes ns1:R13_S03 ;
+    ns1:stepOfRecipe ns1:R13 .
+
+ns1:R14_S01 ns1:precedes ns1:R14_S02 ;
+    ns1:stepOfRecipe ns1:R14 .
+
+ns1:R15_S01 ns1:precedes ns1:R15_S02 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R15_S03 ns1:precedes ns1:R15_S04 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R16_S01 ns1:precedes ns1:R16_S05 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R16_S02 ns1:precedes ns1:R16_S04 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R16_S03 ns1:precedes ns1:R16_S07 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R17_S01 ns1:precedes ns1:R17_S02 ;
+    ns1:stepOfRecipe ns1:R17 .
+
+ns1:R18_S01 ns1:precedes ns1:R18_S02 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R19_S01 ns1:precedes ns1:R19_S04 ;
+    ns1:stepOfRecipe ns1:R19 .
+
+ns1:R19_S03 ns1:precedes ns1:R19_S04 ;
+    ns1:stepOfRecipe ns1:R19 .
+
+ns1:R20_S01 ns1:precedes ns1:R20_S02 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R21_S01 ns1:precedes ns1:R21_S02 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R22_S01 ns1:precedes ns1:R22_S02 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R23_S01 ns1:precedes ns1:R23_S02 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S09 ns1:precedes ns1:R23_S10 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R24_S01 ns1:precedes ns1:R24_S02 ;
+    ns1:stepOfRecipe ns1:R24 .
+
+ns1:R01_S03 ns1:dependsOn ns1:R01_S02 ;
+    ns1:directlyDependsOn ns1:R01_S02 ;
+    ns1:precedes ns1:R01_S06 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R01_S05 ns1:dependsOn ns1:R01_S02 ;
+    ns1:directlyDependsOn ns1:R01_S02 ;
+    ns1:precedes ns1:R01_S06 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R02_S05 ns1:dependsOn ns1:R02_S04 ;
+    ns1:directlyDependsOn ns1:R02_S04 ;
+    ns1:precedes ns1:R02_S08 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S09 ns1:dependsOn ns1:R02_S08 ;
+    ns1:directlyDependsOn ns1:R02_S08 ;
+    ns1:precedes ns1:R02_S10 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S10 ns1:dependsOn ns1:R02_S09 ;
+    ns1:directlyDependsOn ns1:R02_S09 ;
+    ns1:precedes ns1:R02_S11 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R03_S02 ns1:dependsOn ns1:R03_S01 ;
+    ns1:directlyDependsOn ns1:R03_S01 ;
+    ns1:precedes ns1:R03_S04 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R03_S04 ns1:dependsOn ns1:R03_S02 ;
+    ns1:directlyDependsOn ns1:R03_S02 ;
+    ns1:precedes ns1:R03_S05 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R03_S06 ns1:dependsOn ns1:R03_S05 ;
+    ns1:directlyDependsOn ns1:R03_S05 ;
+    ns1:precedes ns1:R03_S07 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R04_S02 ns1:dependsOn ns1:R04_S01 ;
+    ns1:directlyDependsOn ns1:R04_S01 ;
+    ns1:precedes ns1:R04_S03 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R04_S03 ns1:dependsOn ns1:R04_S02 ;
+    ns1:directlyDependsOn ns1:R04_S02 ;
+    ns1:precedes ns1:R04_S04 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R04_S04 ns1:dependsOn ns1:R04_S03 ;
+    ns1:directlyDependsOn ns1:R04_S03 ;
+    ns1:precedes ns1:R04_S05 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R04_S05 ns1:dependsOn ns1:R04_S04 ;
+    ns1:directlyDependsOn ns1:R04_S04 ;
+    ns1:precedes ns1:R04_S06 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R04_S06 ns1:dependsOn ns1:R04_S05 ;
+    ns1:directlyDependsOn ns1:R04_S05 ;
+    ns1:precedes ns1:R04_S07 ;
+    ns1:stepOfRecipe ns1:R04 .
+
+ns1:R05_S03 ns1:dependsOn ns1:R05_S01 ;
+    ns1:directlyDependsOn ns1:R05_S01 ;
+    ns1:precedes ns1:R05_S06 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R07_S03 ns1:dependsOn ns1:R07_S02 ;
+    ns1:directlyDependsOn ns1:R07_S02 ;
+    ns1:precedes ns1:R07_S04 ;
+    ns1:stepOfRecipe ns1:R07 .
+
+ns1:R08_S02 ns1:dependsOn ns1:R08_S01 ;
+    ns1:directlyDependsOn ns1:R08_S01 ;
+    ns1:precedes ns1:R08_S03 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R09_S02 ns1:dependsOn ns1:R09_S01 ;
+    ns1:directlyDependsOn ns1:R09_S01 ;
+    ns1:precedes ns1:R09_S04 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R09_S04 ns1:dependsOn ns1:R09_S02 ;
+    ns1:directlyDependsOn ns1:R09_S02 ;
+    ns1:precedes ns1:R09_S05 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R10_S02 ns1:dependsOn ns1:R10_S01 ;
+    ns1:directlyDependsOn ns1:R10_S01 ;
+    ns1:precedes ns1:R10_S03 ;
+    ns1:stepOfRecipe ns1:R10 .
+
+ns1:R11_S02 ns1:dependsOn ns1:R11_S01 ;
+    ns1:directlyDependsOn ns1:R11_S01 ;
+    ns1:precedes ns1:R11_S06 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S08 ns1:dependsOn ns1:R11_S07 ;
+    ns1:directlyDependsOn ns1:R11_S07 ;
+    ns1:precedes ns1:R11_S09 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R12_S02 ns1:dependsOn ns1:R12_S01 ;
+    ns1:directlyDependsOn ns1:R12_S01 ;
+    ns1:precedes ns1:R12_S03 ;
+    ns1:stepOfRecipe ns1:R12 .
+
+ns1:R12_S03 ns1:dependsOn ns1:R12_S02 ;
+    ns1:directlyDependsOn ns1:R12_S02 ;
+    ns1:precedes ns1:R12_S04 ;
+    ns1:stepOfRecipe ns1:R12 .
+
+ns1:R12_S04 ns1:dependsOn ns1:R12_S03 ;
+    ns1:directlyDependsOn ns1:R12_S03 ;
+    ns1:precedes ns1:R12_S05 ;
+    ns1:stepOfRecipe ns1:R12 .
+
+ns1:R13_S04 ns1:dependsOn ns1:R13_S03 ;
+    ns1:directlyDependsOn ns1:R13_S03 ;
+    ns1:precedes ns1:R13_S05 ;
+    ns1:stepOfRecipe ns1:R13 .
+
+ns1:R14_S02 ns1:dependsOn ns1:R14_S01 ;
+    ns1:directlyDependsOn ns1:R14_S01 ;
+    ns1:precedes ns1:R14_S03 ;
+    ns1:stepOfRecipe ns1:R14 .
+
+ns1:R15_S04 ns1:dependsOn ns1:R15_S03 ;
+    ns1:directlyDependsOn ns1:R15_S03 ;
+    ns1:precedes ns1:R15_S05 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R15_S05 ns1:dependsOn ns1:R15_S04 ;
+    ns1:directlyDependsOn ns1:R15_S04 ;
+    ns1:precedes ns1:R15_S06 ;
+    ns1:stepOfRecipe ns1:R15 .
+
+ns1:R16_S04 ns1:dependsOn ns1:R16_S02 ;
+    ns1:directlyDependsOn ns1:R16_S02 ;
+    ns1:precedes ns1:R16_S05 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R16_S06 ns1:dependsOn ns1:R16_S05 ;
+    ns1:directlyDependsOn ns1:R16_S05 ;
+    ns1:precedes ns1:R16_S07 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R17_S02 ns1:dependsOn ns1:R17_S01 ;
+    ns1:directlyDependsOn ns1:R17_S01 ;
+    ns1:precedes ns1:R17_S03 ;
+    ns1:stepOfRecipe ns1:R17 .
+
+ns1:R17_S03 ns1:dependsOn ns1:R17_S02 ;
+    ns1:directlyDependsOn ns1:R17_S02 ;
+    ns1:precedes ns1:R17_S04 ;
+    ns1:stepOfRecipe ns1:R17 .
+
+ns1:R17_S04 ns1:dependsOn ns1:R17_S03 ;
+    ns1:directlyDependsOn ns1:R17_S03 ;
+    ns1:precedes ns1:R17_S05 ;
+    ns1:stepOfRecipe ns1:R17 .
+
+ns1:R18_S02 ns1:dependsOn ns1:R18_S01 ;
+    ns1:directlyDependsOn ns1:R18_S01 ;
+    ns1:precedes ns1:R18_S03 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R18_S03 ns1:dependsOn ns1:R18_S02 ;
+    ns1:directlyDependsOn ns1:R18_S02 ;
+    ns1:precedes ns1:R18_S04 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R18_S04 ns1:dependsOn ns1:R18_S03 ;
+    ns1:directlyDependsOn ns1:R18_S03 ;
+    ns1:precedes ns1:R18_S05 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R18_S05 ns1:dependsOn ns1:R18_S04 ;
+    ns1:directlyDependsOn ns1:R18_S04 ;
+    ns1:precedes ns1:R18_S06 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R18_S06 ns1:dependsOn ns1:R18_S05 ;
+    ns1:directlyDependsOn ns1:R18_S05 ;
+    ns1:precedes ns1:R18_S07 ;
+    ns1:stepOfRecipe ns1:R18 .
+
+ns1:R19_S06 ns1:dependsOn ns1:R19_S04 ;
+    ns1:directlyDependsOn ns1:R19_S04 ;
+    ns1:precedes ns1:R19_S07 ;
+    ns1:stepOfRecipe ns1:R19 .
+
+ns1:R20_S02 ns1:dependsOn ns1:R20_S01 ;
+    ns1:directlyDependsOn ns1:R20_S01 ;
+    ns1:precedes ns1:R20_S03 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R20_S03 ns1:dependsOn ns1:R20_S02 ;
+    ns1:directlyDependsOn ns1:R20_S02 ;
+    ns1:precedes ns1:R20_S04 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R20_S04 ns1:dependsOn ns1:R20_S03 ;
+    ns1:directlyDependsOn ns1:R20_S03 ;
+    ns1:precedes ns1:R20_S05 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R20_S05 ns1:dependsOn ns1:R20_S04 ;
+    ns1:directlyDependsOn ns1:R20_S04 ;
+    ns1:precedes ns1:R20_S06 ;
+    ns1:stepOfRecipe ns1:R20 .
+
+ns1:R21_S02 ns1:dependsOn ns1:R21_S01 ;
+    ns1:directlyDependsOn ns1:R21_S01 ;
+    ns1:precedes ns1:R21_S03 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R21_S03 ns1:dependsOn ns1:R21_S02 ;
+    ns1:directlyDependsOn ns1:R21_S02 ;
+    ns1:precedes ns1:R21_S04 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R21_S04 ns1:dependsOn ns1:R21_S03 ;
+    ns1:directlyDependsOn ns1:R21_S03 ;
+    ns1:precedes ns1:R21_S05 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R21_S05 ns1:dependsOn ns1:R21_S04 ;
+    ns1:directlyDependsOn ns1:R21_S04 ;
+    ns1:precedes ns1:R21_S06 ;
+    ns1:stepOfRecipe ns1:R21 .
+
+ns1:R22_S02 ns1:dependsOn ns1:R22_S01 ;
+    ns1:directlyDependsOn ns1:R22_S01 ;
+    ns1:precedes ns1:R22_S03 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R22_S03 ns1:dependsOn ns1:R22_S02 ;
+    ns1:directlyDependsOn ns1:R22_S02 ;
+    ns1:precedes ns1:R22_S04 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R22_S04 ns1:dependsOn ns1:R22_S03 ;
+    ns1:directlyDependsOn ns1:R22_S03 ;
+    ns1:precedes ns1:R22_S05 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R22_S05 ns1:dependsOn ns1:R22_S04 ;
+    ns1:directlyDependsOn ns1:R22_S04 ;
+    ns1:precedes ns1:R22_S06 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R22_S06 ns1:dependsOn ns1:R22_S05 ;
+    ns1:directlyDependsOn ns1:R22_S05 ;
+    ns1:precedes ns1:R22_S07 ;
+    ns1:stepOfRecipe ns1:R22 .
+
+ns1:R23_S02 ns1:dependsOn ns1:R23_S01 ;
+    ns1:directlyDependsOn ns1:R23_S01 ;
+    ns1:precedes ns1:R23_S03 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S03 ns1:dependsOn ns1:R23_S02 ;
+    ns1:directlyDependsOn ns1:R23_S02 ;
+    ns1:precedes ns1:R23_S11 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S08 ns1:dependsOn ns1:R23_S04 ;
+    ns1:directlyDependsOn ns1:R23_S04 ;
+    ns1:precedes ns1:R23_S10 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S12 ns1:dependsOn ns1:R23_S11 ;
+    ns1:directlyDependsOn ns1:R23_S11 ;
+    ns1:precedes ns1:R23_S13 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R24_S02 ns1:dependsOn ns1:R24_S01 ;
+    ns1:directlyDependsOn ns1:R24_S01 ;
+    ns1:precedes ns1:R24_S03 ;
+    ns1:stepOfRecipe ns1:R24 .
+
+ns1:R24_S03 ns1:dependsOn ns1:R24_S02 ;
+    ns1:directlyDependsOn ns1:R24_S02 ;
+    ns1:precedes ns1:R24_S04 ;
+    ns1:stepOfRecipe ns1:R24 .
+
+ns1:R24_S04 ns1:dependsOn ns1:R24_S03 ;
+    ns1:directlyDependsOn ns1:R24_S03 ;
+    ns1:precedes ns1:R24_S05 ;
+    ns1:stepOfRecipe ns1:R24 .
+
+ns1:R02_S04 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S03 ;
+    ns1:directlyDependsOn ns1:R02_S01,
+        ns1:R02_S03 ;
+    ns1:precedes ns1:R02_S05 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S07 ns1:dependsOn ns1:R02_S02,
+        ns1:R02_S06 ;
+    ns1:directlyDependsOn ns1:R02_S02,
+        ns1:R02_S06 ;
+    ns1:precedes ns1:R02_S08 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R02_S08 ns1:dependsOn ns1:R02_S05,
+        ns1:R02_S07 ;
+    ns1:directlyDependsOn ns1:R02_S05,
+        ns1:R02_S07 ;
+    ns1:precedes ns1:R02_S09 ;
+    ns1:stepOfRecipe ns1:R02 .
+
+ns1:R03_S05 ns1:dependsOn ns1:R03_S03,
+        ns1:R03_S04 ;
+    ns1:directlyDependsOn ns1:R03_S03,
+        ns1:R03_S04 ;
+    ns1:precedes ns1:R03_S06 ;
+    ns1:stepOfRecipe ns1:R03 .
+
+ns1:R05_S05 ns1:dependsOn ns1:R05_S02,
+        ns1:R05_S04 ;
+    ns1:directlyDependsOn ns1:R05_S02,
+        ns1:R05_S04 ;
+    ns1:precedes ns1:R05_S06 ;
+    ns1:stepOfRecipe ns1:R05 .
+
+ns1:R06_S06 ns1:dependsOn ns1:R06_S01,
+        ns1:R06_S05 ;
+    ns1:directlyDependsOn ns1:R06_S01,
+        ns1:R06_S05 ;
+    ns1:precedes ns1:R06_S07 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R06_S07 ns1:dependsOn ns1:R06_S02,
+        ns1:R06_S06 ;
+    ns1:directlyDependsOn ns1:R06_S02,
+        ns1:R06_S06 ;
+    ns1:precedes ns1:R06_S08 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R06_S08 ns1:dependsOn ns1:R06_S05,
+        ns1:R06_S07 ;
+    ns1:directlyDependsOn ns1:R06_S05,
+        ns1:R06_S07 ;
+    ns1:precedes ns1:R06_S09 ;
+    ns1:stepOfRecipe ns1:R06 .
+
+ns1:R07_S04 ns1:dependsOn ns1:R07_S01,
+        ns1:R07_S03 ;
+    ns1:directlyDependsOn ns1:R07_S01,
+        ns1:R07_S03 ;
+    ns1:precedes ns1:R07_S05 ;
+    ns1:stepOfRecipe ns1:R07 .
+
+ns1:R08_S01 ns1:precedes ns1:R08_S02,
+        ns1:R08_S04 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R08_S04 ns1:dependsOn ns1:R08_S01,
+        ns1:R08_S03 ;
+    ns1:directlyDependsOn ns1:R08_S01,
+        ns1:R08_S03 ;
+    ns1:precedes ns1:R08_S05 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R08_S05 ns1:dependsOn ns1:R08_S03,
+        ns1:R08_S04 ;
+    ns1:directlyDependsOn ns1:R08_S03,
+        ns1:R08_S04 ;
+    ns1:precedes ns1:R08_S06 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R09_S05 ns1:dependsOn ns1:R09_S03,
+        ns1:R09_S04 ;
+    ns1:directlyDependsOn ns1:R09_S03,
+        ns1:R09_S04 ;
+    ns1:precedes ns1:R09_S06 ;
+    ns1:stepOfRecipe ns1:R09 .
+
+ns1:R11_S06 ns1:dependsOn ns1:R11_S02,
+        ns1:R11_S05 ;
+    ns1:directlyDependsOn ns1:R11_S02,
+        ns1:R11_S05 ;
+    ns1:precedes ns1:R11_S07 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S07 ns1:dependsOn ns1:R11_S03,
+        ns1:R11_S06 ;
+    ns1:directlyDependsOn ns1:R11_S03,
+        ns1:R11_S06 ;
+    ns1:precedes ns1:R11_S08 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R11_S09 ns1:dependsOn ns1:R11_S04,
+        ns1:R11_S08 ;
+    ns1:directlyDependsOn ns1:R11_S04,
+        ns1:R11_S08 ;
+    ns1:precedes ns1:R11_S10 ;
+    ns1:stepOfRecipe ns1:R11 .
+
+ns1:R13_S03 ns1:dependsOn ns1:R13_S01,
+        ns1:R13_S02 ;
+    ns1:directlyDependsOn ns1:R13_S01,
+        ns1:R13_S02 ;
+    ns1:precedes ns1:R13_S04 ;
+    ns1:stepOfRecipe ns1:R13 .
+
+ns1:R16_S05 ns1:dependsOn ns1:R16_S01,
+        ns1:R16_S04 ;
+    ns1:directlyDependsOn ns1:R16_S01,
+        ns1:R16_S04 ;
+    ns1:precedes ns1:R16_S06 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R16_S07 ns1:dependsOn ns1:R16_S03,
+        ns1:R16_S06 ;
+    ns1:directlyDependsOn ns1:R16_S03,
+        ns1:R16_S06 ;
+    ns1:precedes ns1:R16_S08 ;
+    ns1:stepOfRecipe ns1:R16 .
+
+ns1:R19_S04 ns1:dependsOn ns1:R19_S01,
+        ns1:R19_S03 ;
+    ns1:directlyDependsOn ns1:R19_S01,
+        ns1:R19_S03 ;
+    ns1:precedes ns1:R19_S06 ;
+    ns1:stepOfRecipe ns1:R19 .
+
+ns1:R23_S04 ns1:precedes ns1:R23_S05,
+        ns1:R23_S08 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S10 ns1:dependsOn ns1:R23_S08,
+        ns1:R23_S09 ;
+    ns1:directlyDependsOn ns1:R23_S08,
+        ns1:R23_S09 ;
+    ns1:precedes ns1:R23_S11 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R23_S11 ns1:dependsOn ns1:R23_S03,
+        ns1:R23_S10 ;
+    ns1:directlyDependsOn ns1:R23_S03,
+        ns1:R23_S10 ;
+    ns1:precedes ns1:R23_S12 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R01_S06 ns1:dependsOn ns1:R01_S01,
+        ns1:R01_S03,
+        ns1:R01_S05 ;
+    ns1:directlyDependsOn ns1:R01_S01,
+        ns1:R01_S03,
+        ns1:R01_S05 ;
+    ns1:precedes ns1:R01_S07 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R08_S03 ns1:dependsOn ns1:R08_S02 ;
+    ns1:directlyDependsOn ns1:R08_S02 ;
+    ns1:precedes ns1:R08_S04,
+        ns1:R08_S05 ;
+    ns1:stepOfRecipe ns1:R08 .
+
+ns1:R23_S05 ns1:dependsOn ns1:R23_S04 ;
+    ns1:directlyDependsOn ns1:R23_S04 ;
+    ns1:precedes ns1:R23_S06,
+        ns1:R23_S07 ;
+    ns1:stepOfRecipe ns1:R23 .
+
+ns1:R01_S02 ns1:precedes ns1:R01_S03,
+        ns1:R01_S04,
+        ns1:R01_S05 ;
+    ns1:stepOfRecipe ns1:R01 .
+
+ns1:R06_S05 ns1:dependsOn ns1:R06_S03,
+        ns1:R06_S04 ;
+    ns1:directlyDependsOn ns1:R06_S03,
+        ns1:R06_S04 ;
+    ns1:precedes ns1:R06_S06,
+        ns1:R06_S08 ;
+    ns1:stepOfRecipe ns1:R06 .
+

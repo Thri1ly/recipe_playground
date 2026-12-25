@@ -1,0 +1,419 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rec:AssessmentShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:basis ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:target ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "present" "verifiedAbsent" "unknown" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:status ;
+            sh:pattern "\\S" ] ;
+    sh:targetClass rec:Assessment .
+
+rec:CompoundIngredientShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:componentBasis ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:Ingredient ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasComponent ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:componentListComplete ] ;
+    sh:targetClass rec:CompoundIngredient .
+
+rec:CookingStepShape a sh:NodeShape ;
+    sh:property [ sh:class rec:Recipe ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path [ sh:inversePath rec:hasStep ] ],
+        [ sh:class rec:CookingStep ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:directlyPrecedes ],
+        [ sh:datatype xsd:string ;
+            sh:path rec:edgeEvidence ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:CookingMethod ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:usesMethod ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:stepEvidence ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:stepIndex ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:stepText ;
+            sh:pattern "\\S" ] ;
+    sh:sparql [ sh:message "duplicateIndex" ;
+            sh:select "PREFIX rec: <http://example.org/ontology/recipe#> SELECT $this WHERE { ?r rec:hasStep $this, ?s . $this rec:stepIndex ?i . ?s rec:stepIndex ?i FILTER(?s != $this) }" ],
+        [ sh:message "missingEdgeProof" ;
+            sh:select "PREFIX rec: <http://example.org/ontology/recipe#> SELECT $this WHERE { $this rec:directlyPrecedes ?s . FILTER NOT EXISTS { $this rec:edgeEvidence ?a FILTER(STRSTARTS(?a,CONCAT(STR(?s),\"|\"))) } }" ],
+        [ sh:message "crossRecipe" ;
+            sh:select "PREFIX rec: <http://example.org/ontology/recipe#> SELECT $this WHERE { ?r rec:hasStep $this . $this rec:directlyPrecedes ?s . FILTER NOT EXISTS { ?r rec:hasStep ?s } }" ],
+        [ sh:message "cycle" ;
+            sh:select "PREFIX rec: <http://example.org/ontology/recipe#> SELECT $this WHERE { $this rec:directlyPrecedes+ $this . }" ] ;
+    sh:targetClass rec:CookingStep .
+
+rec:EquipmentPlanShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:compatible ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:planComplete ],
+        [ sh:datatype xsd:string ;
+            sh:path rec:prerequisite ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:Equipment ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:requiresEquipment ] ;
+    sh:targetClass rec:EquipmentPlan .
+
+rec:IngredientShape a sh:NodeShape ;
+    sh:property [ sh:class rec:Allergen ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasAllergen ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:originStatus ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:Assessment ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasAssessment ] ;
+    sh:sparql [ sh:message "conflictingEvidence" ;
+            sh:select "PREFIX rec: <http://example.org/ontology/recipe#> SELECT $this WHERE { $this rec:hasAssessment ?a,?b . ?a rec:target ?t . ?b rec:target ?t FILTER(?a != ?b) }" ] ;
+    sh:targetClass rec:Ingredient .
+
+rec:IngredientUsageShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:usageEvidence ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:role ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:QuantitySpecification ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasQuantity ],
+        [ sh:class rec:CookingStep ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:usedAt ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:isOptional ],
+        [ sh:class rec:Ingredient ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:refersToIngredient ],
+        [ sh:class rec:Recipe ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path [ sh:inversePath rec:hasIngredientUsage ] ] ;
+    sh:targetClass rec:IngredientUsage .
+
+rec:QuantitySpecificationShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:expression ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:rawQuantityText ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:amount ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:missingReason ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:quantityKind ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:description ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:condition ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:decimal ;
+            sh:lessThanOrEquals rec:upper ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:lower ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:upper ],
+        [ sh:class rec:Unit ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasUnit ] ;
+    sh:targetClass rec:QuantitySpecification ;
+    sh:xone ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path rec:description ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:missingReason ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:hasUnit ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:rawQuantityText ],
+                    [ sh:hasValue "Exact" ;
+                        sh:path rec:quantityKind ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:expression ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:amount ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:upper ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:condition ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:lower ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path rec:missingReason ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:upper ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:condition ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:amount ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:hasUnit ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:rawQuantityText ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:lower ],
+                    [ sh:hasValue "Range" ;
+                        sh:path rec:quantityKind ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:description ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:expression ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path rec:condition ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:missingReason ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:hasUnit ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:rawQuantityText ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:lower ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:description ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:expression ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:upper ],
+                    [ sh:hasValue "Qualitative" ;
+                        sh:path rec:quantityKind ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:amount ] ] [ sh:property [ sh:hasValue "Conditional" ;
+                        sh:path rec:quantityKind ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:rawQuantityText ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:condition ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:missingReason ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:upper ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:amount ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:expression ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:lower ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:description ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path rec:upper ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:amount ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:lower ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:condition ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:hasUnit ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:expression ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:missingReason ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:description ],
+                    [ sh:hasValue "Unknown" ;
+                        sh:path rec:quantityKind ] ] ) .
+
+rec:RecipeShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:timeRange ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:EquipmentPlan ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasEquipmentPlan ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:sourceId ;
+            sh:pattern "\\S" ],
+        [ sh:class rec:Dish ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:realizesDish ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:ingredientListComplete ],
+        [ sh:datatype xsd:integer ;
+            sh:lessThanOrEquals rec:servingMax ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:servingMin ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:servingSize ],
+        [ sh:class rec:IngredientUsage ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasIngredientUsage ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:timeUnknown ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:path rec:candidate ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:estimatedTimeMinutes ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:listBasis ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:timeSource ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rec:plansComplete ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:difficultyUnknown ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 5 ;
+            sh:minExclusive 0 ;
+            sh:path rec:difficultyLevel ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:totalTimeMinutes ],
+        [ sh:class rec:CookingStep ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path rec:hasStep ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minExclusive 0 ;
+            sh:path rec:servingMax ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:path rec:servingUnknown ;
+            sh:pattern "\\S" ] ;
+    sh:targetClass rec:Recipe ;
+    sh:xone ( [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:totalTimeMinutes ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:timeUnknown ] ] ),
+        ( [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:difficultyLevel ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:difficultyUnknown ] ] ),
+        ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path rec:servingUnknown ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:servingSize ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingMin ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingMax ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:servingMax ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingSize ],
+                    [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:servingMin ] ] [ sh:property [ sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path rec:servingUnknown ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingMax ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingMin ],
+                    [ sh:maxCount 0 ;
+                        sh:path rec:servingSize ] ] ) .
+

@@ -1,0 +1,11 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?usage ?role ?kind ?value ?lo ?hi ?unit ?raw WHERE {
+ ?ingredient rec:usedInRecipe ?id .
+ ?id rec:hasIngredientUsage ?usage .
+ ?usage rec:refersToIngredient ?ingredient ; rec:role ?role ; rec:hasQuantity ?q .
+ ?q rec:quantityKind ?kind .
+ OPTIONAL { ?q rec:amount ?value } OPTIONAL { ?q rec:lower ?lo } OPTIONAL { ?q rec:upper ?hi }
+ OPTIONAL { ?q rec:hasUnit/rdfs:label ?unit FILTER(lang(?unit)="zh") }
+ OPTIONAL { ?q rec:rawQuantityText ?raw }
+}

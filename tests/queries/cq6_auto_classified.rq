@@ -1,0 +1,6 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?class WHERE {
+ VALUES ?class { rec:QuickRecipe rec:VeganRecipe rec:VegetarianRecipe rec:MeatRecipe rec:QuickVeganRecipe }
+ ?id a ?class ; a rec:Recipe .
+}

@@ -1,0 +1,5964 @@
+{
+  "schema_version": "1.1",
+  "phase": "Phase A (Isolated Raw-Text Independent Annotation)",
+  "reviewer": "g",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "disclosure": "审校方 g 为用户委托的 AI 独立审校方，协调者 g 此前已看过 v1.1 执行报告；本 Phase A 由全新上下文执行代理严格隔离仅读取规则文档、语料清单、参数文件及 24 篇原始 Markdown 完成独立标定，落盘前未读取任何 gold 答案、抽取 JSON、本体实例或评估报告。本结果仅作 AI 独立审校对照，不代替独立真人冻结标准答案。",
+  "corpus_commit_sha": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "rubric_version": "PLAN.md v1.1 + docs/01_scope_and_cqs.md + review/blank/RULES.md",
+  "recipes": [
+    {
+      "id": "R01",
+      "title": "水油焖蔬菜",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/水油焖蔬菜.md",
+      "pilot": false,
+      "sha256": "385b0c02d500dd38b124f6a5a0c789f3316d2db1b076f4d9c93ee344ec818848",
+      "cq1a": {
+        "status": "U",
+        "reason": "无已确认的动物源或花生/虾冲突，但必选食用油(L11/L28)来源与花生覆盖未知，且蚝油(L13/L27)为未决可选项且配料未公开，投料清单不能闭合。",
+        "evidence_lines": [
+          11,
+          13,
+          27,
+          28
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "无已确认葱姜蒜或纯素/过敏原冲突，但食用油(L11/L28)与可选蚝油(L13/L27)成分及目标覆盖均未知。",
+        "evidence_lines": [
+          11,
+          13,
+          27,
+          28
+        ]
+      },
+      "cq2": {
+        "match_main": true,
+        "total_time_minutes": 10,
+        "time_status": "exact",
+        "difficulty_stars": 2,
+        "reason": "L3 明示从洗菜到出锅一般只需 10 分钟（符合接受的单一总时长口径，步骤串行仅含烧开150ml水与焖1分钟，无冲突）；L5 难度 2 星，满足 ≤20 分钟且 ≤2 星。",
+        "evidence_lines": [
+          3,
+          5,
+          25,
+          29
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Lid",
+          "Plate"
+        ],
+        "reason": "L25/L29 仅泛称“锅”与“锅盖”，未明示是否炒锅，按口径判未知 U。",
+        "evidence_lines": [
+          25,
+          29,
+          30
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": true,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "叶菜类蔬菜：300g ~ 500g",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Range",
+          "quantity_raw": "300g ~ 500g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "叶菜类蔬菜",
+          "note": ""
+        },
+        {
+          "raw_text": "150ml 水",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "150ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        },
+        {
+          "raw_text": "3g 盐",
+          "line": 26,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": ""
+        },
+        {
+          "raw_text": "（可选）加入 3ml 蚝油",
+          "line": 27,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "蚝油",
+          "note": "L13/L27均为可选未决"
+        },
+        {
+          "raw_text": "2ml 食用油",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "2ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R01_U28"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R01_S01",
+          "from_step_desc": "洗净蔬菜",
+          "to_step_id": "R01_S06",
+          "to_step_desc": "下菜翻拌盖盖焖1分钟",
+          "evidence_lines": [
+            24,
+            29
+          ],
+          "rationale": "蔬菜需洗净后下锅"
+        },
+        {
+          "from_step_id": "R01_S02",
+          "from_step_desc": "锅中加150ml水烧开",
+          "to_step_id": "R01_S03",
+          "to_step_desc": "加入3g盐",
+          "evidence_lines": [
+            25,
+            26
+          ],
+          "rationale": "水烧开后加盐"
+        },
+        {
+          "from_step_id": "R01_S02",
+          "from_step_desc": "锅中加150ml水烧开",
+          "to_step_id": "R01_S05",
+          "to_step_desc": "加入2ml食用油",
+          "evidence_lines": [
+            25,
+            28
+          ],
+          "rationale": "水烧开后加食用油"
+        },
+        {
+          "from_step_id": "R01_S03",
+          "from_step_desc": "加入3g盐",
+          "to_step_id": "R01_S06",
+          "to_step_desc": "下菜翻拌盖盖焖1分钟",
+          "evidence_lines": [
+            26,
+            29
+          ],
+          "rationale": "先调底味再下菜焖制"
+        },
+        {
+          "from_step_id": "R01_S05",
+          "from_step_desc": "加入2ml食用油",
+          "to_step_id": "R01_S06",
+          "to_step_desc": "下菜翻拌盖盖焖1分钟",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "先加油形成水油沸汤再下菜"
+        },
+        {
+          "from_step_id": "R01_S06",
+          "from_step_desc": "下菜翻拌盖盖焖1分钟",
+          "to_step_id": "R01_S07",
+          "to_step_desc": "盛盘",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "焖熟后盛盘"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "清炒花菜",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/清炒花菜.md",
+      "pilot": false,
+      "sha256": "6aaba881967c8fda670a70bcf54bf2047d60c597eb671b27670385f8d4b03a8a",
+      "cq1a": {
+        "status": "U",
+        "reason": "无已确认动物源或花生/虾冲突，但必选食用油(L24/L34)来源及花生覆盖未知，无法推得纯素或证实无花生。",
+        "evidence_lines": [
+          24,
+          34
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "明确含大蒜(L12/L22/L30/L35)，命中葱姜蒜排除项，冲突优先判 N。",
+        "evidence_lines": [
+          12,
+          22,
+          30,
+          35
+        ]
+      },
+      "cq2": {
+        "match_main": true,
+        "total_time_minutes": 15,
+        "time_status": "exact",
+        "difficulty_stars": 2,
+        "reason": "L3 明示一般初学者仅需 15 分钟即可完成（单值无冲突，分步焯水2-3分+炒2分+焖1分合计约6分留足备料与烧水时间）；L5 难度 2 星，满足 CQ2。",
+        "evidence_lines": [
+          3,
+          5,
+          32,
+          36,
+          38
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Lid"
+        ],
+        "reason": "L31/L34/L38 仅泛称“锅”与“锅盖”，未明示锅型，判未知 U。",
+        "evidence_lines": [
+          29,
+          31,
+          34,
+          38
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": true,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "花菜 约 300 g",
+          "line": 21,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "约 300 g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "花菜",
+          "note": "带约字的单一数值"
+        },
+        {
+          "raw_text": "大蒜 2-3 瓣",
+          "line": 22,
+          "role": "auxiliary",
+          "quantity_type": "Range",
+          "quantity_raw": "2-3 瓣",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "大蒜",
+          "note": ""
+        },
+        {
+          "raw_text": "盐 3 g",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3 g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": "L37重复提及同一事件"
+        },
+        {
+          "raw_text": "食用油 15 ml",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R02_U24，L34重复表述不重复计"
+        },
+        {
+          "raw_text": "饮用水 50 ml （用于炒制过程）",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "50 ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "饮用水",
+          "note": "L38淋水炒制事件"
+        },
+        {
+          "raw_text": "1000 ml 饮用水",
+          "line": 31,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "1000 ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "饮用水",
+          "note": "焯水用水，仅在操作L31给出用量"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R02_S01",
+          "from_step_desc": "花菜洗净掰小朵切茎备用",
+          "to_step_id": "R02_S04",
+          "to_step_desc": "放入花菜朵煮2-3分钟",
+          "evidence_lines": [
+            29,
+            32
+          ],
+          "rationale": "花菜切洗后方可焯水"
+        },
+        {
+          "from_step_id": "R02_S03",
+          "from_step_desc": "锅中加1000ml饮用水大火烧开",
+          "to_step_id": "R02_S04",
+          "to_step_desc": "放入花菜朵煮2-3分钟",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "水烧开后下花菜焯水"
+        },
+        {
+          "from_step_id": "R02_S04",
+          "from_step_desc": "放入花菜朵煮2-3分钟",
+          "to_step_id": "R02_S05",
+          "to_step_desc": "捞出沥干水分备用",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "焯水完成后捞出沥干"
+        },
+        {
+          "from_step_id": "R02_S02",
+          "from_step_desc": "大蒜去皮切蒜片备用",
+          "to_step_id": "R02_S07",
+          "to_step_desc": "放入蒜片煸炒出香味",
+          "evidence_lines": [
+            30,
+            35
+          ],
+          "rationale": "蒜切片后方可煸炒"
+        },
+        {
+          "from_step_id": "R02_S06",
+          "from_step_desc": "热锅加15ml食用油烧热",
+          "to_step_id": "R02_S07",
+          "to_step_desc": "放入蒜片煸炒出香味",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "油烧热后放蒜片煸香"
+        },
+        {
+          "from_step_id": "R02_S05",
+          "from_step_desc": "捞出沥干水分备用",
+          "to_step_id": "R02_S08",
+          "to_step_desc": "放入焯好水的花菜朵翻炒约2分钟",
+          "evidence_lines": [
+            33,
+            36
+          ],
+          "rationale": "花菜沥干后下锅翻炒"
+        },
+        {
+          "from_step_id": "R02_S07",
+          "from_step_desc": "放入蒜片煸炒出香味",
+          "to_step_id": "R02_S08",
+          "to_step_desc": "放入焯好水的花菜朵翻炒约2分钟",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "蒜片爆香后下花菜"
+        },
+        {
+          "from_step_id": "R02_S08",
+          "from_step_desc": "放入焯好水的花菜朵翻炒约2分钟",
+          "to_step_id": "R02_S09",
+          "to_step_desc": "加入3g盐翻炒均匀",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "花菜翻炒受热后加盐"
+        },
+        {
+          "from_step_id": "R02_S09",
+          "from_step_desc": "加入3g盐翻炒均匀",
+          "to_step_id": "R02_S10",
+          "to_step_desc": "淋入50ml饮用水盖盖焖1分钟",
+          "evidence_lines": [
+            37,
+            38
+          ],
+          "rationale": "加盐炒匀后淋水焖熟"
+        },
+        {
+          "from_step_id": "R02_S10",
+          "from_step_desc": "淋入50ml饮用水盖盖焖1分钟",
+          "to_step_id": "R02_S11",
+          "to_step_desc": "开盖快速翻炒均匀出锅",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "焖1分钟后开盖翻炒出锅"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "清蒸南瓜",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/清蒸南瓜.md",
+      "pilot": false,
+      "sha256": "00708225f67ba4aa10a61b7ea3885487f63bc0b9d4e6d01afa57325bb05d495f",
+      "cq1a": {
+        "status": "Y",
+        "reason": "投料清单完整且仅含南瓜(PlantIngredient)与饮用水(MineralOrWaterIngredient)，均为纯素允许基础来源且逐项核实不含花生与虾。",
+        "evidence_lines": [
+          11,
+          20,
+          21,
+          27
+        ]
+      },
+      "cq1b": {
+        "status": "Y",
+        "reason": "投料清单完整，仅含南瓜与饮用水，纯素且逐项核实不含花生、虾及葱姜蒜。",
+        "evidence_lines": [
+          11,
+          20,
+          21,
+          27
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "range",
+        "difficulty_stars": 1,
+        "reason": "L3 给出区间时长“15-20 分钟”（且 L30 单蒸制即需 15-20 分钟），属区间时长而非确定单值，不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          5,
+          30
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "Steamer"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Plate",
+          "Chopsticks",
+          "Lid"
+        ],
+        "reason": "L12/L27/L29 明示唯一主热设备为蒸锅(Steamer)，非炒锅，无其他替代方案，判 N。",
+        "evidence_lines": [
+          12,
+          27,
+          29,
+          30
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": true,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "南瓜 300 g",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "300 g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "南瓜",
+          "note": ""
+        },
+        {
+          "raw_text": "饮用水 1000 ml （用于蒸锅）",
+          "line": 21,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "1000 ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "饮用水",
+          "note": "L27重复提及"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R03_S01",
+          "from_step_desc": "南瓜外皮洗净去瓤籽",
+          "to_step_id": "R03_S02",
+          "to_step_desc": "切成约2cm厚片备用",
+          "evidence_lines": [
+            25,
+            26
+          ],
+          "rationale": "洗净去籽后切片"
+        },
+        {
+          "from_step_id": "R03_S02",
+          "from_step_desc": "切成约2cm厚片备用",
+          "to_step_id": "R03_S04",
+          "to_step_desc": "将切好的南瓜片摆盘",
+          "evidence_lines": [
+            26,
+            28
+          ],
+          "rationale": "切片后方可摆盘"
+        },
+        {
+          "from_step_id": "R03_S03",
+          "from_step_desc": "蒸锅加水1000ml",
+          "to_step_id": "R03_S05",
+          "to_step_desc": "水烧开后将盘子放入蒸锅",
+          "evidence_lines": [
+            27,
+            29
+          ],
+          "rationale": "加水烧开后上锅"
+        },
+        {
+          "from_step_id": "R03_S04",
+          "from_step_desc": "将切好的南瓜片摆盘",
+          "to_step_id": "R03_S05",
+          "to_step_desc": "水烧开后将盘子放入蒸锅",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "装盘后放入蒸锅"
+        },
+        {
+          "from_step_id": "R03_S05",
+          "from_step_desc": "水烧开后将盘子放入蒸锅",
+          "to_step_id": "R03_S06",
+          "to_step_desc": "盖盖大火蒸15-20分钟至变软",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "入锅后盖盖蒸熟"
+        },
+        {
+          "from_step_id": "R03_S06",
+          "from_step_desc": "盖盖大火蒸15-20分钟至变软",
+          "to_step_id": "R03_S07",
+          "to_step_desc": "关火取出盘子",
+          "evidence_lines": [
+            30,
+            31
+          ],
+          "rationale": "蒸熟后关火取出"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "糖拌西红柿",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md",
+      "pilot": false,
+      "sha256": "0a17cd82ca74f182fdd543842535beac063179b47bfdf55135f76b8a1101f822",
+      "cq1a": {
+        "status": "Y",
+        "reason": "投料清单完整，仅含西红柿(PlantIngredient)与白砂糖/白糖(按项目口径属PlantIngredient)，逐项核实不含花生与虾（L29“或用开水冲30秒”仅为去皮工艺用水，且水亦属MineralOrWaterIngredient）。",
+        "evidence_lines": [
+          13,
+          14,
+          23,
+          24,
+          33
+        ]
+      },
+      "cq1b": {
+        "status": "Y",
+        "reason": "同 CQ1a，仅含西红柿与白砂糖，纯素且逐项核实不含花生、虾及葱姜蒜。",
+        "evidence_lines": [
+          13,
+          14,
+          23,
+          24,
+          33
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L5 表述为“整个过程（包含冷藏）约 15 分钟即可上桌”，含“约”字属估算时长，按口径单列不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          5,
+          7,
+          34
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [],
+        "prep_tools": [
+          "Refrigerator",
+          "Knife",
+          "Chopsticks",
+          "Plate"
+        ],
+        "reason": "方案A(L29燃气直烤)无需主热锅具(空集)，但备选方案B(L29用开水冲30秒)未明示烧水器具，主热设备方案未完全核明，按保守口径判 U（若仅看方案A主热设备为空集亦非炒锅）。",
+        "evidence_lines": [
+          15,
+          28,
+          29,
+          34
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": true,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "西红柿 2 个（每个西红柿约 100g，共 200g）",
+          "line": 23,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "2 个（共 200g）",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "西红柿",
+          "note": ""
+        },
+        {
+          "raw_text": "白砂糖 20g",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "白砂糖",
+          "note": "L33称白糖，按植物糖口径"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R04_S01",
+          "from_step_desc": "用刀将西红柿皮米字型划开",
+          "to_step_id": "R04_S02",
+          "to_step_desc": "燃气烤10秒或开水冲30秒至卷边",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "划皮后加热使表皮卷边"
+        },
+        {
+          "from_step_id": "R04_S02",
+          "from_step_desc": "燃气烤10秒或开水冲30秒至卷边",
+          "to_step_id": "R04_S03",
+          "to_step_desc": "去皮",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "皮卷边后方可剥皮"
+        },
+        {
+          "from_step_id": "R04_S03",
+          "from_step_desc": "去皮",
+          "to_step_id": "R04_S04",
+          "to_step_desc": "切八块去蒂备用",
+          "evidence_lines": [
+            30,
+            31
+          ],
+          "rationale": "去皮后切块"
+        },
+        {
+          "from_step_id": "R04_S04",
+          "from_step_desc": "切八块去蒂备用",
+          "to_step_id": "R04_S05",
+          "to_step_desc": "盘中均匀码一层",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "全部切好后码盘"
+        },
+        {
+          "from_step_id": "R04_S05",
+          "from_step_desc": "盘中均匀码一层",
+          "to_step_id": "R04_S06",
+          "to_step_desc": "撒白糖并重复码放",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "码一层后撒糖并分层重复"
+        },
+        {
+          "from_step_id": "R04_S06",
+          "from_step_desc": "撒白糖并重复码放",
+          "to_step_id": "R04_S07",
+          "to_step_desc": "放入冰箱冷藏10分钟",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "码放撒糖后入冰箱冷藏"
+        },
+        {
+          "from_step_id": "R04_S07",
+          "from_step_desc": "放入冰箱冷藏10分钟",
+          "to_step_id": "R04_S08",
+          "to_step_desc": "成品完成",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "冷藏后即可上桌"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "蒜蓉炒芹菜",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/蒜蓉炒芹菜/蒜蓉炒芹菜.md",
+      "pilot": false,
+      "sha256": "27d5ddfccb3e7fba7636de59f89c35aecc53adfe9f6d2481501f88a63e0bcd5c",
+      "cq1a": {
+        "status": "N",
+        "reason": "基准计算(L24)与操作(L32)均明确使用猪油 15ml，猪油按动物组织提取物归 AnimalFleshIngredient，违反纯素，冲突优先判 N（L14/L42 食用油仅为无猪油时替代）。",
+        "evidence_lines": [
+          14,
+          24,
+          32
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "基准同时含猪油(AnimalFleshIngredient)与蒜(L15/L23/L30/L33)，违反纯素与葱姜蒜排除，判 N。",
+        "evidence_lines": [
+          14,
+          15,
+          23,
+          24,
+          32,
+          33
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“从备料到出锅大约只需 10 分钟”，含“大约”属估算时长，不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          7
+        ]
+      },
+      "cq3": {
+        "status": "Y",
+        "heat_cookware": [
+          "Wok"
+        ],
+        "prep_tools": [
+          "Knife"
+        ],
+        "reason": "L32 明示“炒锅烧热”，整道菜仅需炒锅作为主热设备且无其他主热设备，符合 CQ3 判 Y。",
+        "evidence_lines": [
+          32,
+          34
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "香芹 300 g（约 2 大把）",
+          "line": 22,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "300 g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "芹菜",
+          "note": ""
+        },
+        {
+          "raw_text": "蒜 4 瓣，切末",
+          "line": 23,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "4 瓣",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "蒜",
+          "note": ""
+        },
+        {
+          "raw_text": "猪油 15 ml",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 ml",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "猪油",
+          "note": "L32重复提及；L14/L42称无猪油可用食用油替代，属替补方案非基准"
+        },
+        {
+          "raw_text": "盐 2 g",
+          "line": 25,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "2 g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": "L32重复提及"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R05_S01",
+          "from_step_desc": "芹菜摘叶切段",
+          "to_step_id": "R05_S03",
+          "to_step_desc": "芹菜段入锅前尽量沥干水分",
+          "evidence_lines": [
+            29,
+            31
+          ],
+          "rationale": "切段后沥干水分"
+        },
+        {
+          "from_step_id": "R05_S02",
+          "from_step_desc": "蒜切成蒜末备用",
+          "to_step_id": "R05_S05",
+          "to_step_desc": "放入蒜末小火炒10秒煸香",
+          "evidence_lines": [
+            30,
+            33
+          ],
+          "rationale": "切末后方可下锅煸香"
+        },
+        {
+          "from_step_id": "R05_S04",
+          "from_step_desc": "炒锅烧热放15ml猪油、油热撒2g盐",
+          "to_step_id": "R05_S05",
+          "to_step_desc": "放入蒜末小火炒10秒煸香",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "热锅烧油撒盐后放蒜末"
+        },
+        {
+          "from_step_id": "R05_S03",
+          "from_step_desc": "芹菜段入锅前尽量沥干水分",
+          "to_step_id": "R05_S06",
+          "to_step_desc": "转大火倒芹菜段快炒30秒立即出锅",
+          "evidence_lines": [
+            31,
+            34
+          ],
+          "rationale": "芹菜沥干后下锅快炒"
+        },
+        {
+          "from_step_id": "R05_S05",
+          "from_step_desc": "放入蒜末小火炒10秒煸香",
+          "to_step_id": "R05_S06",
+          "to_step_desc": "转大火倒芹菜段快炒30秒立即出锅",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "蒜末煸香后下芹菜快炒"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "西葫芦炒鸡蛋",
+      "category": "vegetable_dish",
+      "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+      "pilot": true,
+      "sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含鸡蛋 3 个(L14/L25/L33，EggOrDairyIngredient)，违反纯素，冲突优先判 N（另食用油来源与花生覆盖未知）。",
+        "evidence_lines": [
+          14,
+          25,
+          33,
+          34,
+          36
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "同 CQ1a，明确含鸡蛋违反纯素，冲突优先判 N。",
+        "evidence_lines": [
+          14,
+          25,
+          33
+        ]
+      },
+      "cq2": {
+        "match_main": true,
+        "total_time_minutes": 15,
+        "time_status": "exact",
+        "difficulty_stars": 2,
+        "reason": "L5 明示从备料到出锅一般初学者只需 15 分钟即可完成（单值无冲突，焖4-5分+炒蛋+切配在15分内可完成）；L7 难度 2 星，满足 CQ2。",
+        "evidence_lines": [
+          5,
+          7,
+          37,
+          38
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Bowl",
+          "Spatula",
+          "Plate"
+        ],
+        "reason": "L34/L36 仅泛称“热锅/锅内”，未明示锅型，判未知 U。",
+        "evidence_lines": [
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": true,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "西葫芦 500g",
+          "line": 23,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "500g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "西葫芦",
+          "note": ""
+        },
+        {
+          "raw_text": "西红柿 100g",
+          "line": 24,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "100g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "西红柿",
+          "note": "L15标可选但L24/L31/L36正文实际采用，纳入基准"
+        },
+        {
+          "raw_text": "鸡蛋 3 个",
+          "line": 25,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "3 个",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡蛋",
+          "note": ""
+        },
+        {
+          "raw_text": "食用盐 6g",
+          "line": 27,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "6g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用盐",
+          "note": "L37重复提及"
+        },
+        {
+          "raw_text": "5ml - 10ml 食用油",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "5ml - 10ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R06_U34（L26总量10-20ml分两次投放之第1次）"
+        },
+        {
+          "raw_text": "5ml - 10ml 食用油",
+          "line": 36,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "5ml - 10ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R06_U36（第2次投放）"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R06_S03",
+          "from_step_desc": "打三个鸡蛋到碗里打散搅匀备用",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            33,
+            35
+          ],
+          "rationale": "蛋液打散后下锅翻炒"
+        },
+        {
+          "from_step_id": "R06_S04",
+          "from_step_desc": "热锅放入5ml-10ml食用油",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "热锅放油后炒鸡蛋"
+        },
+        {
+          "from_step_id": "R06_S01",
+          "from_step_desc": "西红柿洗净切小块备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            31,
+            36
+          ],
+          "rationale": "西红柿切块后下锅炒软"
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "鸡蛋盛出腾空原锅后再放油炒西红柿"
+        },
+        {
+          "from_step_id": "R06_S02",
+          "from_step_desc": "西葫芦洗净切菱形备用",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            32,
+            37
+          ],
+          "rationale": "西葫芦切好后下锅翻炒"
+        },
+        {
+          "from_step_id": "R06_S06",
+          "from_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "西红柿炒软后与西葫芦同炒"
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            35,
+            38
+          ],
+          "rationale": "S08直接汇入S05炒好备用的鸡蛋"
+        },
+        {
+          "from_step_id": "R06_S07",
+          "from_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            37,
+            38
+          ],
+          "rationale": "西葫芦西红柿焖熟后倒入鸡蛋合炒"
+        },
+        {
+          "from_step_id": "R06_S08",
+          "from_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "to_step_id": "R06_S09",
+          "to_step_desc": "关火盛盘",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "合炒15秒后关火盛盘"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "冬瓜桑拿鸡",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/冬瓜桑拿鸡.md",
+      "pilot": false,
+      "sha256": "2f4db5aa65f051d789cafe73e2b067de4e615074469677a9651777ebb4321e5d",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含鸡肉 400g(L11/L24，AnimalFleshIngredient)，违反纯素，冲突优先判 N。",
+        "evidence_lines": [
+          11,
+          24,
+          35
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "明确含鸡肉(L11/L24)及姜丝 10g(L12/L27/L35)，违反纯素与葱姜蒜排除，判 N。",
+        "evidence_lines": [
+          11,
+          12,
+          24,
+          27,
+          35
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“大约需要 35 分钟”（估算且 >20 分钟），不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          5,
+          35,
+          39
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "Steamer"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Plate"
+        ],
+        "reason": "L39 明示主热设备为蒸锅(Steamer)，非炒锅，判 N。",
+        "evidence_lines": [
+          36,
+          39
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "present",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "鸡肉 400 g（切块）",
+          "line": 24,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "400 g",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡肉",
+          "note": ""
+        },
+        {
+          "raw_text": "冬瓜 300 g（切薄片）",
+          "line": 25,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "300 g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "冬瓜",
+          "note": ""
+        },
+        {
+          "raw_text": "虫草花 30 g（提前冲洗泡软）",
+          "line": 26,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "30 g",
+          "origin_class_or_unknown": "FungiIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "虫草花",
+          "note": ""
+        },
+        {
+          "raw_text": "姜丝 10 g",
+          "line": 27,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10 g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "ginger"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "姜丝",
+          "note": ""
+        },
+        {
+          "raw_text": "生抽 15 ml",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生抽",
+          "note": ""
+        },
+        {
+          "raw_text": "蚝油 10 g",
+          "line": 29,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10 g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "蚝油",
+          "note": ""
+        },
+        {
+          "raw_text": "盐 3 g",
+          "line": 30,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3 g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": ""
+        },
+        {
+          "raw_text": "食用油 10 ml",
+          "line": 31,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10 ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R07_U31"
+        },
+        {
+          "raw_text": "水",
+          "line": 39,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "蒸锅用水，L39提及无用量"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R07_S02",
+          "from_step_desc": "冬瓜切薄片铺在盘子底部",
+          "to_step_id": "R07_S03",
+          "to_step_desc": "再铺一层泡好的虫草花",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "虫草花铺在冬瓜之上"
+        },
+        {
+          "from_step_id": "R07_S01",
+          "from_step_desc": "鸡切块加调料腌制20分钟",
+          "to_step_id": "R07_S04",
+          "to_step_desc": "把腌好的鸡肉铺在虫草花上面",
+          "evidence_lines": [
+            35,
+            38
+          ],
+          "rationale": "鸡肉需腌制完成后铺盘"
+        },
+        {
+          "from_step_id": "R07_S03",
+          "from_step_desc": "再铺一层泡好的虫草花",
+          "to_step_id": "R07_S04",
+          "to_step_desc": "把腌好的鸡肉铺在虫草花上面",
+          "evidence_lines": [
+            37,
+            38
+          ],
+          "rationale": "鸡肉铺在虫草花之上"
+        },
+        {
+          "from_step_id": "R07_S04",
+          "from_step_desc": "把腌好的鸡肉铺在虫草花上面",
+          "to_step_id": "R07_S05",
+          "to_step_desc": "水烧开后放入蒸锅上汽蒸15分钟出锅",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "铺盘完成后上蒸锅蒸制"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "洋葱炒猪肉",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+      "pilot": true,
+      "sha256": "8e1d7319527b7365b2d0af4f283631719e9490b1de929c1106de3ad8c1c2cc0f",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含猪肉 250g(L12/L23/L41，AnimalFleshIngredient)，违反纯素，冲突优先判 N。",
+        "evidence_lines": [
+          12,
+          23,
+          41
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "明确含猪肉(L12/L23)、洋葱(L11/L22/L40)及蒜头(L24/L40/L42)，违反纯素与葱姜蒜排除，判 N。",
+        "evidence_lines": [
+          11,
+          12,
+          22,
+          23,
+          24,
+          42
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 3,
+        "reason": "L3 表述为“预计制作时长仅需 15 分钟”属估算，且 L5 难度为 3 星（>2星），不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "Y",
+        "heat_cookware": [
+          "Wok"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Bowl"
+        ],
+        "reason": "L41 明示“炒锅内倒入 1 大匙食用油”，L43“原锅下洋葱”，全程仅需炒锅作为主热设备，符合 CQ3 判 Y。",
+        "evidence_lines": [
+          41,
+          43
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "present",
+        "ginger": "unknown",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "洋葱 一颗",
+          "line": 22,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "一颗",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "onion"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "洋葱",
+          "note": ""
+        },
+        {
+          "raw_text": "猪肉 (250g)",
+          "line": 23,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "250g",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "猪肉",
+          "note": ""
+        },
+        {
+          "raw_text": "蒜头 （3 瓣）",
+          "line": 24,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "3 瓣",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "蒜头",
+          "note": ""
+        },
+        {
+          "raw_text": "食用油 (15ml)",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R08_U28；L41写作1大匙食用油为同一投放事件"
+        },
+        {
+          "raw_text": "黑胡椒 (1.25g)",
+          "line": 29,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "1.25g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "黑胡椒",
+          "note": ""
+        },
+        {
+          "raw_text": "酱油 (30ml)",
+          "line": 30,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "30ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "酱油",
+          "note": ""
+        },
+        {
+          "raw_text": "糖 (15g)",
+          "line": 31,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "糖",
+          "note": ""
+        },
+        {
+          "raw_text": "麻油 (5ml)",
+          "line": 32,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "5ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "麻油",
+          "note": "未明示芝麻"
+        },
+        {
+          "raw_text": "番茄酱 (15ml)",
+          "line": 33,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "番茄酱",
+          "note": ""
+        },
+        {
+          "raw_text": "料酒 (15ml)",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "料酒",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S02",
+          "to_step_desc": "炒锅倒油烧热倒入猪肉",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "备好猪肉后下锅"
+        },
+        {
+          "from_step_id": "R08_S02",
+          "from_step_desc": "炒锅倒油烧热倒入猪肉",
+          "to_step_id": "R08_S03",
+          "to_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "猪肉下锅炒变色后下蒜头炒香盛起"
+        },
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            40,
+            43
+          ],
+          "rationale": "备好洋葱与调味料后下锅"
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "盛起猪肉腾出原锅后下洋葱"
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            42,
+            44
+          ],
+          "rationale": "汇入S03盛起备用的猪肉"
+        },
+        {
+          "from_step_id": "R08_S04",
+          "from_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "洋葱炒匀后倒回猪肉合炒"
+        },
+        {
+          "from_step_id": "R08_S05",
+          "from_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "to_step_id": "R08_S06",
+          "to_step_desc": "待猪肉熟后再翻炒1、2分钟起锅",
+          "evidence_lines": [
+            44,
+            45
+          ],
+          "rationale": "猪肉炒熟后再炒1-2分钟起锅"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "烤鸡翅",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/烤鸡翅.md",
+      "pilot": false,
+      "sha256": "ffd8f772f2aeab8127b79229fbbb59f5fab1cb2ee81c67f62dd9e85da8460e40",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含鸡翅中(L11/L20，AnimalFleshIngredient)，违反纯素，冲突优先判 N。",
+        "evidence_lines": [
+          11,
+          20
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "明确含鸡翅中违反纯素，冲突优先判 N（L44 姜蒜粉仅属附注建议非基准）。",
+        "evidence_lines": [
+          11,
+          20,
+          44
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 3,
+        "reason": "L3 表述为“大约需要 1 小时”（估算且 >20 分钟），且 L5 难度为 3 星，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "Oven"
+        ],
+        "prep_tools": [
+          "Bowl",
+          "BakingTray"
+        ],
+        "reason": "L16/L37/L39 明示唯一主热设备为烤箱(Oven)，非炒锅，判 N。",
+        "evidence_lines": [
+          16,
+          37,
+          39
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "鸡翅用量为 3-4 个/人",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "3-4 个/人",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡翅中",
+          "note": ""
+        },
+        {
+          "raw_text": "盐的用量为 2 g/人",
+          "line": 21,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "2 g/人",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": ""
+        },
+        {
+          "raw_text": "黑胡椒粉的用量为 1 g/人",
+          "line": 22,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "1 g/人",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "黑胡椒粉",
+          "note": ""
+        },
+        {
+          "raw_text": "酱油的用量为 3 ml/人",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "3 ml/人",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "酱油",
+          "note": ""
+        },
+        {
+          "raw_text": "料酒的用量为 3 ml/人",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "3 ml/人",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "料酒",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R09_S01",
+          "from_step_desc": "鸡翅放入碗中",
+          "to_step_id": "R09_S02",
+          "to_step_desc": "加盐、黑胡椒粉、酱油、料酒腌制30-40分钟",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "鸡翅入碗后加调料腌制"
+        },
+        {
+          "from_step_id": "R09_S02",
+          "from_step_desc": "加盐、黑胡椒粉、酱油、料酒腌制30-40分钟",
+          "to_step_id": "R09_S04",
+          "to_step_desc": "将腌制好的鸡翅均匀放在烤盘上",
+          "evidence_lines": [
+            33,
+            38
+          ],
+          "rationale": "腌制完成后摆上烤盘"
+        },
+        {
+          "from_step_id": "R09_S03",
+          "from_step_desc": "将烤箱预热至200℃",
+          "to_step_id": "R09_S05",
+          "to_step_desc": "烤盘放入烤箱中层烤15-20分钟",
+          "evidence_lines": [
+            37,
+            39
+          ],
+          "rationale": "烤箱预热后放入烤盘烤制"
+        },
+        {
+          "from_step_id": "R09_S04",
+          "from_step_desc": "将腌制好的鸡翅均匀放在烤盘上",
+          "to_step_id": "R09_S05",
+          "to_step_desc": "烤盘放入烤箱中层烤15-20分钟",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "鸡翅摆盘后入烤箱"
+        },
+        {
+          "from_step_id": "R09_S05",
+          "from_step_desc": "烤盘放入烤箱中层烤15-20分钟",
+          "to_step_id": "R09_S06",
+          "to_step_desc": "取出烤盘翻面再烤15-20分钟至熟透",
+          "evidence_lines": [
+            39,
+            40
+          ],
+          "rationale": "首面烤完后翻面复烤"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "肉饼炖蛋",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/肉饼炖蛋.md",
+      "pilot": false,
+      "sha256": "063e9b28e531b0425f9d1697104d908ac90db2089c03a20732ef234041662788",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含猪肉末 300g(AnimalFleshIngredient)与鸡蛋 2 个(EggOrDairyIngredient)，违反纯素，判 N。",
+        "evidence_lines": [
+          11,
+          12,
+          20,
+          21
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "同 CQ1a，含猪肉末与鸡蛋违反纯素，判 N。",
+        "evidence_lines": [
+          11,
+          12,
+          20,
+          21
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 3,
+        "reason": "L3 表述为“大约只需要 20 分钟”属估算，且 L5 难度为 3 星，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Bowl",
+          "Plate",
+          "Spoon",
+          "Lid"
+        ],
+        "reason": "L31 仅称“锅中加水...放入锅中，盖上锅盖，蒸 15 分钟”，未明示具体锅型（虽为蒸制但未写出蒸锅/炒锅），判 U。",
+        "evidence_lines": [
+          29,
+          30,
+          31
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "猪肉末 300g",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "300g",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "猪肉末",
+          "note": ""
+        },
+        {
+          "raw_text": "鸡蛋 2 个",
+          "line": 21,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "2 个",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡蛋",
+          "note": "总量2个，L29拌肉末用其一、L30洞中打入1个鸡蛋"
+        },
+        {
+          "raw_text": "料酒 10ml",
+          "line": 22,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "料酒",
+          "note": ""
+        },
+        {
+          "raw_text": "生抽 20ml",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生抽",
+          "note": ""
+        },
+        {
+          "raw_text": "白胡椒粉 5g",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "5g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "白胡椒粉",
+          "note": ""
+        },
+        {
+          "raw_text": "芝麻香油 10-15ml",
+          "line": 25,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "10-15ml",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "芝麻香油",
+          "note": "明示芝麻"
+        },
+        {
+          "raw_text": "锅中加水至 1/4 高度",
+          "line": 31,
+          "role": "auxiliary",
+          "quantity_type": "Qualitative",
+          "quantity_raw": "至 1/4 高度",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R10_S01",
+          "from_step_desc": "碗中加猪肉末、调料、鸡蛋搅拌均匀",
+          "to_step_id": "R10_S02",
+          "to_step_desc": "肉末铺盘子挖洞打入1个鸡蛋",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "肉末调味拌匀后方可铺盘打蛋"
+        },
+        {
+          "from_step_id": "R10_S02",
+          "from_step_desc": "肉末铺盘子挖洞打入1个鸡蛋",
+          "to_step_id": "R10_S03",
+          "to_step_desc": "锅中加水烧开放盘子盖盖蒸15分钟",
+          "evidence_lines": [
+            30,
+            31
+          ],
+          "rationale": "铺盘打蛋后入锅蒸制"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "芥末罗氏虾",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+      "pilot": false,
+      "sha256": "691d729b38763cff0f43166d147d2f5d94bd573b147054c02473514e6a4adba9",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含罗氏虾 250g(AnimalFleshIngredient 且命中虾过敏原 shrimp:present)及黄油 20g(EggOrDairyIngredient)，双重违反 CQ1a，判 N。",
+        "evidence_lines": [
+          13,
+          23,
+          30,
+          40,
+          55,
+          57
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "含罗氏虾、黄油及蒜(L14/L31/L50/L56)，违反纯素、虾及葱姜蒜排除，判 N。",
+        "evidence_lines": [
+          13,
+          14,
+          23,
+          30,
+          31,
+          40,
+          50,
+          56
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 3,
+        "reason": "L5 表述为“全程约需 30 分钟”（估算且 >20 分钟），且 L7 难度为 3 星，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          5,
+          7
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Bowl",
+          "Lid"
+        ],
+        "reason": "L54/L56/L59 仅泛称“锅/锅底/锅盖”，未明示锅型，判 U。",
+        "evidence_lines": [
+          51,
+          54,
+          59
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "present",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "罗氏虾 250g",
+          "line": 30,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "250g",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [
+            "shrimp"
+          ],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "罗氏虾",
+          "note": ""
+        },
+        {
+          "raw_text": "蒜 1-2 个",
+          "line": 31,
+          "role": "auxiliary",
+          "quantity_type": "Range",
+          "quantity_raw": "1-2 个",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "蒜",
+          "note": "L50写2颗大蒜"
+        },
+        {
+          "raw_text": "青芥末 20g，用于碗汁",
+          "line": 32,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "青芥末",
+          "note": ""
+        },
+        {
+          "raw_text": "生粉 10g，用于碗汁",
+          "line": 33,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生粉",
+          "note": "L47另提可选拍生粉"
+        },
+        {
+          "raw_text": "生抽 30g，用于碗汁",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "30g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生抽",
+          "note": ""
+        },
+        {
+          "raw_text": "胡椒粉 5g，用于碗汁",
+          "line": 35,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "5g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "胡椒粉",
+          "note": ""
+        },
+        {
+          "raw_text": "白糖 3g，用于碗汁",
+          "line": 36,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "白糖",
+          "note": ""
+        },
+        {
+          "raw_text": "蚝油 15g，用于碗汁",
+          "line": 37,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "蚝油",
+          "note": ""
+        },
+        {
+          "raw_text": "盐 3g，用于碗汁",
+          "line": 38,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "3g",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": ""
+        },
+        {
+          "raw_text": "小米辣 1-2 个",
+          "line": 39,
+          "role": "auxiliary",
+          "quantity_type": "Range",
+          "quantity_raw": "1-2 个",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "小米辣",
+          "note": "L22称不吃辣可不放或换红菜椒，L39/L56正文采用"
+        },
+        {
+          "raw_text": "黄油 20g",
+          "line": 40,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20g",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "黄油",
+          "note": ""
+        },
+        {
+          "raw_text": "食用油 80ml",
+          "line": 41,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "80ml",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食用油",
+          "note": "I01食用油事件R11_U41，L54重复提及"
+        },
+        {
+          "raw_text": "清水",
+          "line": 51,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "清水",
+          "note": "L51碗汁稀释用水，无用量"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R11_S01",
+          "from_step_desc": "虾切开去虾线和沙袋",
+          "to_step_id": "R11_S02",
+          "to_step_desc": "清水洗净控干水分",
+          "evidence_lines": [
+            46,
+            47
+          ],
+          "rationale": "开背去线后清洗控水"
+        },
+        {
+          "from_step_id": "R11_S02",
+          "from_step_desc": "清水洗净控干水分",
+          "to_step_id": "R11_S06",
+          "to_step_desc": "放入控干水分的罗氏虾慢慢煎制",
+          "evidence_lines": [
+            47,
+            55
+          ],
+          "rationale": "虾控干水分后下锅煎制"
+        },
+        {
+          "from_step_id": "R11_S05",
+          "from_step_desc": "锅热倒入食用油",
+          "to_step_id": "R11_S06",
+          "to_step_desc": "放入控干水分的罗氏虾慢慢煎制",
+          "evidence_lines": [
+            54,
+            55
+          ],
+          "rationale": "热锅倒油后煎虾"
+        },
+        {
+          "from_step_id": "R11_S06",
+          "from_step_desc": "放入控干水分的罗氏虾慢慢煎制",
+          "to_step_id": "R11_S07",
+          "to_step_desc": "虾油煎出后加入蒜蓉及小米辣",
+          "evidence_lines": [
+            55,
+            56
+          ],
+          "rationale": "煎出虾油后下蒜蓉小米辣"
+        },
+        {
+          "from_step_id": "R11_S03",
+          "from_step_desc": "将2颗大蒜切成蒜末",
+          "to_step_id": "R11_S07",
+          "to_step_desc": "虾油煎出后加入蒜蓉及小米辣",
+          "evidence_lines": [
+            50,
+            56
+          ],
+          "rationale": "蒜切末后方能加入蒜蓉"
+        },
+        {
+          "from_step_id": "R11_S07",
+          "from_step_desc": "虾油煎出后加入蒜蓉及小米辣",
+          "to_step_id": "R11_S08",
+          "to_step_desc": "闻到蒜蓉香味后加入黄油",
+          "evidence_lines": [
+            56,
+            57
+          ],
+          "rationale": "蒜蓉出香后放黄油"
+        },
+        {
+          "from_step_id": "R11_S08",
+          "from_step_desc": "闻到蒜蓉香味后加入黄油",
+          "to_step_id": "R11_S09",
+          "to_step_desc": "黄油融化翻拌均匀加入碗汁",
+          "evidence_lines": [
+            57,
+            58
+          ],
+          "rationale": "黄油融化后加碗汁"
+        },
+        {
+          "from_step_id": "R11_S04",
+          "from_step_desc": "准备碗汁",
+          "to_step_id": "R11_S09",
+          "to_step_desc": "黄油融化翻拌均匀加入碗汁",
+          "evidence_lines": [
+            51,
+            58
+          ],
+          "rationale": "碗汁调好后倒入锅中"
+        },
+        {
+          "from_step_id": "R11_S09",
+          "from_step_desc": "黄油融化翻拌均匀加入碗汁",
+          "to_step_id": "R11_S10",
+          "to_step_desc": "盖锅盖焖煮2分钟汤汁浓稠出锅",
+          "evidence_lines": [
+            58,
+            59
+          ],
+          "rationale": "烹入碗汁后盖盖焖煮出锅"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "黔式腊肠娃娃菜",
+      "category": "meat_dish",
+      "source_path": "dishes/meat_dish/黔式腊肠娃娃菜/黔式腊肠娃娃菜.md",
+      "pilot": false,
+      "sha256": "e2f9a6d66824886063740947eccc258497d0da508037d96c3ec15e910a9bf341",
+      "cq1a": {
+        "status": "U",
+        "reason": "黔式腊肠(L13/L20)配料未公开，按 01_scope_and_cqs.md“腊肠配方保留缺口”及不按名称猜成分原则，来源与过敏原均未核实，判 U（注：日常语境下腊肠常含猪肉，但原文未披露肉源及配料表，严守文本证据口径不推定含肉）。",
+        "evidence_lines": [
+          5,
+          13,
+          20
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "同 CQ1a，黔式腊肠配料未公开，来源及五项目标覆盖均未知，判 U。",
+        "evidence_lines": [
+          5,
+          13,
+          20
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "conflict",
+        "difficulty_stars": 1,
+        "reason": "L5 宣称“从备料到出锅仅需 15 分钟”，但操作 L26 烧开 750ml 水 + L27 煮腊肠 13 分钟 + L28 煮娃娃菜 2 分钟 + L29-L30 夹出切段切片装盘，仅严格串行计时项 13+2 即已满 15 分钟，完全未计烧水与切装耗时，原文总时长与分步严格矛盾(conflict)，不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          5,
+          7,
+          26,
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Plate"
+        ],
+        "reason": "L26/L34 仅泛称“锅”，未明示锅型，判 U。",
+        "evidence_lines": [
+          26,
+          34,
+          35
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "黔式腊肠 200g",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "200g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "黔式腊肠",
+          "note": "配料未公开，留缺口"
+        },
+        {
+          "raw_text": "娃娃菜 300g",
+          "line": 21,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "300g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "娃娃菜",
+          "note": ""
+        },
+        {
+          "raw_text": "水 750ml",
+          "line": 22,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "750ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "L26重复提及"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R12_S01",
+          "from_step_desc": "锅内放750ml水开火加热至沸腾",
+          "to_step_id": "R12_S02",
+          "to_step_desc": "放入腊肠计时13分钟",
+          "evidence_lines": [
+            26,
+            27
+          ],
+          "rationale": "水沸后放腊肠煮13分钟"
+        },
+        {
+          "from_step_id": "R12_S02",
+          "from_step_desc": "放入腊肠计时13分钟",
+          "to_step_id": "R12_S03",
+          "to_step_desc": "放入娃娃菜计时2分钟",
+          "evidence_lines": [
+            27,
+            28
+          ],
+          "rationale": "腊肠煮13分钟后再下娃娃菜煮2分钟"
+        },
+        {
+          "from_step_id": "R12_S03",
+          "from_step_desc": "放入娃娃菜计时2分钟",
+          "to_step_id": "R12_S04",
+          "to_step_desc": "关火夹出腊肠及娃娃菜",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "娃娃菜煮2分钟后关火夹出"
+        },
+        {
+          "from_step_id": "R12_S04",
+          "from_step_desc": "关火夹出腊肠及娃娃菜",
+          "to_step_id": "R12_S05",
+          "to_step_desc": "娃娃菜切段、腊肠切片装盘",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "夹出后切段切片装盘"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "小米粥",
+      "category": "soup",
+      "source_path": "dishes/soup/小米粥.md",
+      "pilot": false,
+      "sha256": "de965ceae0095c73045666f1b126a1eb61dc4806f8be492cea9dfbc7ce26e27d",
+      "cq1a": {
+        "status": "Y",
+        "reason": "投料清单完整，仅含小米(PlantIngredient)与水(MineralOrWaterIngredient)，均为纯素允许基础来源且逐项核实不含花生与虾。",
+        "evidence_lines": [
+          11,
+          12,
+          16,
+          17
+        ]
+      },
+      "cq1b": {
+        "status": "Y",
+        "reason": "同 CQ1a，仅含小米与水，纯素且逐项核实不含花生、虾及葱姜蒜。",
+        "evidence_lines": [
+          11,
+          12,
+          16,
+          17
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "range",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“大约需要 30-35 分钟”（区间且估算且 >20 分钟），不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5,
+          31
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Bowl",
+          "Lid"
+        ],
+        "reason": "L25 称“锅内”，L31 称“普通锅熬制”（并提高压锅/电饭锅备选），普通锅未明示具体锅型，判 U。",
+        "evidence_lines": [
+          23,
+          25,
+          27,
+          31
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": true,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "小米 100 克",
+          "line": 16,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "100 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "小米",
+          "note": "L23重复提及"
+        },
+        {
+          "raw_text": "水（山泉水最佳） 2000 克",
+          "line": 17,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "2000 克",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R13_S01",
+          "from_step_desc": "小米放碗中用水轻淘一遍",
+          "to_step_id": "R13_S03",
+          "to_step_desc": "水烧开沸腾时将小米倒入锅内",
+          "evidence_lines": [
+            23,
+            25
+          ],
+          "rationale": "小米淘净浮灰后下锅"
+        },
+        {
+          "from_step_id": "R13_S02",
+          "from_step_desc": "水烧开，务必烧开",
+          "to_step_id": "R13_S03",
+          "to_step_desc": "水烧开沸腾时将小米倒入锅内",
+          "evidence_lines": [
+            24,
+            25
+          ],
+          "rationale": "水务必烧开沸腾时才下小米"
+        },
+        {
+          "from_step_id": "R13_S03",
+          "from_step_desc": "水烧开沸腾时将小米倒入锅内",
+          "to_step_id": "R13_S04",
+          "to_step_desc": "搅拌大火熬6-10分钟",
+          "evidence_lines": [
+            25,
+            26
+          ],
+          "rationale": "下小米后搅拌大火熬煮"
+        },
+        {
+          "from_step_id": "R13_S04",
+          "from_step_desc": "搅拌大火熬6-10分钟",
+          "to_step_id": "R13_S05",
+          "to_step_desc": "改中火文火熬15-20分钟",
+          "evidence_lines": [
+            26,
+            27
+          ],
+          "rationale": "大火熬后转中火文火熬制"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "朱雀汤",
+      "category": "soup",
+      "source_path": "dishes/soup/朱雀汤/朱雀汤.md",
+      "pilot": false,
+      "sha256": "ef0a8d60e6a1a914e30952c891bae31b2b681d273c2d0aa5fbfa60f643e1b59c",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含鸡蛋(L11/L20，EggOrDairyIngredient)，违反纯素，判 N（同时全部原料已核清且属蛋奶素允许集，推得 VegetarianRecipe）。",
+        "evidence_lines": [
+          11,
+          12,
+          13,
+          14,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "同 CQ1a，含鸡蛋违反纯素，判 N。",
+        "evidence_lines": [
+          11,
+          20
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "range",
+        "difficulty_stars": 1,
+        "reason": "L3 表述为“前后不到十分钟即可上桌”，属上界/区间表述(<10分钟)而非确定单值，不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [],
+        "prep_tools": [
+          "Bowl"
+        ],
+        "reason": "L28 仅写“水烧开后”，未明示烧水所用主热设备（烧水壶或某类锅），判 U。",
+        "evidence_lines": [
+          27,
+          28
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "一个鸡蛋",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "1 个",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡蛋",
+          "note": ""
+        },
+        {
+          "raw_text": "500ml 水",
+          "line": 21,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "500ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        },
+        {
+          "raw_text": "20 克白糖（根据个人口味调整）",
+          "line": 22,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "白糖",
+          "note": "白糖按植物糖口径"
+        },
+        {
+          "raw_text": "2ml 香油",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "2ml",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "香油（芝麻油）",
+          "note": "L12明示香油（芝麻油），按芝麻植物来源"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R14_S01",
+          "from_step_desc": "鸡蛋在碗中打散再倒入香油",
+          "to_step_id": "R14_S02",
+          "to_step_desc": "水烧开后沸腾状态快速倒入蛋碗",
+          "evidence_lines": [
+            27,
+            28
+          ],
+          "rationale": "鸡蛋打散加香油后冲入沸水"
+        },
+        {
+          "from_step_id": "R14_S02",
+          "from_step_desc": "水烧开后沸腾状态快速倒入蛋碗",
+          "to_step_id": "R14_S03",
+          "to_step_desc": "放入白糖",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "冲蛋成汤后放白糖"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "米粥",
+      "category": "soup",
+      "source_path": "dishes/soup/米粥.md",
+      "pilot": false,
+      "sha256": "538a5fb1becb4d6143f01ccfc98a2685b50de71918e53fd2a1cc7f08616849f5",
+      "cq1a": {
+        "status": "U",
+        "reason": "无已确认动物源或过敏原冲突，但植物油(L13/L22/L29)为可选未决项阻止投料清单闭合，且泛称植物油不能排除花生油，判 U。",
+        "evidence_lines": [
+          13,
+          22,
+          29
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "同 CQ1a，可选植物油未决且不能排除花生油，判 U。",
+        "evidence_lines": [
+          13,
+          22,
+          29
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“全程约需 25 分钟”（估算且 >20 分钟），不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Refrigerator(optional)"
+        ],
+        "reason": "L31 仅泛称“锅中”，未明示锅型，判 U。",
+        "evidence_lines": [
+          30,
+          31
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "一般一个人可以食用 60ml-110ml 的米",
+          "line": 17,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "60ml-110ml/人",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "米",
+          "note": ""
+        },
+        {
+          "raw_text": "水的体积是米饭的体积的 9-12 倍",
+          "line": 18,
+          "role": "auxiliary",
+          "quantity_type": "Conditional",
+          "quantity_raw": "米体积的 9-12 倍",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        },
+        {
+          "raw_text": "植物油（可选） / 油的质量 Mo：生米体积 / 10",
+          "line": 22,
+          "role": "auxiliary",
+          "quantity_type": "Conditional",
+          "quantity_raw": "生米体积 / 10",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "植物油",
+          "note": "L13/L29可选未决，泛称植物油花生覆盖未知，非I01食用油"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R15_S01",
+          "from_step_desc": "（可选）Mo ml油与洗净的米混合",
+          "to_step_id": "R15_S02",
+          "to_step_desc": "（可选）米-油混合物冷藏Tc",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "可选路径中需先混油再冷藏"
+        },
+        {
+          "from_step_id": "R15_S03",
+          "from_step_desc": "将米和水加入锅中",
+          "to_step_id": "R15_S04",
+          "to_step_desc": "开大火加热到T1",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "米水入锅后开大火加热"
+        },
+        {
+          "from_step_id": "R15_S04",
+          "from_step_desc": "开大火加热到T1",
+          "to_step_id": "R15_S05",
+          "to_step_desc": "在T1之前将火关小",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "大火加热至T1前转小火防溢"
+        },
+        {
+          "from_step_id": "R15_S05",
+          "from_step_desc": "在T1之前将火关小",
+          "to_step_id": "R15_S06",
+          "to_step_desc": "加热到Tr关火",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "转小火后继续熬至Tr关火"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "title": "西红柿鸡蛋汤",
+      "category": "soup",
+      "source_path": "dishes/soup/西红柿鸡蛋汤.md",
+      "pilot": false,
+      "sha256": "27692a58fc1659aee6d67ce67bf5cfebf114b12540370ba2a2ef9950a5dd5bc5",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含鸡蛋 1-2 个(L12/L21/L31/L35，EggOrDairyIngredient)，违反纯素，冲突优先判 N（另 L32 泛称“油”、L13“香油”未明芝麻及可选“味素”均存在未知缺口，故亦不推蛋奶素）。",
+        "evidence_lines": [
+          12,
+          13,
+          14,
+          21,
+          32,
+          35
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "明确含鸡蛋(L12/L21)及葱、姜、蒜(L16/L25/L30/L32)，违反纯素与葱姜蒜排除，判 N。",
+        "evidence_lines": [
+          12,
+          16,
+          21,
+          25,
+          30,
+          32
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“预计制作时长 大约 15 分钟”，含“预计/大约”属估算，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Bowl",
+          "Chopsticks",
+          "Whisk"
+        ],
+        "reason": "L32/L34 仅泛称“热锅/锅内”，未明示锅型，判 U。",
+        "evidence_lines": [
+          31,
+          32,
+          34
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "present",
+        "ginger": "present",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "西红柿 1 个",
+          "line": 20,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "1 个",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "西红柿",
+          "note": ""
+        },
+        {
+          "raw_text": "鸡蛋 1-2 个",
+          "line": 21,
+          "role": "main",
+          "quantity_type": "Range",
+          "quantity_raw": "1-2 个",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "鸡蛋",
+          "note": ""
+        },
+        {
+          "raw_text": "香油 2 滴",
+          "line": 22,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "2 滴",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "香油",
+          "note": "未明示芝麻"
+        },
+        {
+          "raw_text": "味素 5 克（可选）",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "5 克",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "味素",
+          "note": "L23/L40可选且味精/味素来源未知；L35操作提及"
+        },
+        {
+          "raw_text": "盐 15 克",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 克",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "盐",
+          "note": ""
+        },
+        {
+          "raw_text": "葱（葱、姜、蒜共 15 克）",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "共 15 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "onion"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "葱",
+          "note": "与姜、蒜共用总量15克"
+        },
+        {
+          "raw_text": "姜（葱、姜、蒜共 15 克）",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "共 15 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "ginger"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "姜",
+          "note": "与葱、蒜共用总量15克"
+        },
+        {
+          "raw_text": "蒜（葱、姜、蒜共 15 克）",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "共 15 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "蒜",
+          "note": "与葱、姜共用总量15克"
+        },
+        {
+          "raw_text": "15 毫升的油",
+          "line": 32,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 毫升",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "油",
+          "note": "泛称油，非明确I01食用油，仅在操作L32出现"
+        },
+        {
+          "raw_text": "水（水的高度大约为锅内菜品高度的 1.2 倍）",
+          "line": 34,
+          "role": "auxiliary",
+          "quantity_type": "Qualitative",
+          "quantity_raw": "约锅内菜品高度1.2倍",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R16_S02",
+          "from_step_desc": "葱姜蒜切碎",
+          "to_step_id": "R16_S04",
+          "to_step_desc": "热锅放15毫升油冒烟后放葱姜蒜翻炒30秒",
+          "evidence_lines": [
+            30,
+            32
+          ],
+          "rationale": "葱姜蒜切碎后下锅煸炒"
+        },
+        {
+          "from_step_id": "R16_S01",
+          "from_step_desc": "西红柿洗净切块",
+          "to_step_id": "R16_S05",
+          "to_step_desc": "放入西红柿翻炒1分钟",
+          "evidence_lines": [
+            29,
+            33
+          ],
+          "rationale": "西红柿切块后下锅"
+        },
+        {
+          "from_step_id": "R16_S04",
+          "from_step_desc": "热锅放15毫升油冒烟后放葱姜蒜翻炒30秒",
+          "to_step_id": "R16_S05",
+          "to_step_desc": "放入西红柿翻炒1分钟",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "葱姜蒜炒香后放西红柿"
+        },
+        {
+          "from_step_id": "R16_S05",
+          "from_step_desc": "放入西红柿翻炒1分钟",
+          "to_step_id": "R16_S06",
+          "to_step_desc": "倒水放盐",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "西红柿炒后倒水加盐"
+        },
+        {
+          "from_step_id": "R16_S03",
+          "from_step_desc": "鸡蛋打碗中搅拌均匀",
+          "to_step_id": "R16_S07",
+          "to_step_desc": "开锅后放鸡蛋液打散放味素和香油",
+          "evidence_lines": [
+            31,
+            35
+          ],
+          "rationale": "蛋液搅匀后下锅"
+        },
+        {
+          "from_step_id": "R16_S06",
+          "from_step_desc": "倒水放盐",
+          "to_step_id": "R16_S07",
+          "to_step_desc": "开锅后放鸡蛋液打散放味素和香油",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "加水烧开后下蛋液"
+        },
+        {
+          "from_step_id": "R16_S07",
+          "from_step_desc": "开锅后放鸡蛋液打散放味素和香油",
+          "to_step_id": "R16_S08",
+          "to_step_desc": "等待30秒关火出锅",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "下蛋液调味后等30秒出锅"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "金针菇汤",
+      "category": "soup",
+      "source_path": "dishes/soup/金针菇汤.md",
+      "pilot": false,
+      "sha256": "b68d4c0b7410c0e649006006ea17c8b094d31592515474780ac02d4fb39a6100",
+      "cq1a": {
+        "status": "U",
+        "reason": "必选味精 5 克(L20/L27)按口径保留来源及目标覆盖缺口，且 L12“鸡蛋（如需要）”为未决可选项，不能闭合投料清单亦无基准确认冲突，判 U。",
+        "evidence_lines": [
+          12,
+          20,
+          27,
+          32
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "同 CQ1a，味精缺口且鸡蛋可选未决，判 U。",
+        "evidence_lines": [
+          12,
+          20,
+          27,
+          32
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“从备菜到出锅大约只需 10 分钟”，含“大约”属估算，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Knife",
+          "Plate"
+        ],
+        "reason": "L26 仅泛称“锅中”，未明示锅型，判 U。",
+        "evidence_lines": [
+          25,
+          26,
+          28
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "金针菇 400-500 克",
+          "line": 18,
+          "role": "main",
+          "quantity_type": "Range",
+          "quantity_raw": "400-500 克",
+          "origin_class_or_unknown": "FungiIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "金针菇",
+          "note": ""
+        },
+        {
+          "raw_text": "食盐 15 克",
+          "line": 19,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15 克",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "食盐",
+          "note": ""
+        },
+        {
+          "raw_text": "味精 5 克",
+          "line": 20,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "5 克",
+          "origin_class_or_unknown": "Unknown",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "味精",
+          "note": "口径明确味精保留来源缺口"
+        },
+        {
+          "raw_text": "水（没过约食材总高度 1.1 倍）",
+          "line": 26,
+          "role": "auxiliary",
+          "quantity_type": "Qualitative",
+          "quantity_raw": "没过约食材总高度 1.1 倍",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        },
+        {
+          "raw_text": "鸡蛋（如需要）",
+          "line": 12,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "鸡蛋",
+          "note": "L12及L32附注可选，未入基准计算/操作"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R17_S01",
+          "from_step_desc": "金针菇徒手掰散洗净备用",
+          "to_step_id": "R17_S02",
+          "to_step_desc": "切段不超5cm",
+          "evidence_lines": [
+            24,
+            25
+          ],
+          "rationale": "掰散洗净后切段"
+        },
+        {
+          "from_step_id": "R17_S02",
+          "from_step_desc": "切段不超5cm",
+          "to_step_id": "R17_S03",
+          "to_step_desc": "放锅中加水沸腾后等3分钟",
+          "evidence_lines": [
+            25,
+            26
+          ],
+          "rationale": "切段后下锅煮沸"
+        },
+        {
+          "from_step_id": "R17_S03",
+          "from_step_desc": "放锅中加水沸腾后等3分钟",
+          "to_step_id": "R17_S04",
+          "to_step_desc": "加入味精和食盐并搅拌",
+          "evidence_lines": [
+            26,
+            27
+          ],
+          "rationale": "煮3分钟后调味搅拌"
+        },
+        {
+          "from_step_id": "R17_S04",
+          "from_step_desc": "加入味精和食盐并搅拌",
+          "to_step_id": "R17_S05",
+          "to_step_desc": "继续加热约30秒关火装盘",
+          "evidence_lines": [
+            27,
+            28
+          ],
+          "rationale": "调味后再加热30秒出锅"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "银耳莲子粥",
+      "category": "soup",
+      "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+      "pilot": true,
+      "sha256": "26b2d70247e989e283a21319280f9f2e38bab15b21be2019127717cf6235d404",
+      "cq1a": {
+        "status": "Y",
+        "reason": "投料清单完整（枸杞虽在L16标可选但L26/L31/L34均实际采用纳入基准），原料为银耳(FungiIngredient)、去心莲子/红枣/枸杞/冰糖(PlantIngredient，冰糖按植物糖口径)与水(MineralOrWaterIngredient)，均为纯素允许基础来源且逐项核实不含花生与虾。",
+        "evidence_lines": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          23,
+          24,
+          25,
+          26,
+          27,
+          32,
+          34,
+          36
+        ]
+      },
+      "cq1b": {
+        "status": "Y",
+        "reason": "同 CQ1a，纯素且逐项核实不含花生、虾及葱姜蒜。",
+        "evidence_lines": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          23,
+          24,
+          25,
+          26,
+          27,
+          32,
+          34,
+          36
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 4,
+        "reason": "L5 表述为“全程大约需要 3.5 小时”（估算且远超 20 分钟），且 L7 难度为 4 星，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          5,
+          7
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Lid",
+          "Spoon"
+        ],
+        "reason": "L32/L33 仅泛称“锅中/锅盖”，未明示锅型，判 U。",
+        "evidence_lines": [
+          32,
+          33,
+          36,
+          37
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": true,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "银耳 60g",
+          "line": 23,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "60g",
+          "origin_class_or_unknown": "FungiIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "银耳",
+          "note": ""
+        },
+        {
+          "raw_text": "去心莲子 20g",
+          "line": 24,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "20g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "去心莲子",
+          "note": ""
+        },
+        {
+          "raw_text": "红枣 6g",
+          "line": 25,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "6g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "红枣",
+          "note": ""
+        },
+        {
+          "raw_text": "枸杞 5-6g",
+          "line": 26,
+          "role": "auxiliary",
+          "quantity_type": "Range",
+          "quantity_raw": "5-6g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "枸杞",
+          "note": "L16标可选但L26/L31/L34正文实际采用，纳入基准"
+        },
+        {
+          "raw_text": "600ml 水",
+          "line": 32,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "600ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "另L31清水浸泡"
+        },
+        {
+          "raw_text": "5g - 10g 冰糖",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "5g - 10g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "冰糖",
+          "note": "L27总量10-20g分两次投放之第1次，冰糖按植物糖"
+        },
+        {
+          "raw_text": "5g - 10g 冰糖",
+          "line": 36,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "5g - 10g",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "冰糖",
+          "note": "第2次投放"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R18_S01",
+          "from_step_desc": "银耳莲子浸泡2小时、红枣浸泡10-20分钟、枸杞洗净备用",
+          "to_step_id": "R18_S02",
+          "to_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "浸泡备料后入锅"
+        },
+        {
+          "from_step_id": "R18_S02",
+          "from_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "to_step_id": "R18_S03",
+          "to_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "下料后待再次烧开转中火"
+        },
+        {
+          "from_step_id": "R18_S03",
+          "from_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "to_step_id": "R18_S04",
+          "to_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "中火熬1小时后放第一批冰糖与枸杞"
+        },
+        {
+          "from_step_id": "R18_S04",
+          "from_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "to_step_id": "R18_S05",
+          "to_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "转小火后继续熬30分钟至粘稠"
+        },
+        {
+          "from_step_id": "R18_S05",
+          "from_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "to_step_id": "R18_S06",
+          "to_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "粘稠后再放第二批冰糖搅拌"
+        },
+        {
+          "from_step_id": "R18_S06",
+          "from_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "to_step_id": "R18_S07",
+          "to_step_desc": "关火用勺盛出",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "搅拌完成后关火盛出"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "title": "电饭煲三文鱼炊饭",
+      "category": "staple",
+      "source_path": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+      "pilot": false,
+      "sha256": "7d454091bacf5da5fd5d77de6bdb4df4352b16585e18cb628c90419463bc723a",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含三文鱼 300g/人(L14/L27，AnimalFleshIngredient)与有盐牛油(L13/L29，所有可信解释均属动物源故归上位 AnimalIngredient，不臆测黄油或牛脂)，违反纯素，判 N。",
+        "evidence_lines": [
+          13,
+          14,
+          27,
+          29,
+          36
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "同 CQ1a，含三文鱼与有盐牛油违反纯素，判 N。",
+        "evidence_lines": [
+          13,
+          14,
+          27,
+          29
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L5 表述为“从备料到出锅大约 45 分钟”（估算且 >20 分钟），不入 CQ2/CQ6。",
+        "evidence_lines": [
+          5,
+          7
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "RiceCooker"
+        ],
+        "prep_tools": [
+          "Knife"
+        ],
+        "reason": "L22/L36/L38/L39 明示唯一主热设备为电饭煲(RiceCooker)，非炒锅，判 N。",
+        "evidence_lines": [
+          22,
+          36,
+          38,
+          39
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": true,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "米 50g / 人",
+          "line": 26,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "50g / 人",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "米",
+          "note": ""
+        },
+        {
+          "raw_text": "三文鱼 300g / 人",
+          "line": 27,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "300g / 人",
+          "origin_class_or_unknown": "AnimalFleshIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "三文鱼",
+          "note": ""
+        },
+        {
+          "raw_text": "水",
+          "line": 28,
+          "role": "auxiliary",
+          "quantity_type": "Qualitative",
+          "quantity_raw": "根据电饭煲的刻度放水",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "L28无量、L38按刻度"
+        },
+        {
+          "raw_text": "牛油一汤匙 / 人",
+          "line": 29,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "一汤匙 / 人",
+          "origin_class_or_unknown": "AnimalIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "有盐牛油",
+          "note": "L13写有盐牛油，乳脂/牛脂歧义仅归上位AnimalIngredient；L37另可多加一汤匙"
+        },
+        {
+          "raw_text": "粟米（可选）",
+          "line": 16,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "粟米",
+          "note": "仅L16出现"
+        },
+        {
+          "raw_text": "金菇（可选）",
+          "line": 17,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "FungiIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "金菇",
+          "note": "L17标可选，L34切碎"
+        },
+        {
+          "raw_text": "冬菇（可选）",
+          "line": 18,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "FungiIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "冬菇",
+          "note": "L18标可选，L34切碎"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R19_S01",
+          "from_step_desc": "三文鱼去鳞去骨",
+          "to_step_id": "R19_S04",
+          "to_step_desc": "把三文鱼、米、牛油放入电饭煲",
+          "evidence_lines": [
+            33,
+            36
+          ],
+          "rationale": "三文鱼处理后入锅"
+        },
+        {
+          "from_step_id": "R19_S03",
+          "from_step_desc": "洗米三次",
+          "to_step_id": "R19_S04",
+          "to_step_desc": "把三文鱼、米、牛油放入电饭煲",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "洗米后放入电饭煲"
+        },
+        {
+          "from_step_id": "R19_S04",
+          "from_step_desc": "把三文鱼、米、牛油放入电饭煲",
+          "to_step_id": "R19_S06",
+          "to_step_desc": "根据电饭煲的刻度放水",
+          "evidence_lines": [
+            36,
+            38
+          ],
+          "rationale": "米料入内胆后按刻度加水"
+        },
+        {
+          "from_step_id": "R19_S06",
+          "from_step_desc": "根据电饭煲的刻度放水",
+          "to_step_id": "R19_S07",
+          "to_step_desc": "电饭煲调至煲饭模式等约30-45分钟",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "放水后启动煲饭模式"
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "title": "煮锅蒸米饭",
+      "category": "staple",
+      "source_path": "dishes/staple/米饭/煮锅蒸米饭.md",
+      "pilot": false,
+      "sha256": "0e9d2218d45694002cea57acad64b4f21353d290e06e8b701cd1fcebe5129285",
+      "cq1a": {
+        "status": "Y",
+        "reason": "投料清单完整，仅含北方大米(PlantIngredient)与水(MineralOrWaterIngredient)，纯素且逐项核实不含花生与虾。",
+        "evidence_lines": [
+          12,
+          13,
+          18,
+          19
+        ]
+      },
+      "cq1b": {
+        "status": "Y",
+        "reason": "同 CQ1a，纯素且逐项核实不含花生、虾及葱姜蒜。",
+        "evidence_lines": [
+          12,
+          13,
+          18,
+          19
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L4 表述为“从下米到出锅大约需要 25 分钟”（估算、不含洗米且 >20 分钟），不入 CQ2/CQ6。",
+        "evidence_lines": [
+          4,
+          6
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "BoilingPot"
+        ],
+        "prep_tools": [
+          "Lid"
+        ],
+        "reason": "L14/L24 明示唯一主热设备为“厚底煮锅”(BoilingPot)，非炒锅，判 N。",
+        "evidence_lines": [
+          14,
+          24
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": true,
+        "VegetarianRecipe": true,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "米：100ml-200ml/人",
+          "line": 18,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "100ml-200ml/人",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "北方大米",
+          "note": ""
+        },
+        {
+          "raw_text": "水：米的体积的 2 倍",
+          "line": 19,
+          "role": "auxiliary",
+          "quantity_type": "Conditional",
+          "quantity_raw": "米的体积的 2 倍",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R20_S01",
+          "from_step_desc": "清洗大米",
+          "to_step_id": "R20_S02",
+          "to_step_desc": "将米和水加入煮锅",
+          "evidence_lines": [
+            23,
+            24
+          ],
+          "rationale": "洗米后入锅"
+        },
+        {
+          "from_step_id": "R20_S02",
+          "from_step_desc": "将米和水加入煮锅",
+          "to_step_id": "R20_S03",
+          "to_step_desc": "大火煮至水沸腾",
+          "evidence_lines": [
+            24,
+            25
+          ],
+          "rationale": "加米水后大火煮沸"
+        },
+        {
+          "from_step_id": "R20_S03",
+          "from_step_desc": "大火煮至水沸腾",
+          "to_step_id": "R20_S04",
+          "to_step_desc": "搅拌底部防止粘黏",
+          "evidence_lines": [
+            25,
+            26
+          ],
+          "rationale": "沸腾后搅底防粘"
+        },
+        {
+          "from_step_id": "R20_S04",
+          "from_step_desc": "搅拌底部防止粘黏",
+          "to_step_id": "R20_S05",
+          "to_step_desc": "盖盖转小火加热10-15分钟",
+          "evidence_lines": [
+            26,
+            27
+          ],
+          "rationale": "搅拌后盖盖转小火焖煮"
+        },
+        {
+          "from_step_id": "R20_S05",
+          "from_step_desc": "盖盖转小火加热10-15分钟",
+          "to_step_id": "R20_S06",
+          "to_step_desc": "关火静置5分钟",
+          "evidence_lines": [
+            27,
+            28
+          ],
+          "rationale": "小火煮完后关火静置"
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "title": "电饭煲蒸米饭",
+      "category": "staple",
+      "source_path": "dishes/staple/米饭/电饭煲蒸米饭.md",
+      "pilot": false,
+      "sha256": "f65532dde2c9b84f1ba5d5c9e66ad1f2f9be06ed48797c13b64ad4e1f4b5b6ad",
+      "cq1a": {
+        "status": "U",
+        "reason": "L12“江南米或北方大米”与 L21-L22 构成未决二选一候选，按 PLAN 4.2.4/6.2 及 01_scope_and_cqs.md“无决定的候选阻止闭合”原则，投料清单不闭合故 OWL 不推得 VeganRecipe，主结果判 U（注：两支候选单看均仅含大米与水，逐支均为纯素且无过敏原）。",
+        "evidence_lines": [
+          12,
+          13,
+          21,
+          22
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "同 CQ1a，未决二选一候选阻止投料清单闭合，主结果判 U（两支单看均无葱姜蒜）。",
+        "evidence_lines": [
+          12,
+          13,
+          21,
+          22
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 1,
+        "reason": "L3 表述为“从洗米到焖好大约需要四十分钟”（估算且 >20 分钟），不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "N",
+        "heat_cookware": [
+          "RiceCooker"
+        ],
+        "prep_tools": [],
+        "reason": "L11/L29/L30/L32 明示唯一主热设备为电饭煲(RiceCooker)，非炒锅，判 N。",
+        "evidence_lines": [
+          11,
+          29,
+          30,
+          32
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "verifiedAbsent",
+        "shrimp": "verifiedAbsent",
+        "onion": "verifiedAbsent",
+        "ginger": "verifiedAbsent",
+        "garlic": "verifiedAbsent"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "江南米或北方大米（100ml-200ml/人）",
+          "line": 17,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "100ml-200ml/人",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "江南米/北方大米",
+          "note": "L12/L21-22为未决二选一候选，阻止清单闭合"
+        },
+        {
+          "raw_text": "水（指尖量水法：约2.6厘米或2厘米）",
+          "line": 21,
+          "role": "auxiliary",
+          "quantity_type": "Conditional",
+          "quantity_raw": "约2.6厘米(江南米)/约2厘米(北方大米)",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "L21-L22随米种变化"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R21_S01",
+          "from_step_desc": "清洗米",
+          "to_step_id": "R21_S02",
+          "to_step_desc": "将米和水一起加入电饭煲中",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "洗米后入电饭煲"
+        },
+        {
+          "from_step_id": "R21_S02",
+          "from_step_desc": "将米和水一起加入电饭煲中",
+          "to_step_id": "R21_S03",
+          "to_step_desc": "连接电源进入加热模式等约30分钟",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "入锅后通电加热"
+        },
+        {
+          "from_step_id": "R21_S03",
+          "from_step_desc": "连接电源进入加热模式等约30分钟",
+          "to_step_id": "R21_S04",
+          "to_step_desc": "待电饭煲自动进入保温模式后",
+          "evidence_lines": [
+            30,
+            31
+          ],
+          "rationale": "加热完成后转保温"
+        },
+        {
+          "from_step_id": "R21_S04",
+          "from_step_desc": "待电饭煲自动进入保温模式后",
+          "to_step_id": "R21_S05",
+          "to_step_desc": "在电饭煲中闷10-15分钟",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "进保温后焖10-15分钟"
+        },
+        {
+          "from_step_id": "R21_S05",
+          "from_step_desc": "在电饭煲中闷10-15分钟",
+          "to_step_id": "R21_S06",
+          "to_step_desc": "盛出米",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "焖好后盛出"
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "title": "老干妈拌面",
+      "category": "staple",
+      "source_path": "dishes/staple/老干妈拌面.md",
+      "pilot": false,
+      "sha256": "ecef27ed60d0291d10119c27608e030f214c0cf7f2ada25b0dad5138833521b7",
+      "cq1a": {
+        "status": "U",
+        "reason": "无已确认动物源或过敏原冲突，但老干妈(未定具体SKU与配料表，部分品种含花生)、酱油及面(未明是否含蛋)均为配料未公开的复合食材，判 U。",
+        "evidence_lines": [
+          11,
+          12,
+          13,
+          22,
+          23,
+          24
+        ]
+      },
+      "cq1b": {
+        "status": "U",
+        "reason": "同 CQ1a，老干妈/酱油/面成分及五项目标覆盖均未知，判 U。",
+        "evidence_lines": [
+          11,
+          12,
+          13
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 1,
+        "reason": "L3 表述为“从烧水到出锅只需大约十 分钟”，含“大约”属估算，不入 CQ2/CQ6。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Chopsticks",
+          "Bowl"
+        ],
+        "reason": "L28/L29 仅泛称“锅中”，未明示锅型，判 U。",
+        "evidence_lines": [
+          28,
+          29,
+          31,
+          32
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "水 1 升",
+          "line": 21,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "1 升",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": ""
+        },
+        {
+          "raw_text": "面量 120 克 * 份数",
+          "line": 22,
+          "role": "main",
+          "quantity_type": "Conditional",
+          "quantity_raw": "120 克 * 份数",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "面",
+          "note": ""
+        },
+        {
+          "raw_text": "老干妈 15ml * 份数",
+          "line": 23,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "15ml * 份数",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "老干妈",
+          "note": ""
+        },
+        {
+          "raw_text": "酱油 5ml * 份数",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "5ml * 份数",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "酱油",
+          "note": ""
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R22_S01",
+          "from_step_desc": "将水倒入锅中并煮沸",
+          "to_step_id": "R22_S02",
+          "to_step_desc": "将面均匀放入锅中",
+          "evidence_lines": [
+            28,
+            29
+          ],
+          "rationale": "水沸后下面"
+        },
+        {
+          "from_step_id": "R22_S02",
+          "from_step_desc": "将面均匀放入锅中",
+          "to_step_id": "R22_S03",
+          "to_step_desc": "煮的过程中注意搅拌防粘",
+          "evidence_lines": [
+            29,
+            30
+          ],
+          "rationale": "下面后在煮制中搅拌"
+        },
+        {
+          "from_step_id": "R22_S03",
+          "from_step_desc": "煮的过程中注意搅拌防粘",
+          "to_step_id": "R22_S04",
+          "to_step_desc": "挑起自然滑落后再等30秒关火",
+          "evidence_lines": [
+            30,
+            31
+          ],
+          "rationale": "煮熟达标后关火"
+        },
+        {
+          "from_step_id": "R22_S04",
+          "from_step_desc": "挑起自然滑落后再等30秒关火",
+          "to_step_id": "R22_S05",
+          "to_step_desc": "将面夹入碗中",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "关火后夹出装碗"
+        },
+        {
+          "from_step_id": "R22_S05",
+          "from_step_desc": "将面夹入碗中",
+          "to_step_id": "R22_S06",
+          "to_step_desc": "按计量放入老干妈和酱油",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "面入碗后加调料"
+        },
+        {
+          "from_step_id": "R22_S06",
+          "from_step_desc": "按计量放入老干妈和酱油",
+          "to_step_id": "R22_S07",
+          "to_step_desc": "用筷子拌均匀",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "加调料后拌匀"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "title": "酸辣蕨根粉",
+      "category": "staple",
+      "source_path": "dishes/staple/酸辣蕨根粉.md",
+      "pilot": false,
+      "sha256": "bb0c2ae5cf0ef7af900199448eafd0c201c0e65745df676d9a8d0b8fe4e60a1f",
+      "cq1a": {
+        "status": "U",
+        "reason": "无已确认动物源或花生/虾冲突，但油泼辣子、酱油、香醋均为配料未公开的复合调料（油泼辣子所用底油与辅料未知），判 U。",
+        "evidence_lines": [
+          12,
+          13,
+          14,
+          26
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "操作正文 L52 明确执行“将准备的葱、蒜、小米辣切碎后撒在粉上”，按口径“正文明确实际加入的可选项纳入基准”，基准含葱(onion:present)与蒜(garlic:present)，冲突优先判 N；若按 L16-L17/L57 附注走“不加葱蒜”变体，则因油泼辣子/酱油/香醋未公开仍为 U（不会变 Y）。",
+        "evidence_lines": [
+          15,
+          16,
+          17,
+          52,
+          57,
+          60
+        ]
+      },
+      "cq2": {
+        "match_main": true,
+        "total_time_minutes": 10,
+        "time_status": "exact",
+        "difficulty_stars": 2,
+        "reason": "L3 明示“从准备到完成只需 10 分钟”（无约/估计/区间字眼），L35 煮粉 8 分钟 < 10 分钟且调汁备料可并行，文本本身无严格算术矛盾（注：2分钟内烧开3/5锅水并过冷水时间偏紧，但不构成类似 R12 的 13+2=15 严格矛盾）；L5 难度 2 星，满足 CQ2。",
+        "evidence_lines": [
+          3,
+          5,
+          34,
+          35
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "Chopsticks",
+          "Bowl",
+          "Knife"
+        ],
+        "reason": "L20 仅写“一口有点深度的锅”，未明示锅型（炒锅或煮锅/汤锅），判 U。",
+        "evidence_lines": [
+          20,
+          34,
+          48
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": true,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": false
+      },
+      "target_coverage": {
+        "peanut": "unknown",
+        "shrimp": "unknown",
+        "onion": "present",
+        "ginger": "unknown",
+        "garlic": "present"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "蕨根粉",
+          "line": 11,
+          "role": "main",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "蕨根粉",
+          "note": ""
+        },
+        {
+          "raw_text": "油泼辣子（酱油:醋:油泼辣子=3:2:2）",
+          "line": 26,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "比例 3:2:2",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "油泼辣子",
+          "note": ""
+        },
+        {
+          "raw_text": "酱油（酱油:醋:油泼辣子=3:2:2）",
+          "line": 26,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "比例 3:2:2",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "酱油",
+          "note": ""
+        },
+        {
+          "raw_text": "香醋/醋（酱油:醋:油泼辣子=3:2:2）",
+          "line": 26,
+          "role": "seasoning",
+          "quantity_type": "Conditional",
+          "quantity_raw": "比例 3:2:2",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "香醋",
+          "note": ""
+        },
+        {
+          "raw_text": "盐（如果清淡可加 2 至 5 克）",
+          "line": 27,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "quantity_raw": "2 至 5 克",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "盐",
+          "note": "L27/L42/L58酌情条件加入"
+        },
+        {
+          "raw_text": "糖（如果不够鲜可加 2 克）",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "2 克",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": true,
+          "canonical_hint": "糖",
+          "note": "L28/L43/L58酌情条件加入"
+        },
+        {
+          "raw_text": "水（锅中约为深度 3/5 的水）",
+          "line": 34,
+          "role": "auxiliary",
+          "quantity_type": "Qualitative",
+          "quantity_raw": "约为深度 3/5",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "另L50过冷水"
+        },
+        {
+          "raw_text": "小米辣（可选；L52正文撒入）",
+          "line": 15,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "小米辣",
+          "note": "L15标可选、L52正文采用、L60附注不吃辣可不加"
+        },
+        {
+          "raw_text": "蒜（可选；L52正文撒入）",
+          "line": 16,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "garlic"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "蒜",
+          "note": "L16标可选、L52正文采用、L57附注不加无大碍"
+        },
+        {
+          "raw_text": "葱（可选；L52正文撒入）",
+          "line": 17,
+          "role": "auxiliary",
+          "quantity_type": "Unknown",
+          "quantity_raw": "",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [
+            "onion"
+          ],
+          "optional_or_pending": false,
+          "canonical_hint": "葱",
+          "note": "L17标可选、L52正文采用、L57附注不加无大碍"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R23_S01",
+          "from_step_desc": "锅中加深度3/5水烧开",
+          "to_step_id": "R23_S02",
+          "to_step_desc": "水沸后加蕨根粉中小火煮8分钟",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "水烧开后下蕨根粉"
+        },
+        {
+          "from_step_id": "R23_S02",
+          "from_step_desc": "水沸后加蕨根粉中小火煮8分钟",
+          "to_step_id": "R23_S03",
+          "to_step_desc": "出锅",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "煮8分钟后出锅"
+        },
+        {
+          "from_step_id": "R23_S04",
+          "from_step_desc": "按配比加入酱油、醋、油泼辣子",
+          "to_step_id": "R23_S05",
+          "to_step_desc": "用筷子蘸取尝一口",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "先配好基础酱料再尝味"
+        },
+        {
+          "from_step_id": "R23_S05",
+          "from_step_desc": "用筷子蘸取尝一口",
+          "to_step_id": "R23_S08",
+          "to_step_desc": "充分搅拌至大部分颗粒状调料溶解",
+          "evidence_lines": [
+            41,
+            44
+          ],
+          "rationale": "尝味调节后充分搅拌溶解"
+        },
+        {
+          "from_step_id": "R23_S08",
+          "from_step_desc": "充分搅拌至大部分颗粒状调料溶解",
+          "to_step_id": "R23_S10",
+          "to_step_desc": "碗中加入上一步调制的酱料",
+          "evidence_lines": [
+            44,
+            49
+          ],
+          "rationale": "酱料调好后加入碗中"
+        },
+        {
+          "from_step_id": "R23_S09",
+          "from_step_desc": "取一个碗",
+          "to_step_id": "R23_S10",
+          "to_step_desc": "碗中加入上一步调制的酱料",
+          "evidence_lines": [
+            48,
+            49
+          ],
+          "rationale": "先取碗再加酱料"
+        },
+        {
+          "from_step_id": "R23_S03",
+          "from_step_desc": "出锅",
+          "to_step_id": "R23_S11",
+          "to_step_desc": "将蕨根粉过冷水后放入酱料中",
+          "evidence_lines": [
+            36,
+            50
+          ],
+          "rationale": "煮好的蕨根粉出锅过冷水后入碗"
+        },
+        {
+          "from_step_id": "R23_S10",
+          "from_step_desc": "碗中加入上一步调制的酱料",
+          "to_step_id": "R23_S11",
+          "to_step_desc": "将蕨根粉过冷水后放入酱料中",
+          "evidence_lines": [
+            49,
+            50
+          ],
+          "rationale": "碗中有酱料后再放入蕨根粉"
+        },
+        {
+          "from_step_id": "R23_S11",
+          "from_step_desc": "将蕨根粉过冷水后放入酱料中",
+          "to_step_id": "R23_S12",
+          "to_step_desc": "充分搅拌",
+          "evidence_lines": [
+            50,
+            51
+          ],
+          "rationale": "粉放入酱料后充分拌匀"
+        },
+        {
+          "from_step_id": "R23_S12",
+          "from_step_desc": "充分搅拌",
+          "to_step_id": "R23_S13",
+          "to_step_desc": "将葱、蒜、小米辣切碎撒在粉上",
+          "evidence_lines": [
+            51,
+            52
+          ],
+          "rationale": "拌匀后撒上配菜收尾"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "title": "麻辣减脂荞麦面",
+      "category": "staple",
+      "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+      "pilot": true,
+      "sha256": "842c2e5a99448688cdbff763e1e56e3908c2d8e28f285396ba0e9541249ee6ce",
+      "cq1a": {
+        "status": "N",
+        "reason": "明确含全脂牛奶 150ml(L11/L31/L42，EggOrDairyIngredient 违反纯素)及花生酱 15g(L11/L30/L42，命中 peanut:present)，双重违反 CQ1a，判 N。",
+        "evidence_lines": [
+          11,
+          30,
+          31,
+          42,
+          50
+        ]
+      },
+      "cq1b": {
+        "status": "N",
+        "reason": "同 CQ1a，含牛奶与花生酱，判 N。",
+        "evidence_lines": [
+          11,
+          30,
+          31,
+          42
+        ]
+      },
+      "cq2": {
+        "match_main": false,
+        "total_time_minutes": null,
+        "time_status": "estimated",
+        "difficulty_stars": 2,
+        "reason": "L3 表述为“全程约 20 分钟即可端锅开吃”，含“约”字属估算时长，不入 CQ2/CQ6 主结果。",
+        "evidence_lines": [
+          3,
+          5
+        ]
+      },
+      "cq3": {
+        "status": "U",
+        "heat_cookware": [
+          "Pot(unspecified)"
+        ],
+        "prep_tools": [
+          "WashingBasin"
+        ],
+        "reason": "L13/L41/L44 仅写“直径 18cm 的小锅”，未明示具体锅具类别，按保守口径判 U（注：18cm 小锅通常为奶锅/汤锅而非炒锅，但原文未明确排除）。",
+        "evidence_lines": [
+          13,
+          41,
+          44
+        ]
+      },
+      "cq6": {
+        "QuickRecipe": false,
+        "VeganRecipe": false,
+        "VegetarianRecipe": false,
+        "MeatRecipe": false,
+        "QuickVeganRecipe": false,
+        "NonVeganRecipe_aux": true
+      },
+      "target_coverage": {
+        "peanut": "present",
+        "shrimp": "unknown",
+        "onion": "unknown",
+        "ginger": "unknown",
+        "garlic": "unknown"
+      },
+      "raw_ingredients": [
+        {
+          "raw_text": "半干荞麦面 100g",
+          "line": 26,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "100g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "半干荞麦面",
+          "note": ""
+        },
+        {
+          "raw_text": "娃娃菜 8 片（共 150g）",
+          "line": 27,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "8 片（共 150g）",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "娃娃菜",
+          "note": ""
+        },
+        {
+          "raw_text": "生菜 6 片（共 80g）",
+          "line": 28,
+          "role": "main",
+          "quantity_type": "Exact",
+          "quantity_raw": "6 片（共 80g）",
+          "origin_class_or_unknown": "PlantIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生菜",
+          "note": ""
+        },
+        {
+          "raw_text": "火锅底料 25g",
+          "line": 29,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "25g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "火锅底料",
+          "note": ""
+        },
+        {
+          "raw_text": "花生酱 15g",
+          "line": 30,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "15g",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [
+            "peanut"
+          ],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "花生酱",
+          "note": "明示花生直接成分，其余成分未闭合"
+        },
+        {
+          "raw_text": "全脂牛奶 150ml",
+          "line": 31,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "150ml",
+          "origin_class_or_unknown": "EggOrDairyIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "全脂牛奶",
+          "note": ""
+        },
+        {
+          "raw_text": "生抽 6ml",
+          "line": 32,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "6ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "生抽",
+          "note": ""
+        },
+        {
+          "raw_text": "辣椒油 10ml",
+          "line": 33,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "辣椒油",
+          "note": ""
+        },
+        {
+          "raw_text": "醋 20ml",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "20ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "醋",
+          "note": "L51附注不能吃酸可不加"
+        },
+        {
+          "raw_text": "花椒油 10ml",
+          "line": 35,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "quantity_raw": "10ml",
+          "origin_class_or_unknown": "CompoundIngredient(undisclosed)",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "花椒油",
+          "note": ""
+        },
+        {
+          "raw_text": "水 500ml",
+          "line": 36,
+          "role": "auxiliary",
+          "quantity_type": "Exact",
+          "quantity_raw": "500ml",
+          "origin_class_or_unknown": "MineralOrWaterIngredient",
+          "allergens": [],
+          "pungent_spice": [],
+          "optional_or_pending": false,
+          "canonical_hint": "水",
+          "note": "L41重复提及"
+        }
+      ],
+      "explicit_necessary_dependencies": [
+        {
+          "from_step_id": "R24_S01",
+          "from_step_desc": "娃娃菜、生菜洗好备用",
+          "to_step_id": "R24_S02",
+          "to_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "娃娃菜洗净后下锅"
+        },
+        {
+          "from_step_id": "R24_S02",
+          "from_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "to_step_id": "R24_S03",
+          "to_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "水沸腾后转小火下调料煮5分钟"
+        },
+        {
+          "from_step_id": "R24_S03",
+          "from_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "to_step_id": "R24_S04",
+          "to_step_desc": "加入生菜再煮2分钟",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "底料汤煮5分钟后再放生菜煮2分钟"
+        },
+        {
+          "from_step_id": "R24_S04",
+          "from_step_desc": "加入生菜再煮2分钟",
+          "to_step_id": "R24_S05",
+          "to_step_desc": "加入醋、花椒油关火端锅开吃",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "生菜煮2分钟后加醋花椒油关火"
+        }
+      ]
+    }
+  ],
+  "cq_summary_full": {
+    "parameters": {
+      "cq1a": [
+        "peanut",
+        "shrimp"
+      ],
+      "cq1b": [
+        "peanut",
+        "shrimp",
+        "onion",
+        "ginger",
+        "garlic"
+      ],
+      "cq2": [
+        20,
+        2
+      ],
+      "cq3": "Wok",
+      "cq4": [
+        "R06",
+        "R06_S08"
+      ],
+      "cq5": "I01",
+      "cq6": [
+        "QuickRecipe",
+        "VeganRecipe",
+        "VegetarianRecipe",
+        "MeatRecipe",
+        "QuickVeganRecipe"
+      ]
+    },
+    "recipe_ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24"
+    ],
+    "cq1a": {
+      "status_by_recipe": {
+        "R01": "U",
+        "R02": "U",
+        "R03": "Y",
+        "R04": "Y",
+        "R05": "N",
+        "R06": "N",
+        "R07": "N",
+        "R08": "N",
+        "R09": "N",
+        "R10": "N",
+        "R11": "N",
+        "R12": "U",
+        "R13": "Y",
+        "R14": "N",
+        "R15": "U",
+        "R16": "N",
+        "R17": "U",
+        "R18": "Y",
+        "R19": "N",
+        "R20": "Y",
+        "R21": "U",
+        "R22": "U",
+        "R23": "U",
+        "R24": "N"
+      },
+      "Y": [
+        "R03",
+        "R04",
+        "R13",
+        "R18",
+        "R20"
+      ],
+      "N": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R14",
+        "R16",
+        "R19",
+        "R24"
+      ],
+      "U": [
+        "R01",
+        "R02",
+        "R12",
+        "R15",
+        "R17",
+        "R21",
+        "R22",
+        "R23"
+      ]
+    },
+    "cq1b": {
+      "status_by_recipe": {
+        "R01": "U",
+        "R02": "N",
+        "R03": "Y",
+        "R04": "Y",
+        "R05": "N",
+        "R06": "N",
+        "R07": "N",
+        "R08": "N",
+        "R09": "N",
+        "R10": "N",
+        "R11": "N",
+        "R12": "U",
+        "R13": "Y",
+        "R14": "N",
+        "R15": "U",
+        "R16": "N",
+        "R17": "U",
+        "R18": "Y",
+        "R19": "N",
+        "R20": "Y",
+        "R21": "U",
+        "R22": "U",
+        "R23": "N",
+        "R24": "N"
+      },
+      "Y": [
+        "R03",
+        "R04",
+        "R13",
+        "R18",
+        "R20"
+      ],
+      "N": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R14",
+        "R16",
+        "R19",
+        "R23",
+        "R24"
+      ],
+      "U": [
+        "R01",
+        "R12",
+        "R15",
+        "R17",
+        "R21",
+        "R22"
+      ]
+    },
+    "cq2": {
+      "matched_ids": [
+        "R01",
+        "R02",
+        "R06",
+        "R23"
+      ],
+      "rows": [
+        {
+          "id": "R01",
+          "total_time_minutes": 10,
+          "difficulty_stars": 2,
+          "time_status": "exact"
+        },
+        {
+          "id": "R02",
+          "total_time_minutes": 15,
+          "difficulty_stars": 2,
+          "time_status": "exact"
+        },
+        {
+          "id": "R06",
+          "total_time_minutes": 15,
+          "difficulty_stars": 2,
+          "time_status": "exact"
+        },
+        {
+          "id": "R23",
+          "total_time_minutes": 10,
+          "difficulty_stars": 2,
+          "time_status": "exact"
+        }
+      ],
+      "non_main_time_categories": {
+        "conflict": [
+          "R12"
+        ],
+        "range": [
+          "R03",
+          "R13",
+          "R14"
+        ],
+        "estimated": [
+          "R04",
+          "R05",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R24"
+        ],
+        "missing": []
+      }
+    },
+    "cq3": {
+      "status_by_recipe": {
+        "R01": "U",
+        "R02": "U",
+        "R03": "N",
+        "R04": "U",
+        "R05": "Y",
+        "R06": "U",
+        "R07": "N",
+        "R08": "Y",
+        "R09": "N",
+        "R10": "U",
+        "R11": "U",
+        "R12": "U",
+        "R13": "U",
+        "R14": "U",
+        "R15": "U",
+        "R16": "U",
+        "R17": "U",
+        "R18": "U",
+        "R19": "N",
+        "R20": "N",
+        "R21": "N",
+        "R22": "U",
+        "R23": "U",
+        "R24": "U"
+      },
+      "Y": [
+        "R05",
+        "R08"
+      ],
+      "N": [
+        "R03",
+        "R07",
+        "R09",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "U": [
+        "R01",
+        "R02",
+        "R04",
+        "R06",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R22",
+        "R23",
+        "R24"
+      ]
+    },
+    "cq4": {
+      "recipe_id": "R06",
+      "target_step": "R06_S08",
+      "direct": [
+        {
+          "step_id": "R06_S05",
+          "desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "line": 35
+        },
+        {
+          "step_id": "R06_S07",
+          "desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "line": 37
+        }
+      ],
+      "indirect_only": [
+        {
+          "step_id": "R06_S01",
+          "desc": "西红柿洗净切小块备用",
+          "line": 31
+        },
+        {
+          "step_id": "R06_S02",
+          "desc": "西葫芦洗净切菱形备用",
+          "line": 32
+        },
+        {
+          "step_id": "R06_S03",
+          "desc": "打三个鸡蛋到碗里打散搅匀备用",
+          "line": 33
+        },
+        {
+          "step_id": "R06_S04",
+          "desc": "热锅放入5ml-10ml食用油",
+          "line": 34
+        },
+        {
+          "step_id": "R06_S06",
+          "desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "line": 36
+        }
+      ],
+      "all_predecessors": [
+        {
+          "step_id": "R06_S01",
+          "desc": "西红柿洗净切小块备用",
+          "line": 31
+        },
+        {
+          "step_id": "R06_S02",
+          "desc": "西葫芦洗净切菱形备用",
+          "line": 32
+        },
+        {
+          "step_id": "R06_S03",
+          "desc": "打三个鸡蛋到碗里打散搅匀备用",
+          "line": 33
+        },
+        {
+          "step_id": "R06_S04",
+          "desc": "热锅放入5ml-10ml食用油",
+          "line": 34
+        },
+        {
+          "step_id": "R06_S05",
+          "desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "line": 35
+        },
+        {
+          "step_id": "R06_S06",
+          "desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "line": 36
+        },
+        {
+          "step_id": "R06_S07",
+          "desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "line": 37
+        }
+      ]
+    },
+    "cq5": {
+      "target_ingredient": "I01",
+      "target_name": "食用油",
+      "events": [
+        {
+          "recipe_id": "R01",
+          "usage_id": "R01_U28",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 2,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "2ml 食用油",
+          "note": "L11列必备原料，L28操作投放2ml食用油"
+        },
+        {
+          "recipe_id": "R02",
+          "usage_id": "R02_U24",
+          "line": 24,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 15,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "食用油 15 ml",
+          "note": "L34操作“加入 15 ml 食用油”系同一次投放，不重复计"
+        },
+        {
+          "recipe_id": "R06",
+          "usage_id": "R06_U34",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "value": null,
+          "lo": 5,
+          "hi": 10,
+          "unit": "ml",
+          "raw": "5ml - 10ml 食用油",
+          "note": "L26总量10-20ml，操作L34与L36明确分两次投放，此为第1次"
+        },
+        {
+          "recipe_id": "R06",
+          "usage_id": "R06_U36",
+          "line": 36,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "value": null,
+          "lo": 5,
+          "hi": 10,
+          "unit": "ml",
+          "raw": "5ml - 10ml 食用油",
+          "note": "第2次投放"
+        },
+        {
+          "recipe_id": "R07",
+          "usage_id": "R07_U31",
+          "line": 31,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 10,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "食用油 10 ml",
+          "note": "L16列原料，L31计算10ml，L35腌鸡时投入"
+        },
+        {
+          "recipe_id": "R08",
+          "usage_id": "R08_U28",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 15,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "食用油 (15ml)",
+          "note": "L41操作写作1大匙食用油，系同一次投放"
+        },
+        {
+          "recipe_id": "R11",
+          "usage_id": "R11_U41",
+          "line": 41,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 80,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "食用油 80ml",
+          "note": "L24列原料，L41计算80ml，L54操作倒入食用油覆盖锅底"
+        }
+      ],
+      "excluded_other_oil_notes": [
+        {
+          "recipe_id": "R05",
+          "lines": [
+            14,
+            42
+          ],
+          "reason": "仅作无猪油时的替代建议，基准使用猪油"
+        },
+        {
+          "recipe_id": "R15",
+          "lines": [
+            13,
+            22,
+            29
+          ],
+          "reason": "明示为可选植物油，非I01食用油且未决"
+        },
+        {
+          "recipe_id": "R16",
+          "lines": [
+            32
+          ],
+          "reason": "原文仅泛称“15 毫升的油”，未明示为食用油"
+        }
+      ]
+    },
+    "cq6": {
+      "QuickRecipe": [
+        "R01",
+        "R02",
+        "R06",
+        "R23"
+      ],
+      "VeganRecipe": [
+        "R03",
+        "R04",
+        "R13",
+        "R18",
+        "R20"
+      ],
+      "VegetarianRecipe": [
+        "R03",
+        "R04",
+        "R13",
+        "R14",
+        "R18",
+        "R20"
+      ],
+      "MeatRecipe": [
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R19"
+      ],
+      "QuickVeganRecipe": [],
+      "NonVeganRecipe_aux": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R14",
+        "R16",
+        "R19",
+        "R24"
+      ]
+    }
+  },
+  "cq_summary_pilot": {
+    "parameters": {
+      "cq1a": [
+        "peanut",
+        "shrimp"
+      ],
+      "cq1b": [
+        "peanut",
+        "shrimp",
+        "onion",
+        "ginger",
+        "garlic"
+      ],
+      "cq2": [
+        20,
+        2
+      ],
+      "cq3": "Wok",
+      "cq4": [
+        "R18",
+        "R18_S06"
+      ],
+      "cq5": "I01",
+      "cq6": [
+        "QuickRecipe",
+        "VeganRecipe",
+        "VegetarianRecipe",
+        "MeatRecipe",
+        "QuickVeganRecipe"
+      ]
+    },
+    "recipe_ids": [
+      "R06",
+      "R08",
+      "R18",
+      "R24"
+    ],
+    "cq1a": {
+      "status_by_recipe": {
+        "R06": "N",
+        "R08": "N",
+        "R18": "Y",
+        "R24": "N"
+      },
+      "Y": [
+        "R18"
+      ],
+      "N": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "U": []
+    },
+    "cq1b": {
+      "status_by_recipe": {
+        "R06": "N",
+        "R08": "N",
+        "R18": "Y",
+        "R24": "N"
+      },
+      "Y": [
+        "R18"
+      ],
+      "N": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "U": []
+    },
+    "cq2": {
+      "matched_ids": [
+        "R06"
+      ],
+      "rows": [
+        {
+          "id": "R06",
+          "total_time_minutes": 15,
+          "difficulty_stars": 2,
+          "time_status": "exact"
+        }
+      ],
+      "non_main_time_categories": {
+        "conflict": [],
+        "range": [],
+        "estimated": [
+          "R08",
+          "R18",
+          "R24"
+        ],
+        "missing": []
+      }
+    },
+    "cq3": {
+      "status_by_recipe": {
+        "R06": "U",
+        "R08": "Y",
+        "R18": "U",
+        "R24": "U"
+      },
+      "Y": [
+        "R08"
+      ],
+      "N": [],
+      "U": [
+        "R06",
+        "R18",
+        "R24"
+      ]
+    },
+    "cq4": {
+      "recipe_id": "R18",
+      "target_step": "R18_S06",
+      "direct": [
+        {
+          "step_id": "R18_S05",
+          "desc": "小火继续熬30分钟至银耳粘稠",
+          "line": 35
+        }
+      ],
+      "indirect_only": [
+        {
+          "step_id": "R18_S01",
+          "desc": "银耳莲子浸泡2小时、红枣浸泡10-20分钟、枸杞洗净备用",
+          "line": 31
+        },
+        {
+          "step_id": "R18_S02",
+          "desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "line": 32
+        },
+        {
+          "step_id": "R18_S03",
+          "desc": "水再次烧开后盖盖转中火继续熬",
+          "line": 33
+        },
+        {
+          "step_id": "R18_S04",
+          "desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "line": 34
+        }
+      ],
+      "all_predecessors": [
+        {
+          "step_id": "R18_S01",
+          "desc": "银耳莲子浸泡2小时、红枣浸泡10-20分钟、枸杞洗净备用",
+          "line": 31
+        },
+        {
+          "step_id": "R18_S02",
+          "desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "line": 32
+        },
+        {
+          "step_id": "R18_S03",
+          "desc": "水再次烧开后盖盖转中火继续熬",
+          "line": 33
+        },
+        {
+          "step_id": "R18_S04",
+          "desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "line": 34
+        },
+        {
+          "step_id": "R18_S05",
+          "desc": "小火继续熬30分钟至银耳粘稠",
+          "line": 35
+        }
+      ]
+    },
+    "cq5": {
+      "target_ingredient": "I01",
+      "target_name": "食用油",
+      "events": [
+        {
+          "recipe_id": "R06",
+          "usage_id": "R06_U34",
+          "line": 34,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "value": null,
+          "lo": 5,
+          "hi": 10,
+          "unit": "ml",
+          "raw": "5ml - 10ml 食用油",
+          "note": "L26总量10-20ml，操作L34与L36明确分两次投放，此为第1次"
+        },
+        {
+          "recipe_id": "R06",
+          "usage_id": "R06_U36",
+          "line": 36,
+          "role": "seasoning",
+          "quantity_type": "Range",
+          "value": null,
+          "lo": 5,
+          "hi": 10,
+          "unit": "ml",
+          "raw": "5ml - 10ml 食用油",
+          "note": "第2次投放"
+        },
+        {
+          "recipe_id": "R08",
+          "usage_id": "R08_U28",
+          "line": 28,
+          "role": "seasoning",
+          "quantity_type": "Exact",
+          "value": 15,
+          "lo": null,
+          "hi": null,
+          "unit": "ml",
+          "raw": "食用油 (15ml)",
+          "note": "L41操作写作1大匙食用油，系同一次投放"
+        }
+      ],
+      "excluded_other_oil_notes": [
+        {
+          "recipe_id": "R05",
+          "lines": [
+            14,
+            42
+          ],
+          "reason": "仅作无猪油时的替代建议，基准使用猪油"
+        },
+        {
+          "recipe_id": "R15",
+          "lines": [
+            13,
+            22,
+            29
+          ],
+          "reason": "明示为可选植物油，非I01食用油且未决"
+        },
+        {
+          "recipe_id": "R16",
+          "lines": [
+            32
+          ],
+          "reason": "原文仅泛称“15 毫升的油”，未明示为食用油"
+        }
+      ]
+    },
+    "cq6": {
+      "QuickRecipe": [
+        "R06"
+      ],
+      "VeganRecipe": [
+        "R18"
+      ],
+      "VegetarianRecipe": [
+        "R18"
+      ],
+      "MeatRecipe": [
+        "R08"
+      ],
+      "QuickVeganRecipe": [],
+      "NonVeganRecipe_aux": [
+        "R06",
+        "R08",
+        "R24"
+      ]
+    }
+  }
+}

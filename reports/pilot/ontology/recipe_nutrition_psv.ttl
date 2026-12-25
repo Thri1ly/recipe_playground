@@ -1,0 +1,20 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rec:calories a owl:DatatypeProperty ;
+    rdfs:label "calories"@en,
+        "热量"@zh ;
+    rdfs:comment "以千卡表示的能量"@zh ;
+    rdfs:domain rec:NutritionalProfile ;
+    rdfs:range xsd:decimal .
+
+<http://example.org/ontology/recipe/nutrition> a owl:Ontology ;
+    owl:imports <http://example.org/ontology/recipe> .
+
+rec:NutritionalProfile a owl:Class ;
+    rdfs:label "Nutritional Profile"@en,
+        "营养档案"@zh ;
+    rdfs:comment "用于记录营养信息的独立扩展示例"@zh .
+

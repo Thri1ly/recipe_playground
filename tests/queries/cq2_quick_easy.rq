@@ -1,0 +1,6 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?minutes ?stars ?source WHERE {
+ ?id a rec:Recipe ; rec:totalTimeMinutes ?minutes ; rec:difficultyLevel ?stars ; rec:timeSource ?source .
+ FILTER(?minutes>0 && ?minutes <= ?limitTime && ?stars <= ?limitStars)
+}

@@ -1,0 +1,219 @@
+{
+  "rates": {
+    "来源确定率 · 全部食材节点": {
+      "n": 19,
+      "d": 31,
+      "rate": "61.29%"
+    },
+    "扣除复合料的来源确定率": {
+      "n": 19,
+      "d": 21,
+      "rate": "90.48%"
+    },
+    "直接投料食材去重后来源确定率": {
+      "n": 18,
+      "d": 30,
+      "rate": "60.00%"
+    },
+    "按投料事件计的来源确定率": {
+      "n": 20,
+      "d": 34,
+      "rate": "58.82%"
+    },
+    "扣除复合料的投料事件来源确定率": {
+      "n": 20,
+      "d": 24,
+      "rate": "83.33%"
+    },
+    "复合料完整解析率": {
+      "n": 0,
+      "d": 10,
+      "rate": "0.00%"
+    },
+    "Exact 或 Range 可计算率": {
+      "n": 34,
+      "d": 34,
+      "rate": "100.00%"
+    },
+    "CQ1A 可判定率": {
+      "n": 4,
+      "d": 4,
+      "rate": "100.00%"
+    },
+    "CQ1B 可判定率": {
+      "n": 4,
+      "d": 4,
+      "rate": "100.00%"
+    },
+    "CQ3 可判定率": {
+      "n": 1,
+      "d": 4,
+      "rate": "25.00%"
+    }
+  },
+  "screening": {
+    "cq1a": {
+      "Y": [
+        "R18"
+      ],
+      "N": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "U": [],
+      "evidence_gaps": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "released_with_gaps": []
+    },
+    "cq1b": {
+      "Y": [
+        "R18"
+      ],
+      "N": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "U": [],
+      "evidence_gaps": [
+        "R06",
+        "R08",
+        "R24"
+      ],
+      "released_with_gaps": []
+    },
+    "cq3": {
+      "Y": [
+        "R08"
+      ],
+      "N": [],
+      "U": [
+        "R06",
+        "R18",
+        "R24"
+      ],
+      "evidence_gaps": [
+        "R06",
+        "R18",
+        "R24"
+      ],
+      "released_with_gaps": []
+    }
+  },
+  "equipment": {
+    "Pot": [
+      "R06",
+      "R18",
+      "R24"
+    ],
+    "unspecified": [],
+    "other": []
+  },
+  "quantities": {
+    "R06_U23": "Exact",
+    "R06_U24": "Exact",
+    "R06_U25": "Exact",
+    "R06_U27": "Exact",
+    "R06_U34": "Range",
+    "R06_U36": "Range",
+    "R08_U28": "Exact",
+    "R08_U22": "Exact",
+    "R08_U23": "Exact",
+    "R08_U24": "Exact",
+    "R08_U29": "Exact",
+    "R08_U30": "Exact",
+    "R08_U31": "Exact",
+    "R08_U32": "Exact",
+    "R08_U33": "Exact",
+    "R08_U34": "Exact",
+    "R18_U23": "Exact",
+    "R18_U24": "Exact",
+    "R18_U25": "Exact",
+    "R18_U26": "Range",
+    "R18_U32": "Exact",
+    "R24_U36": "Exact",
+    "R18_U34": "Range",
+    "R18_U36": "Range",
+    "R24_U26": "Exact",
+    "R24_U27": "Exact",
+    "R24_U28": "Exact",
+    "R24_U29": "Exact",
+    "R24_U30": "Exact",
+    "R24_U31": "Exact",
+    "R24_U32": "Exact",
+    "R24_U33": "Exact",
+    "R24_U34": "Exact",
+    "R24_U35": "Exact"
+  },
+  "unresolved": [
+    "I01",
+    "I25",
+    "I26_R08",
+    "I27_R08",
+    "I57_R24",
+    "I59_R24",
+    "I60_R24",
+    "I62_R24",
+    "I63_R24",
+    "I64_R24",
+    "LightSoy_R24",
+    "SoySauce_R08"
+  ],
+  "compound_incomplete": [
+    "I26_R08",
+    "I27_R08",
+    "I57_R24",
+    "I59_R24",
+    "I60_R24",
+    "I62_R24",
+    "I63_R24",
+    "I64_R24",
+    "LightSoy_R24",
+    "SoySauce_R08"
+  ],
+  "formal": {
+    "ingredient_mapping": {
+      "status": "PENDING",
+      "numerator": null,
+      "denominator": null,
+      "rate": "N/A"
+    },
+    "dependency": {
+      "status": "PENDING",
+      "numerator": null,
+      "denominator": null,
+      "rate": "N/A"
+    },
+    "unknown_cq1a": {
+      "status": "PENDING",
+      "numerator": null,
+      "denominator": null,
+      "rate": "N/A"
+    },
+    "unknown_cq1b": {
+      "status": "PENDING",
+      "numerator": null,
+      "denominator": null,
+      "rate": "N/A"
+    },
+    "unknown_cq3": {
+      "status": "PENDING",
+      "numerator": null,
+      "denominator": null,
+      "rate": "N/A"
+    }
+  },
+  "baseline_delta": {
+    "cq1a": [],
+    "cq1b": [],
+    "cq2": [],
+    "cq3": [],
+    "cq4": [],
+    "cq5": [],
+    "cq6": []
+  }
+}

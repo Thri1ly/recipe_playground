@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "scripts/03_build_abox.py"
+  ],
+  "elapsed": 1.187,
+  "manifest": "b233bf0fc2214d01324a467bb85d9a1e150d947bf242d78ea7d7bfeffb3e6062",
+  "script": "88722479f53ba88d36d1decfb20d6339c6ebd53d57b2c525bf6ca1df93bc1c3a",
+  "exit": 0,
+  "records": 24,
+  "triples": 9670,
+  "usages": 132,
+  "steps": 160,
+  "annotations": "5892d3580cea3a9346f4c9336ec57d8e6e78562e996f5f9797c6250ac2485b77"
+}

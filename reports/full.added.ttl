@@ -1,0 +1,1084 @@
+@prefix ns1: <http://example.org/ontology/recipe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ns1:AnimalFleshIngredient rdfs:subClassOf ns1:ContainsFlesh .
+
+ns1:AnimalIngredient rdfs:subClassOf ns1:ContainsAnimal .
+
+ns1:EggOrDairyIngredient rdfs:subClassOf ns1:VegetarianBase .
+
+ns1:FungiIngredient rdfs:subClassOf ns1:VeganBase .
+
+ns1:MineralOrWaterIngredient rdfs:subClassOf ns1:VeganBase .
+
+ns1:PlantIngredient rdfs:subClassOf ns1:VeganBase .
+
+ns1:QuickVeganRecipe rdfs:subClassOf ns1:QuickRecipe,
+        ns1:VeganRecipe .
+
+ns1:directlyDependsOn rdfs:subPropertyOf ns1:dependsOn .
+
+<http://inferrences> a owl:Ontology .
+
+ns1:ContainsFlesh rdfs:subClassOf ns1:ContainsAnimal .
+
+ns1:I02 ns1:usedInRecipe ns1:R01 .
+
+ns1:I05 ns1:usedInRecipe ns1:R02 .
+
+ns1:I07 ns1:usedInRecipe ns1:R03 .
+
+ns1:I09 ns1:usedInRecipe ns1:R04 .
+
+ns1:I10 ns1:usedInRecipe ns1:R05 .
+
+ns1:I11 ns1:usedInRecipe ns1:R05 .
+
+ns1:I12 ns1:usedInRecipe ns1:R06 .
+
+ns1:I14 ns1:usedInRecipe ns1:R07 .
+
+ns1:I15 ns1:usedInRecipe ns1:R07 .
+
+ns1:I16 ns1:usedInRecipe ns1:R07 .
+
+ns1:I19_R07 ns1:usedInRecipe ns1:R07 .
+
+ns1:I19_R11 ns1:usedInRecipe ns1:R11 .
+
+ns1:I20 ns1:usedInRecipe ns1:R08 .
+
+ns1:I24 ns1:usedInRecipe ns1:R08 .
+
+ns1:I25 ns1:usedInRecipe ns1:R08 .
+
+ns1:I26_R08 ns1:usedInRecipe ns1:R08 .
+
+ns1:I27_R08 ns1:usedInRecipe ns1:R08 .
+
+ns1:I27_R09 ns1:usedInRecipe ns1:R09 .
+
+ns1:I27_R10 ns1:usedInRecipe ns1:R10 .
+
+ns1:I28 ns1:usedInRecipe ns1:R09 .
+
+ns1:I29 ns1:usedInRecipe ns1:R10 .
+
+ns1:I31 ns1:usedInRecipe ns1:R11 .
+
+ns1:I32_R11 ns1:usedInRecipe ns1:R11 .
+
+ns1:I33 ns1:usedInRecipe ns1:R11 .
+
+ns1:I34 ns1:usedInRecipe ns1:R11 .
+
+ns1:I36 ns1:usedInRecipe ns1:R11 .
+
+ns1:I37_R12 ns1:usedInRecipe ns1:R12 .
+
+ns1:I39 ns1:usedInRecipe ns1:R13 .
+
+ns1:I41 ns1:usedInRecipe ns1:R16 .
+
+ns1:I44 ns1:usedInRecipe ns1:R17 .
+
+ns1:I45 ns1:usedInRecipe ns1:R18 .
+
+ns1:I46 ns1:usedInRecipe ns1:R18 .
+
+ns1:I47 ns1:usedInRecipe ns1:R18 .
+
+ns1:I48 ns1:usedInRecipe ns1:R18 .
+
+ns1:I49 ns1:usedInRecipe ns1:R18 .
+
+ns1:I50 ns1:usedInRecipe ns1:R19 .
+
+ns1:I51_R19 ns1:usedInRecipe ns1:R19 .
+
+ns1:I52_R22 ns1:usedInRecipe ns1:R22 .
+
+ns1:I53_R22 ns1:usedInRecipe ns1:R22 .
+
+ns1:I54_R23 ns1:usedInRecipe ns1:R23 .
+
+ns1:I55_R23 ns1:usedInRecipe ns1:R23 .
+
+ns1:I56_R23 ns1:usedInRecipe ns1:R23 .
+
+ns1:I57_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I58 ns1:usedInRecipe ns1:R24 .
+
+ns1:I59_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I60_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I61 ns1:usedInRecipe ns1:R24 .
+
+ns1:I62_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I63_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I64_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:I65 ns1:usedInRecipe ns1:R16 .
+
+ns1:LightSoy_R07 ns1:usedInRecipe ns1:R07 .
+
+ns1:LightSoy_R10 ns1:usedInRecipe ns1:R10 .
+
+ns1:LightSoy_R11 ns1:usedInRecipe ns1:R11 .
+
+ns1:LightSoy_R24 ns1:usedInRecipe ns1:R24 .
+
+ns1:R01_S01 ns1:precedes ns1:R01_S07 .
+
+ns1:R01_S03 ns1:precedes ns1:R01_S07 .
+
+ns1:R01_S05 ns1:precedes ns1:R01_S07 .
+
+ns1:R01_S06 ns1:dependsOn ns1:R01_S02 .
+
+ns1:R05_S01 ns1:precedes ns1:R05_S06 .
+
+ns1:R05_S02 ns1:precedes ns1:R05_S06 .
+
+ns1:R05_S04 ns1:precedes ns1:R05_S06 .
+
+ns1:R07_S01 ns1:precedes ns1:R07_S05 .
+
+ns1:R07_S03 ns1:precedes ns1:R07_S05 .
+
+ns1:R07_S04 ns1:dependsOn ns1:R07_S02 .
+
+ns1:R09_S03 ns1:precedes ns1:R09_S06 .
+
+ns1:R10_S01 ns1:precedes ns1:R10_S03 .
+
+ns1:R10_S03 ns1:dependsOn ns1:R10_S01 .
+
+ns1:R11_S04 ns1:precedes ns1:R11_S10 .
+
+ns1:R13_S03 ns1:precedes ns1:R13_S05 .
+
+ns1:R14_S01 ns1:precedes ns1:R14_S03 .
+
+ns1:R14_S03 ns1:dependsOn ns1:R14_S01 .
+
+ns1:R15_S04 ns1:precedes ns1:R15_S06 .
+
+ns1:R15_S05 ns1:dependsOn ns1:R15_S03 .
+
+ns1:R16_S03 ns1:precedes ns1:R16_S08 .
+
+ns1:R19_S04 ns1:precedes ns1:R19_S07 .
+
+ns1:R23_S06 ns1:dependsOn ns1:R23_S04 .
+
+ns1:R23_S07 ns1:dependsOn ns1:R23_S04 .
+
+ns1:SoySauce_R08 ns1:usedInRecipe ns1:R08 .
+
+ns1:SoySauce_R09 ns1:usedInRecipe ns1:R09 .
+
+ns1:SoySauce_R22 ns1:usedInRecipe ns1:R22 .
+
+ns1:SoySauce_R23 ns1:usedInRecipe ns1:R23 .
+
+ns1:VeganAllowed rdfs:subClassOf ns1:VegetarianAllowed .
+
+ns1:I17 ns1:usedInRecipe ns1:R07,
+        ns1:R16 .
+
+ns1:I21 ns1:usedInRecipe ns1:R08,
+        ns1:R10 .
+
+ns1:I22 ns1:usedInRecipe ns1:R08,
+        ns1:R09 .
+
+ns1:I30 ns1:usedInRecipe ns1:R10,
+        ns1:R14 .
+
+ns1:I35 ns1:usedInRecipe ns1:R11,
+        ns1:R23 .
+
+ns1:I38 ns1:usedInRecipe ns1:R12,
+        ns1:R24 .
+
+ns1:I42 ns1:usedInRecipe ns1:R16,
+        ns1:R17 .
+
+ns1:I43 ns1:usedInRecipe ns1:R16,
+        ns1:R23 .
+
+ns1:I67 ns1:usedInRecipe ns1:R11,
+        ns1:R14 .
+
+ns1:R01_S02 ns1:precedes ns1:R01_S06,
+        ns1:R01_S07 .
+
+ns1:R03 a ns1:ListedRecipe,
+        ns1:VeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I07 .
+
+ns1:R03_S03 ns1:precedes ns1:R03_S06,
+        ns1:R03_S07 .
+
+ns1:R04 a ns1:ListedRecipe,
+        ns1:VeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I09,
+        ns1:Tomato .
+
+ns1:R06_S02 ns1:precedes ns1:R06_S08,
+        ns1:R06_S09 .
+
+ns1:R06_S05 ns1:precedes ns1:R06_S07,
+        ns1:R06_S09 .
+
+ns1:R07_S02 ns1:precedes ns1:R07_S04,
+        ns1:R07_S05 .
+
+ns1:R08_S03 ns1:dependsOn ns1:R08_S01 ;
+    ns1:precedes ns1:R08_S06 .
+
+ns1:R08_S04 ns1:dependsOn ns1:R08_S02 ;
+    ns1:precedes ns1:R08_S06 .
+
+ns1:R08_S05 ns1:dependsOn ns1:R08_S01,
+        ns1:R08_S02 .
+
+ns1:R09_S02 ns1:precedes ns1:R09_S05,
+        ns1:R09_S06 .
+
+ns1:R09_S04 ns1:dependsOn ns1:R09_S01 ;
+    ns1:precedes ns1:R09_S06 .
+
+ns1:R09_S05 ns1:dependsOn ns1:R09_S01,
+        ns1:R09_S02 .
+
+ns1:R12_S02 ns1:precedes ns1:R12_S04,
+        ns1:R12_S05 .
+
+ns1:R12_S03 ns1:dependsOn ns1:R12_S01 ;
+    ns1:precedes ns1:R12_S05 .
+
+ns1:R12_S04 ns1:dependsOn ns1:R12_S01,
+        ns1:R12_S02 .
+
+ns1:R13 a ns1:ListedRecipe,
+        ns1:VeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I39 .
+
+ns1:R13_S01 ns1:precedes ns1:R13_S04,
+        ns1:R13_S05 .
+
+ns1:R13_S02 ns1:precedes ns1:R13_S04,
+        ns1:R13_S05 .
+
+ns1:R13_S04 ns1:dependsOn ns1:R13_S01,
+        ns1:R13_S02 .
+
+ns1:R15 ns1:usesIngredient ns1:I03,
+        ns1:I40 .
+
+ns1:R15_S03 ns1:precedes ns1:R15_S05,
+        ns1:R15_S06 .
+
+ns1:R15_S06 ns1:dependsOn ns1:R15_S03,
+        ns1:R15_S04 .
+
+ns1:R17_S02 ns1:precedes ns1:R17_S04,
+        ns1:R17_S05 .
+
+ns1:R17_S03 ns1:dependsOn ns1:R17_S01 ;
+    ns1:precedes ns1:R17_S05 .
+
+ns1:R17_S04 ns1:dependsOn ns1:R17_S01,
+        ns1:R17_S02 .
+
+ns1:R19_S01 ns1:precedes ns1:R19_S06,
+        ns1:R19_S07 .
+
+ns1:R19_S03 ns1:precedes ns1:R19_S06,
+        ns1:R19_S07 .
+
+ns1:R19_S06 ns1:dependsOn ns1:R19_S01,
+        ns1:R19_S03 .
+
+ns1:R20 a ns1:ListedRecipe,
+        ns1:VeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I40 .
+
+ns1:R21 ns1:usesIngredient ns1:I03,
+        ns1:I40 .
+
+ns1:R24_S02 ns1:precedes ns1:R24_S04,
+        ns1:R24_S05 .
+
+ns1:R24_S03 ns1:dependsOn ns1:R24_S01 ;
+    ns1:precedes ns1:R24_S05 .
+
+ns1:R24_S04 ns1:dependsOn ns1:R24_S01,
+        ns1:R24_S02 .
+
+ns1:VegetarianBase rdfs:subClassOf ns1:AtomicIngredient,
+        ns1:VegetarianAllowed .
+
+ns1:R02_S07 ns1:precedes ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R03_S02 ns1:precedes ns1:R03_S05,
+        ns1:R03_S06,
+        ns1:R03_S07 .
+
+ns1:R03_S04 ns1:dependsOn ns1:R03_S01 ;
+    ns1:precedes ns1:R03_S06,
+        ns1:R03_S07 .
+
+ns1:R03_S05 ns1:dependsOn ns1:R03_S01,
+        ns1:R03_S02 ;
+    ns1:precedes ns1:R03_S07 .
+
+ns1:R05_S06 ns1:dependsOn ns1:R05_S01,
+        ns1:R05_S02,
+        ns1:R05_S04 .
+
+ns1:R06_S01 ns1:precedes ns1:R06_S07,
+        ns1:R06_S08,
+        ns1:R06_S09 .
+
+ns1:R07_S05 ns1:dependsOn ns1:R07_S01,
+        ns1:R07_S02,
+        ns1:R07_S03 .
+
+ns1:R08_S01 ns1:precedes ns1:R08_S03,
+        ns1:R08_S05,
+        ns1:R08_S06 .
+
+ns1:R08_S02 ns1:precedes ns1:R08_S04,
+        ns1:R08_S05,
+        ns1:R08_S06 .
+
+ns1:R09_S01 ns1:precedes ns1:R09_S04,
+        ns1:R09_S05,
+        ns1:R09_S06 .
+
+ns1:R11_S03 ns1:precedes ns1:R11_S08,
+        ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R12 a ns1:ListedRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I37_R12,
+        ns1:I38 .
+
+ns1:R12_S01 ns1:precedes ns1:R12_S03,
+        ns1:R12_S04,
+        ns1:R12_S05 .
+
+ns1:R12_S05 ns1:dependsOn ns1:R12_S01,
+        ns1:R12_S02,
+        ns1:R12_S03 .
+
+ns1:R13_S05 ns1:dependsOn ns1:R13_S01,
+        ns1:R13_S02,
+        ns1:R13_S03 .
+
+ns1:R16_S01 ns1:precedes ns1:R16_S06,
+        ns1:R16_S07,
+        ns1:R16_S08 .
+
+ns1:R16_S04 ns1:precedes ns1:R16_S06,
+        ns1:R16_S07,
+        ns1:R16_S08 .
+
+ns1:R16_S05 ns1:dependsOn ns1:R16_S02 ;
+    ns1:precedes ns1:R16_S07,
+        ns1:R16_S08 .
+
+ns1:R17_S01 ns1:precedes ns1:R17_S03,
+        ns1:R17_S04,
+        ns1:R17_S05 .
+
+ns1:R17_S05 ns1:dependsOn ns1:R17_S01,
+        ns1:R17_S02,
+        ns1:R17_S03 .
+
+ns1:R19_S07 ns1:dependsOn ns1:R19_S01,
+        ns1:R19_S03,
+        ns1:R19_S04 .
+
+ns1:R20_S02 ns1:precedes ns1:R20_S04,
+        ns1:R20_S05,
+        ns1:R20_S06 .
+
+ns1:R20_S03 ns1:dependsOn ns1:R20_S01 ;
+    ns1:precedes ns1:R20_S05,
+        ns1:R20_S06 .
+
+ns1:R20_S04 ns1:dependsOn ns1:R20_S01,
+        ns1:R20_S02 ;
+    ns1:precedes ns1:R20_S06 .
+
+ns1:R20_S05 ns1:dependsOn ns1:R20_S01,
+        ns1:R20_S02,
+        ns1:R20_S03 .
+
+ns1:R21_S02 ns1:precedes ns1:R21_S04,
+        ns1:R21_S05,
+        ns1:R21_S06 .
+
+ns1:R21_S03 ns1:dependsOn ns1:R21_S01 ;
+    ns1:precedes ns1:R21_S05,
+        ns1:R21_S06 .
+
+ns1:R21_S04 ns1:dependsOn ns1:R21_S01,
+        ns1:R21_S02 ;
+    ns1:precedes ns1:R21_S06 .
+
+ns1:R21_S05 ns1:dependsOn ns1:R21_S01,
+        ns1:R21_S02,
+        ns1:R21_S03 .
+
+ns1:R23_S02 ns1:precedes ns1:R23_S11,
+        ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R23_S03 ns1:dependsOn ns1:R23_S01 ;
+    ns1:precedes ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R23_S08 ns1:precedes ns1:R23_S11,
+        ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R23_S09 ns1:precedes ns1:R23_S11,
+        ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R23_S10 ns1:dependsOn ns1:R23_S04 ;
+    ns1:precedes ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R24_S01 ns1:precedes ns1:R24_S03,
+        ns1:R24_S04,
+        ns1:R24_S05 .
+
+ns1:R24_S05 ns1:dependsOn ns1:R24_S01,
+        ns1:R24_S02,
+        ns1:R24_S03 .
+
+ns1:Tomato ns1:usedInRecipe ns1:R04,
+        ns1:R06,
+        ns1:R16 .
+
+ns1:VeganBase rdfs:subClassOf ns1:VeganAllowed,
+        ns1:VegetarianBase .
+
+ns1:I13 ns1:usedInRecipe ns1:R06,
+        ns1:R10,
+        ns1:R14,
+        ns1:R16 .
+
+ns1:I40 ns1:usedInRecipe ns1:R15,
+        ns1:R19,
+        ns1:R20,
+        ns1:R21 .
+
+ns1:R01 a ns1:QuickRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I02,
+        ns1:I03,
+        ns1:I04 .
+
+ns1:R01_S07 ns1:dependsOn ns1:R01_S01,
+        ns1:R01_S02,
+        ns1:R01_S03,
+        ns1:R01_S05 .
+
+ns1:R02_S02 ns1:precedes ns1:R02_S08,
+        ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R02_S04 ns1:precedes ns1:R02_S08,
+        ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R02_S06 ns1:precedes ns1:R02_S08,
+        ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R03_S01 ns1:precedes ns1:R03_S04,
+        ns1:R03_S05,
+        ns1:R03_S06,
+        ns1:R03_S07 .
+
+ns1:R03_S06 ns1:dependsOn ns1:R03_S01,
+        ns1:R03_S02,
+        ns1:R03_S03,
+        ns1:R03_S04 .
+
+ns1:R04_S02 ns1:precedes ns1:R04_S04,
+        ns1:R04_S05,
+        ns1:R04_S06,
+        ns1:R04_S07 .
+
+ns1:R04_S03 ns1:dependsOn ns1:R04_S01 ;
+    ns1:precedes ns1:R04_S05,
+        ns1:R04_S06,
+        ns1:R04_S07 .
+
+ns1:R04_S04 ns1:dependsOn ns1:R04_S01,
+        ns1:R04_S02 ;
+    ns1:precedes ns1:R04_S06,
+        ns1:R04_S07 .
+
+ns1:R04_S05 ns1:dependsOn ns1:R04_S01,
+        ns1:R04_S02,
+        ns1:R04_S03 ;
+    ns1:precedes ns1:R04_S07 .
+
+ns1:R04_S06 ns1:dependsOn ns1:R04_S01,
+        ns1:R04_S02,
+        ns1:R04_S03,
+        ns1:R04_S04 .
+
+ns1:R05 a ns1:ListedRecipe,
+        ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I04,
+        ns1:I06,
+        ns1:I10,
+        ns1:I11 .
+
+ns1:R06_S03 ns1:precedes ns1:R06_S06,
+        ns1:R06_S07,
+        ns1:R06_S08,
+        ns1:R06_S09 .
+
+ns1:R06_S04 ns1:precedes ns1:R06_S06,
+        ns1:R06_S07,
+        ns1:R06_S08,
+        ns1:R06_S09 .
+
+ns1:R06_S06 ns1:dependsOn ns1:R06_S03,
+        ns1:R06_S04 ;
+    ns1:precedes ns1:R06_S08,
+        ns1:R06_S09 .
+
+ns1:R08_S06 ns1:dependsOn ns1:R08_S01,
+        ns1:R08_S02,
+        ns1:R08_S03,
+        ns1:R08_S04 .
+
+ns1:R09_S06 ns1:dependsOn ns1:R09_S01,
+        ns1:R09_S02,
+        ns1:R09_S03,
+        ns1:R09_S04 .
+
+ns1:R11_S02 ns1:precedes ns1:R11_S07,
+        ns1:R11_S08,
+        ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R11_S05 ns1:precedes ns1:R11_S07,
+        ns1:R11_S08,
+        ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R11_S06 ns1:dependsOn ns1:R11_S01 ;
+    ns1:precedes ns1:R11_S08,
+        ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R14 a ns1:ListedRecipe,
+        ns1:NonVeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I13,
+        ns1:I30,
+        ns1:I67 .
+
+ns1:R16_S02 ns1:precedes ns1:R16_S05,
+        ns1:R16_S06,
+        ns1:R16_S07,
+        ns1:R16_S08 .
+
+ns1:R16_S06 ns1:dependsOn ns1:R16_S01,
+        ns1:R16_S02,
+        ns1:R16_S04 ;
+    ns1:precedes ns1:R16_S08 .
+
+ns1:R16_S07 ns1:dependsOn ns1:R16_S01,
+        ns1:R16_S02,
+        ns1:R16_S04,
+        ns1:R16_S05 .
+
+ns1:R17 ns1:usesIngredient ns1:I03,
+        ns1:I04,
+        ns1:I42,
+        ns1:I44 .
+
+ns1:R18_S02 ns1:precedes ns1:R18_S04,
+        ns1:R18_S05,
+        ns1:R18_S06,
+        ns1:R18_S07 .
+
+ns1:R18_S03 ns1:dependsOn ns1:R18_S01 ;
+    ns1:precedes ns1:R18_S05,
+        ns1:R18_S06,
+        ns1:R18_S07 .
+
+ns1:R18_S04 ns1:dependsOn ns1:R18_S01,
+        ns1:R18_S02 ;
+    ns1:precedes ns1:R18_S06,
+        ns1:R18_S07 .
+
+ns1:R18_S05 ns1:dependsOn ns1:R18_S01,
+        ns1:R18_S02,
+        ns1:R18_S03 ;
+    ns1:precedes ns1:R18_S07 .
+
+ns1:R18_S06 ns1:dependsOn ns1:R18_S01,
+        ns1:R18_S02,
+        ns1:R18_S03,
+        ns1:R18_S04 .
+
+ns1:R19 a ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I40,
+        ns1:I50,
+        ns1:I51_R19 .
+
+ns1:R20_S01 ns1:precedes ns1:R20_S03,
+        ns1:R20_S04,
+        ns1:R20_S05,
+        ns1:R20_S06 .
+
+ns1:R20_S06 ns1:dependsOn ns1:R20_S01,
+        ns1:R20_S02,
+        ns1:R20_S03,
+        ns1:R20_S04 .
+
+ns1:R21_S01 ns1:precedes ns1:R21_S03,
+        ns1:R21_S04,
+        ns1:R21_S05,
+        ns1:R21_S06 .
+
+ns1:R21_S06 ns1:dependsOn ns1:R21_S01,
+        ns1:R21_S02,
+        ns1:R21_S03,
+        ns1:R21_S04 .
+
+ns1:R22 a ns1:ListedRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I52_R22,
+        ns1:I53_R22,
+        ns1:SoySauce_R22 .
+
+ns1:R22_S02 ns1:precedes ns1:R22_S04,
+        ns1:R22_S05,
+        ns1:R22_S06,
+        ns1:R22_S07 .
+
+ns1:R22_S03 ns1:dependsOn ns1:R22_S01 ;
+    ns1:precedes ns1:R22_S05,
+        ns1:R22_S06,
+        ns1:R22_S07 .
+
+ns1:R22_S04 ns1:dependsOn ns1:R22_S01,
+        ns1:R22_S02 ;
+    ns1:precedes ns1:R22_S06,
+        ns1:R22_S07 .
+
+ns1:R22_S05 ns1:dependsOn ns1:R22_S01,
+        ns1:R22_S02,
+        ns1:R22_S03 ;
+    ns1:precedes ns1:R22_S07 .
+
+ns1:R22_S06 ns1:dependsOn ns1:R22_S01,
+        ns1:R22_S02,
+        ns1:R22_S03,
+        ns1:R22_S04 .
+
+ns1:R23_S01 ns1:precedes ns1:R23_S03,
+        ns1:R23_S11,
+        ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R02 a ns1:ListedRecipe,
+        ns1:QuickRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I03,
+        ns1:I04,
+        ns1:I05,
+        ns1:I06 .
+
+ns1:R02_S01 ns1:precedes ns1:R02_S05,
+        ns1:R02_S08,
+        ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R02_S03 ns1:precedes ns1:R02_S05,
+        ns1:R02_S08,
+        ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R02_S05 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S03 ;
+    ns1:precedes ns1:R02_S09,
+        ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R03_S07 ns1:dependsOn ns1:R03_S01,
+        ns1:R03_S02,
+        ns1:R03_S03,
+        ns1:R03_S04,
+        ns1:R03_S05 .
+
+ns1:R04_S01 ns1:precedes ns1:R04_S03,
+        ns1:R04_S04,
+        ns1:R04_S05,
+        ns1:R04_S06,
+        ns1:R04_S07 .
+
+ns1:R04_S07 ns1:dependsOn ns1:R04_S01,
+        ns1:R04_S02,
+        ns1:R04_S03,
+        ns1:R04_S04,
+        ns1:R04_S05 .
+
+ns1:R06 a ns1:ListedRecipe,
+        ns1:NonVeganRecipe,
+        ns1:QuickRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I04,
+        ns1:I12,
+        ns1:I13,
+        ns1:Tomato .
+
+ns1:R06_S07 ns1:dependsOn ns1:R06_S01,
+        ns1:R06_S03,
+        ns1:R06_S04,
+        ns1:R06_S05 ;
+    ns1:precedes ns1:R06_S09 .
+
+ns1:R06_S08 ns1:dependsOn ns1:R06_S01,
+        ns1:R06_S02,
+        ns1:R06_S03,
+        ns1:R06_S04,
+        ns1:R06_S06 .
+
+ns1:R09 a ns1:ListedRecipe,
+        ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I04,
+        ns1:I22,
+        ns1:I27_R09,
+        ns1:I28,
+        ns1:SoySauce_R09 .
+
+ns1:R11_S01 ns1:precedes ns1:R11_S06,
+        ns1:R11_S07,
+        ns1:R11_S08,
+        ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R11_S07 ns1:dependsOn ns1:R11_S01,
+        ns1:R11_S02,
+        ns1:R11_S05 ;
+    ns1:precedes ns1:R11_S09,
+        ns1:R11_S10 .
+
+ns1:R18_S01 ns1:precedes ns1:R18_S03,
+        ns1:R18_S04,
+        ns1:R18_S05,
+        ns1:R18_S06,
+        ns1:R18_S07 .
+
+ns1:R18_S07 ns1:dependsOn ns1:R18_S01,
+        ns1:R18_S02,
+        ns1:R18_S03,
+        ns1:R18_S04,
+        ns1:R18_S05 .
+
+ns1:R22_S01 ns1:precedes ns1:R22_S03,
+        ns1:R22_S04,
+        ns1:R22_S05,
+        ns1:R22_S06,
+        ns1:R22_S07 .
+
+ns1:R22_S07 ns1:dependsOn ns1:R22_S01,
+        ns1:R22_S02,
+        ns1:R22_S03,
+        ns1:R22_S04,
+        ns1:R22_S05 .
+
+ns1:I01 ns1:usedInRecipe ns1:R01,
+        ns1:R02,
+        ns1:R06,
+        ns1:R07,
+        ns1:R08,
+        ns1:R11 .
+
+ns1:I06 ns1:usedInRecipe ns1:R02,
+        ns1:R05,
+        ns1:R08,
+        ns1:R11,
+        ns1:R16,
+        ns1:R23 .
+
+ns1:R11_S08 ns1:dependsOn ns1:R11_S01,
+        ns1:R11_S02,
+        ns1:R11_S03,
+        ns1:R11_S05,
+        ns1:R11_S06 ;
+    ns1:precedes ns1:R11_S10 .
+
+ns1:R11_S09 ns1:dependsOn ns1:R11_S01,
+        ns1:R11_S02,
+        ns1:R11_S03,
+        ns1:R11_S05,
+        ns1:R11_S06,
+        ns1:R11_S07 .
+
+ns1:R16_S08 ns1:dependsOn ns1:R16_S01,
+        ns1:R16_S02,
+        ns1:R16_S03,
+        ns1:R16_S04,
+        ns1:R16_S05,
+        ns1:R16_S06 .
+
+ns1:R18 a ns1:ListedRecipe,
+        ns1:VeganRecipe,
+        ns1:VegetarianRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I45,
+        ns1:I46,
+        ns1:I47,
+        ns1:I48,
+        ns1:I49 .
+
+ns1:R23_S04 ns1:precedes ns1:R23_S06,
+        ns1:R23_S07,
+        ns1:R23_S10,
+        ns1:R23_S11,
+        ns1:R23_S12,
+        ns1:R23_S13 .
+
+ns1:R23_S11 ns1:dependsOn ns1:R23_S01,
+        ns1:R23_S02,
+        ns1:R23_S04,
+        ns1:R23_S08,
+        ns1:R23_S09 ;
+    ns1:precedes ns1:R23_S13 .
+
+ns1:VegetarianRecipe rdfs:subClassOf ns1:ListedRecipe .
+
+ns1:R02_S08 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S02,
+        ns1:R02_S03,
+        ns1:R02_S04,
+        ns1:R02_S06 ;
+    ns1:precedes ns1:R02_S10,
+        ns1:R02_S11 .
+
+ns1:R06_S09 ns1:dependsOn ns1:R06_S01,
+        ns1:R06_S02,
+        ns1:R06_S03,
+        ns1:R06_S04,
+        ns1:R06_S05,
+        ns1:R06_S06,
+        ns1:R06_S07 .
+
+ns1:R10 a ns1:ListedRecipe,
+        ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I13,
+        ns1:I21,
+        ns1:I27_R10,
+        ns1:I29,
+        ns1:I30,
+        ns1:LightSoy_R10 .
+
+ns1:R23_S12 ns1:dependsOn ns1:R23_S01,
+        ns1:R23_S02,
+        ns1:R23_S03,
+        ns1:R23_S04,
+        ns1:R23_S08,
+        ns1:R23_S09,
+        ns1:R23_S10 .
+
+ns1:R02_S09 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S02,
+        ns1:R02_S03,
+        ns1:R02_S04,
+        ns1:R02_S05,
+        ns1:R02_S06,
+        ns1:R02_S07 ;
+    ns1:precedes ns1:R02_S11 .
+
+ns1:R02_S10 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S02,
+        ns1:R02_S03,
+        ns1:R02_S04,
+        ns1:R02_S05,
+        ns1:R02_S06,
+        ns1:R02_S07,
+        ns1:R02_S08 .
+
+ns1:R11_S10 ns1:dependsOn ns1:R11_S01,
+        ns1:R11_S02,
+        ns1:R11_S03,
+        ns1:R11_S04,
+        ns1:R11_S05,
+        ns1:R11_S06,
+        ns1:R11_S07,
+        ns1:R11_S08 .
+
+ns1:R23 a ns1:QuickRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I06,
+        ns1:I35,
+        ns1:I43,
+        ns1:I54_R23,
+        ns1:I55_R23,
+        ns1:I56_R23,
+        ns1:SoySauce_R23 .
+
+ns1:R23_S13 ns1:dependsOn ns1:R23_S01,
+        ns1:R23_S02,
+        ns1:R23_S03,
+        ns1:R23_S04,
+        ns1:R23_S08,
+        ns1:R23_S09,
+        ns1:R23_S10,
+        ns1:R23_S11 .
+
+ns1:I04 ns1:usedInRecipe ns1:R01,
+        ns1:R02,
+        ns1:R05,
+        ns1:R06,
+        ns1:R07,
+        ns1:R09,
+        ns1:R11,
+        ns1:R16,
+        ns1:R17 .
+
+ns1:R02_S11 ns1:dependsOn ns1:R02_S01,
+        ns1:R02_S02,
+        ns1:R02_S03,
+        ns1:R02_S04,
+        ns1:R02_S05,
+        ns1:R02_S06,
+        ns1:R02_S07,
+        ns1:R02_S08,
+        ns1:R02_S09 .
+
+ns1:R07 a ns1:ListedRecipe,
+        ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I03,
+        ns1:I04,
+        ns1:I14,
+        ns1:I15,
+        ns1:I16,
+        ns1:I17,
+        ns1:I19_R07,
+        ns1:LightSoy_R07 .
+
+ns1:R08 a ns1:ListedRecipe,
+        ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I06,
+        ns1:I20,
+        ns1:I21,
+        ns1:I22,
+        ns1:I24,
+        ns1:I25,
+        ns1:I26_R08,
+        ns1:I27_R08,
+        ns1:SoySauce_R08 .
+
+ns1:R16 a ns1:ListedRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I04,
+        ns1:I06,
+        ns1:I13,
+        ns1:I17,
+        ns1:I41,
+        ns1:I42,
+        ns1:I43,
+        ns1:I65,
+        ns1:Tomato .
+
+ns1:R24 a ns1:ListedRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I03,
+        ns1:I38,
+        ns1:I57_R24,
+        ns1:I58,
+        ns1:I59_R24,
+        ns1:I60_R24,
+        ns1:I61,
+        ns1:I62_R24,
+        ns1:I63_R24,
+        ns1:I64_R24,
+        ns1:LightSoy_R24 .
+
+ns1:R11 a ns1:MeatRecipe,
+        ns1:NonVeganRecipe ;
+    ns1:usesIngredient ns1:I01,
+        ns1:I03,
+        ns1:I04,
+        ns1:I06,
+        ns1:I19_R11,
+        ns1:I31,
+        ns1:I32_R11,
+        ns1:I33,
+        ns1:I34,
+        ns1:I35,
+        ns1:I36,
+        ns1:I67,
+        ns1:LightSoy_R11 .
+
+ns1:I03 ns1:usedInRecipe ns1:R01,
+        ns1:R02,
+        ns1:R03,
+        ns1:R07,
+        ns1:R10,
+        ns1:R11,
+        ns1:R12,
+        ns1:R13,
+        ns1:R14,
+        ns1:R15,
+        ns1:R16,
+        ns1:R17,
+        ns1:R18,
+        ns1:R19,
+        ns1:R20,
+        ns1:R21,
+        ns1:R22,
+        ns1:R23,
+        ns1:R24 .
+

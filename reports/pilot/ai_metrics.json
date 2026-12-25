@@ -1,0 +1,2233 @@
+{
+  "pilot_4": {
+    "self_report": {
+      "expanded": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%",
+        "published": 1.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "direct": {
+        "n": 24,
+        "d": 26,
+        "pct": "92.31%",
+        "published": 0.9231,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "reachable": {
+        "n": 26,
+        "d": 26,
+        "pct": "100.00%",
+        "published": 1.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "precision": {
+        "n": 24,
+        "d": 24,
+        "pct": "100.00%",
+        "published": 1.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "targets": {
+        "n": 0,
+        "d": 12,
+        "pct": "0.00%",
+        "published": 0.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "cq1a": {
+        "n": 0,
+        "d": 0,
+        "pct": "N/A",
+        "published": "N/A",
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "cq1b": {
+        "n": 0,
+        "d": 0,
+        "pct": "N/A",
+        "published": "N/A",
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "cq3": {
+        "n": 0,
+        "d": 3,
+        "pct": "0.00%",
+        "published": 0.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      },
+      "combined": {
+        "n": 0,
+        "d": 3,
+        "pct": "0.00%",
+        "published": 0.0,
+        "rounding_match": true,
+        "pre_counts_equal": true
+      }
+    },
+    "pre": {
+      "scope": [
+        "R06",
+        "R08",
+        "R18",
+        "R24"
+      ],
+      "strict": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "expanded": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "all_mapped": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "accounted": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "events": [
+        {
+          "id": "R06",
+          "ordinal": 1,
+          "line": 23,
+          "hint": "西葫芦",
+          "normalized": "西葫芦",
+          "raw": "西葫芦 500g",
+          "flag": false,
+          "mapped": [
+            "R06_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R06",
+          "ordinal": 2,
+          "line": 24,
+          "hint": "西红柿",
+          "normalized": "西红柿",
+          "raw": "西红柿 100g",
+          "flag": false,
+          "mapped": [
+            "R06_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L15标可选但L24/L31/L36正文实际采用，纳入基准"
+        },
+        {
+          "id": "R06",
+          "ordinal": 3,
+          "line": 25,
+          "hint": "鸡蛋",
+          "normalized": "鸡蛋",
+          "raw": "鸡蛋 3 个",
+          "flag": false,
+          "mapped": [
+            "R06_U25"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R06",
+          "ordinal": 4,
+          "line": 27,
+          "hint": "食用盐",
+          "normalized": "盐",
+          "raw": "食用盐 6g",
+          "flag": false,
+          "mapped": [
+            "R06_U27"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L37重复提及"
+        },
+        {
+          "id": "R06",
+          "ordinal": 5,
+          "line": 34,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "5ml - 10ml 食用油",
+          "flag": false,
+          "mapped": [
+            "R06_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R06_U34（L26总量10-20ml分两次投放之第1次）"
+        },
+        {
+          "id": "R06",
+          "ordinal": 6,
+          "line": 36,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "5ml - 10ml 食用油",
+          "flag": false,
+          "mapped": [
+            "R06_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R06_U36（第2次投放）"
+        },
+        {
+          "id": "R08",
+          "ordinal": 1,
+          "line": 22,
+          "hint": "洋葱",
+          "normalized": "洋葱",
+          "raw": "洋葱 一颗",
+          "flag": false,
+          "mapped": [
+            "R08_U22"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 2,
+          "line": 23,
+          "hint": "猪肉",
+          "normalized": "猪肉",
+          "raw": "猪肉 (250g)",
+          "flag": false,
+          "mapped": [
+            "R08_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 3,
+          "line": 24,
+          "hint": "蒜头",
+          "normalized": "蒜",
+          "raw": "蒜头 （3 瓣）",
+          "flag": false,
+          "mapped": [
+            "R08_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 4,
+          "line": 28,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "食用油 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U28"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R08_U28；L41写作1大匙食用油为同一投放事件"
+        },
+        {
+          "id": "R08",
+          "ordinal": 5,
+          "line": 29,
+          "hint": "黑胡椒",
+          "normalized": "黑胡椒",
+          "raw": "黑胡椒 (1.25g)",
+          "flag": false,
+          "mapped": [
+            "R08_U29"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 6,
+          "line": 30,
+          "hint": "酱油",
+          "normalized": "酱油",
+          "raw": "酱油 (30ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U30"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 7,
+          "line": 31,
+          "hint": "糖",
+          "normalized": "糖",
+          "raw": "糖 (15g)",
+          "flag": false,
+          "mapped": [
+            "R08_U31"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 8,
+          "line": 32,
+          "hint": "麻油",
+          "normalized": "麻油",
+          "raw": "麻油 (5ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "未明示芝麻"
+        },
+        {
+          "id": "R08",
+          "ordinal": 9,
+          "line": 33,
+          "hint": "番茄酱",
+          "normalized": "番茄酱",
+          "raw": "番茄酱 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U33"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 10,
+          "line": 34,
+          "hint": "料酒",
+          "normalized": "料酒",
+          "raw": "料酒 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 1,
+          "line": 23,
+          "hint": "银耳",
+          "normalized": "银耳",
+          "raw": "银耳 60g",
+          "flag": false,
+          "mapped": [
+            "R18_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 2,
+          "line": 24,
+          "hint": "去心莲子",
+          "normalized": "莲子",
+          "raw": "去心莲子 20g",
+          "flag": false,
+          "mapped": [
+            "R18_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 3,
+          "line": 25,
+          "hint": "红枣",
+          "normalized": "红枣",
+          "raw": "红枣 6g",
+          "flag": false,
+          "mapped": [
+            "R18_U25"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 4,
+          "line": 26,
+          "hint": "枸杞",
+          "normalized": "枸杞",
+          "raw": "枸杞 5-6g",
+          "flag": false,
+          "mapped": [
+            "R18_U26"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L16标可选但L26/L31/L34正文实际采用，纳入基准"
+        },
+        {
+          "id": "R18",
+          "ordinal": 5,
+          "line": 32,
+          "hint": "水",
+          "normalized": "水",
+          "raw": "600ml 水",
+          "flag": false,
+          "mapped": [
+            "R18_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "另L31清水浸泡"
+        },
+        {
+          "id": "R18",
+          "ordinal": 6,
+          "line": 34,
+          "hint": "冰糖",
+          "normalized": "冰糖",
+          "raw": "5g - 10g 冰糖",
+          "flag": false,
+          "mapped": [
+            "R18_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L27总量10-20g分两次投放之第1次，冰糖按植物糖"
+        },
+        {
+          "id": "R18",
+          "ordinal": 7,
+          "line": 36,
+          "hint": "冰糖",
+          "normalized": "冰糖",
+          "raw": "5g - 10g 冰糖",
+          "flag": false,
+          "mapped": [
+            "R18_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "第2次投放"
+        },
+        {
+          "id": "R24",
+          "ordinal": 1,
+          "line": 26,
+          "hint": "半干荞麦面",
+          "normalized": "荞麦面",
+          "raw": "半干荞麦面 100g",
+          "flag": false,
+          "mapped": [
+            "R24_U26"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 2,
+          "line": 27,
+          "hint": "娃娃菜",
+          "normalized": "娃娃菜",
+          "raw": "娃娃菜 8 片（共 150g）",
+          "flag": false,
+          "mapped": [
+            "R24_U27"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 3,
+          "line": 28,
+          "hint": "生菜",
+          "normalized": "生菜",
+          "raw": "生菜 6 片（共 80g）",
+          "flag": false,
+          "mapped": [
+            "R24_U28"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 4,
+          "line": 29,
+          "hint": "火锅底料",
+          "normalized": "火锅底料",
+          "raw": "火锅底料 25g",
+          "flag": false,
+          "mapped": [
+            "R24_U29"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 5,
+          "line": 30,
+          "hint": "花生酱",
+          "normalized": "花生酱",
+          "raw": "花生酱 15g",
+          "flag": false,
+          "mapped": [
+            "R24_U30"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "明示花生直接成分，其余成分未闭合"
+        },
+        {
+          "id": "R24",
+          "ordinal": 6,
+          "line": 31,
+          "hint": "全脂牛奶",
+          "normalized": "全脂牛奶",
+          "raw": "全脂牛奶 150ml",
+          "flag": false,
+          "mapped": [
+            "R24_U31"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 7,
+          "line": 32,
+          "hint": "生抽",
+          "normalized": "生抽",
+          "raw": "生抽 6ml",
+          "flag": false,
+          "mapped": [
+            "R24_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 8,
+          "line": 33,
+          "hint": "辣椒油",
+          "normalized": "辣椒油",
+          "raw": "辣椒油 10ml",
+          "flag": false,
+          "mapped": [
+            "R24_U33"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 9,
+          "line": 34,
+          "hint": "醋",
+          "normalized": "醋",
+          "raw": "醋 20ml",
+          "flag": false,
+          "mapped": [
+            "R24_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L51附注不能吃酸可不加"
+        },
+        {
+          "id": "R24",
+          "ordinal": 10,
+          "line": 35,
+          "hint": "花椒油",
+          "normalized": "花椒油",
+          "raw": "花椒油 10ml",
+          "flag": false,
+          "mapped": [
+            "R24_U35"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 11,
+          "line": 36,
+          "hint": "水",
+          "normalized": "水",
+          "raw": "水 500ml",
+          "flag": false,
+          "mapped": [
+            "R24_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L41重复提及"
+        }
+      ],
+      "usage_only": {},
+      "candidate_only": {},
+      "direct": {
+        "n": 24,
+        "d": 26,
+        "pct": "92.31%"
+      },
+      "precision": {
+        "n": 24,
+        "d": 24,
+        "pct": "100.00%"
+      },
+      "reachable": {
+        "n": 26,
+        "d": 26,
+        "pct": "100.00%"
+      },
+      "edges": [
+        {
+          "from_step_id": "R06_S01",
+          "from_step_desc": "西红柿洗净切小块备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            31,
+            36
+          ],
+          "rationale": "西红柿切块后下锅炒软",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S02",
+          "from_step_desc": "西葫芦洗净切菱形备用",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            32,
+            37
+          ],
+          "rationale": "西葫芦切好后下锅翻炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S03",
+          "from_step_desc": "打三个鸡蛋到碗里打散搅匀备用",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            33,
+            35
+          ],
+          "rationale": "蛋液打散后下锅翻炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S04",
+          "from_step_desc": "热锅放入5ml-10ml食用油",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "热锅放油后炒鸡蛋",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "鸡蛋盛出腾空原锅后再放油炒西红柿",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            35,
+            38
+          ],
+          "rationale": "S08直接汇入S05炒好备用的鸡蛋",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S06",
+          "from_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "西红柿炒软后与西葫芦同炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S07",
+          "from_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            37,
+            38
+          ],
+          "rationale": "西葫芦西红柿焖熟后倒入鸡蛋合炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S08",
+          "from_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "to_step_id": "R06_S09",
+          "to_step_desc": "关火盛盘",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "合炒15秒后关火盛盘",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S02",
+          "to_step_desc": "炒锅倒油烧热倒入猪肉",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "备好猪肉后下锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            40,
+            43
+          ],
+          "rationale": "备好洋葱与调味料后下锅",
+          "direct": false,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S02",
+          "from_step_desc": "炒锅倒油烧热倒入猪肉",
+          "to_step_id": "R08_S03",
+          "to_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "猪肉下锅炒变色后下蒜头炒香盛起",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "盛起猪肉腾出原锅后下洋葱",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            42,
+            44
+          ],
+          "rationale": "汇入S03盛起备用的猪肉",
+          "direct": false,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S04",
+          "from_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "洋葱炒匀后倒回猪肉合炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S05",
+          "from_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "to_step_id": "R08_S06",
+          "to_step_desc": "待猪肉熟后再翻炒1、2分钟起锅",
+          "evidence_lines": [
+            44,
+            45
+          ],
+          "rationale": "猪肉炒熟后再炒1-2分钟起锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S01",
+          "from_step_desc": "银耳莲子浸泡2小时、红枣浸泡10-20分钟、枸杞洗净备用",
+          "to_step_id": "R18_S02",
+          "to_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "浸泡备料后入锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S02",
+          "from_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "to_step_id": "R18_S03",
+          "to_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "下料后待再次烧开转中火",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S03",
+          "from_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "to_step_id": "R18_S04",
+          "to_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "中火熬1小时后放第一批冰糖与枸杞",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S04",
+          "from_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "to_step_id": "R18_S05",
+          "to_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "转小火后继续熬30分钟至粘稠",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S05",
+          "from_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "to_step_id": "R18_S06",
+          "to_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "粘稠后再放第二批冰糖搅拌",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S06",
+          "from_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "to_step_id": "R18_S07",
+          "to_step_desc": "关火用勺盛出",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "搅拌完成后关火盛出",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S01",
+          "from_step_desc": "娃娃菜、生菜洗好备用",
+          "to_step_id": "R24_S02",
+          "to_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "娃娃菜洗净后下锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S02",
+          "from_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "to_step_id": "R24_S03",
+          "to_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "水沸腾后转小火下调料煮5分钟",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S03",
+          "from_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "to_step_id": "R24_S04",
+          "to_step_desc": "加入生菜再煮2分钟",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "底料汤煮5分钟后再放生菜煮2分钟",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S04",
+          "from_step_desc": "加入生菜再煮2分钟",
+          "to_step_id": "R24_S05",
+          "to_step_desc": "加入醋、花椒油关火端锅开吃",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "生菜煮2分钟后加醋花椒油关火",
+          "direct": true,
+          "reachable": true
+        }
+      ],
+      "missing_edges": [
+        [
+          "R08_S01",
+          "R08_S04"
+        ],
+        [
+          "R08_S03",
+          "R08_S05"
+        ]
+      ],
+      "extra_edges": [],
+      "unreachable": [],
+      "screening": {
+        "cq1a": {
+          "n": 0,
+          "d": 0,
+          "pct": "N/A",
+          "unknown": [],
+          "released": []
+        },
+        "cq1b": {
+          "n": 0,
+          "d": 0,
+          "pct": "N/A",
+          "unknown": [],
+          "released": []
+        },
+        "cq3": {
+          "n": 0,
+          "d": 3,
+          "pct": "0.00%",
+          "unknown": [
+            "R06",
+            "R18",
+            "R24"
+          ],
+          "released": []
+        },
+        "combined": {
+          "n": 0,
+          "d": 3,
+          "pct": "0.00%"
+        },
+        "targets": {
+          "n": 0,
+          "d": 12,
+          "pct": "0.00%"
+        }
+      },
+      "target_cells": [
+        [
+          "R06",
+          "peanut",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "onion",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "garlic",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "peanut",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "onion",
+          "present",
+          "present"
+        ],
+        [
+          "R08",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "garlic",
+          "present",
+          "present"
+        ],
+        [
+          "R18",
+          "peanut",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "shrimp",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "onion",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "ginger",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "garlic",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R24",
+          "peanut",
+          "present",
+          "present"
+        ],
+        [
+          "R24",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "onion",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "garlic",
+          "unknown",
+          "unknown"
+        ]
+      ],
+      "cell_differences": []
+    },
+    "current": {
+      "scope": [
+        "R06",
+        "R08",
+        "R18",
+        "R24"
+      ],
+      "strict": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "expanded": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "all_mapped": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "accounted": {
+        "n": 34,
+        "d": 34,
+        "pct": "100.00%"
+      },
+      "events": [
+        {
+          "id": "R06",
+          "ordinal": 1,
+          "line": 23,
+          "hint": "西葫芦",
+          "normalized": "西葫芦",
+          "raw": "西葫芦 500g",
+          "flag": false,
+          "mapped": [
+            "R06_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R06",
+          "ordinal": 2,
+          "line": 24,
+          "hint": "西红柿",
+          "normalized": "西红柿",
+          "raw": "西红柿 100g",
+          "flag": false,
+          "mapped": [
+            "R06_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L15标可选但L24/L31/L36正文实际采用，纳入基准"
+        },
+        {
+          "id": "R06",
+          "ordinal": 3,
+          "line": 25,
+          "hint": "鸡蛋",
+          "normalized": "鸡蛋",
+          "raw": "鸡蛋 3 个",
+          "flag": false,
+          "mapped": [
+            "R06_U25"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R06",
+          "ordinal": 4,
+          "line": 27,
+          "hint": "食用盐",
+          "normalized": "盐",
+          "raw": "食用盐 6g",
+          "flag": false,
+          "mapped": [
+            "R06_U27"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L37重复提及"
+        },
+        {
+          "id": "R06",
+          "ordinal": 5,
+          "line": 34,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "5ml - 10ml 食用油",
+          "flag": false,
+          "mapped": [
+            "R06_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R06_U34（L26总量10-20ml分两次投放之第1次）"
+        },
+        {
+          "id": "R06",
+          "ordinal": 6,
+          "line": 36,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "5ml - 10ml 食用油",
+          "flag": false,
+          "mapped": [
+            "R06_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R06_U36（第2次投放）"
+        },
+        {
+          "id": "R08",
+          "ordinal": 1,
+          "line": 22,
+          "hint": "洋葱",
+          "normalized": "洋葱",
+          "raw": "洋葱 一颗",
+          "flag": false,
+          "mapped": [
+            "R08_U22"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 2,
+          "line": 23,
+          "hint": "猪肉",
+          "normalized": "猪肉",
+          "raw": "猪肉 (250g)",
+          "flag": false,
+          "mapped": [
+            "R08_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 3,
+          "line": 24,
+          "hint": "蒜头",
+          "normalized": "蒜",
+          "raw": "蒜头 （3 瓣）",
+          "flag": false,
+          "mapped": [
+            "R08_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 4,
+          "line": 28,
+          "hint": "食用油",
+          "normalized": "食用油",
+          "raw": "食用油 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U28"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "I01食用油事件R08_U28；L41写作1大匙食用油为同一投放事件"
+        },
+        {
+          "id": "R08",
+          "ordinal": 5,
+          "line": 29,
+          "hint": "黑胡椒",
+          "normalized": "黑胡椒",
+          "raw": "黑胡椒 (1.25g)",
+          "flag": false,
+          "mapped": [
+            "R08_U29"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 6,
+          "line": 30,
+          "hint": "酱油",
+          "normalized": "酱油",
+          "raw": "酱油 (30ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U30"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 7,
+          "line": 31,
+          "hint": "糖",
+          "normalized": "糖",
+          "raw": "糖 (15g)",
+          "flag": false,
+          "mapped": [
+            "R08_U31"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 8,
+          "line": 32,
+          "hint": "麻油",
+          "normalized": "麻油",
+          "raw": "麻油 (5ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "未明示芝麻"
+        },
+        {
+          "id": "R08",
+          "ordinal": 9,
+          "line": 33,
+          "hint": "番茄酱",
+          "normalized": "番茄酱",
+          "raw": "番茄酱 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U33"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R08",
+          "ordinal": 10,
+          "line": 34,
+          "hint": "料酒",
+          "normalized": "料酒",
+          "raw": "料酒 (15ml)",
+          "flag": false,
+          "mapped": [
+            "R08_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 1,
+          "line": 23,
+          "hint": "银耳",
+          "normalized": "银耳",
+          "raw": "银耳 60g",
+          "flag": false,
+          "mapped": [
+            "R18_U23"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 2,
+          "line": 24,
+          "hint": "去心莲子",
+          "normalized": "莲子",
+          "raw": "去心莲子 20g",
+          "flag": false,
+          "mapped": [
+            "R18_U24"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 3,
+          "line": 25,
+          "hint": "红枣",
+          "normalized": "红枣",
+          "raw": "红枣 6g",
+          "flag": false,
+          "mapped": [
+            "R18_U25"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R18",
+          "ordinal": 4,
+          "line": 26,
+          "hint": "枸杞",
+          "normalized": "枸杞",
+          "raw": "枸杞 5-6g",
+          "flag": false,
+          "mapped": [
+            "R18_U26"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L16标可选但L26/L31/L34正文实际采用，纳入基准"
+        },
+        {
+          "id": "R18",
+          "ordinal": 5,
+          "line": 32,
+          "hint": "水",
+          "normalized": "水",
+          "raw": "600ml 水",
+          "flag": false,
+          "mapped": [
+            "R18_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "另L31清水浸泡"
+        },
+        {
+          "id": "R18",
+          "ordinal": 6,
+          "line": 34,
+          "hint": "冰糖",
+          "normalized": "冰糖",
+          "raw": "5g - 10g 冰糖",
+          "flag": false,
+          "mapped": [
+            "R18_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L27总量10-20g分两次投放之第1次，冰糖按植物糖"
+        },
+        {
+          "id": "R18",
+          "ordinal": 7,
+          "line": 36,
+          "hint": "冰糖",
+          "normalized": "冰糖",
+          "raw": "5g - 10g 冰糖",
+          "flag": false,
+          "mapped": [
+            "R18_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "第2次投放"
+        },
+        {
+          "id": "R24",
+          "ordinal": 1,
+          "line": 26,
+          "hint": "半干荞麦面",
+          "normalized": "荞麦面",
+          "raw": "半干荞麦面 100g",
+          "flag": false,
+          "mapped": [
+            "R24_U26"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 2,
+          "line": 27,
+          "hint": "娃娃菜",
+          "normalized": "娃娃菜",
+          "raw": "娃娃菜 8 片（共 150g）",
+          "flag": false,
+          "mapped": [
+            "R24_U27"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 3,
+          "line": 28,
+          "hint": "生菜",
+          "normalized": "生菜",
+          "raw": "生菜 6 片（共 80g）",
+          "flag": false,
+          "mapped": [
+            "R24_U28"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 4,
+          "line": 29,
+          "hint": "火锅底料",
+          "normalized": "火锅底料",
+          "raw": "火锅底料 25g",
+          "flag": false,
+          "mapped": [
+            "R24_U29"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 5,
+          "line": 30,
+          "hint": "花生酱",
+          "normalized": "花生酱",
+          "raw": "花生酱 15g",
+          "flag": false,
+          "mapped": [
+            "R24_U30"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "明示花生直接成分，其余成分未闭合"
+        },
+        {
+          "id": "R24",
+          "ordinal": 6,
+          "line": 31,
+          "hint": "全脂牛奶",
+          "normalized": "全脂牛奶",
+          "raw": "全脂牛奶 150ml",
+          "flag": false,
+          "mapped": [
+            "R24_U31"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 7,
+          "line": 32,
+          "hint": "生抽",
+          "normalized": "生抽",
+          "raw": "生抽 6ml",
+          "flag": false,
+          "mapped": [
+            "R24_U32"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 8,
+          "line": 33,
+          "hint": "辣椒油",
+          "normalized": "辣椒油",
+          "raw": "辣椒油 10ml",
+          "flag": false,
+          "mapped": [
+            "R24_U33"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 9,
+          "line": 34,
+          "hint": "醋",
+          "normalized": "醋",
+          "raw": "醋 20ml",
+          "flag": false,
+          "mapped": [
+            "R24_U34"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L51附注不能吃酸可不加"
+        },
+        {
+          "id": "R24",
+          "ordinal": 10,
+          "line": 35,
+          "hint": "花椒油",
+          "normalized": "花椒油",
+          "raw": "花椒油 10ml",
+          "flag": false,
+          "mapped": [
+            "R24_U35"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": ""
+        },
+        {
+          "id": "R24",
+          "ordinal": 11,
+          "line": 36,
+          "hint": "水",
+          "normalized": "水",
+          "raw": "水 500ml",
+          "flag": false,
+          "mapped": [
+            "R24_U36"
+          ],
+          "method": "原文行与规范词",
+          "candidates": [],
+          "note": "L41重复提及"
+        }
+      ],
+      "usage_only": {},
+      "candidate_only": {},
+      "direct": {
+        "n": 26,
+        "d": 26,
+        "pct": "100.00%"
+      },
+      "precision": {
+        "n": 26,
+        "d": 26,
+        "pct": "100.00%"
+      },
+      "reachable": {
+        "n": 26,
+        "d": 26,
+        "pct": "100.00%"
+      },
+      "edges": [
+        {
+          "from_step_id": "R06_S01",
+          "from_step_desc": "西红柿洗净切小块备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            31,
+            36
+          ],
+          "rationale": "西红柿切块后下锅炒软",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S02",
+          "from_step_desc": "西葫芦洗净切菱形备用",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            32,
+            37
+          ],
+          "rationale": "西葫芦切好后下锅翻炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S03",
+          "from_step_desc": "打三个鸡蛋到碗里打散搅匀备用",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            33,
+            35
+          ],
+          "rationale": "蛋液打散后下锅翻炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S04",
+          "from_step_desc": "热锅放入5ml-10ml食用油",
+          "to_step_id": "R06_S05",
+          "to_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "热锅放油后炒鸡蛋",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S06",
+          "to_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "鸡蛋盛出腾空原锅后再放油炒西红柿",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S05",
+          "from_step_desc": "倒入鸡蛋翻炒成固体分小块盛碗备用",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            35,
+            38
+          ],
+          "rationale": "S08直接汇入S05炒好备用的鸡蛋",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S06",
+          "from_step_desc": "锅内放5ml-10ml食用油倒西红柿炒软",
+          "to_step_id": "R06_S07",
+          "to_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "西红柿炒软后与西葫芦同炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S07",
+          "from_step_desc": "倒西葫芦翻炒放盐小火等4-5分钟",
+          "to_step_id": "R06_S08",
+          "to_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "evidence_lines": [
+            37,
+            38
+          ],
+          "rationale": "西葫芦西红柿焖熟后倒入鸡蛋合炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R06_S08",
+          "from_step_desc": "倒入备用的鸡蛋中火翻炒15秒",
+          "to_step_id": "R06_S09",
+          "to_step_desc": "关火盛盘",
+          "evidence_lines": [
+            38,
+            39
+          ],
+          "rationale": "合炒15秒后关火盛盘",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S02",
+          "to_step_desc": "炒锅倒油烧热倒入猪肉",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "备好猪肉后下锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S01",
+          "from_step_desc": "洋葱切片、备猪肉、蒜头拍碎及混合调味料备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            40,
+            43
+          ],
+          "rationale": "备好洋葱与调味料后下锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S02",
+          "from_step_desc": "炒锅倒油烧热倒入猪肉",
+          "to_step_id": "R08_S03",
+          "to_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "猪肉下锅炒变色后下蒜头炒香盛起",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S04",
+          "to_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "盛起猪肉腾出原锅后下洋葱",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S03",
+          "from_step_desc": "炒至变色后下蒜头炒香盛起备用",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            42,
+            44
+          ],
+          "rationale": "汇入S03盛起备用的猪肉",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S04",
+          "from_step_desc": "原锅下洋葱翻炒3~4分钟加调味料炒匀",
+          "to_step_id": "R08_S05",
+          "to_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "洋葱炒匀后倒回猪肉合炒",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R08_S05",
+          "from_step_desc": "下刚盛起备用的猪肉翻炒至熟",
+          "to_step_id": "R08_S06",
+          "to_step_desc": "待猪肉熟后再翻炒1、2分钟起锅",
+          "evidence_lines": [
+            44,
+            45
+          ],
+          "rationale": "猪肉炒熟后再炒1-2分钟起锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S01",
+          "from_step_desc": "银耳莲子浸泡2小时、红枣浸泡10-20分钟、枸杞洗净备用",
+          "to_step_id": "R18_S02",
+          "to_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "evidence_lines": [
+            31,
+            32
+          ],
+          "rationale": "浸泡备料后入锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S02",
+          "from_step_desc": "锅中倒600ml水烧开放入银耳莲子红枣",
+          "to_step_id": "R18_S03",
+          "to_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "evidence_lines": [
+            32,
+            33
+          ],
+          "rationale": "下料后待再次烧开转中火",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S03",
+          "from_step_desc": "水再次烧开后盖盖转中火继续熬",
+          "to_step_id": "R18_S04",
+          "to_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "evidence_lines": [
+            33,
+            34
+          ],
+          "rationale": "中火熬1小时后放第一批冰糖与枸杞",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S04",
+          "from_step_desc": "熬约1小时后放5-10g冰糖和5-6g枸杞转小火熬",
+          "to_step_id": "R18_S05",
+          "to_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "evidence_lines": [
+            34,
+            35
+          ],
+          "rationale": "转小火后继续熬30分钟至粘稠",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S05",
+          "from_step_desc": "小火继续熬30分钟至银耳粘稠",
+          "to_step_id": "R18_S06",
+          "to_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "evidence_lines": [
+            35,
+            36
+          ],
+          "rationale": "粘稠后再放第二批冰糖搅拌",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R18_S06",
+          "from_step_desc": "再次放5-10g冰糖用勺搅拌5-10分钟",
+          "to_step_id": "R18_S07",
+          "to_step_desc": "关火用勺盛出",
+          "evidence_lines": [
+            36,
+            37
+          ],
+          "rationale": "搅拌完成后关火盛出",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S01",
+          "from_step_desc": "娃娃菜、生菜洗好备用",
+          "to_step_id": "R24_S02",
+          "to_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "evidence_lines": [
+            40,
+            41
+          ],
+          "rationale": "娃娃菜洗净后下锅",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S02",
+          "from_step_desc": "锅内倒500ml水大火放荞麦面和娃娃菜等沸腾",
+          "to_step_id": "R24_S03",
+          "to_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "evidence_lines": [
+            41,
+            42
+          ],
+          "rationale": "水沸腾后转小火下调料煮5分钟",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S03",
+          "from_step_desc": "水沸转小火加火锅底料花生酱牛奶生抽辣椒油水开煮5分钟",
+          "to_step_id": "R24_S04",
+          "to_step_desc": "加入生菜再煮2分钟",
+          "evidence_lines": [
+            42,
+            43
+          ],
+          "rationale": "底料汤煮5分钟后再放生菜煮2分钟",
+          "direct": true,
+          "reachable": true
+        },
+        {
+          "from_step_id": "R24_S04",
+          "from_step_desc": "加入生菜再煮2分钟",
+          "to_step_id": "R24_S05",
+          "to_step_desc": "加入醋、花椒油关火端锅开吃",
+          "evidence_lines": [
+            43,
+            44
+          ],
+          "rationale": "生菜煮2分钟后加醋花椒油关火",
+          "direct": true,
+          "reachable": true
+        }
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "unreachable": [],
+      "screening": {
+        "cq1a": {
+          "n": 0,
+          "d": 0,
+          "pct": "N/A",
+          "unknown": [],
+          "released": []
+        },
+        "cq1b": {
+          "n": 0,
+          "d": 0,
+          "pct": "N/A",
+          "unknown": [],
+          "released": []
+        },
+        "cq3": {
+          "n": 0,
+          "d": 3,
+          "pct": "0.00%",
+          "unknown": [
+            "R06",
+            "R18",
+            "R24"
+          ],
+          "released": []
+        },
+        "combined": {
+          "n": 0,
+          "d": 3,
+          "pct": "0.00%"
+        },
+        "targets": {
+          "n": 0,
+          "d": 12,
+          "pct": "0.00%"
+        }
+      },
+      "target_cells": [
+        [
+          "R06",
+          "peanut",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "onion",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R06",
+          "garlic",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "peanut",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "onion",
+          "present",
+          "present"
+        ],
+        [
+          "R08",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R08",
+          "garlic",
+          "present",
+          "present"
+        ],
+        [
+          "R18",
+          "peanut",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "shrimp",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "onion",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "ginger",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R18",
+          "garlic",
+          "verifiedAbsent",
+          "verifiedAbsent"
+        ],
+        [
+          "R24",
+          "peanut",
+          "present",
+          "present"
+        ],
+        [
+          "R24",
+          "shrimp",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "onion",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "ginger",
+          "unknown",
+          "unknown"
+        ],
+        [
+          "R24",
+          "garlic",
+          "unknown",
+          "unknown"
+        ]
+      ],
+      "cell_differences": []
+    },
+    "markdown_targets": {
+      "file": "review/g/adjudication.md §3e",
+      "n": 0,
+      "d": 11,
+      "published": "0.00%",
+      "rounding_match": true,
+      "pre_counts_equal": false,
+      "phase_A_by_recipe": {
+        "R06": 5,
+        "R08": 3,
+        "R18": 0,
+        "R24": 4
+      }
+    },
+    "raw_rates": {
+      "all_mapped": {
+        "published": 1.0,
+        "rounding_match": true,
+        "denominator_match": true
+      },
+      "accounted": {
+        "published": 1.0,
+        "rounding_match": true,
+        "denominator_match": true
+      }
+    }
+  }
+}

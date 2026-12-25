@@ -1,0 +1,11 @@
+{
+  "command": [
+    ".\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-v",
+    "tests/test_ontology.py"
+  ],
+  "exit": 0,
+  "seconds": 35.094
+}

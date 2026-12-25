@@ -1,0 +1,130 @@
+{
+  "reports\\pilot": {
+    "html_sha256": "73a17f30ae8664c0ea1336f40cee8190abeda500b83e4331c82a9f801364fe47",
+    "html_bytes": 55648,
+    "md_sha256": "5aa8e5f983f237f7a77f298c25c0adb5757ff10059217cded0b7ca3d36b55691",
+    "tables": 32,
+    "anchors": 4,
+    "local_links": 27,
+    "external_assets": 0,
+    "environment_hashes_verified": 35,
+    "protected_hashes_verified": 44,
+    "counts": {
+      "pre": {
+        "system_vs_g": 25,
+        "system_vs_draft": 25,
+        "draft_vs_g": 25
+      },
+      "current": {
+        "system_vs_g": 25,
+        "system_vs_draft": 25,
+        "draft_vs_g": 25
+      }
+    },
+    "assessment": {
+      "ai_review": {
+        "reviewer": "g",
+        "kind": "ai",
+        "human_blind": false,
+        "scope": 4,
+        "status": "AI_REFERENCE_COMPARED",
+        "phase_B_equal_groups": [
+          "cq1a",
+          "cq1b",
+          "cq2",
+          "cq3",
+          "cq4",
+          "cq5",
+          "cq6"
+        ],
+        "human_freeze": false
+      },
+      "result": "PARTIAL",
+      "exit": 2,
+      "checks": {
+        "独立人工审校": "PENDING",
+        "DL core": "PASS",
+        "DL extension": "PASS",
+        "DL full": "PASS",
+        "SHACL": "PASS",
+        "HermiT core": "PASS",
+        "HermiT extension": "PASS",
+        "HermiT full": "PASS",
+        "CQ 比对": "DRAFT_MATCH",
+        "pytest": "PASS"
+      },
+      "seconds": 46.16,
+      "pytest": {
+        "PASSED": 65,
+        "FAILED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "error": ""
+    }
+  },
+  "reports": {
+    "html_sha256": "222db9df157fffda0f7c83ca727e86e254d4fcf282869a3ab030b7a24647351a",
+    "html_bytes": 142557,
+    "md_sha256": "968d7d781c143c2132270e20f1c867571ad850811125b81e7410a97c968d6bfc",
+    "tables": 59,
+    "anchors": 24,
+    "local_links": 169,
+    "external_assets": 0,
+    "environment_hashes_verified": 35,
+    "protected_hashes_verified": 44,
+    "counts": {
+      "pre": {
+        "system_vs_g": 111,
+        "system_vs_draft": 110,
+        "draft_vs_g": 109
+      },
+      "current": {
+        "system_vs_g": 112,
+        "system_vs_draft": 109,
+        "draft_vs_g": 109
+      }
+    },
+    "assessment": {
+      "ai_review": {
+        "reviewer": "g",
+        "kind": "ai",
+        "human_blind": false,
+        "scope": 24,
+        "status": "AI_REFERENCE_COMPARED",
+        "phase_B_equal_groups": [
+          "cq1a",
+          "cq1b",
+          "cq2",
+          "cq3",
+          "cq4",
+          "cq5",
+          "cq6"
+        ],
+        "human_freeze": false
+      },
+      "result": "PARTIAL",
+      "exit": 2,
+      "checks": {
+        "独立人工审校": "PENDING",
+        "DL core": "PASS",
+        "DL extension": "PASS",
+        "DL full": "PASS",
+        "SHACL": "PASS",
+        "HermiT core": "PASS",
+        "HermiT extension": "PASS",
+        "HermiT full": "PASS",
+        "CQ 比对": "PENDING",
+        "pytest": "PASS"
+      },
+      "seconds": 67.48,
+      "pytest": {
+        "PASSED": 65,
+        "FAILED": 0,
+        "SKIPPED": 0,
+        "ERROR": 0
+      },
+      "error": ""
+    }
+  }
+}

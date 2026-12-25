@@ -1,0 +1,10 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?plan ?compatible ?complete ?verified ?tool ?heat ?prep ?wanted WHERE {
+ ?id a rec:Recipe ; rec:hasEquipmentPlan ?plan ; rec:plansComplete ?verified .
+ ?plan rec:compatible ?compatible ; rec:planComplete ?complete .
+ OPTIONAL { ?plan rec:requiresEquipment ?tool .
+ BIND(EXISTS { ?tool a rec:HeatCookware } AS ?heat)
+ BIND(EXISTS { ?tool a rec:PrepTool } AS ?prep)
+ BIND(?tool = ?wok AS ?wanted) }
+}

@@ -1,0 +1,10 @@
+{
+  "mapping": {
+    "name": "http://example.org/ontology/recipe",
+    "uri": "recipe_core.ttl"
+  },
+  "core": 840,
+  "extension": 12,
+  "local_closure": 850,
+  "flattened": "仅移除导入和扩展本体头，展开核心供离线推理"
+}

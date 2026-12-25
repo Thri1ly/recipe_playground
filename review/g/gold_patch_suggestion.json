@@ -1,0 +1,98 @@
+{
+  "target_files": [
+    "tests/gold/expected.json",
+    "tests/gold/expected_pilot.json"
+  ],
+  "note": "本补丁建议仅供独立真人审校及 x 参考，g 严格遵守目录隔离未直接修改 tests/gold/。试建 4 篇 (expected_pilot.json) 无任何需改项。",
+  "pilot_changes": [],
+  "full_changes": [
+    {
+      "id": "PATCH-CQ5-01",
+      "priority": "REQUIRED_CORRECTION",
+      "cq": "cq5",
+      "op": "add",
+      "key": [
+        "R01",
+        "R01_U28"
+      ],
+      "old_value": null,
+      "new_value": [
+        "R01",
+        "R01_U28",
+        "辅料",
+        "Exact",
+        "2",
+        "",
+        "",
+        "ml",
+        "5. 加入 2ml 食用油"
+      ],
+      "evidence": "dishes/vegetable_dish/水油焖蔬菜.md L11 (* 食用油) & L28 (5. 加入 2ml 食用油)",
+      "rationale": "原文明确投放 2ml 食用油，属 I01 直接投料事件，原预标草案遗漏，系统输出正确。"
+    },
+    {
+      "id": "PATCH-CQ5-02",
+      "priority": "REQUIRED_CORRECTION",
+      "cq": "cq5",
+      "op": "add",
+      "key": [
+        "R02",
+        "R02_U24"
+      ],
+      "old_value": null,
+      "new_value": [
+        "R02",
+        "R02_U24",
+        "辅料",
+        "Exact",
+        "15",
+        "",
+        "",
+        "ml",
+        "- 食用油 15 ml"
+      ],
+      "evidence": "dishes/vegetable_dish/清炒花菜.md L24 (- 食用油 15 ml) & L34 (6. 热锅，加入 15 ml 食用油，大火烧热。)",
+      "rationale": "原文计算段 L24 明示 15ml 食用油，操作 L34 为同一次投放不重复计数，原预标草案遗漏，系统输出正确。"
+    },
+    {
+      "id": "PATCH-CQ1B-01",
+      "priority": "BOUNDARY_ADJUDICATION_RECOMMENDED",
+      "cq": "cq1b",
+      "op": "replace",
+      "key": [
+        "R23"
+      ],
+      "old_value": [
+        "R23",
+        "U",
+        "证据不足",
+        "",
+        "E23"
+      ],
+      "new_value": [
+        "R23",
+        "N",
+        "冲突",
+        "葱,蒜",
+        "E23"
+      ],
+      "evidence": "dishes/staple/酸辣蕨根粉.md L15-L17 (可选), L52 (5. 将准备的葱、蒜、小米辣切碎后撒在粉上), L57 (附注：不加也并无大碍)",
+      "rationale": "正文操作 L52 无条件执行撒葱、蒜、小米辣，依 01_scope_and_cqs.md“正文明确实际加入的可选项纳入”口径，基准做法含葱蒜应判 N（冲突优先）；若最终真人审校因计算段未列用量且 L16-17/L57 标可选而选择将 L52 视作未决候选，则维持 U（注意无论何种口径均不会误判为 Y）。",
+      "requires_system_update_if_adopted": true
+    }
+  ],
+  "optional_ontology_modeling_improvements": [
+    {
+      "id": "MODEL-R19-01",
+      "scope": "ontology/recipe_instances.ttl (rec:I51_R19 有盐牛油)",
+      "current": "建模为 CompoundIngredient + originStatus=unresolvedComposition，未携带 AnimalIngredient 证据；R19 CQ1a/b 仅命中三文鱼。",
+      "suggestion": "按 v1.1 对齐口径（乳脂/牛脂所有可信解释均属动物源），在食材层为有盐牛油补充上位 AnimalIngredient 证据（或声明含匿名 AnimalIngredient 直接成分），不猜测黄油或牛脂。不改变 R19 的 CQ1a/b=N 与 CQ6=MeatRecipe 分类结果，若同步纳入命中列表则 hits 由 '三文鱼' 增补为 '三文鱼,有盐牛油'。"
+    },
+    {
+      "id": "MODEL-EDGES-01",
+      "scope": "data/extracted_recipes.json & ontology/recipe_instances.ttl (R08, R23 依赖边)",
+      "current": "R08 缺少直接数据流边 S01->S04、S03->S05（当前仅经 S01->S02->S03->S04->S05 传递可达）；R23 缺少 S05(尝味)->S08(搅匀) 直接边，且对 R05_S07(出锅标准)/R20_S07(Enjoy)/R22_S08(吃)/R23_S14(完成啦) 四个非动作结束句建立了直接边。",
+      "suggestion": "建议补充 R08_S01->S04、R08_S03->S05 及 R23_S05->S08；并对非烹饪动作收尾句是否参与依赖边统一口径。"
+    }
+  ]
+}

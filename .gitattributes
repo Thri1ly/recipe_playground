@@ -1,0 +1,3 @@
+# P3 hashes bind exact bytes, including mixed LF and CRLF.
+* -text
+*.zip binary

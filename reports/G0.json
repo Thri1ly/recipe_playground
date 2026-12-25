@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "scripts/00_sample_corpus.py"
+  ],
+  "elapsed": 0.922,
+  "manifest": "b233bf0fc2214d01324a467bb85d9a1e150d947bf242d78ea7d7bfeffb3e6062",
+  "script": "816e34647bdadebefb6caeabcc15f22a278342fceda6277ce5c358fd9d4f64ca",
+  "exit": 0,
+  "n": 24,
+  "candidates": 259,
+  "commit": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "pilot": [
+    "R06",
+    "R08",
+    "R18",
+    "R24"
+  ]
+}

@@ -1,0 +1,2213 @@
+[
+  {
+    "id": "R01",
+    "title": "水油焖蔬菜",
+    "source_path": "dishes/vegetable_dish/水油焖蔬菜.md",
+    "usage": [
+      {
+        "id": "R01_U20",
+        "ingredient": "叶菜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 叶菜类蔬菜：300g ~ 500g",
+          "hasUnit": "g",
+          "quantityKind": "Range",
+          "lower": "300",
+          "upper": "500"
+        },
+        "steps": "1,6",
+        "optional": false
+      },
+      {
+        "id": "R01_U25",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "2. 锅中加入 150ml 水，并烧开。（水不需要能完全没过蔬菜）",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "150"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R01_U26",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "3. 加入 3g 盐",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R01_U28",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "5. 加入 2ml 食用油",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "2"
+        },
+        "steps": "5",
+        "optional": false
+      }
+    ],
+    "steps": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "edges": "1>6 2>3 2>4 2>5 3>6 5>6 6>7",
+    "equipment": "Pot:25 Lid:29",
+    "candidates": "27:蚝油3ml",
+    "review": "操作4另列可选，不假定加入，附注鸡汤替代不覆盖正文水"
+  },
+  {
+    "id": "R02",
+    "title": "清炒花菜",
+    "source_path": "dishes/vegetable_dish/清炒花菜.md",
+    "usage": [
+      {
+        "id": "R02_U21",
+        "ingredient": "花菜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 花菜 约 300 g （约 1/2 中等大小的花菜）",
+          "quantityKind": "Qualitative",
+          "description": "约300g"
+        },
+        "steps": "1,4,8",
+        "optional": false
+      },
+      {
+        "id": "R02_U22",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 大蒜 2-3 瓣",
+          "hasUnit": "瓣",
+          "quantityKind": "Range",
+          "lower": "2",
+          "upper": "3"
+        },
+        "steps": "2,7",
+        "optional": false
+      },
+      {
+        "id": "R02_U23",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 盐 3 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "9",
+        "optional": false
+      },
+      {
+        "id": "R02_U24",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 食用油 15 ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "6",
+        "optional": false
+      },
+      {
+        "id": "R02_U25",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 饮用水 50 ml （用于炒制过程）",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "50"
+        },
+        "steps": "10",
+        "optional": false
+      },
+      {
+        "id": "R02_U31",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "3. 锅中加入 1000 ml 饮用水，大火烧开。",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "1000"
+        },
+        "steps": "3",
+        "optional": false
+      }
+    ],
+    "steps": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "edges": "1>4 3>4 4>5 2>7 6>7 5>8 7>8 8>9 9>10 10>11",
+    "equipment": "Pot:31 Lid:38",
+    "candidates": "-",
+    "review": "炒制水与焯水分开，花菜为约数，刀或手不作必需"
+  },
+  {
+    "id": "R03",
+    "title": "清蒸南瓜",
+    "source_path": "dishes/vegetable_dish/清蒸南瓜.md",
+    "usage": [
+      {
+        "id": "R03_U20",
+        "ingredient": "南瓜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 南瓜 300 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "300"
+        },
+        "steps": "1,2,4",
+        "optional": false
+      },
+      {
+        "id": "R03_U21",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 饮用水 1000 ml （用于蒸锅）",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "1000"
+        },
+        "steps": "3",
+        "optional": false
+      }
+    ],
+    "steps": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "edges": "1>2 2>4 3>5 4>5 5>6 6>7",
+    "equipment": "Steamer:12 Plate:28 Lid:30",
+    "candidates": "-",
+    "review": "蒸锅水有计量，切片与烧水独立"
+  },
+  {
+    "id": "R04",
+    "title": "糖拌西红柿",
+    "source_path": "dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md",
+    "usage": [
+      {
+        "id": "R04_U23",
+        "ingredient": "西红柿",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 西红柿 2 个（每个西红柿约 100g，共 200g）",
+          "hasUnit": "个",
+          "quantityKind": "Exact",
+          "amount": "2"
+        },
+        "steps": "1,2,3,4,5,6",
+        "optional": false
+      },
+      {
+        "id": "R04_U24",
+        "ingredient": "白砂糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 白砂糖 20g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "6",
+        "optional": false
+      }
+    ],
+    "steps": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6 6>7",
+    "equipment": "Knife:28 Plate:32 Fridge:34",
+    "candidates": "-",
+    "review": "燃气烤或开水冲属于去皮分支，未说明烧水设备；冷藏计入近似总时；不把非动作收尾语作为工序"
+  },
+  {
+    "id": "R05",
+    "title": "蒜蓉炒芹菜",
+    "source_path": "dishes/vegetable_dish/蒜蓉炒芹菜/蒜蓉炒芹菜.md",
+    "usage": [
+      {
+        "id": "R05_U22",
+        "ingredient": "香芹",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 香芹 300 g（约 2 大把）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "300"
+        },
+        "steps": "1,3,6",
+        "optional": false
+      },
+      {
+        "id": "R05_U23",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 蒜 4 瓣，切末",
+          "hasUnit": "瓣",
+          "quantityKind": "Exact",
+          "amount": "4"
+        },
+        "steps": "2,5",
+        "optional": false
+      },
+      {
+        "id": "R05_U24",
+        "ingredient": "猪油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 猪油 15 ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R05_U25",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 盐 2 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "2"
+        },
+        "steps": "4",
+        "optional": false
+      }
+    ],
+    "steps": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "edges": "1>3 2>5 4>5 3>6 5>6",
+    "equipment": "Wok:32",
+    "candidates": "-",
+    "review": "正文明确猪油，食用油仅作为没有猪油时的替代；不把非动作收尾语作为工序"
+  },
+  {
+    "id": "R06",
+    "title": "西葫芦炒鸡蛋",
+    "source_path": "dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+    "usage": [
+      {
+        "id": "R06_U23",
+        "ingredient": "西葫芦",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 西葫芦 500g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "500"
+        },
+        "steps": "2,7",
+        "optional": false
+      },
+      {
+        "id": "R06_U24",
+        "ingredient": "西红柿",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 西红柿 100g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "100"
+        },
+        "steps": "1,6",
+        "optional": true
+      },
+      {
+        "id": "R06_U25",
+        "ingredient": "鸡蛋",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 鸡蛋 3 个",
+          "hasUnit": "个",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "3,5,8",
+        "optional": false
+      },
+      {
+        "id": "R06_U34",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "4. 热锅，锅内放入 5ml - 10ml 食用油",
+          "hasUnit": "ml",
+          "quantityKind": "Range",
+          "lower": "5",
+          "upper": "10"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R06_U36",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软",
+          "hasUnit": "ml",
+          "quantityKind": "Range",
+          "lower": "5",
+          "upper": "10"
+        },
+        "steps": "6",
+        "optional": false
+      },
+      {
+        "id": "R06_U27",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 食用盐 6g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "6"
+        },
+        "steps": "7",
+        "optional": false
+      }
+    ],
+    "steps": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "edges": "1>6 2>7 3>5 4>5 5>6 6>7 5>8 7>8 8>9",
+    "equipment": "Pot:34 Bowl:33 Spatula:35",
+    "candidates": "-",
+    "review": "番茄虽可选但31与36行实用；油按34及36分次，前批蛋盛出后复用锅"
+  },
+  {
+    "id": "R07",
+    "title": "冬瓜桑拿鸡",
+    "source_path": "dishes/meat_dish/冬瓜桑拿鸡.md",
+    "usage": [
+      {
+        "id": "R07_U24",
+        "ingredient": "鸡肉",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 鸡肉 400 g（切块）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "400"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R07_U25",
+        "ingredient": "冬瓜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 冬瓜 300 g（切薄片）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "300"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R07_U26",
+        "ingredient": "虫草花",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 虫草花 30 g（提前冲洗泡软）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "30"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R07_U27",
+        "ingredient": "姜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 姜丝 10 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R07_U28",
+        "ingredient": "生抽",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 生抽 15 ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R07_U29",
+        "ingredient": "蚝油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 蚝油 10 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R07_U30",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 盐 3 g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R07_U31",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 食用油 10 ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R07_U39",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "5. 水烧开后放入蒸锅，上汽后蒸 15 分钟，出锅即可",
+          "quantityKind": "Unknown",
+          "missingReason": "R07:39 未列独立用量"
+        },
+        "steps": "5",
+        "optional": false
+      }
+    ],
+    "steps": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "edges": "2>3 1>4 3>4 4>5",
+    "equipment": "Steamer:39 Plate:36",
+    "candidates": "-",
+    "review": "水为操作所述介质，未给量；腌制与铺底独立"
+  },
+  {
+    "id": "R08",
+    "title": "洋葱炒猪肉",
+    "source_path": "dishes/meat_dish/洋葱炒猪肉.md",
+    "usage": [
+      {
+        "id": "R08_U22",
+        "ingredient": "洋葱",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 洋葱 一颗 （是主角，喜欢吃洋葱可以多半颗～一颗）",
+          "hasUnit": "颗",
+          "quantityKind": "Exact",
+          "amount": "1"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U23",
+        "ingredient": "猪肉",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 猪肉 (250g)",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "250"
+        },
+        "steps": "1,2,3,5",
+        "optional": false
+      },
+      {
+        "id": "R08_U24",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 蒜头 （3 瓣）",
+          "hasUnit": "瓣",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "1,3",
+        "optional": false
+      },
+      {
+        "id": "R08_U28",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 食用油 (15ml)",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R08_U29",
+        "ingredient": "黑胡椒",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 黑胡椒 (1.25g)",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "1.25"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U30",
+        "ingredient": "酱油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 酱油 (30ml)",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "30"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U31",
+        "ingredient": "糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 糖 (15g)",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U32",
+        "ingredient": "麻油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 麻油 (5ml)",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "5"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U33",
+        "ingredient": "番茄酱",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 番茄酱 (15ml)",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R08_U34",
+        "ingredient": "料酒",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 料酒 (15ml)",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "1,4",
+        "optional": false
+      }
+    ],
+    "steps": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6 1>4 3>5",
+    "equipment": "Wok:41",
+    "candidates": "-",
+    "review": "调味表油15ml与操作1大匙按同次保留两种原文，不重复计算；原锅复用；40行的洋葱与调味料供43行使用，42行盛起的肉供44行使用"
+  },
+  {
+    "id": "R09",
+    "title": "烤鸡翅",
+    "source_path": "dishes/meat_dish/烤鸡翅.md",
+    "usage": [
+      {
+        "id": "R09_U20",
+        "ingredient": "鸡翅",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 鸡翅用量为 3-4 个/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 鸡翅用量为 3-4 个/人",
+          "hasUnit": "个"
+        },
+        "steps": "1,2,4,6",
+        "optional": false
+      },
+      {
+        "id": "R09_U21",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 盐的用量为 2 g/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 盐的用量为 2 g/人",
+          "hasUnit": "g"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R09_U22",
+        "ingredient": "黑胡椒",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 黑胡椒粉的用量为 1 g/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 黑胡椒粉的用量为 1 g/人",
+          "hasUnit": "g"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R09_U23",
+        "ingredient": "酱油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 酱油的用量为 3 ml/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 酱油的用量为 3 ml/人",
+          "hasUnit": "ml"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R09_U24",
+        "ingredient": "料酒",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 料酒的用量为 3 ml/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 料酒的用量为 3 ml/人",
+          "hasUnit": "ml"
+        },
+        "steps": "2",
+        "optional": false
+      }
+    ],
+    "steps": [
+      32,
+      33,
+      37,
+      38,
+      39,
+      40
+    ],
+    "edges": "1>2 2>4 3>5 4>5 5>6",
+    "equipment": "Oven:16 Tray:38 Bowl:32",
+    "candidates": "-",
+    "review": "按人量不乘未知人数；蜂蜜姜蒜粉五香粉仅附注变体"
+  },
+  {
+    "id": "R10",
+    "title": "肉饼炖蛋",
+    "source_path": "dishes/meat_dish/肉饼炖蛋.md",
+    "usage": [
+      {
+        "id": "R10_U20",
+        "ingredient": "猪肉",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 猪肉末 300g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "300"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R10_U29",
+        "ingredient": "鸡蛋",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "1. 在碗中加入猪肉末、料酒、生抽、白胡椒粉、鸡蛋和芝麻香油，搅拌均匀。",
+          "quantityKind": "Unknown",
+          "missingReason": "R10:29 未列独立用量"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R10_U30",
+        "ingredient": "鸡蛋",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "2. 将调好味的猪肉末铺在盘子里，肉末中间用勺子挖一个洞，往洞中打入 1 个鸡蛋。",
+          "hasUnit": "个",
+          "quantityKind": "Exact",
+          "amount": "1"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R10_U22",
+        "ingredient": "料酒",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 料酒 10ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R10_U23",
+        "ingredient": "生抽",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 生抽 20ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R10_U24",
+        "ingredient": "白胡椒粉",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 白胡椒粉 5g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "5"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R10_U25",
+        "ingredient": "芝麻香油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 芝麻香油 10-15ml",
+          "hasUnit": "ml",
+          "quantityKind": "Range",
+          "lower": "10",
+          "upper": "15"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R10_U31",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "3. 锅中加水至 1/4 高度，水烧开后，将盘子放入锅中，盖上锅盖，蒸 15 分钟。",
+          "quantityKind": "Conditional",
+          "condition": "锅高",
+          "expression": "3. 锅中加水至 1/4 高度，水烧开后，将盘子放入锅中，盖上锅盖，蒸 15 分钟。",
+          "hasUnit": "倍"
+        },
+        "steps": "3",
+        "optional": false
+      }
+    ],
+    "steps": [
+      29,
+      30,
+      31
+    ],
+    "edges": "1>2 2>3",
+    "equipment": "Pot:31 Bowl:29 Plate:30 Spoon:30 Lid:31",
+    "candidates": "-",
+    "review": "21行鸡蛋总数2个，30行明确另打1个；首次未给独立量，不猜分摊"
+  },
+  {
+    "id": "R11",
+    "title": "芥末罗氏虾",
+    "source_path": "dishes/meat_dish/芥末罗氏虾/芥末罗氏虾.md",
+    "usage": [
+      {
+        "id": "R11_U30",
+        "ingredient": "罗氏虾",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 罗氏虾 250g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "250"
+        },
+        "steps": "1,2,6",
+        "optional": false
+      },
+      {
+        "id": "R11_U31",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 蒜 1-2 个",
+          "hasUnit": "个",
+          "quantityKind": "Range",
+          "lower": "1",
+          "upper": "2"
+        },
+        "steps": "3,7",
+        "optional": false
+      },
+      {
+        "id": "R11_U32",
+        "ingredient": "青芥末",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 青芥末 20g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U33",
+        "ingredient": "生粉",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 生粉 10g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U34",
+        "ingredient": "生抽",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 生抽 30g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "30"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U35",
+        "ingredient": "胡椒粉",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 胡椒粉 5g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "5"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U36",
+        "ingredient": "白糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 白糖 3g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U37",
+        "ingredient": "蚝油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 蚝油 15g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U38",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 盐 3g，用于碗汁",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "3"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R11_U39",
+        "ingredient": "小米辣",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 小米辣 1-2 个",
+          "hasUnit": "个",
+          "quantityKind": "Range",
+          "lower": "1",
+          "upper": "2"
+        },
+        "steps": "7",
+        "optional": true
+      },
+      {
+        "id": "R11_U40",
+        "ingredient": "黄油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 黄油 20g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "8",
+        "optional": false
+      },
+      {
+        "id": "R11_U41",
+        "ingredient": "食用油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 食用油 80ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "80"
+        },
+        "steps": "5",
+        "optional": false
+      },
+      {
+        "id": "R11_U51",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "   - 准备碗汁，放入生抽、蚝油、白糖、胡椒粉、盐，依据个人口味挤入芥末，加清水稀释后加入生粉化开",
+          "quantityKind": "Qualitative",
+          "description": "稀释碗汁"
+        },
+        "steps": "4",
+        "optional": false
+      }
+    ],
+    "steps": [
+      46,
+      47,
+      50,
+      51,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "edges": "1>2 2>6 5>6 6>7 3>7 7>8 8>9 4>9 9>10",
+    "equipment": "Pot:54 Lid:59 Bowl:51",
+    "candidates": "47:另拍生粉",
+    "review": "碗汁有独立生粉10g，拍粉未决，蒜计算区间与操作2颗并存；56行实加小米辣"
+  },
+  {
+    "id": "R12",
+    "title": "黔式腊肠娃娃菜",
+    "source_path": "dishes/meat_dish/黔式腊肠娃娃菜/黔式腊肠娃娃菜.md",
+    "usage": [
+      {
+        "id": "R12_U20",
+        "ingredient": "黔式腊肠",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 黔式腊肠 200g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "200"
+        },
+        "steps": "2,4,5",
+        "optional": false
+      },
+      {
+        "id": "R12_U21",
+        "ingredient": "娃娃菜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 娃娃菜 300g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "300"
+        },
+        "steps": "3,4,5",
+        "optional": false
+      },
+      {
+        "id": "R12_U22",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 水 750ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "750"
+        },
+        "steps": "1",
+        "optional": false
+      }
+    ],
+    "steps": [
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "edges": "1>2 2>3 3>4 4>5",
+    "equipment": "Pot:26",
+    "candidates": "-",
+    "review": "配方未明，刀可免；烧开与切装耗时未含"
+  },
+  {
+    "id": "R13",
+    "title": "小米粥",
+    "source_path": "dishes/soup/小米粥.md",
+    "usage": [
+      {
+        "id": "R13_U16",
+        "ingredient": "小米",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 小米 100 克",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "100"
+        },
+        "steps": "1,3",
+        "optional": false
+      },
+      {
+        "id": "R13_U17",
+        "ingredient": "水",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 水（山泉水最佳） 2000 克",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "2000"
+        },
+        "steps": "2",
+        "optional": false
+      }
+    ],
+    "steps": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "edges": "1>3 2>3 3>4 4>5",
+    "equipment": "Pot:31 Bowl:23 Lid:27",
+    "candidates": "-",
+    "review": "正文普通锅，附注压力锅电饭锅为另配水量的变体"
+  },
+  {
+    "id": "R14",
+    "title": "朱雀汤",
+    "source_path": "dishes/soup/朱雀汤/朱雀汤.md",
+    "usage": [
+      {
+        "id": "R14_U20",
+        "ingredient": "鸡蛋",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 一个鸡蛋",
+          "hasUnit": "个",
+          "quantityKind": "Exact",
+          "amount": "1"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R14_U21",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 500ml 水",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "500"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R14_U22",
+        "ingredient": "白糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 20 克白糖（根据个人口味调整）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R14_U23",
+        "ingredient": "芝麻香油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 2ml 香油",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "2"
+        },
+        "steps": "1",
+        "optional": false
+      }
+    ],
+    "steps": [
+      27,
+      28,
+      29
+    ],
+    "edges": "1>2 2>3",
+    "equipment": "Bowl:27",
+    "candidates": "-",
+    "review": "12行指明香油为芝麻油；烧水器具未知"
+  },
+  {
+    "id": "R15",
+    "title": "米粥",
+    "source_path": "dishes/soup/米粥.md",
+    "usage": [
+      {
+        "id": "R15_U17",
+        "ingredient": "大米",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 一般一个人可以食用 60ml-110ml 的米。",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "* 一般一个人可以食用 60ml-110ml 的米。",
+          "hasUnit": "ml"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R15_U18",
+        "ingredient": "水",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 水的体积是米饭的体积的 9-12 倍。",
+          "quantityKind": "Conditional",
+          "condition": "米体积",
+          "expression": "* 水的体积是米饭的体积的 9-12 倍。",
+          "hasUnit": "倍"
+        },
+        "steps": "3",
+        "optional": false
+      }
+    ],
+    "steps": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "edges": "1>2 3>4 4>5 5>6",
+    "equipment": "Pot:31",
+    "candidates": "29:植物油Mo",
+    "review": "油和冷藏均可选，22行质量与29行体积口径有差异"
+  },
+  {
+    "id": "R16",
+    "title": "西红柿鸡蛋汤",
+    "source_path": "dishes/soup/西红柿鸡蛋汤.md",
+    "usage": [
+      {
+        "id": "R16_U20",
+        "ingredient": "西红柿",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 西红柿 1 个",
+          "hasUnit": "个",
+          "quantityKind": "Exact",
+          "amount": "1"
+        },
+        "steps": "1,5",
+        "optional": false
+      },
+      {
+        "id": "R16_U21",
+        "ingredient": "鸡蛋",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 鸡蛋 1-2 个（依照自己的口味而定，喜欢吃鸡蛋就放 2 个，一般就放 1 个）",
+          "hasUnit": "个",
+          "quantityKind": "Range",
+          "lower": "1",
+          "upper": "2"
+        },
+        "steps": "3,7",
+        "optional": false
+      },
+      {
+        "id": "R16_U22",
+        "ingredient": "香油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 香油 2 滴",
+          "hasUnit": "滴",
+          "quantityKind": "Exact",
+          "amount": "2"
+        },
+        "steps": "7",
+        "optional": false
+      },
+      {
+        "id": "R16_U23",
+        "ingredient": "味精",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 味素 5 克（可选）",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "5"
+        },
+        "steps": "7",
+        "optional": true
+      },
+      {
+        "id": "R16_U24",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 盐 15 克",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "6",
+        "optional": false
+      },
+      {
+        "id": "R16_U25",
+        "ingredient": "葱",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 葱、姜、蒜共 15 克",
+          "quantityKind": "Unknown",
+          "missingReason": "R16:25 未列独立用量"
+        },
+        "steps": "2,4",
+        "optional": false
+      },
+      {
+        "id": "R16_U25a",
+        "ingredient": "姜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 葱、姜、蒜共 15 克",
+          "quantityKind": "Unknown",
+          "missingReason": "R16:25 未列独立用量"
+        },
+        "steps": "2,4",
+        "optional": false
+      },
+      {
+        "id": "R16_U25b",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 葱、姜、蒜共 15 克",
+          "quantityKind": "Unknown",
+          "missingReason": "R16:25 未列独立用量"
+        },
+        "steps": "2,4",
+        "optional": false
+      },
+      {
+        "id": "R16_U32",
+        "ingredient": "油",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "4. 热锅，并放入 15 毫升的油，待能从油中看到冒出一丝烟时，放入葱姜蒜翻炒 30 秒。",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R16_U34",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "6. 倒入水，水的高度大约为锅内菜品高度的 1.2 倍，并放入盐。",
+          "quantityKind": "Conditional",
+          "condition": "菜高",
+          "expression": "6. 倒入水，水的高度大约为锅内菜品高度的 1.2 倍，并放入盐。",
+          "hasUnit": "倍"
+        },
+        "steps": "6",
+        "optional": false
+      }
+    ],
+    "steps": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "edges": "2>4 1>5 4>5 5>6 3>7 6>7 7>8",
+    "equipment": "Pot:32 Bowl:31",
+    "candidates": "-",
+    "review": "25行三者共15克不分摊，32行泛称油不等于香油或明示食用油；35行选用味素"
+  },
+  {
+    "id": "R17",
+    "title": "金针菇汤",
+    "source_path": "dishes/soup/金针菇汤.md",
+    "usage": [
+      {
+        "id": "R17_U18",
+        "ingredient": "金针菇",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 金针菇 400-500 克 （市场里面售卖的一袋即可）",
+          "hasUnit": "g",
+          "quantityKind": "Range",
+          "lower": "400",
+          "upper": "500"
+        },
+        "steps": "1,2,3",
+        "optional": false
+      },
+      {
+        "id": "R17_U19",
+        "ingredient": "盐",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 食盐 15 克",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R17_U20",
+        "ingredient": "味精",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 味精 5 克",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "5"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R17_U26",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "3. 将金针菇放入锅中，加水没过约食材总高度 1.1 倍，沸腾后**等待 3 分钟**。",
+          "quantityKind": "Conditional",
+          "condition": "食材高度",
+          "expression": "3. 将金针菇放入锅中，加水没过约食材总高度 1.1 倍，沸腾后**等待 3 分钟**。",
+          "hasUnit": "倍"
+        },
+        "steps": "3",
+        "optional": false
+      }
+    ],
+    "steps": [
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "edges": "1>2 2>3 3>4 4>5",
+    "equipment": "Pot:26 Knife:25",
+    "candidates": "12:鸡蛋 33:香油或麻油",
+    "review": "正文未明确选鸡蛋或增香油，刀型为替代"
+  },
+  {
+    "id": "R18",
+    "title": "银耳莲子粥",
+    "source_path": "dishes/soup/银耳莲子粥/银耳莲子粥.md",
+    "usage": [
+      {
+        "id": "R18_U23",
+        "ingredient": "银耳",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 银耳 60g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "60"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R18_U24",
+        "ingredient": "莲子",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 去心莲子 20g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R18_U25",
+        "ingredient": "红枣",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 红枣 6g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "6"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R18_U26",
+        "ingredient": "枸杞",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 枸杞 5-6g",
+          "hasUnit": "g",
+          "quantityKind": "Range",
+          "lower": "5",
+          "upper": "6"
+        },
+        "steps": "1,4",
+        "optional": true
+      },
+      {
+        "id": "R18_U32",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "2. 在锅中倒入 600ml 水，烧开后依次放入银耳、莲子、红枣",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "600"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R18_U34",
+        "ingredient": "冰糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "4. 熬到大约 1 小时后，放入 5g - 10g 冰糖和 5g - 6g 枸杞，转至小火熬",
+          "hasUnit": "g",
+          "quantityKind": "Range",
+          "lower": "5",
+          "upper": "10"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R18_U36",
+        "ingredient": "冰糖",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "6. 再次放入 5g - 10g 冰糖，用勺子搅拌 5 - 10 分钟",
+          "hasUnit": "g",
+          "quantityKind": "Range",
+          "lower": "5",
+          "upper": "10"
+        },
+        "steps": "6",
+        "optional": false
+      }
+    ],
+    "steps": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6 6>7",
+    "equipment": "Pot:32 Lid:33 Spoon:36",
+    "candidates": "-",
+    "review": "31和34明确选枸杞；浸泡用水另作过程介质，冰糖分次投"
+  },
+  {
+    "id": "R19",
+    "title": "电饭煲三文鱼炊饭",
+    "source_path": "dishes/staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
+    "usage": [
+      {
+        "id": "R19_U26",
+        "ingredient": "大米",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 米 50g / 人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 米 50g / 人",
+          "hasUnit": "g"
+        },
+        "steps": "3,4",
+        "optional": false
+      },
+      {
+        "id": "R19_U27",
+        "ingredient": "三文鱼",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 三文鱼 300g / 人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 三文鱼 300g / 人",
+          "hasUnit": "g"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R19_U29",
+        "ingredient": "有盐牛油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 牛油一汤匙 / 人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 牛油一汤匙 / 人",
+          "hasUnit": "汤匙"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R19_U38",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "6. 根据电饭煲的刻度放水",
+          "quantityKind": "Qualitative",
+          "description": "按电饭煲刻度"
+        },
+        "steps": "6",
+        "optional": false
+      }
+    ],
+    "steps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "edges": "1>4 3>4 4>6 6>7",
+    "equipment": "RiceCooker:22",
+    "candidates": "16:粟米 17:金菇 18:冬菇 37:另加一汤匙牛油",
+    "review": "仅切菇未指明投入，牛油来源与另外加量均不确定"
+  },
+  {
+    "id": "R20",
+    "title": "煮锅蒸米饭",
+    "source_path": "dishes/staple/米饭/煮锅蒸米饭.md",
+    "usage": [
+      {
+        "id": "R20_U18",
+        "ingredient": "大米",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 米：100ml-200ml/人",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "- 米：100ml-200ml/人",
+          "hasUnit": "ml"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R20_U19",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 水：米的体积的 2 倍",
+          "quantityKind": "Conditional",
+          "condition": "米体积",
+          "expression": "- 水：米的体积的 2 倍",
+          "hasUnit": "倍"
+        },
+        "steps": "2",
+        "optional": false
+      }
+    ],
+    "steps": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6",
+    "equipment": "PotBoil:14 Lid:14",
+    "candidates": "-",
+    "review": "明确煮锅与水米比例；不把非动作收尾语作为工序"
+  },
+  {
+    "id": "R21",
+    "title": "电饭煲蒸米饭",
+    "source_path": "dishes/staple/米饭/电饭煲蒸米饭.md",
+    "usage": [
+      {
+        "id": "R21_U17",
+        "ingredient": "大米",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 一般一个人可以食用 100ml-200ml 的米。",
+          "quantityKind": "Conditional",
+          "condition": "人数",
+          "expression": "* 一般一个人可以食用 100ml-200ml 的米。",
+          "hasUnit": "ml"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R21_U21",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "* 江南米，米和水放在电饭煲的容器内，食指触及米时，水量能刚好没过食指的第一个指节又第二个指节 1/4 处（即大约 2.6 厘米）。 / * 北方大米，米和水放在电饭煲的容器内，食指触及米，水量能刚好没过食指的第一个指节（即大约 2 厘米处）。",
+          "quantityKind": "Conditional",
+          "condition": "米种",
+          "expression": "* 江南米，米和水放在电饭煲的容器内，食指触及米时，水量能刚好没过食指的第一个指节又第二个指节 1/4 处（即大约 2.6 厘米）。 / * 北方大米，米和水放在电饭煲的容器内，食指触及米，水量能刚好没过食指的第一个指节（即大约 2 厘米处）。"
+        },
+        "steps": "2",
+        "optional": false
+      }
+    ],
+    "steps": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6",
+    "equipment": "RiceCooker:11",
+    "candidates": "12:江南米或北方大米",
+    "review": "只确定上位米类；21至22行两种指节量水方法依米种而异"
+  },
+  {
+    "id": "R22",
+    "title": "老干妈拌面",
+    "source_path": "dishes/staple/老干妈拌面.md",
+    "usage": [
+      {
+        "id": "R22_U21",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "* 水 1 升",
+          "hasUnit": "升",
+          "quantityKind": "Exact",
+          "amount": "1"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R22_U22",
+        "ingredient": "面",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 面量 120 克 * 份数",
+          "quantityKind": "Conditional",
+          "condition": "份数",
+          "expression": "* 面量 120 克 * 份数",
+          "hasUnit": "g"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R22_U23",
+        "ingredient": "老干妈",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 老干妈 15ml * 份数",
+          "quantityKind": "Conditional",
+          "condition": "份数",
+          "expression": "* 老干妈 15ml * 份数",
+          "hasUnit": "ml"
+        },
+        "steps": "6",
+        "optional": false
+      },
+      {
+        "id": "R22_U24",
+        "ingredient": "酱油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 酱油 5ml * 份数",
+          "quantityKind": "Conditional",
+          "condition": "份数",
+          "expression": "* 酱油 5ml * 份数",
+          "hasUnit": "ml"
+        },
+        "steps": "6",
+        "optional": false
+      }
+    ],
+    "steps": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "edges": "1>2 2>3 3>4 4>5 5>6 6>7",
+    "equipment": "Pot:28 Bowl:32 Chopsticks:31",
+    "candidates": "-",
+    "review": "仅按份保留公式，无调味品配方；不把非动作收尾语作为工序"
+  },
+  {
+    "id": "R23",
+    "title": "酸辣蕨根粉",
+    "source_path": "dishes/staple/酸辣蕨根粉.md",
+    "usage": [
+      {
+        "id": "R23_U11",
+        "ingredient": "蕨根粉",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "* 蕨根粉",
+          "quantityKind": "Unknown",
+          "missingReason": "R23:11 未列独立用量"
+        },
+        "steps": "2,11",
+        "optional": false
+      },
+      {
+        "id": "R23_U26",
+        "ingredient": "酱油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "quantityKind": "Conditional",
+          "condition": "粉量",
+          "expression": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "hasUnit": "份"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R23_U26a",
+        "ingredient": "香醋",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "quantityKind": "Conditional",
+          "condition": "粉量",
+          "expression": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "hasUnit": "份"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R23_U26b",
+        "ingredient": "油泼辣子",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "quantityKind": "Conditional",
+          "condition": "粉量",
+          "expression": "* 酱油 : 醋 : 油泼辣子 = 3 : 2 : 2 （酱料具体量根据蕨根粉多少决定，这个比例仅为保证口味的方向不出错）",
+          "hasUnit": "份"
+        },
+        "steps": "4",
+        "optional": false
+      },
+      {
+        "id": "R23_U34",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "1. 锅中加入约为深度 3/5 的水，烧开",
+          "quantityKind": "Conditional",
+          "condition": "锅深",
+          "expression": "1. 锅中加入约为深度 3/5 的水，烧开",
+          "hasUnit": "倍"
+        },
+        "steps": "1",
+        "optional": false
+      },
+      {
+        "id": "R23_U15",
+        "ingredient": "小米辣",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 小米辣（可选）",
+          "quantityKind": "Unknown",
+          "missingReason": "R23:15 未列独立用量"
+        },
+        "steps": "13",
+        "optional": true
+      },
+      {
+        "id": "R23_U16",
+        "ingredient": "蒜",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 蒜（可选）",
+          "quantityKind": "Unknown",
+          "missingReason": "R23:16 未列独立用量"
+        },
+        "steps": "13",
+        "optional": true
+      },
+      {
+        "id": "R23_U17",
+        "ingredient": "葱",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "* 葱（可选）",
+          "quantityKind": "Unknown",
+          "missingReason": "R23:17 未列独立用量"
+        },
+        "steps": "13",
+        "optional": true
+      }
+    ],
+    "steps": [
+      34,
+      35,
+      36,
+      40,
+      41,
+      42,
+      43,
+      44,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "edges": "1>2 2>3 4>5 5>6 5>7 4>8 8>10 9>10 3>11 10>11 11>12 12>13",
+    "equipment": "Pot:20 Chopsticks:41 Bowl:48",
+    "candidates": "27:盐2至5克 28:糖2克 57:姜",
+    "review": "调味配比3比2比2，盐糖酌情；52行实撒葱蒜小米辣，按正文基准纳入，15至17与57、60行允许省略的变体另列；53行完成语非动作"
+  },
+  {
+    "id": "R24",
+    "title": "麻辣减脂荞麦面",
+    "source_path": "dishes/staple/麻辣减脂荞麦面.md",
+    "usage": [
+      {
+        "id": "R24_U26",
+        "ingredient": "荞麦面",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 半干荞麦面 100g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "100"
+        },
+        "steps": "2",
+        "optional": false
+      },
+      {
+        "id": "R24_U27",
+        "ingredient": "娃娃菜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 娃娃菜 8 片（共 150g）",
+          "hasUnit": "片",
+          "quantityKind": "Exact",
+          "amount": "8"
+        },
+        "steps": "1,2",
+        "optional": false
+      },
+      {
+        "id": "R24_U28",
+        "ingredient": "生菜",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 生菜 6 片（共 80g）",
+          "hasUnit": "片",
+          "quantityKind": "Exact",
+          "amount": "6"
+        },
+        "steps": "1,4",
+        "optional": false
+      },
+      {
+        "id": "R24_U29",
+        "ingredient": "火锅底料",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 火锅底料 25g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "25"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R24_U30",
+        "ingredient": "花生酱",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 花生酱 15g",
+          "hasUnit": "g",
+          "quantityKind": "Exact",
+          "amount": "15"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R24_U31",
+        "ingredient": "全脂牛奶",
+        "role": "主料",
+        "quantity": {
+          "rawQuantityText": "- 全脂牛奶 150ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "150"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R24_U32",
+        "ingredient": "生抽",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 生抽 6ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "6"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R24_U33",
+        "ingredient": "辣椒油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 辣椒油 10ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "3",
+        "optional": false
+      },
+      {
+        "id": "R24_U34",
+        "ingredient": "醋",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 醋 20ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "20"
+        },
+        "steps": "5",
+        "optional": true
+      },
+      {
+        "id": "R24_U35",
+        "ingredient": "花椒油",
+        "role": "调料",
+        "quantity": {
+          "rawQuantityText": "- 花椒油 10ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "10"
+        },
+        "steps": "5",
+        "optional": false
+      },
+      {
+        "id": "R24_U36",
+        "ingredient": "水",
+        "role": "辅料",
+        "quantity": {
+          "rawQuantityText": "- 水 500ml",
+          "hasUnit": "ml",
+          "quantityKind": "Exact",
+          "amount": "500"
+        },
+        "steps": "2",
+        "optional": false
+      }
+    ],
+    "steps": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "edges": "1>2 2>3 3>4 4>5",
+    "equipment": "Pot:13 Basin:13",
+    "candidates": "-",
+    "review": "依45行用醋；50行确认花生酱和牛奶，未披露完整配方；49行另加建议不属于基准"
+  }
+]

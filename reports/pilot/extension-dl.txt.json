@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".\\.tools\\robot.CMD",
+    "validate-profile",
+    "--profile",
+    "DL",
+    "--input",
+    "reports\\pilot\\ontology\\recipe_nutrition_psv.ttl",
+    "--output",
+    "reports\\pilot\\extension-dl.txt"
+  ],
+  "exit": 0,
+  "seconds": 0.953
+}

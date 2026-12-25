@@ -1,0 +1,9 @@
+{
+  "command": [
+    ".\\.tools\\robot.CMD",
+    "validate-profile",
+    "--help"
+  ],
+  "exit": 0,
+  "seconds": 0.469
+}

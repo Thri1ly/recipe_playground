@@ -1,0 +1,149 @@
+{
+  "name": "HowToCook v1.1 P3 public copy",
+  "original_zip_sha256": "24b28256b8546ab686d867765c181bff667187d2a0c1042cee8af44e04454f0e",
+  "public_zip_sha256": "93cf64ff563cd5f9dfa4557c1a028669b81b93e5e24e6b47a7ca446a57802f45",
+  "unchanged_zip_members_sha256": {
+    "data/extracted_recipes.json": "8079d86145fd301d0701fb2dd8328498361238c4b95fdfc9202ab57f6177ba2c",
+    "data/target_coverage.csv": "8359f7f1815255cdf628ebe7521fd103f5a202d6405806165541784e454863e3",
+    "ontology/recipe_inferred.ttl": "46f6a95bc3fa94af9dcbb2170573ec7028ab388b8191d85a65372666c4baf6e4",
+    "reports/cq_diff.json": "242b3d6576a1e86c3ea1031d6354e908d360461a877bf3acb77bfa45fbeb8f21",
+    "reports/pilot/cq_diff.json": "719359ae717be2946a4ffa822fcc1e446ab5fe207c0ba3cfaeeb7a97563d0dfe",
+    "reports/pilot/data/extracted_recipes.json": "c54486067d71838d9c54695e3fba7be50b108d09708496bd8c9587e5baf0506b",
+    "reports/pilot/data/target_coverage.csv": "f12871574781fa362a50f56f672df028170bbf8a25599d6ad8d3c25c53e854d9",
+    "reports/pilot/ontology/recipe_inferred.ttl": "65ff19c6d19aa513e97ee2502edb9847a8b72d800492b678fff603f29cd66fc4"
+  },
+  "changes": {
+    ".gitignore": {
+      "original": "7cd1f4e64a2110f8818d571e9c235c87f63954e11d508d23b0d155156062f63f",
+      "public": "a18850afe49ace51d46bbd5603ad43d55a89bff9524b0809a48d71e16366d3bf"
+    },
+    "README.md": {
+      "original": "8948300381b9cbc8598f5a11dcbaa3c3e83b6f74281840d6f327a2f604cc36f5",
+      "public": "f1841ebb271c81f3a4d5ffcda3b0053c3bb627945613457a0ee7a362c9c10b4c"
+    },
+    "reports/ai_evidence.json": {
+      "original": "22eb427b9363a41e5663fc4a7f7cb07389e49d5b92164c155e1488365800c506",
+      "public": "7134079a6a023b58053979237442cba207e4d04b560d7f7011fc4b1b119ee8ca"
+    },
+    "reports/core-dl.txt.json": {
+      "original": "bbf39c3314f95a292dde05b675d1d76b125cc47e7404779fcf81cc6d2a90a199",
+      "public": "6d6e1f4aa1d1f37d79d2af6c30854983eac30f34fb123c6702356b7d0ae09cc9"
+    },
+    "reports/core.hermit.log": {
+      "original": "65eb276c43cb7721bfcc8459992c2e8aea3746c61bc6bedde7387f738e0dc7b6",
+      "public": "875428ec9f89169d4e00e573545cbc85e097b14deaa79030f997a0435b700f7f"
+    },
+    "reports/environment.json": {
+      "original": "7031b43e861f50a2edfbd024f555bf8b554f877dc2b5357ab923bdd01249df53",
+      "public": "32857e237cd8082b5f212278d18e6fab19121179360510767dd7ac2433b0d797"
+    },
+    "reports/evaluation_report.html": {
+      "original": "222db9df157fffda0f7c83ca727e86e254d4fcf282869a3ab030b7a24647351a",
+      "public": "59b83d58a3659a88bcffebe8559586a86f3a5e1c743f1ee8b3e9059d6c7629dc"
+    },
+    "reports/evaluation_report.md": {
+      "original": "968d7d781c143c2132270e20f1c867571ad850811125b81e7410a97c968d6bfc",
+      "public": "0c8e7b8de4d05616355dbc69395443ba514d68001b90b608b338d2f0bf30ec27"
+    },
+    "reports/extension-dl.txt.json": {
+      "original": "96957f10fae4c53d6b90c8b0e3dc0cb886630a4e906759c8981d06e34a351c85",
+      "public": "c8462bc89bf139410e4135fec3a5a5732d045b117cff3c4f335fd3b069b6f843"
+    },
+    "reports/extension.hermit.log": {
+      "original": "44531d3b1b6677d87b2abfccb591a1c97d6e8d97715e3690c62d710da015567e",
+      "public": "66781e1f5b3bdca0a95ac6ab1fbec560f992a253c2a708b7ba44b0bf7111eef3"
+    },
+    "reports/full-dl.txt.json": {
+      "original": "199fb3f509e852b5e7326f680ac15c47154660daa34612cb4b6d1b6c323286dc",
+      "public": "08cff5c0dca3b8158eaa9da5ccd39607cd9c0c444a7cab4149ca04222c99e7e8"
+    },
+    "reports/full.hermit.log": {
+      "original": "47bd209fe29c28ac56c9143edbe668b32c402dfc48c73b4d3c0937716ca7244c",
+      "public": "402502883465f67d681a51e824c619944a1dce1316b970f00cd52125cd7962fd"
+    },
+    "reports/invalid-dl.txt.json": {
+      "original": "ef6ba2b930f3eb7df8c1f9a49f83eeded8576bd3096112ba4544f750cdb3bc38",
+      "public": "757763775e8822b86c7947759fd7e28a9e09995e181b03096d1f3c54803642c0"
+    },
+    "reports/p3_verification.json": {
+      "original": "f9cd7aa0eb8313f2f44dff0c85874fef154744f611595204cee6e02ec9dc2eb5",
+      "public": "348dc3ced8bb39616e991460ff0694b3b5a2c18c9466f80ec50ef08e6c56bc34"
+    },
+    "reports/pytest.json": {
+      "original": "4d5582173f711bacb6e58eb687763265b7d96f43525cfaddf4b7e3dc19b675fd",
+      "public": "25bd6f585fa85019ac4dedb4070de600dc0ed4298529002d0c7e6a48ea0d24f2"
+    },
+    "reports/pytest.stdout": {
+      "original": "07c99289236246b6fd700a2a43b770902efe5f44d551d442ac9fc29b6fcf4ceb",
+      "public": "4b2b6e7bcaaff1a307952105ad085c5174134995a8a1f90ae4e3c325f0aa18be"
+    },
+    "reports/robot-preflight.json": {
+      "original": "386ac42a9910e2806bc5a69eed7834fa67a3115acb6226ac8b02a635162f76b9",
+      "public": "2a1dc3d83b05734936d08a20e8b1520b7a68efa2bc196bb55a957fa346d7784b"
+    },
+    "reports/iterations/pre_p3/baseline.zip": {
+      "original": "24b28256b8546ab686d867765c181bff667187d2a0c1042cee8af44e04454f0e",
+      "public": "93cf64ff563cd5f9dfa4557c1a028669b81b93e5e24e6b47a7ca446a57802f45"
+    },
+    "reports/iterations/pre_p3/guard.json": {
+      "original": "14fa067d83b2c9870903e48ebccd77c45819f43f43773f425d047c991ee34db0",
+      "public": "2e00a2745dc58c64369a11c774005831351d8d32a9fd17286747f7698738643d"
+    },
+    "reports/pilot/ai_evidence.json": {
+      "original": "6c31c98f2df231c985a06072669a17514c19bdbf4b54717031417923b7eb3151",
+      "public": "4219a32989b5ac497aa00df30d89563813c3b43a3010519184459cc218c78dda"
+    },
+    "reports/pilot/core-dl.txt.json": {
+      "original": "870a4ddb3b84ac322d0b2678a8a114885f1bd61a25348bc164919d91c95c9a1d",
+      "public": "1f6263d18f18c681c3fe128bcbf6605fafbdc5498e28813a76e14997bbd27d93"
+    },
+    "reports/pilot/core.hermit.log": {
+      "original": "de6634f5ef6908cbfebf1882829d6522de166903b091c9888f91b5e6e4096110",
+      "public": "1f8d076dc4dbce224dc8dd0bb4dfbb56cb97819e033f9aee9c2a5794f92a0e17"
+    },
+    "reports/pilot/environment.json": {
+      "original": "b769861f28ab1d7e88046a1d4c509cbcad89e1ef83f3ff3f6635775c28d52d1c",
+      "public": "b44752bed8af3ccd1a718f6b1e1c7f9470608da35c3941a6739f7b1ae4683abf"
+    },
+    "reports/pilot/evaluation_report.html": {
+      "original": "73a17f30ae8664c0ea1336f40cee8190abeda500b83e4331c82a9f801364fe47",
+      "public": "34e7cd0a4025ef585e462ff7cd7093ecad69f1d8ec9b722f30f8418aa9277af9"
+    },
+    "reports/pilot/evaluation_report.md": {
+      "original": "5aa8e5f983f237f7a77f298c25c0adb5757ff10059217cded0b7ca3d36b55691",
+      "public": "87d56df1bdc47f4dd9b7b661c4d06ddac161c239eb4727bb3b68709ba9a6b9f0"
+    },
+    "reports/pilot/extension-dl.txt.json": {
+      "original": "e298e691f062baa1384d6d28bae0baacbd02ac24c2b7395a92c1705ef73d3388",
+      "public": "f91519fdf7f9bcfe45734588a9f967b3c43883147ca21563bcc87ec82d279602"
+    },
+    "reports/pilot/extension.hermit.log": {
+      "original": "a10539017c18e4cd118a6a08ffc54eeb3e7b06f64f5a9cb21c573d89d05315d7",
+      "public": "86019661796b2ecf3c310644fb22a68c1d0a37c831215b6e0078b306811fffdf"
+    },
+    "reports/pilot/full-dl.txt.json": {
+      "original": "e04f64f831e26c081deeb53a5ffdd6f2185158ce8557bb50f30754d33ed473d1",
+      "public": "8e11893e1d198ae44429a466f077b33f621d529ae1850eb61afa5cf6f6e2d3fb"
+    },
+    "reports/pilot/full.hermit.log": {
+      "original": "d55ac0e5cefb9eb6b154b355ba2a32330da860fa6ada7577a5feee77061e636c",
+      "public": "613b6399f549ff35b245cadbf257db444c91f734de8adc36178c5f0b898731cd"
+    },
+    "reports/pilot/invalid-dl.txt.json": {
+      "original": "6cf48c3ea4ec051863dc7622cf073f154d4423197c10f054b7b2f0a154ad8361",
+      "public": "a76c4e0005f1506f077e9550f6a77f2d80473daf44fba78fda00419ebf8f57ce"
+    },
+    "reports/pilot/pytest.json": {
+      "original": "c5c3333f09017eaf7be8bbd8ff0d7c85eeb2d9ce562fba661424312204709569",
+      "public": "62a05f636016a5b8827a3de48bcd04405111a9b5ae6af37158bf5c23be68cc1c"
+    },
+    "reports/pilot/pytest.stdout": {
+      "original": "da29752c5c52fa0a59dc5138ad50411dca85970b6170829ada6e913e69ddf254",
+      "public": "f1af2bb00db052b104a71957e624ec512c8ad92707a8954b69f2909e90cb440f"
+    },
+    "reports/pilot/robot-preflight.json": {
+      "original": "a979e3b57a199a2ffc476ceda77bbdc9c0c426a449ec7dfb88041c04c07a2579",
+      "public": "123feeef069db0bae64f01ab17c611b6f73592cb16a9668bfa59097a3bd887ad"
+    }
+  }
+}

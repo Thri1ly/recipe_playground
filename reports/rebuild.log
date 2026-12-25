@@ -1,0 +1,79 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: colorama==0.4.6 in .\.venv\Lib\site-packages (from -r requirements.txt (line 1)) (0.4.6)
+Requirement already satisfied: html5rdf==1.2.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 2)) (1.2.1)
+Requirement already satisfied: iniconfig==2.3.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 3)) (2.3.1)
+Requirement already satisfied: markdown==3.11.5 in .\.venv\Lib\site-packages (from -r requirements.txt (line 4)) (3.11.5)
+Requirement already satisfied: owlready2==0.51 in .\.venv\Lib\site-packages (from -r requirements.txt (line 5)) (0.51)
+Requirement already satisfied: owlrl==7.6.2 in .\.venv\Lib\site-packages (from -r requirements.txt (line 6)) (7.6.2)
+Requirement already satisfied: packaging==26.4 in .\.venv\Lib\site-packages (from -r requirements.txt (line 7)) (26.4)
+Requirement already satisfied: pluggy==1.7.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 8)) (1.7.0)
+Requirement already satisfied: prettytable==3.19.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 9)) (3.19.0)
+Requirement already satisfied: pygments==2.21.1 in .\.venv\Lib\site-packages (from -r requirements.txt (line 10)) (2.21.1)
+Requirement already satisfied: pyparsing==3.3.4 in .\.venv\Lib\site-packages (from -r requirements.txt (line 11)) (3.3.4)
+Requirement already satisfied: pyshacl==0.40.2 in .\.venv\Lib\site-packages (from -r requirements.txt (line 12)) (0.40.2)
+Requirement already satisfied: pytest==9.2.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 13)) (9.2.0)
+Requirement already satisfied: rdflib==7.6.0 in .\.venv\Lib\site-packages (from -r requirements.txt (line 14)) (7.6.0)
+Requirement already satisfied: wcwidth==0.9.6 in .\.venv\Lib\site-packages (from -r requirements.txt (line 15)) (0.9.6)
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Zulu21.54+201-CA (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Zulu21.54+201-CA (build 21.0.13.1+2-LTS, mixed mode, sharing)
+usage: robot validate-profile --profile <profile> --output <file>
+    --add-prefix <arg>      add prefix 'foo: http://bar' to the output
+    --add-prefixes <arg>    add JSON-LD prefixes to the output
+    --catalog <arg>         use catalog from provided file
+ -h,--help                  print usage information
+ -i,--input <arg>           validate ontology from a file
+ -I,--input-iri <arg>       validate ontology from an IRI
+    --input-format <arg>    format of the input ontology: obo, owl, ttl,
+                            owx, omn, ofn, json
+    --noprefixes            do not use default prefixes
+ -o,--output <arg>          save validation report to a file
+ -p,--profile <arg>         OWL profile to validate (DL, EL, RL, QL, or
+                            Full)
+ -P,--prefixes <arg>        use prefixes from JSON-LD file
+    --strict                use strict parsing when loading an ontology
+ -V,--version               print version information
+ -v,--verbose               increased logging
+ -vv,--very-verbose         high logging
+ -vvv,--very-very-verbose   maximum logging, including stack traces
+ -x,--xml-entities          use entity substitution with ontology XML
+                            output
+HEAD is now at 060a743 docs(meat_dish): use HTTPS for xiachufang recipe link (#1908)
+{
+  "argv": [
+    "scripts/00_sample_corpus.py"
+  ],
+  "elapsed": 0.922,
+  "manifest": "b233bf0fc2214d01324a467bb85d9a1e150d947bf242d78ea7d7bfeffb3e6062",
+  "script": "816e34647bdadebefb6caeabcc15f22a278342fceda6277ce5c358fd9d4f64ca",
+  "exit": 0,
+  "n": 24,
+  "candidates": 259,
+  "commit": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "pilot": [
+    "R06",
+    "R08",
+    "R18",
+    "R24"
+  ]
+}
+core PASS
+extension PASS
+full PASS
+Validation Report
+Conforms: True
+
+core inferred
+extension inferred
+full inferred
+{'ai_review': {'reviewer': 'g', 'kind': 'ai', 'human_blind': False, 'scope': 4, 'status': 'AI_REFERENCE_COMPARED', 'phase_B_equal_groups': ['cq1a', 'cq1b', 'cq2', 'cq3', 'cq4', 'cq5', 'cq6'], 'human_freeze': False}, 'result': 'PARTIAL', 'exit': 2, 'checks': {'独立人工审校': 'PENDING', 'DL core': 'PASS', 'DL extension': 'PASS', 'DL full': 'PASS', 'SHACL': 'PASS', 'HermiT core': 'PASS', 'HermiT extension': 'PASS', 'HermiT full': 'PASS', 'CQ 比对': 'DRAFT_MATCH', 'pytest': 'PASS'}, 'seconds': 46.16, 'pytest': {'PASSED': 65, 'FAILED': 0, 'SKIPPED': 0, 'ERROR': 0}, 'error': ''}
+core PASS
+extension PASS
+full PASS
+Validation Report
+Conforms: True
+
+core inferred
+extension inferred
+full inferred
+{'ai_review': {'reviewer': 'g', 'kind': 'ai', 'human_blind': False, 'scope': 24, 'status': 'AI_REFERENCE_COMPARED', 'phase_B_equal_groups': ['cq1a', 'cq1b', 'cq2', 'cq3', 'cq4', 'cq5', 'cq6'], 'human_freeze': False}, 'result': 'PARTIAL', 'exit': 2, 'checks': {'独立人工审校': 'PENDING', 'DL core': 'PASS', 'DL extension': 'PASS', 'DL full': 'PASS', 'SHACL': 'PASS', 'HermiT core': 'PASS', 'HermiT extension': 'PASS', 'HermiT full': 'PASS', 'CQ 比对': 'PENDING', 'pytest': 'PASS'}, 'seconds': 67.48, 'pytest': {'PASSED': 65, 'FAILED': 0, 'SKIPPED': 0, 'ERROR': 0}, 'error': ''}

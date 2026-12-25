@@ -1,0 +1,7 @@
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?step ?kind WHERE {
+ ?id rec:hasStep ?critical, ?step .
+ ?step rec:precedes ?critical .
+ BIND(IF(EXISTS { ?step rec:directlyPrecedes ?critical },"direct","indirect") AS ?kind)
+}

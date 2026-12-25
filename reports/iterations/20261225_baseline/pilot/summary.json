@@ -1,0 +1,24 @@
+{
+  "result": "PARTIAL",
+  "exit": 2,
+  "checks": {
+    "独立人工审校": "PENDING",
+    "DL core": "PASS",
+    "DL extension": "PASS",
+    "DL full": "PASS",
+    "SHACL": "PASS",
+    "HermiT core": "PASS",
+    "HermiT extension": "PASS",
+    "HermiT full": "PASS",
+    "CQ 比对": "PASS",
+    "pytest": "PASS"
+  },
+  "seconds": 41.67,
+  "pytest": {
+    "PASSED": 43,
+    "FAILED": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "error": ""
+}

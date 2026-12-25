@@ -1,0 +1,195 @@
+{
+  "audit_target": [
+    "review/blank/",
+    "review/blank.zip"
+  ],
+  "audited_by": "g (AI independent reviewer)",
+  "audit_date": "2026-12-26",
+  "overall_status": "PASS",
+  "summary": "review/blank/ 及 review/blank.zip 共 37 个文件全部通过完整性、一致性与防泄漏核验：SHA256SUMS.txt 36 项摘要全部匹配，24 篇原始语料副本与 data/selected_recipes/ 逐字节一致，zip 包与目录逐字节一致，8 份空表无任何预填答案或争议提示，RULES.md 与 PLAN.md v1.1 通用口径完全一致且未泄漏单篇食谱答案或系统/草案结论。",
+  "integrity_checks": {
+    "total_files_in_blank_dir": 37,
+    "sha256sums_entries": 36,
+    "sha256sums_mismatches": [],
+    "files_missing_from_sha256sums": [],
+    "source_24_recipes_byte_mismatches": [],
+    "blank_zip_exists": true,
+    "blank_zip_bytes": 32315,
+    "blank_zip_sha256": "f5e94397401db409165fbe5019b4a5cada8aa9e4521c296736ce8ab2022c80f3",
+    "blank_zip_vs_dir_diffs": [],
+    "parameters_json_semantic_equal": true,
+    "parameters_pilot_json_semantic_equal": true,
+    "parameters_newline_note": "JSON 内容完全等价，仅换行符格式不同(CRLF vs LF)，无信息差异。"
+  },
+  "leakage_checks": {
+    "rules_md_recipe_or_draft_leak_hits": [],
+    "csv_templates": {
+      "cq4.csv": {
+        "columns": [
+          "范围",
+          "编号",
+          "关键步骤",
+          "直接前置",
+          "全部前置",
+          "仅间接前置",
+          "行号或空集理由",
+          "审校者"
+        ],
+        "prefilled_id_rows": 2,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "edges.csv": {
+        "columns": [
+          "编号",
+          "直接前步",
+          "直接后步",
+          "证据行",
+          "必要性理由",
+          "纳入直接边分母",
+          "审校者"
+        ],
+        "prefilled_id_rows": 0,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "ingredients.csv": {
+        "columns": [
+          "编号",
+          "原文行",
+          "原词",
+          "事件序号",
+          "规范食材ID",
+          "规范名",
+          "直接投料或成分",
+          "父对象",
+          "必选或可选",
+          "基准取舍",
+          "角色",
+          "来源上位",
+          "来源细类",
+          "组成完整",
+          "数量类型",
+          "原量",
+          "值",
+          "下限",
+          "上限",
+          "单位",
+          "条件或缺量理由",
+          "对应步骤",
+          "CQ5是否命中",
+          "映射纳入分母",
+          "证据与理由",
+          "审校者"
+        ],
+        "prefilled_id_rows": 0,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "plans.csv": {
+        "columns": [
+          "编号",
+          "方案ID",
+          "与基准相容",
+          "方案完整",
+          "主热设备",
+          "辅助设备",
+          "是否泛称锅",
+          "主热设备未指明",
+          "未分类工具",
+          "依据行",
+          "审校者"
+        ],
+        "prefilled_id_rows": 0,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "recipes.csv": {
+        "columns": [
+          "编号",
+          "清单完整",
+          "总时分钟",
+          "时间类别",
+          "时长依据",
+          "难度",
+          "人数",
+          "人数下限",
+          "人数上限",
+          "备选设备已核全",
+          "CQ1a",
+          "CQ1b",
+          "CQ2",
+          "CQ3",
+          "快手",
+          "纯素",
+          "蛋奶素",
+          "含肉",
+          "快手纯素",
+          "判定依据及行号",
+          "映射总数",
+          "必要直接边总数",
+          "原文核完",
+          "审校者",
+          "日期"
+        ],
+        "prefilled_id_rows": 24,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "review.csv": {
+        "columns": [
+          "审校者",
+          "身份类型",
+          "日期",
+          "规则版本",
+          "语料提交",
+          "复核范围",
+          "独立性声明",
+          "争议及裁决",
+          "版本与摘要"
+        ],
+        "prefilled_id_rows": 0,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "steps.csv": {
+        "columns": [
+          "编号",
+          "步骤ID",
+          "原文行",
+          "操作摘要",
+          "审校者"
+        ],
+        "prefilled_id_rows": 0,
+        "leaked_answer_rows": 0,
+        "clean": true
+      },
+      "targets.csv": {
+        "columns": [
+          "编号",
+          "目标",
+          "三态",
+          "命中项",
+          "证据行",
+          "排除依据或缺口",
+          "审校者"
+        ],
+        "prefilled_id_rows": 120,
+        "leaked_answer_rows": 0,
+        "clean": true
+      }
+    },
+    "all_templates_clean": true
+  },
+  "v11_rubric_alignment": {
+    "atomic_and_animal_superclass_distinction": true,
+    "white_and_rock_sugar_plant_origin": true,
+    "compound_single_layer_evidence": true,
+    "cq5_I01_vs_generic_oil": true,
+    "time_single_no_conflict": true,
+    "cq3_wok_only_and_generic_pot": true,
+    "step_necessary_direct_edges_only": true,
+    "ai_not_replacing_human_freeze": true
+  },
+  "all_v11_checks_passed": true
+}

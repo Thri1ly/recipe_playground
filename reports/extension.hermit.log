@@ -1,0 +1,56 @@
+* Owlready2 * Running HermiT...
+    java -Xmx2000M -cp .\.venv\Lib\site-packages\owlready2\hermit;.\.venv\Lib\site-packages\owlready2\hermit\HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I TEMP_INPUT -Y
+* Owlready2 * HermiT took 0.7328970432281494 seconds
+* Owlready2 * HermiT output:
+SubClassOf( <http://example.org/ontology/recipe#CompleteCompound> <http://example.org/ontology/recipe#CompoundIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#VeganBase> <http://example.org/ontology/recipe#VeganAllowed> )
+SubClassOf( <http://example.org/ontology/recipe#VegetarianBase> <http://example.org/ontology/recipe#VegetarianAllowed> )
+SubClassOf( <http://example.org/ontology/recipe#VeganAllowed> <http://example.org/ontology/recipe#VegetarianAllowed> )
+SubClassOf( <http://example.org/ontology/recipe#AnimalFleshIngredient> <http://example.org/ontology/recipe#ContainsFlesh> )
+SubClassOf( <http://example.org/ontology/recipe#EggOrDairyIngredient> <http://example.org/ontology/recipe#AnimalIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#OtherAnimalIngredient> <http://example.org/ontology/recipe#AnimalIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#AnimalFleshIngredient> <http://example.org/ontology/recipe#AnimalIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#VegetarianRecipe> <http://example.org/ontology/recipe#ListedRecipe> )
+SubClassOf( <http://example.org/ontology/recipe#EggOrDairyIngredient> <http://example.org/ontology/recipe#VegetarianBase> )
+SubClassOf( <http://example.org/ontology/recipe#VeganBase> <http://example.org/ontology/recipe#VegetarianBase> )
+SubClassOf( <http://example.org/ontology/recipe#QuickVeganRecipe> <http://example.org/ontology/recipe#QuickRecipe> )
+SubClassOf( <http://example.org/ontology/recipe#CompoundIngredient> <http://example.org/ontology/recipe#Ingredient> )
+SubClassOf( <http://example.org/ontology/recipe#AtomicIngredient> <http://example.org/ontology/recipe#Ingredient> )
+SubClassOf( <http://example.org/ontology/recipe#VegetarianAllowed> <http://example.org/ontology/recipe#Ingredient> )
+SubClassOf( <http://example.org/ontology/recipe#ContainsAnimal> <http://example.org/ontology/recipe#Ingredient> )
+SubClassOf( <http://example.org/ontology/recipe#AnimalIngredient> <http://example.org/ontology/recipe#AtomicIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#VegetarianBase> <http://example.org/ontology/recipe#AtomicIngredient> )
+SubClassOf( <http://example.org/ontology/recipe#FungiIngredient> <http://example.org/ontology/recipe#VeganBase> )
+SubClassOf( <http://example.org/ontology/recipe#PlantIngredient> <http://example.org/ontology/recipe#VeganBase> )
+SubClassOf( <http://example.org/ontology/recipe#MineralOrWaterIngredient> <http://example.org/ontology/recipe#VeganBase> )
+SubClassOf( <http://example.org/ontology/recipe#QuickVeganRecipe> <http://example.org/ontology/recipe#VeganRecipe> )
+SubClassOf( <http://example.org/ontology/recipe#MeatRecipe> <http://example.org/ontology/recipe#NonVeganRecipe> )
+SubClassOf( <http://example.org/ontology/recipe#VeganRecipe> <http://example.org/ontology/recipe#VegetarianRecipe> )
+SubClassOf( <http://example.org/ontology/recipe#PrepTool> <http://example.org/ontology/recipe#Equipment> )
+SubClassOf( <http://example.org/ontology/recipe#HeatCookware> <http://example.org/ontology/recipe#Equipment> )
+SubClassOf( <http://example.org/ontology/recipe#AnimalIngredient> <http://example.org/ontology/recipe#ContainsAnimal> )
+SubClassOf( <http://example.org/ontology/recipe#ContainsFlesh> <http://example.org/ontology/recipe#ContainsAnimal> )
+SubClassOf( <http://example.org/ontology/recipe#NonVeganRecipe> <http://example.org/ontology/recipe#Recipe> )
+SubClassOf( <http://example.org/ontology/recipe#ListedRecipe> <http://example.org/ontology/recipe#Recipe> )
+SubClassOf( <http://example.org/ontology/recipe#QuickRecipe> <http://example.org/ontology/recipe#Recipe> )
+
+EquivalentObjectProperties( <http://example.org/ontology/recipe#precedes> ObjectInverseOf( <http://example.org/ontology/recipe#dependsOn> ) )
+SubObjectPropertyOf( <http://example.org/ontology/recipe#directlyPrecedes> <http://example.org/ontology/recipe#precedes> )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#usedInRecipe> ObjectInverseOf( <http://example.org/ontology/recipe#usesIngredient> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#usesIngredient> ObjectInverseOf( <http://example.org/ontology/recipe#usedInRecipe> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#usageOfRecipe> ObjectInverseOf( <http://example.org/ontology/recipe#hasIngredientUsage> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#dependsOn> ObjectInverseOf( <http://example.org/ontology/recipe#precedes> ) )
+SubObjectPropertyOf( <http://example.org/ontology/recipe#directlyDependsOn> <http://example.org/ontology/recipe#dependsOn> )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#hasStep> ObjectInverseOf( <http://example.org/ontology/recipe#stepOfRecipe> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#stepOfRecipe> ObjectInverseOf( <http://example.org/ontology/recipe#hasStep> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#requiresEquipment> ObjectInverseOf( <http://example.org/ontology/recipe#usedByPlan> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#hasIngredientUsage> ObjectInverseOf( <http://example.org/ontology/recipe#usageOfRecipe> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#usedByPlan> ObjectInverseOf( <http://example.org/ontology/recipe#requiresEquipment> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#directlyDependsOn> ObjectInverseOf( <http://example.org/ontology/recipe#directlyPrecedes> ) )
+EquivalentObjectProperties( <http://example.org/ontology/recipe#directlyPrecedes> ObjectInverseOf( <http://example.org/ontology/recipe#directlyDependsOn> ) )
+
+
+
+* Owlready * Reparenting recipe.directlyPrecedes: {recipe.precedes, owl.AsymmetricProperty, owl.IrreflexiveProperty, owl.ObjectProperty} => {recipe.precedes, owl.IrreflexiveProperty, owl.AsymmetricProperty}
+* Owlready * Reparenting recipe.directlyDependsOn: {owl.ObjectProperty} => {recipe.dependsOn}
+* Owlready * (NB: only changes on entities loaded in Python are shown, other changes are done but not listed)

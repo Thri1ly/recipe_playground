@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "scripts/01_extract_terms.py"
+  ],
+  "elapsed": 0.047,
+  "manifest": "b233bf0fc2214d01324a467bb85d9a1e150d947bf242d78ea7d7bfeffb3e6062",
+  "script": "10f07dae57897244ef8f0a6d505a5fe7246fe85f2f6ddf0b93746e49689e76e1",
+  "exit": 0,
+  "terms": 151,
+  "occurrences": 1771
+}

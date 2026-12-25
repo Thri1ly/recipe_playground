@@ -1,0 +1,874 @@
+{
+  "schema_version": "1.1",
+  "phase": "Phase B (Comparison & Adjudication after Phase A Freeze)",
+  "reviewer": "g",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "disclosure": "本裁决报告由 AI 独立审校方 g 在 Phase A 独立落盘后比对 tests/gold/expected*.json、reports/cq_diff.json、data/extracted_recipes.json 与 ontology/recipe_instances.ttl 生成。三项诊断指标分母均来自 g 的 Phase A 独立复核而非独立真人盲审，仅供工程对照与人类审校参考，不替代真人冻结金标。",
+  "corpus_commit_sha": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+  "phase_a_integrity_hashes": {
+    "review/g/independent_review.json": {
+      "bytes": 181920,
+      "sha256": "cf7a48a13283069c010e464cfb67957b7c9eb331e42e2dca5f6a2079eeeacec4"
+    },
+    "review/g/evidence.csv": {
+      "bytes": 40483,
+      "sha256": "88833181134c62e918a3541787f723e7266504e2692c2854c622d9ca3bb75d18"
+    }
+  },
+  "three_way_comparison_summary": {
+    "pilot_4": {
+      "recipe_ids": [
+        "R06",
+        "R08",
+        "R18",
+        "R24"
+      ],
+      "cq1a": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq1b": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq2": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq3": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq4": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "target": "R18_S06",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq5": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "count": 3,
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      },
+      "cq6": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "g_vs_gold_diffs": [],
+        "g_vs_sys_diffs": []
+      }
+    },
+    "remaining_20": {
+      "recipe_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23"
+      ],
+      "cq1a": {
+        "status": "STATUS_EXACT_MATCH_WITH_R19_HIT_DETAIL_NOTE",
+        "status_diffs": [],
+        "detail_notes": [
+          "R19 状态三方均为 N；但系统与草案仅列命中项 '三文鱼'，未在食材层为 rec:I51_R19(有盐牛油) 附加 AnimalIngredient 证据。"
+        ]
+      },
+      "cq1b": {
+        "status": "ONE_DISPUTE_R23",
+        "g_vs_gold_diffs": [
+          {
+            "recipe_id": "R23",
+            "g": "N (hits: 葱,蒜)",
+            "gold": "U (证据不足)",
+            "reason": "L52 正文实撒葱蒜 vs L16-17/L57 标可选"
+          }
+        ],
+        "g_vs_sys_diffs": [
+          {
+            "recipe_id": "R23",
+            "g": "N (hits: 葱,蒜)",
+            "sys": "U (证据不足)",
+            "reason": "系统将 L15-17 归入 rec:candidate 未入基准投料"
+          }
+        ],
+        "detail_notes": [
+          "R19 同 CQ1a 有盐牛油命中细节备注。"
+        ]
+      },
+      "cq2": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "matched_ids": [
+          "R01",
+          "R02",
+          "R23"
+        ],
+        "diffs": []
+      },
+      "cq3": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "Y": [
+          "R05"
+        ],
+        "N": [
+          "R03",
+          "R07",
+          "R09",
+          "R19",
+          "R20",
+          "R21"
+        ],
+        "U_count": 13,
+        "diffs": []
+      },
+      "cq5": {
+        "status": "G_MATCHES_SYS_GOLD_MISSING_TWO",
+        "g_count_in_remaining_20": 4,
+        "sys_count_in_remaining_20": 4,
+        "gold_count_in_remaining_20": 2,
+        "g_vs_sys_diffs": [],
+        "gold_missing_confirmed": [
+          "R01_U28 (2ml 食用油)",
+          "R02_U24 (15ml 食用油，L34不重计)"
+        ]
+      },
+      "cq6": {
+        "status": "EXACT_MATCH_ALL_THREE",
+        "diffs": []
+      }
+    },
+    "full_24": {
+      "cq1a": {
+        "agreements": 24,
+        "status_disagreements": 0,
+        "Y": [
+          "R03",
+          "R04",
+          "R13",
+          "R18",
+          "R20"
+        ],
+        "N": [
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R14",
+          "R16",
+          "R19",
+          "R24"
+        ],
+        "U": [
+          "R01",
+          "R02",
+          "R12",
+          "R15",
+          "R17",
+          "R21",
+          "R22",
+          "R23"
+        ]
+      },
+      "cq1b": {
+        "agreements": 23,
+        "status_disagreements": 1,
+        "disagreement_ids": [
+          "R23"
+        ]
+      },
+      "cq2": {
+        "agreements": 24,
+        "disagreements": 0,
+        "matched": [
+          "R01",
+          "R02",
+          "R06",
+          "R23"
+        ]
+      },
+      "cq3": {
+        "agreements": 24,
+        "disagreements": 0,
+        "Y": [
+          "R05",
+          "R08"
+        ],
+        "N": [
+          "R03",
+          "R07",
+          "R09",
+          "R19",
+          "R20",
+          "R21"
+        ],
+        "U_count": 16
+      },
+      "cq4": {
+        "target": "R06_S08",
+        "agreements": 7,
+        "disagreements": 0,
+        "direct": [
+          "R06_S05",
+          "R06_S07"
+        ],
+        "indirect": [
+          "R06_S01",
+          "R06_S02",
+          "R06_S03",
+          "R06_S04",
+          "R06_S06"
+        ]
+      },
+      "cq5": {
+        "g_events": 7,
+        "sys_events": 7,
+        "gold_events": 5,
+        "g_vs_sys_disagreements": 0,
+        "gold_missing": [
+          "R01_U28",
+          "R02_U24"
+        ]
+      },
+      "cq6": {
+        "agreements_all_5_classes_plus_aux": true,
+        "disagreements": 0
+      }
+    }
+  },
+  "boundary_adjudications": [
+    {
+      "topic": "CQ5 · R01_U28（2ml 食用油）与 R02_U24（15ml 食用油，L34不重计）及全 24 篇含“油”排查",
+      "verdict": "确认系统 7 条正确，原草案遗漏 R01_U28 与 R02_U24 应补录",
+      "evidence_lines": [
+        "R01:11,28",
+        "R02:24,34",
+        "R05:14,24,32,42",
+        "R06:17,26,34,36",
+        "R07:16,31,35",
+        "R08:28,41",
+        "R11:24,41,54",
+        "R15:13,22,29",
+        "R16:32"
+      ],
+      "detail": "逐行排查全 24 篇所有含“油”行：明确作为基准投料的 I01 食用油恰为 7 条事件（R01_U28、R02_U24、R06_U34、R06_U36、R07_U31、R08_U28、R11_U41）。其中 R02 L34 系复述 L24 同一 15ml 投料，绝不重复计数；R08 L41 '1 大匙食用油' 系复述 L28 15ml 同一投料；R05 L14/L42 食用油仅作无猪油时替补非基准；R15 L13/L22/L29 为可选植物油非 I01；R16 L32 仅泛称 '15 毫升的油' 非明确 I01；其余蚝油/酱油/麻油/香油/黄油/牛油/猪油/辣椒油/花椒油/油泼辣子/小米油/虾油均正确排除。"
+    },
+    {
+      "topic": "R12 · 黔式腊肠（配料未公开）与总耗时冲突判定（15 分钟 vs 烧水+13+2+切装）",
+      "verdict": "确认三方一致：CQ1a=U、CQ1b=U、CQ2=不入主结果(conflict)、CQ6=无分类",
+      "evidence_lines": [
+        "R12:5,7,13,20,26,27,28,29,30"
+      ],
+      "detail": "1) 食材层：L13/L20 仅写“黔式腊肠”，未公开具体配方与原料组成，依据 01_scope_and_cqs.md“无法判定的食用油、味精、牛油、腊肠配方保留缺口”及“不按名称猜成分”原则，归为未闭合 CompoundIngredient，故 CQ1a/b 判 U 且不自动归 MeatRecipe（同时注明：日常语义腊肠常含猪肉，若后续真人审校补充外源配方证据则需同步更新）。2) 时间层：L5 宣称“从备料到出锅仅需 15 分钟”，但操作 L27(13分钟) + L28(2分钟) 严格串行已满 15 分钟，完全未计入 L26 烧开 750ml 水与 L29-L30 夹出切段切片装盘，构成严格算术矛盾(conflict)，不入 CQ2/CQ6 主结果。"
+    },
+    {
+      "topic": "R19 · 有盐牛油的动物上位来源归属",
+      "verdict": "食谱层分类一致（CQ1a/b=N, MeatRecipe=T via 三文鱼）；食材层建议为 rec:I51_R19 补充 AnimalIngredient 证据",
+      "evidence_lines": [
+        "R19:13,14,27,29,36,37"
+      ],
+      "detail": "三文鱼(L14/L27)已确定 R19 为 MeatRecipe 且 CQ1a/b=N。就“有盐牛油”本身而言，粤港台语境指乳脂黄油(EggOrDairyIngredient)，内地语境可指牛脂(AnimalFleshIngredient)，所有可信解释均属动物源。系统当前将 rec:I51_R19 仅建模为 unresolvedComposition 复合料而未关联 AnimalIngredient，建议在食材层补充上位 AnimalIngredient 证据（纯素=N、蛋奶素=U、含肉=U），不臆测黄油或牛脂。"
+    },
+    {
+      "topic": "R23 · 酸辣蕨根粉（L52 撒葱蒜小米辣 vs L15-17/L57/L60 可选说明）",
+      "verdict": "存在实质口径分歧：g 基准判 CQ1b=N(hits:葱,蒜)，草案/系统判 U；建议纳入真人裁决并双场景记录",
+      "evidence_lines": [
+        "R23:15,16,17,26,27,28,52,57,60"
+      ],
+      "detail": "R23 在原料表 L15-17 将小米辣、蒜、葱标为可选，计算段未给用量，附注 L57 称“不加也并无大碍”，但操作正文 L52 无条件执行“5. 将准备的葱、蒜、小米辣切碎后撒在粉上”。按 01_scope_and_cqs.md“正文明确实际加入的可选项纳入”口径，与 R06 西红柿、R18 枸杞同向处理时，基准应纳入葱蒜故 CQ1b=N（对忌口葱姜蒜者亦更保守安全）；若以“计算段未列用量+附注明确可不加”为由归入未决候选，则系统/草案判 U（不加葱蒜变体因油泼辣子/酱油/香醋未公开仍为 U，绝不误放行 Y）。CQ1a 三方一致为 U。"
+    },
+    {
+      "topic": "白糖 / 白砂糖 / 冰糖的植物来源口径",
+      "verdict": "确认三方一致：按原料植物来源计（PlantIngredient）",
+      "evidence_lines": [
+        "R04:14,24,33",
+        "R11:19,36",
+        "R14:13,22",
+        "R18:17,27,34,36"
+      ],
+      "detail": "按 v1.1 对齐口径，白砂糖(R04)、白糖(R04/R11/R14)、冰糖(R18)均按原料植物来源归 PlantIngredient，不推断加工脱色助剂，支撑 R04、R18 推得 VeganRecipe 及 R14 推得 VegetarianRecipe。"
+    },
+    {
+      "topic": "R16:32 泛称“15 毫升的油”",
+      "verdict": "确认三方一致：来源未知，且不归入 I01 食用油",
+      "evidence_lines": [
+        "R16:32"
+      ],
+      "detail": "R16 L32 仅写“放入 15 毫升的油”，未明示为食用油、植物油或特定油种，既不计入 CQ5(I01)，也因来源未知阻止 R16 推得 VegetarianRecipe（R16 因含鸡蛋已确定 CQ1a/b=N 与 NonVeganRecipe）。"
+    },
+    {
+      "topic": "CQ3 · 16 篇未明示锅型食谱",
+      "verdict": "确认三方一致：16 篇全部判 U（14 篇泛称锅 Pot + 2 篇未明示主热设备 R04/R14）",
+      "evidence_lines": [
+        "R01:25",
+        "R02:31",
+        "R04:29",
+        "R06:34",
+        "R10:31",
+        "R11:54",
+        "R12:26",
+        "R13:25,31",
+        "R14:28",
+        "R15:31",
+        "R16:32",
+        "R17:26",
+        "R18:32",
+        "R22:28",
+        "R23:20",
+        "R24:13"
+      ],
+      "detail": "仅 R05、R08 明示炒锅(Y)；R03/R07(蒸锅)、R09(烤箱)、R19/R21(电饭煲)、R20(厚底煮锅)明示非炒锅主热设备(N)；其余 16 篇均无充分证据确认或排除炒锅，保守判 U，未知误判率为 0。"
+    },
+    {
+      "topic": "R21 · 江南米或北方大米（未决二选一候选）",
+      "verdict": "确认三方一致：未决候选阻止闭合，CQ1a=U、CQ1b=U、CQ6 不推纯素",
+      "evidence_lines": [
+        "R21:12,17,21,22"
+      ],
+      "detail": "R21 L12/L21-L22 构成互斥二选一且水量规则不同，按 PLAN 4.2.4/6.2 与 01_scope_and_cqs.md“无决定的候选阻止闭合”，不生成闭合枚举，主结果为 U（单支分析两支均纯素无过敏原）。"
+    },
+    {
+      "topic": "新发现边界 · R10 鸡蛋分步事件粒度、R08/R23 依赖边及非动作收尾句",
+      "verdict": "记录供工程与真人审校参考，不影响六组 CQ 主结论",
+      "evidence_lines": [
+        "R10:21,29,30",
+        "R08:40,42,43,44",
+        "R23:40,41,44,53",
+        "R05:35",
+        "R20:29",
+        "R22:35"
+      ],
+      "detail": "1) R10 L21 给鸡蛋总量 2 个，L29 拌肉末用蛋未写数量、L30 明确打入 1 个蛋；系统拆为 R10_U29(Unknown)+R10_U30(Exact 1个) 避免虚构分摊，g 记总量 2 个，两者均无事实编造。2) 依赖边方面，系统在 R08 缺少直接数据流边 S01->S04、S03->S05（传递可达），在 R23 缺少 S05(尝味)->S08(搅匀)；另对 4 个非烹饪动作结束句(R05_S07 出锅标准、R20_S07 Enjoy、R22_S08 吃、R23_S14 完成啦)建立了直接边。"
+    }
+  ],
+  "diagnostic_metrics_ai_reference": {
+    "disclaimer": "以下三项诊断指标的分母均来自审校方 g 的 Phase A 独立复核结果（AI 独立审校对照），而非独立真人盲审冻结金标，不替代 PLAN §8.2 的正式人工验收指标。",
+    "metric_1_ingredient_normalization_coverage": {
+      "definition": "系统成功映射至规范食材(hasIngredientUsage)的条目数 / g Phase A 独立识别的原文基准实际投料条目数（另列含未决可选项全集口径）",
+      "full_24": {
+        "g_baseline_actual_events": 131,
+        "sys_mapped_matching_g_baseline": 128,
+        "baseline_normalization_coverage_rate": 0.9771,
+        "g_all_raw_mentions_incl_pending": 139,
+        "mapped_in_hasIngredientUsage_over_all_raw": 0.9209,
+        "accounted_in_usage_or_candidate_over_all_raw": 1.0,
+        "sys_total_hasIngredientUsage_events": 129,
+        "granularity_note": "R10 鸡蛋在 g Phase A 记作 1 条总量事件(L21 2个)，系统拆分为 2 条事件(R10_U29 Unknown + R10_U30 Exact 1个)，故全量系统总投料数 = 131 - 3(R23葱蒜小米辣入candidate) + 1(R10鸡蛋拆2) = 129。",
+        "unmatched_baseline_items": [
+          {
+            "recipe_id": "R23",
+            "line": 15,
+            "item": "小米辣",
+            "sys_handling": "routed_to_rec:candidate"
+          },
+          {
+            "recipe_id": "R23",
+            "line": 16,
+            "item": "蒜",
+            "sys_handling": "routed_to_rec:candidate"
+          },
+          {
+            "recipe_id": "R23",
+            "line": 17,
+            "item": "葱",
+            "sys_handling": "routed_to_rec:candidate"
+          }
+        ]
+      },
+      "pilot_4": {
+        "g_baseline_actual_events": 34,
+        "sys_mapped_matching_g_baseline": 34,
+        "baseline_normalization_coverage_rate": 1.0,
+        "g_all_raw_mentions_incl_pending": 34,
+        "mapped_in_hasIngredientUsage_over_all_raw": 1.0,
+        "accounted_in_usage_or_candidate_over_all_raw": 1.0,
+        "sys_total_hasIngredientUsage_events": 34,
+        "granularity_note": "R10 鸡蛋在 g Phase A 记作 1 条总量事件(L21 2个)，系统拆分为 2 条事件(R10_U29 Unknown + R10_U30 Exact 1个)，故全量系统总投料数 = 131 - 3(R23葱蒜小米辣入candidate) + 1(R10鸡蛋拆2) = 129。",
+        "unmatched_baseline_items": []
+      },
+      "remaining_20": {
+        "g_baseline_actual_events": 97,
+        "sys_mapped_matching_g_baseline": 94,
+        "baseline_normalization_coverage_rate": 0.9691,
+        "g_all_raw_mentions_incl_pending": 105,
+        "mapped_in_hasIngredientUsage_over_all_raw": 0.8952,
+        "accounted_in_usage_or_candidate_over_all_raw": 1.0,
+        "sys_total_hasIngredientUsage_events": 95,
+        "granularity_note": "R10 鸡蛋在 g Phase A 记作 1 条总量事件(L21 2个)，系统拆分为 2 条事件(R10_U29 Unknown + R10_U30 Exact 1个)，故全量系统总投料数 = 131 - 3(R23葱蒜小米辣入candidate) + 1(R10鸡蛋拆2) = 129。",
+        "unmatched_baseline_items": [
+          {
+            "recipe_id": "R23",
+            "line": 15,
+            "item": "小米辣",
+            "sys_handling": "routed_to_rec:candidate"
+          },
+          {
+            "recipe_id": "R23",
+            "line": 16,
+            "item": "蒜",
+            "sys_handling": "routed_to_rec:candidate"
+          },
+          {
+            "recipe_id": "R23",
+            "line": 17,
+            "item": "葱",
+            "sys_handling": "routed_to_rec:candidate"
+          }
+        ]
+      }
+    },
+    "metric_2_cooking_dependency_coverage": {
+      "definition": "系统 directlyPrecedes 精确命中 g Phase A 独立识别必要直接前置依赖边数 / g Phase A 独立识别必要直接依赖边总数（另列传递可达覆盖率与精确率）",
+      "full_24": {
+        "g_necessary_direct_edges": 135,
+        "sys_direct_edges": 140,
+        "exact_direct_matched": 132,
+        "direct_coverage_rate": 0.9778,
+        "direct_precision_rate": 0.9429,
+        "transitive_covered_of_g": 134,
+        "transitive_coverage_rate": 0.9926,
+        "in_g_not_sys_direct": [
+          "R08:S01->S04",
+          "R08:S03->S05",
+          "R23:S05->S08"
+        ],
+        "in_sys_not_g_direct": [
+          "R01:S02->S04",
+          "R05:S06->S07",
+          "R20:S06->S07",
+          "R22:S07->S08",
+          "R23:S04->S08",
+          "R23:S05->S06",
+          "R23:S05->S07",
+          "R23:S12->S14"
+        ]
+      },
+      "pilot_4": {
+        "g_necessary_direct_edges": 26,
+        "sys_direct_edges": 24,
+        "exact_direct_matched": 24,
+        "direct_coverage_rate": 0.9231,
+        "direct_precision_rate": 1.0,
+        "transitive_covered_of_g": 26,
+        "transitive_coverage_rate": 1.0,
+        "in_g_not_sys_direct": [
+          "R08:S01->S04",
+          "R08:S03->S05"
+        ],
+        "in_sys_not_g_direct": []
+      },
+      "remaining_20": {
+        "g_necessary_direct_edges": 109,
+        "sys_direct_edges": 116,
+        "exact_direct_matched": 108,
+        "direct_coverage_rate": 0.9908,
+        "direct_precision_rate": 0.931,
+        "transitive_covered_of_g": 108,
+        "transitive_coverage_rate": 0.9908,
+        "in_g_not_sys_direct": [
+          "R23:S05->S08"
+        ],
+        "in_sys_not_g_direct": [
+          "R01:S02->S04",
+          "R05:S06->S07",
+          "R20:S06->S07",
+          "R22:S07->S08",
+          "R23:S04->S08",
+          "R23:S05->S06",
+          "R23:S05->S07",
+          "R23:S12->S14"
+        ]
+      }
+    },
+    "metric_3_unknown_false_positive_rate": {
+      "definition_screening_cqs": "以 g Phase A 独立判为 U 的食谱数为分母，系统误判为 Y 的食谱数为分子（按 CQ1a、CQ1b、CQ3 及三者合计分列；分母为 0 报 N/A）",
+      "screening_cqs_full_24": {
+        "cq1a": {
+          "g_unknown_count": 8,
+          "g_unknown_ids": [
+            "R01",
+            "R02",
+            "R12",
+            "R15",
+            "R17",
+            "R21",
+            "R22",
+            "R23"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "cq1b": {
+          "g_unknown_count": 6,
+          "g_unknown_ids": [
+            "R01",
+            "R12",
+            "R15",
+            "R17",
+            "R21",
+            "R22"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "cq3": {
+          "g_unknown_count": 16,
+          "g_unknown_ids": [
+            "R01",
+            "R02",
+            "R04",
+            "R06",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R18",
+            "R22",
+            "R23",
+            "R24"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "combined_cq1a_cq1b_cq3": {
+          "g_unknown_count": 30,
+          "sys_false_positive_Y_count": 0,
+          "unknown_false_positive_rate": 0.0
+        }
+      },
+      "screening_cqs_pilot_4": {
+        "cq1a": {
+          "g_unknown_count": 0,
+          "g_unknown_ids": [],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": "N/A"
+        },
+        "cq1b": {
+          "g_unknown_count": 0,
+          "g_unknown_ids": [],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": "N/A"
+        },
+        "cq3": {
+          "g_unknown_count": 3,
+          "g_unknown_ids": [
+            "R06",
+            "R18",
+            "R24"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "combined_cq1a_cq1b_cq3": {
+          "g_unknown_count": 3,
+          "sys_false_positive_Y_count": 0,
+          "unknown_false_positive_rate": 0.0
+        }
+      },
+      "screening_cqs_remaining_20": {
+        "cq1a": {
+          "g_unknown_count": 8,
+          "g_unknown_ids": [
+            "R01",
+            "R02",
+            "R12",
+            "R15",
+            "R17",
+            "R21",
+            "R22",
+            "R23"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "cq1b": {
+          "g_unknown_count": 6,
+          "g_unknown_ids": [
+            "R01",
+            "R12",
+            "R15",
+            "R17",
+            "R21",
+            "R22"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "cq3": {
+          "g_unknown_count": 13,
+          "g_unknown_ids": [
+            "R01",
+            "R02",
+            "R04",
+            "R10",
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16",
+            "R17",
+            "R22",
+            "R23"
+          ],
+          "sys_false_positive_Y_count": 0,
+          "sys_false_positive_Y_ids": [],
+          "unknown_false_positive_rate": 0.0
+        },
+        "combined_cq1a_cq1b_cq3": {
+          "g_unknown_count": 27,
+          "sys_false_positive_Y_count": 0,
+          "unknown_false_positive_rate": 0.0
+        }
+      },
+      "definition_recipe_x_target_120": "以 g Phase A 独立判为 unknown 的 (食谱 × 目标) 单元格数为分母（24×5=120 格），系统误判为 verifiedAbsent 的单元格数为分子",
+      "recipe_x_target_full_24": {
+        "total_cells": 120,
+        "g_unknown_cells": 59,
+        "sys_misjudged_verifiedAbsent_count": 0,
+        "unknown_false_positive_rate": 0.0,
+        "all_cell_differences": [
+          {
+            "recipe_id": "R15",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "peanut",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "peanut",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R23",
+            "target": "onion",
+            "g": "present",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R23",
+            "target": "garlic",
+            "g": "present",
+            "sys": "unknown"
+          }
+        ]
+      },
+      "recipe_x_target_pilot_4": {
+        "total_cells": 20,
+        "g_unknown_cells": 12,
+        "sys_misjudged_verifiedAbsent_count": 0,
+        "unknown_false_positive_rate": 0.0,
+        "all_cell_differences": []
+      },
+      "recipe_x_target_remaining_20": {
+        "total_cells": 100,
+        "g_unknown_cells": 47,
+        "sys_misjudged_verifiedAbsent_count": 0,
+        "unknown_false_positive_rate": 0.0,
+        "all_cell_differences": [
+          {
+            "recipe_id": "R15",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R15",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "peanut",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R19",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "peanut",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "shrimp",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "onion",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "ginger",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R21",
+            "target": "garlic",
+            "g": "verifiedAbsent",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R23",
+            "target": "onion",
+            "g": "present",
+            "sys": "unknown"
+          },
+          {
+            "recipe_id": "R23",
+            "target": "garlic",
+            "g": "present",
+            "sys": "unknown"
+          }
+        ]
+      }
+    }
+  }
+}
