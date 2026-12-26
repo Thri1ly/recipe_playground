@@ -5,10 +5,12 @@ from collections import Counter
 from typing import Protocol
 
 from rdflib import RDF
+from rdflib.graph import ReadOnlyGraphAggregate
+from rdflib.paths import Path as RDFPath
 import pantry
 from pydantic import Field
 
-from .catalog import ROOT, P, R, T, label
+from .catalog import ROOT, P, R, T, label, fast_enabled
 from .build import ALIASES
 from .risk import GROUPS, assess, canonical
 from .store import Contract, Names
@@ -102,13 +104,46 @@ def line(g, node, field):
     return int(str(g.value(node, field)).split(":")[-1])
 
 
+class Union(ReadOnlyGraphAggregate):
+    """Set union, not bag concatenation. Resolve paths against the entire view."""
+    def __init__(self, first, *others):
+        # Graph.__add__ needs a TypeError on zero arguments to select a writable Graph.
+        super().__init__([g for part in (first, *others) for g in (
+            part.graphs if isinstance(part, ReadOnlyGraphAggregate) else [part])])
+
+    def triples(self, triple):
+        s, p, o = triple
+        if isinstance(p, RDFPath):
+            yield from ((a, p, b) for a, b in p.eval(self, s, o))
+            return
+        seen = set()
+        for item in super().triples(triple):
+            if item not in seen:
+                seen.add(item)
+                yield item
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
 class Library:
     def __init__(self, catalog, snapshot):
         self.catalog, self.snapshot = catalog, snapshot
-        self.graph = catalog.base + catalog.overlay + snapshot.graph()
+        personal = snapshot.graph()
         self.private = {e.key: json.loads(e.payload) for e in snapshot.entries}
-        ids = [*self.private, *ORDER, *(i for i in catalog.records if i not in ORDER)]
-        self.rows = {i:self.project(i) for i in ids}
+        if self.private.keys() & catalog.records.keys():
+            raise ValueError("个人菜标识与发布集冲突")
+        ids = [*ORDER, *(i for i in catalog.records if i not in ORDER)]
+        if not fast_enabled() or not catalog.private_only(personal):
+            self.graph = catalog.base + catalog.overlay + personal
+            self.rows = {i:self.project(i) for i in [*self.private, *ids]}
+            return
+        if not hasattr(catalog, "_public_rows"):
+            self.graph = Union(catalog.base, catalog.overlay)
+            catalog._public_rows = json.dumps({i:self.project(i) for i in ids}, ensure_ascii=False)
+        self.graph = Union(catalog.base, catalog.overlay, personal)
+        self.rows = {i:self.project(i) for i in self.private}
+        self.rows.update(json.loads(catalog._public_rows))
 
     def project(self,key):
         c, g = self.catalog, self.graph
@@ -154,8 +189,8 @@ class Library:
         g = self.graph
         draft = self.private.get(key)
         rec = P[key] if draft else R[key]
-        source = draft["source"] if draft else self.catalog.records[key]
-        lines = source["text"].splitlines() if draft else self.catalog.sources[key]
+        source = draft["source"] if draft else dict(self.catalog.records[key])
+        lines = source["text"].splitlines() if draft else list(self.catalog.sources[key])
         steps = sorted(g.objects(rec,R.hasStep),key=lambda s:int(g.value(s,R.stepIndex)))
         derivation = g.value(rec, P.derivation)
         lineage = json.loads(str(derivation)) if derivation else None

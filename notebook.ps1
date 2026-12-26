@@ -1,18 +1,20 @@
 param(
     [ValidateSet('start','stop','restart','status')][string]$Action='start',
     [ValidateRange(1024,65535)][int]$Port=8731,
-    [switch]$Demo
+    [switch]$Demo,
+    [string]$Dependencies=$PSScriptRoot
 )
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $base="http://127.0.0.1:$Port"
 $folder=if ($Demo) { ".tools/demo-$Port" } else { 'user_kb' }
 $state=Join-Path $folder "server-$Port.json"
-$py=Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
+$py=Join-Path $Dependencies '.venv/Scripts/python.exe'
 function Get-NotebookSession {
     try { Invoke-RestMethod -Uri "$base/api/session" -TimeoutSec 3 -NoProxy } catch { $null }
 }
 function Get-NotebookProcess {
+    if (!(Test-Path -LiteralPath $state)) {return}
     $info=Get-NotebookSession
     if (!$info -or $info.app -ne 'recipe-v13' -or !(Test-Path -LiteralPath $state)) {return}
     $mark=Get-Content -LiteralPath $state -Raw | ConvertFrom-Json
@@ -34,7 +36,7 @@ if ($Action -in 'restart','stop') {
 if ($current) {"$base/ PID $($current.Id)"; return}
 if ($Action -eq 'status') {'Not running'; return}
 if (!(Test-Path -LiteralPath $py)) {throw 'Install .venv first (v13/README.md)'}
-if (!$env:ROBOT_JAR) {$env:ROBOT_JAR=Join-Path $PSScriptRoot '.tools/robot.jar'}
+if (!$env:ROBOT_JAR) {$env:ROBOT_JAR=Join-Path $Dependencies '.tools/robot.jar'}
 if ((Get-FileHash $env:ROBOT_JAR).Hash -ne '53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26') {throw 'Wrong ROBOT jar'}
 Get-Command java -ErrorAction Stop | Out-Null
 if (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue) {throw "Port $Port occupied"}

@@ -140,6 +140,12 @@ class Catalog:
             index[R.Dish, row["title"]] = index[R.Dish, row["dish"]]
         return MappingProxyType({key: tuple(nodes) for key, nodes in index.items()})
 
+    def private_only(self, graph):
+        # No new outgoing assertions on public resources, including new types.
+        return all((isinstance(s, URIRef) and str(s).startswith(str(P))
+                    and (s, None, None) not in self.base and (s, None, None) not in self.overlay)
+                   or (s, p, o) in self.base or (s, p, o) in self.overlay for s, p, o in graph)
+
     @cached_property
     def entity_index(self):
         return self.build_index()

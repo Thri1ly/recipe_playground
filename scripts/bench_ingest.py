@@ -39,7 +39,8 @@ def trace(obj, method, name=None):
     def measured(*args, **kwargs):
         tag = name or method
         if method == "run":
-            tag = "robot_jvm" if args[0] == "-jar" else "hermit_jvm"
+            tag = "robot_jvm" if args[0] == "-jar" else (
+                "classify_jvm" if args[2].endswith(".java") else "hermit_jvm")
         if method == "parse":
             tag += "_" + str(kwargs.get("format", "file"))
         t = perf_counter()
@@ -68,6 +69,9 @@ def instrument():
             trace(obj, method, getattr(obj, "__name__").split(".")[-1] + "." + method)
     if hasattr(UserKB, "state"):
         trace(UserKB, "state")
+    for name in ("exact_roundtrip", "runtime_version", "rules_version"):
+        if hasattr(checks, name):
+            trace(checks, name)
 
 
 def log(case, api, elapsed, **more):

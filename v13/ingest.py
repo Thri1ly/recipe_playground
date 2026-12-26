@@ -75,6 +75,7 @@ class Pipeline:
                 shape_graph.bind(prefix, uri)
             shape_graph += rules[1]
             staged = checks.StagingGraph(shape_graph)
+            staged.separate_classes = all(self.catalog.private_only(g) for g in (personal, delta))
             for graph in (base, overlay, personal, delta):
                 for prefix, uri in graph.namespaces():
                     staged.bind(prefix, uri)
@@ -152,49 +153,53 @@ class Pipeline:
         if lab_context and (state.snapshot, state.kitchen) != lab_context[:2]:
             raise ValueError("厨房或底菜已变化，请重新预览")
         fast = fast_enabled()
-        version = self._version()
+        initial = self._prepare(draft, state.snapshot, replace, revision, derivation)
+        if receipt and initial[0]["pending"] and accept_new is not True:
+            raise ValueError("请先核对并明确接受所有待确认实体")
+        with checks.pinned_hashes(receipt is not None and fast and not self.cli):
+            version = self._version()
 
-        def prepare(current):
-            preview, entry, personal, delta = self._prepare(
-                draft, current.snapshot, replace, revision, derivation)
-            if receipt and preview["pending"] and accept_new is not True:
-                raise ValueError("请先核对并明确接受所有待确认实体")
-            graph = ReadOnlyGraphAggregate([delta, personal, self.catalog.base, self.catalog.overlay])
-            risk = assess(graph, P[entry.key], current.kitchen)
-            scope = "derive" if derivation is not None else "edit" if replace is not None else "add"
-            binding = digest(json.dumps([
-                scope, revision, derivation, preview, entry.fingerprint, entry.triples, risk,
-                state.identity, current.generation, current.kitchen.model_dump(), version, realize,
-            ], sort_keys=True))
-            if receipt and binding != receipt.binding:
-                raise ValueError(STALE)
-            return preview, entry, personal, delta, binding
+            def prepare(current, initial=None):
+                preview, entry, personal, delta = initial or self._prepare(
+                    draft, current.snapshot, replace, revision, derivation)
+                if receipt and preview["pending"] and accept_new is not True:
+                    raise ValueError("请先核对并明确接受所有待确认实体")
+                graph = ReadOnlyGraphAggregate([delta, personal, self.catalog.base, self.catalog.overlay])
+                risk = assess(graph, P[entry.key], current.kitchen)
+                scope = "derive" if derivation is not None else "edit" if replace is not None else "add"
+                binding = digest(json.dumps([
+                    scope, revision, derivation, preview, entry.fingerprint, entry.triples, risk,
+                    state.identity, current.generation, current.kitchen.model_dump(), version, realize,
+                ], sort_keys=True))
+                if receipt and binding != receipt.binding:
+                    raise ValueError(STALE)
+                return preview, entry, personal, delta, binding
 
-        preview, entry, personal, delta, binding = prepare(state)
-        if receipt and fast and not self.cli:
-            result = json.loads(receipt.report)
-        else:
-            result = self._validate(personal, delta, realize, fast)
-        if not receipt:
-            if self.store.state() != state or self._version() != version:
-                raise ValueError(STALE)
-            token = self.receipts.issue(binding, realize, result)
-            return dict(**preview, token=token, checks=result)
+            preview, entry, personal, delta, binding = prepare(state, initial)
+            if receipt and fast and not self.cli:
+                result = json.loads(receipt.report)
+            else:
+                result = self._validate(personal, delta, realize, fast)
+            if not receipt:
+                if self.store.state() != state or self._version() != version:
+                    raise ValueError(STALE)
+                token = self.receipts.issue(binding, realize, result)
+                return dict(**preview, token=token, checks=result)
 
-        def guard(locked):
-            # BEGIN IMMEDIATE has locked writers. A first insert may have just created the file.
-            if (locked.identity[:len(state.identity)] != state.identity or locked.snapshot != state.snapshot
-                    or locked.generation != state.generation or locked.kitchen != state.kitchen):
-                raise ValueError(STALE)
-            if lab_context:
-                lab_context[2](locked.kitchen)
-            if prepare(locked)[1] != entry or self._version() != version:
-                raise ValueError(STALE)
-            if self.receipts.get(token, consume=True) != receipt:
-                raise ValueError(STALE)
+            def guard(locked):
+                # BEGIN IMMEDIATE has locked writers. A first insert may have just created the file.
+                if (locked.identity[:len(state.identity)] != state.identity or locked.snapshot != state.snapshot
+                        or locked.generation != state.generation or locked.kitchen != state.kitchen):
+                    raise ValueError(STALE)
+                if lab_context:
+                    lab_context[2](locked.kitchen)
+                if prepare(locked)[1] != entry or self._version() != version:
+                    raise ValueError(STALE)
+                if self.receipts.get(token, consume=True) != receipt:
+                    raise ValueError(STALE)
 
-        self.store._append(entry, preview["revision"], replace, kitchen=state.kitchen, guard=guard)
-        return dict(saved=entry.key, checks=result)
+            self.store._append(entry, preview["revision"], replace, kitchen=state.kitchen, guard=guard)
+            return dict(saved=entry.key, checks=result)
 
     def preview(self, data, *, realize=False, replace=None, revision=None):
         return self._stage(data, realize=realize, replace=replace, revision=revision)

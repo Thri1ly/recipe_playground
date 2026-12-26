@@ -1,5 +1,7 @@
 """Fail-closed validation on the staged import closure. Never follow remote imports."""
 import hashlib
+from contextlib import contextmanager, ExitStack
+from contextvars import ContextVar
 import json
 import os
 import shutil
@@ -10,7 +12,7 @@ from tempfile import TemporaryDirectory
 
 import owlready2
 from pyshacl import validate
-from rdflib import Graph, RDF, OWL, SH
+from rdflib import BNode, Graph, RDF, OWL, SH
 from rdflib.compare import isomorphic
 from rdflib.plugins.sparql import prepareQuery
 
@@ -19,6 +21,7 @@ from .catalog import ROOT, R, T, P, digest, extension
 ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
 
 RULES = tuple(ROOT / path for path in (
+    "v13/Classify.java",
     "v12/out/full.ttl", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
     "ontology/recipe_flavor_psv.ttl", "pantry/ingredients.ttl", "pantry/ingredients.csv",
     "pantry/review.tsv", "v12/shapes.ttl", "ontology/recipe_shapes.shacl.ttl",
@@ -27,16 +30,61 @@ RULES = tuple(ROOT / path for path in (
     "v13/library.py", "v13/store.py", "v13/receipts.py", "v14/lab.py", "v13/web.py"))
 
 
-def rules_version():
-    return digest("".join(digest(path.read_bytes()) for path in RULES))
+_pins = ContextVar("locked_files", default=None)
 
 
-LOADED_RULES = rules_version()
+@contextmanager
+def pinned_hashes(enabled):
+    """Reuse bytes only while Windows denies writes/deletes through commit."""
+    if not enabled or os.name != "nt":
+        yield
+        return
+    with ExitStack() as stack:
+        token = _pins.set((stack, {}))
+        try:
+            yield
+        finally:
+            _pins.reset(token)
+
+
+def _read_locked(path):
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes as w
+    open_file = ctypes.WinDLL("kernel32", use_last_error=True).CreateFileW
+    open_file.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE]
+    open_file.restype = w.HANDLE
+    handle = open_file(str(path), 0x80000000, 1, None, 3, 0, None)  # GENERIC_READ, FILE_SHARE_READ
+    if handle == w.HANDLE(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except OSError:
+        ctypes.windll.kernel32.CloseHandle(w.HANDLE(handle))
+        raise
+    return os.fdopen(fd, "rb")
 
 
 def file_hash(path):
-    with path.open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+    pins = _pins.get()
+    if pins is None:
+        with path.open("rb") as f:
+            return hashlib.file_digest(f, "sha256").hexdigest()
+    stack, hashes = pins
+    if path not in hashes:
+        f = stack.enter_context(_read_locked(path))
+        hashes[path] = os.fstat(f.fileno()), hashlib.file_digest(f, "sha256").hexdigest()
+    stat, value = hashes[path]
+    if not os.path.samestat(stat, path.stat()):
+        raise ValueError("校验文件已替换，请重新预览")
+    return value
+
+
+def rules_version():
+    return digest("".join(file_hash(path) for path in RULES))
+
+
+LOADED_RULES = rules_version()
 
 
 def runtime_version():
@@ -65,6 +113,7 @@ class StagingGraph(Graph):
     def __init__(self, shape_graph):
         super().__init__()
         self.shape_graph = shape_graph
+        self.separate_classes = False
         self._queries = {}
 
     def query(self, query_object, processor="sparql", result="sparql", initNs=None,
@@ -102,7 +151,17 @@ def run(*args):
     result = subprocess.run(["java", "-Xmx2g", *args], timeout=600, capture_output=True)
     if result.returncode:
         raise ValueError("Java 校验失败 " + (result.stderr or result.stdout).decode("utf8", "replace")[:500])
+    if b"org.semanticweb.owlapi/error#" in result.stderr + result.stdout:
+        raise ValueError("OWLAPI 解析错误")
     return result.stdout.decode("utf8", "replace")
+
+
+def exact_roundtrip(path, graph):
+    # NTSerializer writes the original blank node IDs. Check that specific
+    # bijection, which is stronger than existence of an arbitrary isomorphism.
+    expected = set(graph)
+    ids = {str(n): str(n) for s, _, o in expected for n in (s, o) if isinstance(n, BNode)}
+    return expected == set(Graph().parse(path, format="nt", bnode_context=ids))
 
 
 def reason(graph, *, realize=False):
@@ -115,7 +174,8 @@ def reason(graph, *, realize=False):
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "staging.nt"
         graph.serialize(path, format="nt", encoding="utf-8")
-        if not isomorphic(Graph().parse(path, format="nt"), graph):
+        split = isinstance(graph, StagingGraph) and graph.separate_classes and not realize
+        if not (exact_roundtrip(path, graph) if split else isomorphic(Graph().parse(path, format="nt"), graph)):
             raise ValueError("暂存图序列化不一致")
         report = path.with_suffix(".txt")
         run("-jar", str(jar), "validate-profile", "--profile", "DL", "--input", str(path),
@@ -123,6 +183,13 @@ def reason(graph, *, realize=False):
         if "Ontology and imports closure in profile" not in report.read_text("utf8"):
             raise ValueError("ROBOT OWL 2 DL 校验失败")
         cp = os.pathsep.join(map(str, (hermit, hermit / "HermiT.jar")))
+        results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
+        if split:
+            status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri()).strip()
+            if status == "CONSISTENT CLASSIFIED":
+                return results
+            if status != "FALLBACK":
+                raise ValueError("HermiT 校验结果异常")
         out = run("-cp", cp, "org.semanticweb.HermiT.cli.CommandLine", "-k", "-U", "-c",
                   *(["-I"] if realize else []), path.as_uri())
         lines = out.splitlines()
@@ -130,7 +197,8 @@ def reason(graph, *, realize=False):
                 or lines[1] != "Classes equivalent to 'owl:Nothing':"
                 or lines[2].strip() != "owl:Nothing" or lines[3].startswith(("\t", " "))):
             raise ValueError("HermiT 不一致、存在不可满足类或输出异常")
-        results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
+        if "http://org.semanticweb.owlapi/error#" in out:
+            raise ValueError("OWLAPI 解析错误")
         if realize:
             for kind in (T.FishRecipe, T.SoupRecipe, T.FishSoupRecipe):
                 # HermiT -I emits most specific types.

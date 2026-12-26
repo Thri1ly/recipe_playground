@@ -96,9 +96,16 @@ class UserKB:
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone() if "kitchen" in tables else None
         profile = Kitchen.model_validate_json(row[0]) if row else Kitchen()
-        generation = db.execute("SELECT nonce FROM notebook_version WHERE id=1").fetchone()[0] \
-            if "notebook_version" in tables else ""
-        stat = self.file.stat()
+        generation = ""
+        if "notebook_version" in tables:
+            record = db.execute("SELECT nonce FROM notebook_version WHERE id=1").fetchone()
+            if not record or not isinstance(record[0], str) or not record[0]:
+                raise ValueError("库版本记录缺失，请检查个人库")
+            generation = record[0]
+        try:
+            stat = self.file.stat()
+        except FileNotFoundError as error:
+            raise ValueError("个人库已变化，请重新预览") from error
         return State(self._snapshot(db), profile, generation, (str(self.file), stat.st_dev, stat.st_ino))
 
     def state(self):
