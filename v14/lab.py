@@ -173,11 +173,14 @@ def experiment(pipeline, lib, kitchen, query, mode):
     saving = mode == "confirm"
     if saving and (not isinstance(query, Confirm) or not query.confirmed):
         raise ValueError("需要显式确认")
-    preview, entry = pipeline._stage(draft, query.token if saving else None, derivation=lineage,
-                                     revision=lib.snapshot.revision, accept_new=saving and query.accept_new)
-    if pipeline.store.kitchen() != kitchen or pipeline.store.snapshot() != lib.snapshot:
-        raise ValueError("厨房或底菜已变化，请重新预览")
-    if saving:
-        pipeline.store._append(entry, preview["revision"], kitchen=kitchen)
-        return dict(saved=entry.key, checks=preview["checks"])
-    return dict(**preview, lineage=lineage)
+
+    def recheck(profile):
+        # Pipeline has verified that lib.snapshot still equals the locked database.
+        fresh = inspect(lib, profile, query)
+        if candidate not in fresh["options"]:
+            raise ValueError("底菜或辅料未通过核查，请重新预览")
+
+    response = pipeline._stage(draft, query.token if saving else None, derivation=lineage,
+                               revision=lib.snapshot.revision, accept_new=saving and query.accept_new,
+                               lab_context=(lib.snapshot, kitchen, recheck))
+    return response if saving else dict(**response, lineage=lineage)

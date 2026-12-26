@@ -1,9 +1,14 @@
 """Read the release without importing the build scripts (which write reports)."""
 import hashlib
 import json
+import os
+from collections import defaultdict
+from functools import cached_property
 from pathlib import Path
+from types import MappingProxyType
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, URIRef, Literal
+from rdflib.graph import ReadOnlyGraphAggregate
 import pantry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +20,13 @@ FULL = ROOT / "v12/out/full.ttl"
 TAXONOMY = ROOT / "ontology/recipe_taxonomy_psv.ttl"
 SAMPLE = ROOT / "v12/lock/sample.json"
 FULL_SHA = "667cdf33cf6af2fe0b9438fd961cd5c3094ab86670df2b2e1110dba0e68ac934"
+
+
+def fast_enabled():
+    value = os.environ.get("RECIPE_INFERENCE_FAST", "1")
+    if value not in ("0", "1"):
+        raise ValueError("RECIPE_INFERENCE_FAST 必须是 0 或 1")
+    return value == "1"
 
 
 def digest(data: bytes | str):
@@ -115,6 +127,22 @@ class Catalog:
         for node, cls in self.directory.subject_objects(RDF.type):
             if str(cls).startswith(str(T)):
                 self.terms.setdefault(label(self.directory, node), cls)
+        if fast_enabled():
+            for name in ("base", "taxonomy", "directory", "overlay"):
+                setattr(self, name, ReadOnlyGraphAggregate([getattr(self, name)]))
+
+    def build_index(self):
+        index = defaultdict(list)
+        for cls in (R.Dish, R.Equipment, R.Ingredient, R.Unit):
+            for node in sorted(self.base.subjects(RDF.type, cls)):
+                index[cls, label(self.base, node)].append(node)
+        for row in self.records.values():
+            index[R.Dish, row["title"]] = index[R.Dish, row["dish"]]
+        return MappingProxyType({key: tuple(nodes) for key, nodes in index.items()})
+
+    @cached_property
+    def entity_index(self):
+        return self.build_index()
 
     def staging_overlay(self, personal):
         """Reason over referenced entries only, retaining their schema and evidence."""

@@ -1,5 +1,5 @@
 """Deterministic conversion. Only fixed predicates and locally minted identifiers."""
-from collections import defaultdict
+from copy import copy
 from datetime import datetime
 from decimal import Decimal
 import re
@@ -7,7 +7,7 @@ import re
 from rdflib import Graph, RDF, RDFS, OWL, Literal, URIRef
 import pantry
 
-from .catalog import R, P, digest, label, form_for_title
+from .catalog import R, P, digest, label, form_for_title, fast_enabled
 
 ALIASES = {
     R.Ingredient: {"番茄": "西红柿", "食盐": "盐", "食用盐": "盐", "生姜": "姜",
@@ -60,13 +60,8 @@ class Builder:
         self.key = key
         self.graph = Graph()
         self.matches = []
-        self.index = defaultdict(list)
+        self.index = catalog.entity_index if fast_enabled() else catalog.build_index()
         self.existing = existing
-        for cls in TYPES:
-            for node in sorted(catalog.base.subjects(RDF.type, cls)):
-                self.index[cls, label(catalog.base, node)].append(node)
-        for row in catalog.records.values():
-            self.index[R.Dish, row["title"]] = self.index[R.Dish, row["dish"]]
 
     def resolve(self, cls, spelling, line):
         g = self.graph
@@ -75,7 +70,7 @@ class Builder:
         review = pantry.ambiguous().get(pantry.norm(spelling)) if cls == R.Ingredient else None
         if entry:
             name = entry["简中名"]
-        candidates = self.index[cls, name]
+        candidates = self.index.get((cls, name), ())
         # A branded or unresolved compound is scoped to its evidence in v1.2.
         # Never inherit a different recipe's formulation or negative assessments.
         compound = cls == R.Ingredient and any(
@@ -119,7 +114,7 @@ class Builder:
         if entry:
             self.matches[-1].update(directory=entry["IRI"], group=entry["分类"])
         if review:
-            self.matches[-1]["review"] = review
+            self.matches[-1]["review"] = copy(review)
         return node
 
     def build(self, draft):

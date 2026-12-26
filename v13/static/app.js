@@ -222,7 +222,7 @@ function correct(existing,draft){
 async function validate(path,body){
  busy=true;
  const controls=[...$('sheet').querySelectorAll('button,textarea,input,select')];controls.forEach(el=>el.disabled=true);
- $('status').innerHTML='<p>正在运行 SHACL、OWL 2 DL 和 HermiT，通常需要几十秒。请保持窗口打开。</p><progress></progress>';
+ $('status').innerHTML=(path.endsWith('confirm')?'<p>正在复核预览和库版本，保存完成前请保持窗口打开。</p>':'<p>正在运行 SHACL、OWL 2 DL 和 HermiT，通常需要几十秒。请保持窗口打开。</p>')+'<progress></progress>';
  $('error').textContent='';
  $('status').scrollIntoView({block:'nearest'});
  try{return await api(path,body)}catch(e){fail(e)}

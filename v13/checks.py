@@ -1,5 +1,9 @@
 """Fail-closed validation on the staged import closure. Never follow remote imports."""
+import hashlib
+import json
 import os
+import shutil
+from importlib.metadata import version
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,10 +12,70 @@ import owlready2
 from pyshacl import validate
 from rdflib import Graph, RDF, OWL, SH
 from rdflib.compare import isomorphic
+from rdflib.plugins.sparql import prepareQuery
 
 from .catalog import ROOT, R, T, P, digest, extension
 
 ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
+
+RULES = tuple(ROOT / path for path in (
+    "v12/out/full.ttl", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
+    "ontology/recipe_flavor_psv.ttl", "pantry/ingredients.ttl", "pantry/ingredients.csv",
+    "pantry/review.tsv", "v12/shapes.ttl", "ontology/recipe_shapes.shacl.ttl",
+    "v13/personal.ttl", "v13/personal.shacl.ttl", "pantry/__init__.py", "v13/build.py",
+    "v13/catalog.py", "v13/contract.py", "v13/ingest.py", "v13/checks.py", "v13/risk.py",
+    "v13/library.py", "v13/store.py", "v13/receipts.py", "v14/lab.py", "v13/web.py"))
+
+
+def rules_version():
+    return digest("".join(digest(path.read_bytes()) for path in RULES))
+
+
+LOADED_RULES = rules_version()
+
+
+def file_hash(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def runtime_version():
+    exe = shutil.which("java")
+    if not exe:
+        raise ValueError("找不到 Java，请检查校验工具")
+    java = Path(exe).resolve()
+    robot = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
+    if not robot.is_file() or file_hash(robot) != ROBOT_SHA:
+        raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
+    hermit = Path(owlready2.__file__).parent / "hermit"
+    tools = [java, hermit / "HermiT.jar", *sorted(hermit.rglob("*.class"))]
+    home = java.parent.parent
+    tools.extend(p for p in (home / "release", home / "lib/modules", home / "bin/server/jvm.dll",
+                             home / "lib/server/libjvm.so") if p.is_file())
+    return digest(json.dumps([
+        str(robot), ROBOT_SHA, [(str(p), file_hash(p)) for p in tools],
+        [(name, version(name)) for name in ("rdflib", "pyshacl", "owlready2", "pydantic", "pyparsing")],
+        [os.environ.get(name) for name in ("JAVA_HOME", "_JAVA_OPTIONS", "JAVA_TOOL_OPTIONS",
+                                          "JDK_JAVA_OPTIONS", "CLASSPATH")],
+    ]))
+
+
+class StagingGraph(Graph):
+    """Keep compiled SHACL queries local to this graph. Always evaluate every focus node."""
+    def __init__(self, shape_graph):
+        super().__init__()
+        self.shape_graph = shape_graph
+        self._queries = {}
+
+    def query(self, query_object, processor="sparql", result="sparql", initNs=None,
+              initBindings=None, use_store_provided=True, **kwargs):
+        if isinstance(query_object, str) and processor == "sparql" and not kwargs:
+            key = (query_object, tuple(initNs.items() if initNs else self.namespaces()))
+            if key not in self._queries:
+                self._queries[key] = prepareQuery(query_object, initNs=dict(key[1]))
+            query_object = self._queries[key]
+        return super().query(query_object, processor, result, initNs, initBindings,
+                             use_store_provided, **kwargs)
 
 
 def shapes(base):
@@ -28,8 +92,9 @@ def shapes(base):
 
 
 def shacl(graph, base):
-    ok, _, report = validate(graph, shacl_graph=shapes(base), inference="none")
-    if not ok:
+    rules = graph.shape_graph if isinstance(graph, StagingGraph) else shapes(base)
+    ok, _, report = validate(graph, shacl_graph=rules, inference="none")
+    if ok is not True:
         raise ValueError("SHACL 校验失败 " + str(report)[:1000])
 
 
@@ -44,7 +109,7 @@ def reason(graph, *, realize=False):
     if any(graph.triples((None, OWL.imports, None))):
         raise ValueError("只接受本地展开后的图")
     jar = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
-    if not jar.is_file() or digest(jar.read_bytes()) != ROBOT_SHA:
+    if not jar.is_file() or file_hash(jar) != ROBOT_SHA:
         raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
     hermit = Path(owlready2.__file__).parent / "hermit"
     with TemporaryDirectory() as tmp:
@@ -81,3 +146,11 @@ def check_extension():
 def check(graph, base, *, realize=False):
     shacl(graph, base)
     return {"SHACL": True, **reason(graph, realize=realize)}
+
+
+def require_complete(result, size, realize):
+    if (not isinstance(result, dict) or any(result.get(k) is not True for k in ("SHACL", "DL", "consistent"))
+            or result.get("unsatisfiable") != [] or result.get("triples") != size
+            or (realize and any(not isinstance(result.get(k), list)
+                                for k in ("FishRecipe", "SoupRecipe", "FishSoupRecipe")))):
+        raise ValueError("校验结果不完整，请重新预览")

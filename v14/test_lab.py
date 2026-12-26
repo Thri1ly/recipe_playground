@@ -75,7 +75,9 @@ def proposal(lib, base, pair="P04"):
 
 @pytest.fixture
 def pipeline(lib, tmp_path, monkeypatch):
-    monkeypatch.setattr(checks,"check",lambda *a,**k: {"stub":True})
+    monkeypatch.setattr(checks, "runtime_version", lambda: "tools")
+    monkeypatch.setattr(checks, "check", lambda graph, *a, **k: dict(
+        SHACL=True, DL=True, consistent=True, unsatisfiable=[], triples=len(graph)))
     return Pipeline(UserKB(tmp_path),lib.catalog)
 
 
@@ -107,16 +109,23 @@ def test_public_derived_and_duplicate(lib,pipeline):
 
 
 def test_profile_race_and_failed_validation(lib,pipeline,monkeypatch):
+    monkeypatch.setenv("RECIPE_INFERENCE_FAST", "0")
+    original = checks.check
+    mode = "preview"
+    def interrupt(*args, **kw):
+        if mode == "fail":
+            raise ValueError("校验失败")
+        if mode == "change":
+            pipeline.store.save_kitchen(Kitchen(avoid=["蜂蜜"]))
+        return original(*args, **kw)
+    monkeypatch.setattr(checks, "check", interrupt)
     c=confirmation(pipeline,proposal(lib,"R09"))
-    def interrupt(*args,**kw):
-        raise ValueError("校验失败")
-    monkeypatch.setattr(checks,"check",interrupt)
+    mode = "fail"
     with pytest.raises(ValueError,match="校验失败"):
         call(pipeline,c,"confirm")
-    def change(*args,**kw):
-        pipeline.store.save_kitchen(Kitchen(avoid=["蜂蜜"]))
-        return {}
-    monkeypatch.setattr(checks,"check",change)
+    mode = "preview"
+    c=confirmation(pipeline,proposal(lib,"R09"))
+    mode = "change"
     with pytest.raises(ValueError,match="变化"):
         call(pipeline,c,"confirm")
     assert not pipeline.store.snapshot().entries

@@ -1,5 +1,6 @@
 """Local SQLite storage for personal recipes, kitchen and weekly plans."""
 import json
+import secrets
 import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -56,6 +57,14 @@ class Snapshot:
         return result
 
 
+@dataclass(frozen=True)
+class State:
+    snapshot: Snapshot
+    kitchen: Kitchen
+    generation: str
+    identity: tuple
+
+
 class UserKB:
     def __init__(self, directory: Path = ROOT / "user_kb"):
         self.file = Path(directory).resolve() / "notebook.sqlite3"
@@ -75,6 +84,29 @@ class UserKB:
         data = Kitchen.model_validate(profile.model_dump()).model_dump_json()
         with self._transaction() as db:
             db.execute("INSERT OR REPLACE INTO kitchen VALUES(1, ?)", (data,))
+            self._advance(db)
+
+    @staticmethod
+    def _advance(db):
+        # Content hashes alone cannot detect an edit followed by its inverse.
+        db.execute("CREATE TABLE IF NOT EXISTS notebook_version(id INTEGER PRIMARY KEY, nonce TEXT)")
+        db.execute("INSERT OR REPLACE INTO notebook_version VALUES(1, ?)", (secrets.token_hex(16),))
+
+    def _state(self, db):
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone() if "kitchen" in tables else None
+        profile = Kitchen.model_validate_json(row[0]) if row else Kitchen()
+        generation = db.execute("SELECT nonce FROM notebook_version WHERE id=1").fetchone()[0] \
+            if "notebook_version" in tables else ""
+        stat = self.file.stat()
+        return State(self._snapshot(db), profile, generation, (str(self.file), stat.st_dev, stat.st_ino))
+
+    def state(self):
+        if not self.file.exists():
+            return State(Snapshot(), Kitchen(), "", (str(self.file),))
+        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute("BEGIN")
+            return self._state(db)
 
     @staticmethod
     def _week_context(db, monday):
@@ -129,17 +161,19 @@ class UserKB:
     def remove(self, key, revision):
         self._write(None, revision, key)
 
-    def _append(self, entry: Entry, revision: str, replace=None, *, kitchen=None):
-        self._write(entry, revision, replace, kitchen)
+    def _append(self, entry: Entry, revision: str, replace=None, *, kitchen=None, guard=None):
+        self._write(entry, revision, replace, kitchen, guard)
 
-    def _write(self, entry, revision, replace, kitchen=None):
+    def _write(self, entry, revision, replace, kitchen=None, guard=None):
         with self._transaction() as db:
-            if kitchen is not None:
-                row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone()
-                if (Kitchen.model_validate_json(row[0]) if row else Kitchen()) != kitchen:
-                    raise ValueError("厨房已变化，请重新预览")
-            if self._snapshot(db).revision != revision:
+            current = self._state(db)
+            if kitchen is not None and current.kitchen != kitchen:
+                raise ValueError("厨房已变化，请重新预览")
+            if current.snapshot.revision != revision:
                 raise ValueError("个人库已变化，请重新预览")
+            if guard is not None:
+                guard(current)
+            self._advance(db)
             if replace:
                 if db.execute("DELETE FROM recipes WHERE key=?", (replace,)).rowcount != 1:
                     raise ValueError("个人食谱不存在")

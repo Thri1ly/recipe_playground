@@ -62,7 +62,7 @@ def main():
     if args.action == "parse":
         return offline(raw).model_dump()
     draft = Draft.model_validate(json.loads(raw, object_pairs_hook=unique))
-    pipeline = Pipeline(store)
+    pipeline = Pipeline(store, cli=True)
     if args.action == "preview":
         return pipeline.preview(draft, realize=args.realize)
     return pipeline.confirm(draft, args.token, confirmed=args.confirm, accept_new=args.accept_new)

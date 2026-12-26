@@ -134,15 +134,20 @@ def test_transaction_boundaries(tmp_path):
 
 def test_failed_recheck(monkeypatch, tmp_path, catalog):
     # Simulate a validator outage specifically between successful preview and confirm.
+    monkeypatch.setenv("RECIPE_INFERENCE_FAST", "0")
     db = UserKB(tmp_path)
     p = Pipeline(db, catalog)
-    monkeypatch.setattr(checks, "check", lambda *a, **kw: {})
+    available = True
+
+    def validate(graph, *a, **kw):
+        if not available:
+            raise ValueError("validator unavailable")
+        return dict(SHACL=True, DL=True, consistent=True, unsatisfiable=[], triples=len(graph))
+
+    monkeypatch.setattr(checks, "runtime_version", lambda: "tools")
+    monkeypatch.setattr(checks, "check", validate)
     preview = p.preview(sample())
-
-    def fail(*a, **kw):
-        raise ValueError("validator unavailable")
-
-    monkeypatch.setattr(checks, "check", fail)
+    available = False
     with pytest.raises(ValueError, match="validator unavailable"):
         p.confirm(sample(), preview["token"], confirmed=True, accept_new=True)
     with pytest.raises(ValueError, match="显式"):
