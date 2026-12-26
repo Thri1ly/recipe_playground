@@ -144,6 +144,50 @@ def test_classifier_guard(tmp_path, extra):
     assert result.strip() == "FALLBACK"
 
 
+@pytest.mark.parametrize("prop,target", [
+    ("owl:topObjectProperty", "[ a owl:Class ; owl:complementOf :C ]"),
+    ("owl:topDataProperty", "rdfs:Literal"),
+    (":p", "[ a owl:Class ; owl:complementOf :C ]"),
+])
+def test_nested_assertion_classification(monkeypatch, prop, target):
+    # All objects are successors of :x via the top role, so C must be empty.
+    # Force the split here, independent of the recipe builder's private_only guard.
+    graph = checks.StagingGraph(Graph())
+    graph.parse(data=f"""@prefix : <urn:example:> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        :C a owl:Class . :p a owl:ObjectProperty . :x a owl:NamedIndividual .
+        :x a [ a owl:Restriction ; owl:onProperty {prop} ; owl:allValuesFrom {target} ] .
+        """, format="turtle")
+    calls = []
+    run = checks.run
+
+    def trace(*args):
+        output = run(*args)
+        if args[0] == "-cp":
+            if "-U" in args:
+                calls.append("full")
+                if prop == "owl:topObjectProperty":
+                    assert "<urn:example:C>" in output
+            else:
+                calls.append(output.strip())
+        return output
+
+    monkeypatch.setattr(checks, "run", trace)
+    results = []
+    for split in (False, True):
+        graph.separate_classes = split
+        if prop == "owl:topObjectProperty":
+            with pytest.raises(ValueError, match="不可满足类"):
+                checks.reason(graph)
+        else:
+            results.append(checks.reason(graph))
+    if results:
+        assert results[0] == results[1]
+    assert calls == (["full", "CONSISTENT CLASSIFIED"] if prop == ":p"
+                     else ["full", "FALLBACK", "full"])
+
+
 def test_exact_roundtrip_detects_changed_list(tmp_path):
     graph = Graph().parse(data='@prefix : <urn:test:> . :s :p ( :x :y ) .', format="turtle")
     nt = tmp_path / "list.nt"

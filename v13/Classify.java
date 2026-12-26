@@ -17,10 +17,6 @@ class Classify {
         if (!ax.getIndividualsInSignature().isEmpty() || !ax.getAnonymousIndividuals().isEmpty()) return false;
         for (OWLClassExpression e : ax.getNestedClassExpressions())
             if (e instanceof OWLObjectOneOf || e instanceof OWLObjectHasValue) return false;
-        for (OWLEntity e : ax.getSignature()) {
-            if ((e instanceof OWLObjectProperty || e instanceof OWLDataProperty) && e.isTopEntity()) return false;
-            if (e instanceof OWLDatatype && !e.isBuiltIn()) return false;
-        }
         return true;
     }
 
@@ -30,6 +26,8 @@ class Classify {
         for (OWLEntity e : full.getSignature()) {
             if (e.getIRI().toString().startsWith("http://org.semanticweb.owlapi/error#"))
                 throw new IllegalArgumentException("OWLAPI parser error entity");
+            // Include restrictions nested in assertions, which bypass local() below.
+            if ((e instanceof OWLObjectProperty || e instanceof OWLDataProperty) && e.isTopEntity()) return null;
             if (e instanceof OWLDatatype && !e.isBuiltIn()) return null;
             schema.add(manager.getOWLDataFactory().getOWLDeclarationAxiom(e));
         }
