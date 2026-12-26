@@ -4,12 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三餐小记 · 我的食谱手账</title>
 <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/week.css">
 <script defer src="/static/app.js"></script>
+<script defer src="/static/week.js"></script>
 </head>
 <body>
 <header><div class="frame bar">
 <a class="logo" href="#book"><svg viewBox="0 0 52 50" width="46" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 21Q26 24 47 21Q43 40 26 41Q9 40 5 21Z" fill="currentColor"/><path d="M17 44h18M15 17c-8-8 9-6 2-13M26 16c-6-6 8-7 3-14M36 16l11-10"/><path d="M13 26q2 6 8 8" stroke="#fff7e9"/></svg>三餐小记</a>
-<nav><a href="#book" id="bookLink">食谱库</a><a href="#find" id="findLink">智能推荐</a></nav>
+<nav><a href="#book" id="bookLink">食谱库</a><a href="#find" id="findLink">智能推荐</a><a href="#week" id="weekLink">周计划</a></nav>
 <div class="actions"><button id="kitchen">我的厨房</button><button class="primary" id="add">录菜</button></div>
 </div></header>
 <main class="frame">
@@ -30,6 +32,27 @@
 <button type="button" id="reset">重置</button></div></form>
 <div id="profile"></div></div>
 <div id="criteria"></div>
+</section>
+<section id="week" hidden>
+<div class="heading weekHead"><h1>一周食单</h1>
+<div class="actions"><button id="earlier" aria-label="上一周">‹</button>
+<input type="date" id="monday" aria-label="选择周内任一天" min="0001-01-01" max="9998-12-31">
+<button id="later" aria-label="下一周">›</button><button id="today">本周</button></div>
+<div id="weekCount" role="status"></div></div>
+<form id="settings">
+<div class="filters">
+<label>人数 <input type="number" min="1" max="50" required id="people" value="2"></label>
+<div id="meals"><label><input type="checkbox" value="早餐">早</label>
+<label><input type="checkbox" value="午餐" checked>午</label>
+<label><input type="checkbox" value="晚餐" checked>晚</label></div>
+<label>工作日上限 <input type="number" id="limit" min="1" max="1440" placeholder="不限"> 分钟</label>
+<label><input type="checkbox" id="requireTools"> 厨具齐全</label>
+<div class="actions"><button id="apply">保存设置</button><button class="primary" id="generate">安排一周</button></div>
+</div>
+<div id="weekKitchen"></div></form>
+<div id="planInfo"></div>
+<div class="tabs weekTabs"><button id="showDays" class="on">每日安排</button><button id="showList">采购单</button></div>
+<div class="weekBody"><div id="days"></div><aside id="list"></aside></div>
 </section>
 <section id="grid" aria-live="polite">正在翻开手账…</section>
 <footer>三餐小记 &nbsp; / &nbsp; 本机保存 &nbsp; · &nbsp; HowToCook 公开食谱与个人收藏</footer>

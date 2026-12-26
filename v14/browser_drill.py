@@ -1,0 +1,190 @@
+"""Real HTTP + Chrome checks, only against a notebook.ps1 -Demo instance."""
+import argparse
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+
+import httpx
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / ".tools/week-evidence"
+START = "2026-12-28"
+PATH = "/api/weeks/" + START
+
+
+def shot(page, name):
+    page.wait_for_load_state("networkidle")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=OUT / (name + ".png"), animations="disabled")
+
+
+def load(browser, base, mobile=False):
+    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":980},
+                         is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
+    p.on("pageerror", lambda error: print("PAGE ERROR", error, flush=True))
+    p.goto(base + "/#week")
+    p.locator(".meal").first.wait_for()
+    if p.locator("#monday").input_value() != START:
+        with p.expect_response(lambda r: r.url.endswith(PATH)):
+            p.locator("#monday").fill(START)
+    expect(p.locator("#weekCount")).to_contain_text(START)
+    p.locator("#monday").blur()
+    return p
+
+
+def act(p, selector):
+    with p.expect_response(lambda r: "/api/weeks/" in r.url) as wait:
+        p.locator(selector).first.click()
+    response = wait.value
+    assert response.ok, response.text()
+    expect(p.locator("#week")).to_have_attribute("aria-busy", "false")
+    return response.json()
+
+
+def choose(p, index, key):
+    p.locator(".meal").nth(index).locator('[data-do="pick"]').click()
+    p.locator("#filterChoice").fill(key)
+    return act(p, f'[data-pick="{key}"]')
+
+
+def before(browser, base, client):
+    assert not client.get(PATH).json()["saved"], "Use a new Demo port"
+    assert len(client.get("/api/recipes").json()["rows"]) == 54
+    assert client.post("/api/kitchen", json={"ingredients":["食盐", "清水","鸡蛋","蒜"]}).is_success
+    p = load(browser, base)
+    p.locator("#people").fill("3")
+    w = act(p, "#generate")
+    assert len(w["slots"]) == 14 and all(s["valid"] for s in w["slots"])
+    choose(p, 0, "R02")
+    locked = act(p, '[data-do="lock"]')
+    original = locked["slots"][1]["key"]
+    swapped = act(p, '[data-do="swap"]')
+    assert original != swapped["slots"][1]["key"]
+    assert any(swapped[k] != locked[k] for k in ("items", "pending"))
+    assert swapped["slots"][0] == locked["slots"][0]
+    w = act(p, "#generate")
+    assert w["slots"][0] == locked["slots"][0]
+    assert w["slots"][1:] != swapped["slots"][1:]
+    w = choose(p, 1, "R22")
+    assert any(x["name"] == "水" and x["stock"] and len(x["sources"]) >= 3 for x in w["items"])
+    assert w["days"][START]["gaps"] and w["pending"]
+    p.locator(".nutrition summary").first.click()
+    p.locator(".groceries summary").filter(has_text="水 · 已有待核").first.click()
+    p.evaluate("window.scrollTo(0,0)")
+    shot(p, "desktop")
+    with p.expect_download() as wait:
+        p.locator("#export").click()
+    content = wait.value.path().read_text("utf-8-sig")
+    assert all(x in content for x in ["逐项待核","已有待核","午餐","R02 L","晚餐","R22 L","原方","3000 ml"])
+    (OUT/"sample.txt").write_text(content, "utf8")
+    assert not act(p,"#later")["saved"]
+    assert act(p,"#earlier") == w
+    p.locator("#findLink").click()
+    expect(p.locator("#criteria")).to_contain_text("道符合")
+    p.locator("#bookLink").click()
+    expect(p.locator(".card")).to_have_count(54)
+    (OUT/"expected.json").write_text(json.dumps(w), "utf8")
+    print("Desktop generation / pick / lock / swap / regenerate / export / switch week / legacy tabs OK")
+
+
+def after(browser, base, client):
+    w = json.loads((OUT/"expected.json").read_text("utf8"))
+    assert client.get(PATH).json() == w
+    p = load(browser, base, mobile=True)
+    expect(p.locator(".meal.fixed")).to_have_count(1)
+    expect(p.locator("#people")).to_have_value("3")
+    shot(p, "mobile")
+    p.locator("#showList").click()
+    p.locator(".groceries summary").filter(has_text="水 · 已有待核").first.click()
+    p.locator("#showList").scroll_into_view_if_needed()
+    p.evaluate("window.scrollTo(0,document.querySelector('.weekTabs').getBoundingClientRect().top+scrollY-16)")
+    shot(p, "mobile-list")
+    p.locator("#showDays").click()
+    mobile = act(p, '[data-do="swap"]')
+    assert mobile["slots"][1]["key"] != "R22"
+    choose(p, 1, "R09")
+    p.locator("#kitchen").click()
+    p.locator("#kallergens").fill("未核清成分")
+    p.locator("#saveKitchen").click()
+    expect(p.locator("#weekCount")).to_contain_text("有效 0/14")
+    expect(p.locator(".meal.fixed.conflict")).to_have_count(1)
+    assert not client.get(PATH).json()["items"]
+    expect(p.locator("#toast")).to_be_hidden(timeout=7000)
+    p.locator(".meal.fixed.conflict").first.evaluate("el => el.scrollIntoView({block:'center'})")
+    shot(p, "conflict")
+    no = act(p, "#generate")
+    assert no["slots"][0]["locked"] and not no["items"] and not no["pending"]
+    assert all(s["key"] is None for s in no["slots"][1:])
+    assert not no["excluded"]["weekday"]["available"]
+    act(p, '[data-do="unlock"]')
+    act(p, '[data-do="clear"]')
+    p.evaluate("window.scrollTo(0,0)")
+    shot(p, "empty")
+    assert client.post("/api/kitchen",json=w["kitchen"]).is_success
+    p.reload()
+    expect(p.locator("#weekCount")).to_contain_text("有效")
+    if p.locator("#monday").input_value() != START:
+        p.locator("#monday").fill(START)
+    expect(p.locator("#weekCount")).to_contain_text(START)
+    p.locator("#limit").fill("10")
+    p.locator("#meals input").first.check()
+    limited = act(p,"#generate")
+    assert len(limited["slots"]) == 21
+    assert all(0 < limited["options"][s["key"]]["minutes"] <= 10 for s in limited["slots"][:15])
+    assert not client.post(PATH, json=dict(action="pick", key="R09", slot=START+"/午餐",
+                                         revision=limited["revision"])).is_success
+    print("Restart / mobile swap + picker / allergy recheck / conflicts / empty / 21 meals / weekday limits OK")
+
+
+def personal(browser, base, client):
+    """Use only after seed_legacy.py. Check the stored rows before and after migration."""
+    db = marker.with_name("notebook.sqlite3")
+    def records():
+        with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as con:
+            return (con.execute("SELECT * FROM recipes").fetchall(),
+                    con.execute("SELECT * FROM kitchen").fetchall(),
+                    {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")})
+    old = records()
+    assert old[2] == {"recipes", "kitchen"} and len(old[0]) == len(old[1]) == 1
+    key = "U7110103995849df347fa"
+    assert old[0][0][0] == key
+    p = load(browser, base)
+    assert records() == old
+    selected = choose(p, 0, key)
+    assert selected["slots"][0]["valid"] and not selected["items"]
+    assert len(selected["pending"]) == 9 and selected["days"][START]["kcal"] is None
+    assert all("份数不确定" in x["reason"] for x in selected["pending"])
+    assert selected["kitchen"]["ingredients"] == ["盐", "豆腐"]
+    act(p, '[data-do="lock"]')
+    p.locator(".meal details summary").first.click()
+    p.locator(".groceries summary").first.click()
+    p.evaluate("window.scrollTo(0,0)")
+    shot(p, "personal")
+    assert client.get(PATH).json()["slots"][0]["locked"]
+    new = records()
+    assert new[:2] == old[:2] and new[2] == old[2] | {"weeks"}
+    print("Archived v1.3 SQLite / personal pick + lock / 9 unresolved / old recipe and kitchen rows unchanged OK")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("phase", choices=["before","after","personal"])
+    parser.add_argument("--port",type=int,default=8814)
+    args = parser.parse_args()
+    if args.port == 8731 or not 1024 <= args.port <= 65535:
+        raise ValueError("Use a separate demo port")
+    base = f"http://127.0.0.1:{args.port}"
+    marker = ROOT / f".tools/demo-{args.port}/server-{args.port}.json"
+    mark = json.loads(marker.read_text("utf-8-sig"))
+    OUT.mkdir(exist_ok=True)
+    with httpx.Client(base_url=base,trust_env=False,timeout=30) as client, sync_playwright() as playwright:
+        session = client.get("/api/session").json()
+        if mark["pid"] != session["pid"] or session["port"] != args.port:
+            raise ValueError("Unexpected server")
+        client.headers["X-Notebook"] = session["token"]
+        browser = playwright.chromium.launch(channel="chrome",headless=True)
+        print("Chrome", browser.version, args.phase, flush=True)
+        {"before":before, "after":after, "personal":personal}[args.phase](browser, base, client)
+        browser.close()

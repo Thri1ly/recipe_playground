@@ -20,4 +20,6 @@ def test_profile_risk(tmp_path):
         assert assess(g, recipe, p)["personal_override"]["status"] == "冲突"
     assert assess(g, R.R09, Kitchen(allergens=["花生"], absent=claims))["personal_override"]["status"] == "未知"
     assert assess(g, R.R09, Kitchen(avoid=["花生"], contains=claims))["personal_override"]["status"] == "冲突"
+    onion = assess(g, R.R16, Kitchen(avoid=["洋葱"]))["public_conservative"]
+    assert any("原料评估命中" in hit for hit in onion["hits"])
     assert len(g) == before and not db.snapshot().entries

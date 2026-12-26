@@ -4,7 +4,7 @@ from .catalog import CORE, R, T, label
 from .build import ALIASES
 
 X = Namespace(f"{CORE}/v12#")
-TARGETS = {"虾": "shrimp", "花生": "peanut", "葱": "onion", "蒜": "garlic", "姜": "ginger"}
+TARGETS = {"虾": "shrimp", "花生": "peanut", "葱": "onion", "洋葱": "onion", "蒜": "garlic", "姜": "ginger"}
 GROUPS = {"鱼": T.Fish, "虾": T.Shrimp, "牛肉": T.Beef, "猪肉": T.Pork,
           "禽肉": T.Poultry, "贝类": T.Shellfish, "蔬菜": T.Vegetable,
           "水果": T.Fruit, "谷物": T.Grain, "植物": R.PlantIngredient}

@@ -18,6 +18,7 @@ from .contract import Draft, offline, Text
 from .ingest import Pipeline
 from .library import Library, Request as Query
 from .store import Contract, Kitchen, UserKB
+from v14.planner import Change, weekly
 
 STATIC = ROOT / "v13/static"
 
@@ -49,10 +50,11 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     lock, validating = Lock(), Lock()
     cache = None
 
-    def library():
+    def library(snapshot=None):
         nonlocal cache
         with lock:
-            snapshot = store.snapshot()
+            if snapshot is None:
+                snapshot = store.snapshot()
             if not cache or cache.snapshot != snapshot:
                 cache = Library(pipeline.catalog, snapshot)
             return cache
@@ -114,6 +116,14 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     def recommend(data: Query):
         return library().recommend(data, store.kitchen())
 
+    @app.get("/api/weeks/{start}")
+    def week(start: str):
+        return weekly(store, library, start)
+
+    @app.post("/api/weeks/{start}")
+    def change_week(start: str, data: Change):
+        return weekly(store, library, start, data)
+
     @app.post("/api/parse")
     def parse(data: Paste):
         return offline(data.text)
@@ -150,6 +160,10 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/static/app.js")
     def javascript():
         return FileResponse(STATIC / "app.js",media_type="text/javascript")
+
+    @app.get("/static/week.js")
+    def week_javascript():
+        return FileResponse(STATIC / "week.js", media_type="text/javascript")
 
     app.mount("/static",StaticFiles(directory=STATIC))
     return app

@@ -1,0 +1,98 @@
+#week{overflow-wrap:anywhere}
+.weekHead{margin:28px 0 17px;justify-content:start;gap:22px}
+.weekHead input#monday,.weekHead button{padding:6px 12px}
+.weekHead .actions{gap:6px}
+#weekCount{margin-left:auto;font-size:14px;color:var(--sage)}
+#settings{background:#f2ebdb;border-radius:18px;padding:19px 24px 14px}
+#settings .filters{gap:16px}
+#settings .actions{margin-left:auto}
+#settings input[type=number]{width:72px;padding:7px 8px}
+#settings input#limit{width:85px}
+#meals{display:flex;gap:8px}
+#weekKitchen,#planInfo,.nutrition,#list p,.meal details{font-size:13px;color:var(--soft)}
+#weekKitchen{margin-top:10px}
+#planInfo{margin:12px 2px 18px}
+#planInfo .notice{margin:0 0 10px}
+#planInfo p{margin:5px 0}
+.weekBody{display:grid;grid-template-columns:minmax(0,2fr) minmax(310px,1fr);gap:24px;align-items:start}
+.weekTabs{display:none}
+.day,#list{background:#fffef9;border:1px solid var(--line);border-radius:18px}
+.day{display:grid;grid-template-columns:82px 1fr;padding:16px 19px 13px 11px;margin-bottom:16px;gap:11px}
+.dateTag{color:var(--soft);font:13px/1.5 Georgia,serif;text-align:center;border-right:1px dashed var(--line)}
+.dateTag b{display:block;color:var(--accent);font:700 21px/1.8 var(--serif)}
+.day:nth-child(n+6) .dateTag b{color:var(--sage)}
+.meals{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}
+.meal{padding:6px 13px 11px;border-radius:12px}
+.meal.fixed{background:#edf1e5}
+.meal.conflict{background:#ffece0}
+.mealTop,.mealActions{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.mealTop{min-height:32px}
+.mealTop b{color:var(--sage);font-size:14px}
+.meal button,#export{padding:5px 12px;border-radius:9px;font-size:13px;color:var(--sage)}
+.meal .lock{margin-left:auto;background:none;border:0;padding:4px 5px;color:var(--soft)}
+.meal.fixed .lock{color:var(--accent)}
+.meal .lock .ico{width:15px;height:15px}
+.dishName{margin:6px 0;color:var(--soft)}
+.meal .recipeTitle{border:0;padding:0;text-align:left;color:var(--ink);font:bold 19px/1.4 var(--serif);background:none;gap:10px}
+.mini{display:block;width:56px;height:44px;overflow:hidden;border-radius:10px;flex:none}
+.mealActions{margin-top:10px}
+.meal details summary{font-weight:400;color:var(--soft)}
+.meal details p{margin:3px 0}
+.nutrition{grid-column:2;padding:9px 12px 0;border-top:1px dashed var(--line)}
+.nutrition summary{font-weight:500}
+#list{position:sticky;top:14px;padding:18px 21px;max-height:calc(100dvh - 28px);display:flex;flex-direction:column}
+#list .heading{margin-bottom:6px}
+#list h3{font-size:17px;color:var(--accent);margin:16px 0 5px}
+.groceries{overflow:auto;scrollbar-width:thin;padding-right:8px}
+.groceries details{border-bottom:1px dashed var(--line);padding:10px 0;font-size:14px}
+.groceries summary{color:var(--ink)}
+.groceries summary strong{float:right;color:var(--sage)}
+.groceries summary small{display:block}
+.groceries p{padding:5px 0}
+@media(max-width:1100px){
+ #settings .actions{margin:0}
+ .weekHead{gap:10px}
+ #weekCount{margin:0}
+ .weekBody{gap:13px}
+ .day{display:block;padding:12px}
+ .dateTag{text-align:left;border:0;padding-left:9px}
+ .dateTag b{display:inline;margin-right:12px;font-size:18px}
+ .meal{padding:6px}
+ .mini{width:43px;height:37px}
+ .meals:has(.meal:nth-child(3)){grid-auto-flow:row}
+}
+@media(max-width:885px){
+ nav{gap:14px;font-size:14px}
+ nav a{gap:4px;padding:3px 1px 0}
+ .weekTabs{display:flex}
+ .weekBody{display:block}
+ #list{position:static;max-height:none;padding:16px}
+ #week:not(.shopping) #list,#week.shopping #days{display:none}
+ .weekHead{margin:16px 0 12px;justify-content:space-between}
+ .weekHead input#monday,.weekHead button{padding:5px 9px}
+ #settings{padding:13px}
+ #settings .filters{gap:11px}
+ #planInfo{margin-bottom:10px}
+ #settings .actions{gap:9px;flex:1;justify-content:flex-end}
+ #settings .actions button{flex-shrink:0;min-height:40px}
+}
+@media(max-width:600px){
+ #settings .filters{justify-content:space-between}
+ #settings .filters label{flex:none;white-space:nowrap}
+ #settings .actions{flex-basis:100%;justify-content:flex-end}
+ #settings .actions button{flex:1}
+ .meals{grid-auto-flow:row}
+ .meal{padding:9px 10px}
+ .meal+.meal{border-top:1px dashed var(--line)}
+ .meal button{padding:8px 13px;font-size:14px}
+ .meal .lock{padding:7px}
+ .meal .recipeTitle{font-size:20px}
+ .mini{width:64px;height:48px}
+ #weekCount{font-size:13px}
+ .weekHead .actions{gap:4px}
+ .weekHead input#monday,.weekHead button{padding:6px;font-size:14px}
+ .nutrition{padding:10px 6px}
+ #settings input#limit{width:68px}
+ #weekCount{line-height:1.8}
+}
+@media(max-width:360px){nav .ico{display:none}nav{gap:20px}}

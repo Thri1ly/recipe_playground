@@ -12,7 +12,7 @@ def test_disjoint_and_realized_negatives():
     graph = catalog.base + catalog.overlay + Graph().parse(ROOT / "v13/personal.ttl")
     cases = [("煎鲫鱼", "鲫鱼"), ("鱼香肉丝", "猪肉"), ("鱼片粥", "鱼片"),
              ("鱼片汤面", "鱼片"), ("鲜虾汤", "虾仁"), ("贝壳汤", "扇贝"),
-             ("麻辣减脂荞麦面", "鲈鱼"), ("西红柿鸡蛋汤", "西红柿、鸡蛋")]
+             ("麻辣减脂荞麦面", "鲈鱼"), ("西红柿鸡蛋汤", "西红柿、鸡蛋"), ("烤鱼", "鲈鱼")]
     for idx, (title, items) in enumerate(cases):
         key = f"U{idx:020x}"
         b = Builder(catalog, key, Graph())
@@ -30,6 +30,8 @@ def test_disjoint_and_realized_negatives():
     assert str(R.R19) in report["FishRecipe"]
     assert str(R.R16) in report["SoupRecipe"]
     assert str(P["U" + "0"*19+"1"]) not in report["FishRecipe"]
+    grilled = str(P["U" + "0"*19+"8"])
+    assert grilled in report["FishRecipe"] and grilled not in report["SoupRecipe"]
 
 
 def test_compound_identity():
@@ -38,4 +40,5 @@ def test_compound_identity():
     b = Builder(c, "U" + "f"*20, Graph())
     b.build(offline("豆腐汤\n食材：豆腐\n步骤：\n1. 煮熟。"))
     assert not list(b.graph.subjects(RDF.type, T.Fish))
-    assert list(b.graph.subjects(RDF.type, R.CompoundIngredient))
+    compound, = b.graph.subjects(RDF.type, R.CompoundIngredient)
+    assert str(b.graph.value(compound, R.originStatus)) == "unknown"

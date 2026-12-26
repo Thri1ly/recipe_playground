@@ -1,4 +1,4 @@
-"""SQLite is a local container. Only personal N-Triples and the source JSON are stored."""
+"""Local SQLite storage for personal recipes, kitchen and weekly plans."""
 import json
 import sqlite3
 from contextlib import closing, contextmanager
@@ -75,6 +75,32 @@ class UserKB:
         data = Kitchen.model_validate(profile.model_dump()).model_dump_json()
         with self._transaction() as db:
             db.execute("INSERT OR REPLACE INTO kitchen VALUES(1, ?)", (data,))
+
+    @staticmethod
+    def _week_context(db, monday):
+        def value(table, key, param):
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone():
+                row = db.execute(f"SELECT data FROM {table} WHERE {key}=?", (param,)).fetchone()
+                if row:
+                    return row[0]
+
+        profile = value("kitchen", "id", 1)
+        return (UserKB._snapshot(db), Kitchen.model_validate_json(profile) if profile else Kitchen(),
+                value("weeks", "monday", monday))
+
+    def week_context(self, monday):
+        if not self.file.exists():
+            return Snapshot(), Kitchen(), None
+        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute("BEGIN")
+            return self._week_context(db, monday)
+
+    def save_week(self, monday, data, expected):
+        with self._transaction() as db:
+            if self._week_context(db, monday) != expected:
+                raise ValueError("档案、食谱或本周已变化，请刷新后重试")
+            db.execute("CREATE TABLE IF NOT EXISTS weeks(monday TEXT PRIMARY KEY, data TEXT NOT NULL)")
+            db.execute("INSERT OR REPLACE INTO weeks VALUES (?,?)", (monday, data))
 
     def kitchen(self):
         if self.file.exists():

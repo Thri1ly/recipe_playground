@@ -97,9 +97,11 @@ for(const s of ['想吃鱼且要喝汤','想吃虾','想喝汤','30 分钟内'])
 }
 for(const [id,items] of Object.entries({food:'鱼 虾 贝类 禽肉 猪肉 牛肉 鸡蛋 蔬菜 水果 谷物'.split(' '),form:'汤羹 汤面 粥 米饭 蒸蛋羹 拌面 饮品 炒菜 凉拌 糕点'.split(' ')}))for(const v of items)$(id).add(new Option(v,v));
 function route(){
- serial++;const find=location.hash==='#find';
- $('find').hidden=!find;$('book').hidden=find;
- $('findLink').classList.toggle('on',find);$('bookLink').classList.toggle('on',!find);
+ serial++;const find=location.hash==='#find', week=location.hash==='#week';
+ $('find').hidden=!find;$('book').hidden=find||week;$('week').hidden=!week;$('grid').hidden=week;
+ $('findLink').classList.toggle('on',find);$('bookLink').classList.toggle('on',!find&&!week);
+ $('weekLink').classList.toggle('on',week);
+ if(week)return loadWeek();
  if(find)return recommend();browse()
 }
 async function refresh(){
@@ -226,4 +228,4 @@ function preview(existing,body,p){
   if(res){$('sheet').close();tab='我的食谱';$('search').value='';await refresh();notify('已保存到个人库');await detail(res.saved)}
  }
 }
-(async()=>{token=(await api('session')).token;await refresh()})();
+window.addEventListener('DOMContentLoaded',async()=>{token=(await api('session')).token;await refresh()});

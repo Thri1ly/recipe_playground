@@ -94,7 +94,8 @@ class Builder:
                     g.add((node, RDF.type, R.CompoundIngredient))
                     props(g, node, componentListComplete=False, componentBasis="未核对当前制品的配方")
                 assessment = instance(g, P[node.split("#")[-1] + "_status"], R.Assessment)
-                props(g, node, originStatus="lexical" if category else "unknown", hasAssessment=assessment)
+                props(g, node, originStatus="lexical" if category and not compound else "unknown",
+                      hasAssessment=assessment)
                 props(g, assessment, target="composition", status="unknown", basis="个人原文未核全，不排除忌口成分")
         self.matches.append(dict(kind=TYPES[cls], line=line, raw=spelling, name=name, iri=str(node),
                                  status=decision, alternatives=[str(v) for v in candidates if v != node]))
