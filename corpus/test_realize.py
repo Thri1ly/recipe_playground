@@ -44,3 +44,24 @@ def test_full_instance_queries(tmp_path):
     g.remove((P.carp,RDF.type,T.Fish))
     with pytest.raises(ValueError,match="Unsatisfiable class"):
         checks.reason(g,realize=True)
+
+
+def test_direct_equivalents_and_strict_subclass(monkeypatch):
+    g=Graph().parse(ROOT/"ontology/recipe_core.ttl")+extension()
+    g.parse(data=f"""
+        @prefix t: <{T}> . @prefix p: <{P}> .
+        @prefix r: <{R}> . @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        p:Alias a owl:Class ; owl:equivalentClass t:FishRecipe .
+        p:Special a owl:Class ; rdfs:subClassOf t:FishRecipe ;
+            owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( t:FishRecipe
+                [ a owl:Restriction ; owl:onProperty r:realizesDish ; owl:someValuesFrom t:RiceDish ] ) ] .
+        p:plain a owl:NamedIndividual, p:Alias .
+        p:rice a owl:NamedIndividual, p:Alias ; r:realizesDish p:riceDish .
+        p:riceDish a owl:NamedIndividual, t:RiceDish .
+    """,format="turtle")
+    monkeypatch.setenv("RECIPE_INFERENCE_FAST","0")
+    legacy=checks.reason(g,realize=True)
+    monkeypatch.setenv("RECIPE_INFERENCE_FAST","1")
+    assert legacy==checks.reason(g,realize=True)
+    assert str(P.plain) in legacy["FishRecipe"] and str(P.rice) not in legacy["FishRecipe"]

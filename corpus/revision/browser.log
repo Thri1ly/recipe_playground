@@ -1,0 +1,10 @@
+花生过敏 {'require': [], 'avoid': [], 'allergens': ['花生'], 'forms': [], 'minutes': None, 'unknown': []} 13
+对花生和牛奶过敏 {'require': [], 'avoid': [], 'allergens': ['牛奶', '花生'], 'forms': [], 'minutes': None, 'unknown': []} 0
+想吃鱼但花生过敏 {'require': ['鱼'], 'avoid': [], 'allergens': ['花生'], 'forms': [], 'minutes': None, 'unknown': []} 0
+对麻油过敏 {'require': [], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': ['请确认过敏原，例：对花生和牛奶过敏。歧义或不支持的说法请在厨房核对']} 0
+鱼汤 {'require': ['鱼'], 'avoid': [], 'allergens': [], 'forms': ['汤羹'], 'minutes': None, 'unknown': []} 4
+肉 {'require': ['肉'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 50
+禽肉 {'require': ['禽肉'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 8
+鱼 {'require': ['鱼'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 11
+奶白鱼汤 鱼去脏鳞洗净，约隔一英寸划刀彻底吸干，另烧水保热。 L12
+昂刺鱼豆腐汤 清理鱼腹洗净，用料酒、姜片10g和盐5g腌15分钟，豆腐切块泡冷水5分钟沥出。 L12

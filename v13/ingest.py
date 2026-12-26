@@ -58,6 +58,7 @@ class Pipeline:
         self.store = store
         self.catalog = catalog or Catalog()
         self.cli = cli
+        self._audit = None
         self.receipts = Receipts(store.file.with_name("previews.sqlite3") if cli else None)
 
     @cached_property
@@ -67,9 +68,8 @@ class Pipeline:
             return tuple(g.namespaces()), tuple(g)
         return freeze(Graph().parse(ROOT / "v13/personal.ttl")), freeze(checks.shapes(self.catalog.base))
 
-    def _validate(self, personal, delta, realize, fast):
+    def _validate(self, personal, delta, realize, fast, version):
         base = self.catalog.base
-        overlay = self.catalog.staging_overlay(personal + delta)
         if fast:
             schema, rules = self._templates
             shape_graph = Graph()
@@ -78,7 +78,14 @@ class Pipeline:
             shape_graph += rules[1]
             staged = checks.StagingGraph(shape_graph)
             staged.separate_classes = all(self.catalog.private_only(g) for g in (personal, delta))
-            for graph in (base, overlay, personal, delta):
+            if staged.separate_classes and not realize:
+                staged.version = (version[0],version[1],id(checks.validate),id(checks.shacl),
+                                  id(checks.exact_roundtrip),id(checks.run),id(checks.check),id(checks.reason))
+                staged.previous = self._audit
+                staged.static_seed = lambda: frozenset(base).union(
+                    self.catalog.staging_overlay(Graph()),schema[1])
+            self.catalog.staging_overlay(ReadOnlyGraphAggregate([personal,delta]),into=staged)
+            for graph in (base, personal, delta):
                 for prefix, uri in graph.namespaces():
                     staged.bind(prefix, uri)
                 staged += graph
@@ -86,12 +93,16 @@ class Pipeline:
                 staged.bind(prefix, uri)
             staged += schema[1]
         else:
+            overlay = self.catalog.staging_overlay(personal + delta)
             staged = base + overlay + Graph().parse(ROOT / "v13/personal.ttl") + personal + delta
         size = len(staged)
         try:
             result = checks.check(staged, base, realize=realize)
             checks.require_complete(result, size, realize)
+            if not fast or staged.audit is not None:
+                self._audit = staged.audit if fast else None
         except Exception:
+            self._audit = None
             self.receipts.invalidate()
             raise
         return result
@@ -102,6 +113,7 @@ class Pipeline:
                 raise ValueError("图或规则已变化，请重启并重新预览")
             runtime = checks.runtime_version()
         except Exception:
+            self._audit = None
             self.receipts.invalidate()
             raise
         return [checks.LOADED_RULES, runtime, sorted(self.catalog.versions.items()), fast_enabled(), self.cli,
@@ -181,7 +193,7 @@ class Pipeline:
             if receipt and fast and not self.cli:
                 result = json.loads(receipt.report)
             else:
-                result = self._validate(personal, delta, realize, fast)
+                result = self._validate(personal, delta, realize, fast, version)
             if not receipt:
                 if self.store.state() != state or self._version() != version:
                     raise ValueError(STALE)

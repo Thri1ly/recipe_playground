@@ -12,6 +12,7 @@ from pydantic import Field
 
 from .catalog import ROOT, P, R, T, label, fast_enabled
 from .build import ALIASES
+from .food import ALLERGY_TERMS, families
 from .risk import GROUPS, assess, canonical
 from .store import Contract, Names
 
@@ -24,6 +25,7 @@ ORDER = "R11 R19 R45 R27 R25 R06 R42 R37 R04 R30 R18 R12 R38 R05 R14 R20 R31 R44
 class Conditions(Contract):
     require: Names = []
     avoid: Names = []
+    allergens: Names = []
     forms: Names = []
     minutes: int | None = Field(None, gt=0, le=1440)
     unknown: Names = []
@@ -43,22 +45,69 @@ class IntentParser(Protocol):
 
 
 def local_parser(text, vocabulary):
-    aliases = {"鱼类":"鱼", "猪":"猪肉", "牛":"牛肉", "禽":"禽肉", "汤":"汤羹", "羹":"汤羹",
+    # Consume complete allergy clauses before looking for positive ingredient words.
+    # A malformed clause must never leave behind a requirement for its own allergen.
+    text = text.strip()
+    if "过敏" not in text:
+        return _parse_food(text,vocabulary)
+    invalid = Conditions(unknown=["请确认过敏原，例：对花生和牛奶过敏。歧义或不支持的说法请在厨房核对"])
+    text = re.sub(r"\s*([，,])\s*(?=(?:我?对|想|要|不|忌|避开))", "；",text)
+    parts = re.split(r"但是|但|不过(?=我?对)|并且|而且|同时|[；;。]|(?<=过敏)[，,、和且]|(?<=过敏)(?=想|要|不)|且", text)
+    foods, allergens = [], []
+    for part in parts:
+        part=part.strip(" ，,。！!")
+        if not part:
+            continue
+        if "过敏" not in part:
+            foods.append(part)
+            continue
+        if re.match(r"^(?:我?想|要|吃|喝|推荐|给我|不吃|不要|忌口)",part) and re.search(r"[，,]",part):
+            first,part=re.split(r"[，,]",part,maxsplit=1)
+            if "过敏" in first:
+                return invalid
+            foods.append(first)
+        match=re.fullmatch(r"(?:我)?(?:对)?\s*(.+?)\s*(?:都|也)?过敏",part)
+        if not match:
+            return invalid
+        for term in re.split(r"\s*(?:、|和|及|与|，|,|还有)\s*",match[1]):
+            target=canonical(term)
+            if not term or pantry.norm(term) in pantry.ambiguous() or target not in ALLERGY_TERMS:
+                return invalid
+            allergens.append(target)
+    if not allergens:
+        return invalid
+    result=_parse_food("，".join(foods),vocabulary)
+    result.allergens=sorted(set(allergens))
+    if set(result.require)&set(allergens):
+        result.unknown.append("必选与过敏条件冲突，请确认")
+        result.require=[t for t in result.require if t not in allergens]
+    return result
+
+
+def _parse_food(text, vocabulary):
+    aliases = {"肉类":"肉","肉":"肉","鱼类":"鱼", "猪":"猪肉", "牛":"牛肉", "禽":"禽肉", "汤":"汤羹", "羹":"汤羹",
                "鸡":"鸡肉", "青菜":"蔬菜", "虾类":"虾", "番茄":"西红柿", "喝的":"饮品"}
-    terms = sorted(vocabulary | set(aliases) | set(FORMS) | set(GROUPS) | set(pantry.ambiguous()),
+    terms = sorted(vocabulary | ALLERGY_TERMS | set(aliases) | set(FORMS) | set(GROUPS) | set(pantry.ambiguous()),
                    key=lambda v: (-len(v),v))
-    rest = text.strip()
+    rest = re.sub(r"\s+([，、,])",r"\1",text.strip())
     result = Conditions()
     negative = False
     list_negative = False
     while rest:
-        if m := re.match(r"[\s，、,。？?！!]+|而且|并且|还要|还想|同时|且|和|也", rest):
+        if m := re.match(r"[\s，、,。？?！!]+|但是|但|以及|与|及|而且|并且|还要|还想|同时|且|和|也", rest):
             rest = rest[m.end():]
-            negative = list_negative and m[0] in ("、","和")
-        elif m := re.match(r"(?:不想吃|不要|不吃|不含|忌口|避开|别放|无|去掉)", rest):
+            # Whitespace after a negative prefix or between list members
+            # cannot reverse the next ingredient into a positive request.
+            if not m[0].strip():
+                negative = negative or list_negative
+            else:
+                negative = negative or (list_negative and m[0].strip() in ("、","和","及","与","以及","，",","))
+        elif m := re.match(r"(?:不能吃|不可以吃|不想吃|不要|不吃|不含|忌口|忌|避开|避免|别放|无|去掉|禁食)", rest):
             rest = rest[m.end():]
             negative = True
         elif m := re.match(r"(?:我|今天|晚餐|午餐|晚上|中午|想要|想|要|吃|喝|做|来|点|一碗|一些|有|的|推荐|给我|请|含|个|道|菜谱|以内)", rest):
+            if m[0].startswith("想"):
+                negative = list_negative = False
             rest = rest[m.end():]
         elif m := re.match(r"(\d{1,4})\s*分钟(?:内|以内)?", rest):
             result.minutes = int(m[1])
@@ -157,6 +206,10 @@ class Library:
             if any((node,RDF.type,cls) in g for cls in (T.Vegetable,T.Grain,T.Aromatic,T.Fruit)) and "植物" not in tags:
                 tags.append("植物")
             name = label(g,node)
+            groups = set(tags) | families(name)
+            if groups & {"牛肉","猪肉","禽肉","羊肉"}:
+                groups.add("肉")
+            tags = sorted(groups)
             entry = pantry.lookup(name)
             ingredients.append(dict(name=name, amount=quantity(g,u), groups=tags,
                                     aliases=pantry.words(entry) if entry else [],
@@ -230,7 +283,7 @@ class Library:
                 excluded["耗时超限或缺少明确总时长"] += 1
                 continue
             rec = P[key] if row["private"] else R[key]
-            checks = assess(self.graph,rec,kitchen,intent.avoid)
+            checks = assess(self.graph,rec,kitchen,intent.avoid,intent.allergens)
             effective = checks["personal_override" if kitchen.enabled else "public_conservative"]
             if effective["status"] in ("冲突","未知"):
                 excluded["忌口或过敏原" + effective["status"]] += 1

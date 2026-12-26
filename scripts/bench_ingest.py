@@ -39,8 +39,10 @@ def trace(obj, method, name=None):
     def measured(*args, **kwargs):
         tag = name or method
         if method == "run":
-            tag = "robot_jvm" if args[0] == "-jar" else (
-                "classify_jvm" if args[2].endswith(".java") else "hermit_jvm")
+            tag = ("extension_jvm" if "--guarded-extension" in args else
+                   "realize_jvm" if len(args) == 7 and args[2].endswith(".java") else
+                   "robot_jvm" if args[0] == "-jar" else (
+                "classify_jvm" if args[2].endswith(".java") else "hermit_jvm"))
         if method == "parse":
             tag += "_" + str(kwargs.get("format", "file"))
         t = perf_counter()
@@ -62,6 +64,7 @@ def instrument():
         (Catalog, ["__init__", "staging_overlay"]), (ingest.Builder, ["__init__", "build"]),
         (Graph, ["parse", "serialize", "__add__"]), (web.Library, ["__init__"]),
         (UserKB, ["snapshot", "kitchen", "_write"]), (Snapshot, ["graph"]),
+        (checks.incremental, ["encode","restrict","partition"]),
         (checks, ["check", "shacl", "shapes", "validate", "reason", "isomorphic", "run"]),
         (ingest, ["duplicate", "fingerprint"]), (ingest.Pipeline, ["_stage"]),
         (web, ["offline"]), (lab, ["inspect"]), (pantry, ["graph", "index"])):

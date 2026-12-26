@@ -1035,6 +1035,7 @@ r:C4211c36ff61d a r:Recipe,
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–69，操作 L53–62" ;
+    c:note "约两三人量。" ;
     c:sha256 "9251244cee7014524ffbfc0426d47b2f16cdde8d4881e54e3cae4522629715a1" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90.md#L1-L69" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -1368,6 +1369,7 @@ r:C51a4793a1e08 a r:Recipe,
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–64，操作 L38–54" ;
+    c:note "菜籽油可换花生油。" ;
     c:sha256 "485066469ccde3eb1a0b5b8d2a60dfbe4a6791fd8a81f94afb134f41530dcc22" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%82%92%E8%8C%84%E5%AD%90.md#L1-L64" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -1506,6 +1508,7 @@ r:C575da7e2ff66 a r:Recipe,
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–55，操作 L33–48" ;
+    c:note "约两人量。" ;
     c:sha256 "ad51e761fb8cd83de4632b011fc1de24c6230e8e540b2da3088412496bde4feb" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC.md#L1-L55" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -1932,10 +1935,12 @@ r:C6f41690d80c8 a r:Recipe,
     r:sourceId "C6f41690d80c8" ;
     r:timeSource "原文约数，不用于限时" ;
     r:timeUnknown "无明确总时长" ;
+    r:usesIngredient c:i0fdc0ad96b0f4f6b41d2629b ;
     c:accessed "2026-12-26" ;
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–50，操作 L31–44" ;
+    c:note "约两人量。" ;
     c:sha256 "c681e57c88a55666cbbadd2e29b7d5e0e016bea5070ab642bcd7b6898212d2cb" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C.md#L1-L50" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -2679,6 +2684,7 @@ r:Ca2902089367e a r:Recipe,
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–63，操作 L43–56" ;
+    c:note "约两人量。" ;
     c:sha256 "fcdae4756f703173e37f67a691484e1aea6d38dd0a566fb32fc9c17b0efc776d" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%A6%99%E5%B9%B2%E8%8A%B9%E8%8F%9C%E7%82%92%E8%82%89/%E9%A6%99%E5%B9%B2%E8%8A%B9%E8%8F%9C%E7%82%92%E8%82%89.md#L1-L63" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -3471,8 +3477,7 @@ r:Cd8458160fd68 a r:Recipe,
     r:hasStep c:Cd8458160fd68s1,
         c:Cd8458160fd68s2,
         c:Cd8458160fd68s3,
-        c:Cd8458160fd68s4,
-        c:Cd8458160fd68s5 ;
+        c:Cd8458160fd68s4 ;
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
@@ -3485,6 +3490,7 @@ r:Cd8458160fd68 a r:Recipe,
     c:author "Maggie Zhu" ;
     c:license "© Omnivore’s Cookbook，仅事实" ;
     c:locator "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime" ;
+    c:note "原文鱼种写作 sea carp，亦可换欧洲海鲈。" ;
     c:sha256 "5430c37b1227afc080ac128919b21c1e3060c465d4045367caccd6a46f3f563e" ;
     c:url "https://omnivorescookbook.com/chinese-milky-fish-soup/" ;
     c:version "2026-02-20T16:51:07+00:00" .
@@ -3690,8 +3696,7 @@ r:Ce511d3a4430a a r:Recipe,
     r:hasStep c:Ce511d3a4430as1,
         c:Ce511d3a4430as2,
         c:Ce511d3a4430as3,
-        c:Ce511d3a4430as4,
-        c:Ce511d3a4430as5 ;
+        c:Ce511d3a4430as4 ;
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
@@ -3704,6 +3709,7 @@ r:Ce511d3a4430a a r:Recipe,
     c:author "Anduin2017/HowToCook 贡献者" ;
     c:license "Unlicense" ;
     c:locator "L1–49，操作 L33–46" ;
+    c:note "鱼可换沙光鱼。" ;
     c:sha256 "7110103995849df347fa9103e1e648e3309780c6a809a438fa153e0a03815918" ;
     c:url "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4.md#L1-L49" ;
     c:version "060a7433067336951686c23c9c9c0cf0bc87a32b" .
@@ -4085,9 +4091,13 @@ c:license a owl:DatatypeProperty .
 
 c:locator a owl:DatatypeProperty .
 
+c:note a owl:DatatypeProperty .
+
 c:raw a owl:DatatypeProperty .
 
 c:sha256 a owl:DatatypeProperty .
+
+c:signal a owl:DatatypeProperty .
 
 c:url a owl:DatatypeProperty .
 
@@ -4284,7 +4294,9 @@ c:C00350cbfad20u2 a r:IngredientUsage,
     r:refersToIngredient r:I21 ;
     r:role "主方案" ;
     r:usageEvidence "C00350cbfad20:3" ;
-    c:raw "猪肉" .
+    c:raw "猪肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C00350cbfad20u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4320,7 +4332,8 @@ c:C00350cbfad20u6 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C00350cbfad20:7" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C00350cbfad20u7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4457,7 +4470,8 @@ c:C0250e6ee464fu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i201ef732defdf752 ;
     r:role "主方案" ;
     r:usageEvidence "C0250e6ee464f:2" ;
-    c:raw "茄子" .
+    c:raw "茄子" ;
+    c:signal "蔬菜" .
 
 c:C0250e6ee464fu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4740,7 +4754,8 @@ c:C031354976c67u8 a r:IngredientUsage,
     r:refersToIngredient c:iffe5ff6e14ad80dfc0a0014e ;
     r:role "可选或替代" ;
     r:usageEvidence "C031354976c67:9" ;
-    c:raw "螺蛳肉" .
+    c:raw "螺蛳肉" ;
+    c:signal "贝类" .
 
 c:C031354976c67u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4749,7 +4764,8 @@ c:C031354976c67u9 a r:IngredientUsage,
     r:refersToIngredient c:i3305da915f871b217333cd63 ;
     r:role "可选或替代" ;
     r:usageEvidence "C031354976c67:10" ;
-    c:raw "豆皮" .
+    c:raw "豆皮" ;
+    c:signal "大豆" .
 
 c:C0a5faf76b239p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -4853,7 +4869,10 @@ c:C0a5faf76b239u1 a r:IngredientUsage,
     r:refersToIngredient r:I14 ;
     r:role "主方案" ;
     r:usageEvidence "C0a5faf76b239:2" ;
-    c:raw "鸡" .
+    c:raw "鸡" ;
+    c:signal "禽肉",
+        "肉",
+        "鸡肉" .
 
 c:C0a5faf76b239u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4871,7 +4890,8 @@ c:C0a5faf76b239u11 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C0a5faf76b239:12" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C0a5faf76b239u12 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -4898,7 +4918,8 @@ c:C0a5faf76b239u3 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "C0a5faf76b239:4" ;
-    c:raw "生姜" .
+    c:raw "生姜" ;
+    c:signal "姜" .
 
 c:C0a5faf76b239u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5087,7 +5108,9 @@ c:C0e9866e5643eu11 a r:IngredientUsage,
     r:refersToIngredient c:ib0237e78bdb2380d9e48afd0 ;
     r:role "可选或替代" ;
     r:usageEvidence "C0e9866e5643e:12" ;
-    c:raw "灯影牛肉丝" .
+    c:raw "灯影牛肉丝" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:C0e9866e5643eu12 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5096,7 +5119,8 @@ c:C0e9866e5643eu12 a r:IngredientUsage,
     r:refersToIngredient c:i8f6db0f7def8de121d432462 ;
     r:role "可选或替代" ;
     r:usageEvidence "C0e9866e5643e:13" ;
-    c:raw "午餐肉" .
+    c:raw "午餐肉" ;
+    c:signal "肉" .
 
 c:C0e9866e5643eu13 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5105,7 +5129,8 @@ c:C0e9866e5643eu13 a r:IngredientUsage,
     r:refersToIngredient c:i0f708bd15bdd97e374fae6e4 ;
     r:role "可选或替代" ;
     r:usageEvidence "C0e9866e5643e:14" ;
-    c:raw "腊肠" .
+    c:raw "腊肠" ;
+    c:signal "肉" .
 
 c:C0e9866e5643eu14 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5114,7 +5139,8 @@ c:C0e9866e5643eu14 a r:IngredientUsage,
     r:refersToIngredient c:ib6286ec55581bce23e152d79 ;
     r:role "可选或替代" ;
     r:usageEvidence "C0e9866e5643e:15" ;
-    c:raw "卤肉" .
+    c:raw "卤肉" ;
+    c:signal "肉" .
 
 c:C0e9866e5643eu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5132,7 +5158,8 @@ c:C0e9866e5643eu3 a r:IngredientUsage,
     r:refersToIngredient c:i55805019eede82d446b701b6 ;
     r:role "主方案" ;
     r:usageEvidence "C0e9866e5643e:4" ;
-    c:raw "火腿" .
+    c:raw "火腿" ;
+    c:signal "肉" .
 
 c:C0e9866e5643eu4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5186,7 +5213,8 @@ c:C0e9866e5643eu9 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "C0e9866e5643e:10" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C11b4b5d7abe0p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -5383,7 +5411,8 @@ c:C150f56720d90u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i201ef732defdf752 ;
     r:role "主方案" ;
     r:usageEvidence "C150f56720d90:2" ;
-    c:raw "茄子" .
+    c:raw "茄子" ;
+    c:signal "蔬菜" .
 
 c:C150f56720d90u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5401,7 +5430,8 @@ c:C150f56720d90u3 a r:IngredientUsage,
     r:refersToIngredient c:i18b1e73db29eddc3341b90e0 ;
     r:role "主方案" ;
     r:usageEvidence "C150f56720d90:4" ;
-    c:raw "肉" .
+    c:raw "肉" ;
+    c:signal "肉" .
 
 c:C150f56720d90u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5567,7 +5597,8 @@ c:C1a65efb5c3b6u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i6c1dd7ce62d50239 ;
     r:role "主方案" ;
     r:usageEvidence "C1a65efb5c3b6:2" ;
-    c:raw "包菜" .
+    c:raw "包菜" ;
+    c:signal "蔬菜" .
 
 c:C1a65efb5c3b6u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5585,7 +5616,8 @@ c:C1a65efb5c3b6u11 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C1a65efb5c3b6:12" ;
-    c:raw "蒜瓣" .
+    c:raw "蒜瓣" ;
+    c:signal "蒜" .
 
 c:C1a65efb5c3b6u12 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5771,7 +5803,8 @@ c:C1afcd350dd6du1 a r:IngredientUsage,
     r:refersToIngredient c:if532418d87666f248046855b ;
     r:role "主方案" ;
     r:usageEvidence "C1afcd350dd6d:2" ;
-    c:raw "排骨" .
+    c:raw "排骨" ;
+    c:signal "肉" .
 
 c:C1afcd350dd6du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5825,7 +5858,8 @@ c:C1afcd350dd6du6 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C1afcd350dd6d:7" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C1afcd350dd6du7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -5860,6 +5894,7 @@ c:C20f6144a04ecp a r:EquipmentPlan,
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
     r:requiresEquipment r:Spatula,
+        r:Tool9599983cb9485d,
         c:e6384cb338712f85d89e9 .
 
 c:C20f6144a04ecq1 a r:QuantitySpecification,
@@ -5957,6 +5992,7 @@ c:C2130948c0fd2p a r:EquipmentPlan,
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
     r:requiresEquipment r:Spatula,
+        r:Tool9599983cb9485d,
         c:e6384cb338712f85d89e9 .
 
 c:C2130948c0fd2q1 a r:QuantitySpecification,
@@ -6049,7 +6085,8 @@ c:C2130948c0fd2u10 a r:IngredientUsage,
     r:refersToIngredient c:i7d5f720aaef5ced01645dbd0 ;
     r:role "可选或替代" ;
     r:usageEvidence "C2130948c0fd2:11" ;
-    c:raw "熟肉" .
+    c:raw "熟肉" ;
+    c:signal "肉" .
 
 c:C2130948c0fd2u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6094,7 +6131,8 @@ c:C2130948c0fd2u6 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "可选或替代" ;
     r:usageEvidence "C2130948c0fd2:7" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C2130948c0fd2u7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6227,7 +6265,8 @@ c:C22a66ee1b189u3 a r:IngredientUsage,
     r:refersToIngredient c:iaf28a980d2ad244a2bb28dfd ;
     r:role "主方案" ;
     r:usageEvidence "C22a66ee1b189:4" ;
-    c:raw "青菜" .
+    c:raw "青菜" ;
+    c:signal "蔬菜" .
 
 c:C22a66ee1b189u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6236,7 +6275,8 @@ c:C22a66ee1b189u4 a r:IngredientUsage,
     r:refersToIngredient c:i35f07318f2ad2eaf13bbd921 ;
     r:role "主方案" ;
     r:usageEvidence "C22a66ee1b189:5" ;
-    c:raw "咸肉" .
+    c:raw "咸肉" ;
+    c:signal "肉" .
 
 c:C22a66ee1b189u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6245,7 +6285,8 @@ c:C22a66ee1b189u5 a r:IngredientUsage,
     r:refersToIngredient c:i292977a15855dc0b28d93ea8 ;
     r:role "可选或替代" ;
     r:usageEvidence "C22a66ee1b189:6" ;
-    c:raw "冬笋" .
+    c:raw "冬笋" ;
+    c:signal "蔬菜" .
 
 c:C22a66ee1b189u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6393,7 +6434,9 @@ c:C24562260b0e1u1 a r:IngredientUsage,
     r:refersToIngredient c:i07c492b60ad7a48b26b627f8 ;
     r:role "主方案" ;
     r:usageEvidence "C24562260b0e1:2" ;
-    c:raw "牛腩" .
+    c:raw "牛腩" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:C24562260b0e1u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6613,7 +6656,8 @@ c:C26f2457ef559u2 a r:IngredientUsage,
     r:refersToIngredient c:i30127cd13e900a4294391896 ;
     r:role "主方案" ;
     r:usageEvidence "C26f2457ef559:3" ;
-    c:raw "内酯豆腐" .
+    c:raw "内酯豆腐" ;
+    c:signal "大豆" .
 
 c:C26f2457ef559u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6667,7 +6711,8 @@ c:C26f2457ef559u8 a r:IngredientUsage,
     r:refersToIngredient c:if6dcef2e8c869afabd7b4ecb ;
     r:role "可选或替代" ;
     r:usageEvidence "C26f2457ef559:9" ;
-    c:raw "花生碎" .
+    c:raw "花生碎" ;
+    c:signal "花生" .
 
 c:C26f2457ef559u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6676,7 +6721,8 @@ c:C26f2457ef559u9 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "可选或替代" ;
     r:usageEvidence "C26f2457ef559:10" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C27b738de814ep a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -6785,7 +6831,9 @@ c:C27b738de814eu1 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "C27b738de814e:2" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C27b738de814eu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6821,7 +6869,8 @@ c:C27b738de814eu2 a r:IngredientUsage,
     r:refersToIngredient c:ie0ee0aaeacc7eeec0334ac8e ;
     r:role "可选或替代" ;
     r:usageEvidence "C27b738de814e:3" ;
-    c:raw "瘦肉" .
+    c:raw "瘦肉" ;
+    c:signal "肉" .
 
 c:C27b738de814eu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6839,7 +6888,8 @@ c:C27b738de814eu4 a r:IngredientUsage,
     r:refersToIngredient r:New5b48dcb398f159 ;
     r:role "主方案" ;
     r:usageEvidence "C27b738de814e:5" ;
-    c:raw "花生油" .
+    c:raw "花生油" ;
+    c:signal "花生" .
 
 c:C27b738de814eu5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -6986,7 +7036,9 @@ c:C28a9b2f06a8du1 a r:IngredientUsage,
     r:refersToIngredient pantry:id36948c36f251afe ;
     r:role "主方案" ;
     r:usageEvidence "C28a9b2f06a8d:2" ;
-    c:raw "牛肉" .
+    c:raw "牛肉" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:C28a9b2f06a8du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7179,7 +7231,9 @@ c:C292d0a9d95d8u2 a r:IngredientUsage,
     r:refersToIngredient r:I21 ;
     r:role "主方案" ;
     r:usageEvidence "C292d0a9d95d8:3" ;
-    c:raw "猪肉" .
+    c:raw "猪肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C292d0a9d95d8u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7215,7 +7269,8 @@ c:C292d0a9d95d8u6 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C292d0a9d95d8:7" ;
-    c:raw "蒜瓣" .
+    c:raw "蒜瓣" ;
+    c:signal "蒜" .
 
 c:C292d0a9d95d8u7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7424,7 +7479,8 @@ c:C29dc63b5178du8 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C29dc63b5178d:9" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C29dc63b5178du9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7556,7 +7612,8 @@ c:C2a19546cdca8u3 a r:IngredientUsage,
     r:refersToIngredient c:ie62b0e7dc76aed97e316b358 ;
     r:role "主方案" ;
     r:usageEvidence "C2a19546cdca8:4" ;
-    c:raw "豆腐" .
+    c:raw "豆腐" ;
+    c:signal "大豆" .
 
 c:C2a19546cdca8u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7601,7 +7658,8 @@ c:C2a19546cdca8u8 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "C2a19546cdca8:9" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C2a19546cdca8u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -7811,6 +7869,7 @@ c:C322c053e9c0dp a r:EquipmentPlan,
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
     r:requiresEquipment r:Spatula,
+        r:Tool9599983cb9485d,
         c:e25a5ee6ae261abfb46a1 .
 
 c:C322c053e9c0dq1 a r:QuantitySpecification,
@@ -7888,7 +7947,8 @@ c:C322c053e9c0du2 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C322c053e9c0d:3" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C322c053e9c0du3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8041,7 +8101,8 @@ c:C34fadc2fa767u1 a r:IngredientUsage,
     r:refersToIngredient c:idc8a174be81476acb6c0ea8e ;
     r:role "主方案" ;
     r:usageEvidence "C34fadc2fa767:2" ;
-    c:raw "排骨" .
+    c:raw "排骨" ;
+    c:signal "肉" .
 
 c:C34fadc2fa767u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8147,8 +8208,7 @@ c:C38f5fbfaae40p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
-    r:requiresEquipment c:e76e2404d1a4a797de0ad,
-        c:ec33394984810ae783d30 .
+    r:requiresEquipment c:e76e2404d1a4a797de0ad .
 
 c:C38f5fbfaae40q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -8249,7 +8309,8 @@ c:C38f5fbfaae40u1 a r:IngredientUsage,
     r:refersToIngredient c:i65fb88ab956ad8e868c0fe77 ;
     r:role "主方案" ;
     r:usageEvidence "C38f5fbfaae40:2" ;
-    c:raw "排骨" .
+    c:raw "排骨" ;
+    c:signal "肉" .
 
 c:C38f5fbfaae40u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8303,7 +8364,8 @@ c:C38f5fbfaae40u4 a r:IngredientUsage,
     r:refersToIngredient pantry:i6db8ed4f7390bd80 ;
     r:role "主方案" ;
     r:usageEvidence "C38f5fbfaae40:5" ;
-    c:raw "大葱" .
+    c:raw "大葱" ;
+    c:signal "葱" .
 
 c:C38f5fbfaae40u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8312,7 +8374,8 @@ c:C38f5fbfaae40u5 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "C38f5fbfaae40:6" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C38f5fbfaae40u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8444,7 +8507,9 @@ c:C3a4b1f2e6d2du1 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "C3a4b1f2e6d2d:2" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C3a4b1f2e6d2du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8625,7 +8690,8 @@ c:C40592a1584efu1 a r:IngredientUsage,
     r:refersToIngredient c:i327163c4a54656cc89b8ecb6 ;
     r:role "主方案" ;
     r:usageEvidence "C40592a1584ef:2" ;
-    c:raw "鲫鱼" .
+    c:raw "鲫鱼" ;
+    c:signal "鱼" .
 
 c:C40592a1584efu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8652,7 +8718,8 @@ c:C40592a1584efu2 a r:IngredientUsage,
     r:refersToIngredient c:i9a30f4368d75b3cd39a7ca44 ;
     r:role "主方案" ;
     r:usageEvidence "C40592a1584ef:3" ;
-    c:raw "豆腐" .
+    c:raw "豆腐" ;
+    c:signal "大豆" .
 
 c:C40592a1584efu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8679,7 +8746,8 @@ c:C40592a1584efu5 a r:IngredientUsage,
     r:refersToIngredient pantry:iede011dcf40ed50a ;
     r:role "主方案" ;
     r:usageEvidence "C40592a1584ef:6" ;
-    c:raw "老姜" .
+    c:raw "老姜" ;
+    c:signal "姜" .
 
 c:C40592a1584efu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8697,7 +8765,8 @@ c:C40592a1584efu7 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C40592a1584ef:8" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C40592a1584efu8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8830,7 +8899,8 @@ c:C40e20d1b3575u6 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "可选或替代" ;
     r:usageEvidence "C40e20d1b3575:7" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C40e20d1b3575u7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8978,7 +9048,8 @@ c:C414dff648871u3 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C414dff648871:4" ;
-    c:raw "蒜末" .
+    c:raw "蒜末" ;
+    c:signal "蒜" .
 
 c:C414dff648871u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -8987,7 +9058,8 @@ c:C414dff648871u4 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "C414dff648871:5" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C414dff648871u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9162,7 +9234,7 @@ c:C4211c36ff61ds1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C4211c36ff61ds2|摘要顺序1→2" ;
     r:stepEvidence "C4211c36ff61d:18" ;
     r:stepIndex 1 ;
-    r:stepText "约两三人量，鱼划刀用姜酒腌5至10分钟，豆腐切块浸水。" ;
+    r:stepText "鱼划刀用姜酒腌5至10分钟，豆腐切块浸水。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:ee58b2f6103854e05d98d .
 
@@ -9173,7 +9245,8 @@ c:C4211c36ff61du1 a r:IngredientUsage,
     r:refersToIngredient c:i6faa1fc8a46af920ba478b42 ;
     r:role "主方案" ;
     r:usageEvidence "C4211c36ff61d:2" ;
-    c:raw "鳊鱼" .
+    c:raw "鳊鱼" ;
+    c:signal "鱼" .
 
 c:C4211c36ff61du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9245,7 +9318,8 @@ c:C4211c36ff61du2 a r:IngredientUsage,
     r:refersToIngredient c:ic5869dfa339a2bd657f80393 ;
     r:role "主方案" ;
     r:usageEvidence "C4211c36ff61d:3" ;
-    c:raw "老豆腐" .
+    c:raw "老豆腐" ;
+    c:signal "大豆" .
 
 c:C4211c36ff61du3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9430,7 +9504,7 @@ c:C44c3bb871ebap a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
-    r:requiresEquipment r:Tool67962637e95512,
+    r:requiresEquipment r:Tool9599983cb9485d,
         c:e25a5ee6ae261abfb46a1,
         c:ec6686bf6ad3f9762b5ff .
 
@@ -9565,7 +9639,8 @@ c:C44c3bb871ebau8 a r:IngredientUsage,
     r:refersToIngredient pantry:i0d01626746a2a8e2 ;
     r:role "主方案" ;
     r:usageEvidence "C44c3bb871eba:9" ;
-    c:raw "白芝麻" .
+    c:raw "白芝麻" ;
+    c:signal "芝麻" .
 
 c:C48dd3251882ep a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -9621,7 +9696,8 @@ c:C48dd3251882eu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i61caf43cf76a4261 ;
     r:role "主方案" ;
     r:usageEvidence "C48dd3251882e:2" ;
-    c:raw "荷兰豆" .
+    c:raw "荷兰豆" ;
+    c:signal "蔬菜" .
 
 c:C48dd3251882eu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9630,7 +9706,8 @@ c:C48dd3251882eu2 a r:IngredientUsage,
     r:refersToIngredient c:i403a25a61f8dbc72959b8051 ;
     r:role "主方案" ;
     r:usageEvidence "C48dd3251882e:3" ;
-    c:raw "腊肠" .
+    c:raw "腊肠" ;
+    c:signal "肉" .
 
 c:C48dd3251882eu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9739,7 +9816,8 @@ c:C49e499d0553bu4 a r:IngredientUsage,
     r:refersToIngredient pantry:idb867f0356604717 ;
     r:role "主方案" ;
     r:usageEvidence "C49e499d0553b:5" ;
-    c:raw "黑芝麻" .
+    c:raw "黑芝麻" ;
+    c:signal "芝麻" .
 
 c:C49e499d0553bu5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9748,7 +9826,8 @@ c:C49e499d0553bu5 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "主方案" ;
     r:usageEvidence "C49e499d0553b:6" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C4a879c3b12a8p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -9805,7 +9884,8 @@ c:C4a879c3b12a8u1 a r:IngredientUsage,
     r:refersToIngredient c:i4eecfb195f9bb003aea65cad ;
     r:role "主方案" ;
     r:usageEvidence "C4a879c3b12a8:2" ;
-    c:raw "海虾" .
+    c:raw "海虾" ;
+    c:signal "虾" .
 
 c:C4a879c3b12a8u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9928,7 +10008,10 @@ c:C4c944fb35c21u1 a r:IngredientUsage,
     r:refersToIngredient r:I14 ;
     r:role "主方案" ;
     r:usageEvidence "C4c944fb35c21:2" ;
-    c:raw "鸡肉" .
+    c:raw "鸡肉" ;
+    c:signal "禽肉",
+        "肉",
+        "鸡肉" .
 
 c:C4c944fb35c21u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -9955,7 +10038,8 @@ c:C4c944fb35c21u4 a r:IngredientUsage,
     r:refersToIngredient c:i78c063b24aedb931d279b624 ;
     r:role "主方案" ;
     r:usageEvidence "C4c944fb35c21:5" ;
-    c:raw "小南瓜" .
+    c:raw "小南瓜" ;
+    c:signal "蔬菜" .
 
 c:C4c944fb35c21u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10007,8 +10091,7 @@ c:C4dbabae17621p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
-    r:requiresEquipment r:Tool9599983cb9485d,
-        c:e25a5ee6ae261abfb46a1 .
+    r:requiresEquipment r:Tool9599983cb9485d .
 
 c:C4dbabae17621q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -10275,8 +10358,7 @@ c:C502a2a1b61c0p a r:EquipmentPlan,
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
     r:requiresEquipment r:Tool9599983cb9485d,
-        c:e6384cb338712f85d89e9,
-        c:e9cb9ed30c6f87dea6473 .
+        c:e6384cb338712f85d89e9 .
 
 c:C502a2a1b61c0q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -10389,7 +10471,8 @@ c:C502a2a1b61c0u3 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C502a2a1b61c0:4" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C502a2a1b61c0u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10398,7 +10481,8 @@ c:C502a2a1b61c0u4 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C502a2a1b61c0:5" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C502a2a1b61c0u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10451,6 +10535,7 @@ c:C51a4793a1e08p a r:EquipmentPlan,
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
     r:requiresEquipment r:Spatula,
+        r:Tool9599983cb9485d,
         c:e6384cb338712f85d89e9 .
 
 c:C51a4793a1e08q1 a r:QuantitySpecification,
@@ -10526,7 +10611,7 @@ c:C51a4793a1e08s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2|摘要顺序1→2" ;
     r:stepEvidence "C51a4793a1e08:12" ;
     r:stepIndex 1 ;
-    r:stepText "菜籽油可换花生油，茄子洗切菱形块，可备葱花、切八角，选肉末则先中火油炒变色盛出。" ;
+    r:stepText "茄子洗切菱形块，可备葱花、切八角，选肉末则先中火油炒变色盛出。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
         c:ea0deb249a3edcdc4f33d .
 
@@ -10537,7 +10622,8 @@ c:C51a4793a1e08u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i201ef732defdf752 ;
     r:role "主方案" ;
     r:usageEvidence "C51a4793a1e08:2" ;
-    c:raw "茄子" .
+    c:raw "茄子" ;
+    c:signal "蔬菜" .
 
 c:C51a4793a1e08u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10546,7 +10632,8 @@ c:C51a4793a1e08u10 a r:IngredientUsage,
     r:refersToIngredient r:New5b48dcb398f159 ;
     r:role "可选或替代" ;
     r:usageEvidence "C51a4793a1e08:11" ;
-    c:raw "花生油" .
+    c:raw "花生油" ;
+    c:signal "花生" .
 
 c:C51a4793a1e08u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10564,7 +10651,8 @@ c:C51a4793a1e08u3 a r:IngredientUsage,
     r:refersToIngredient r:New00fa4e8d1e8600 ;
     r:role "可选或替代" ;
     r:usageEvidence "C51a4793a1e08:4" ;
-    c:raw "虾皮" .
+    c:raw "虾皮" ;
+    c:signal "虾" .
 
 c:C51a4793a1e08u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10573,7 +10661,8 @@ c:C51a4793a1e08u4 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "可选或替代" ;
     r:usageEvidence "C51a4793a1e08:5" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C51a4793a1e08u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10582,7 +10671,8 @@ c:C51a4793a1e08u5 a r:IngredientUsage,
     r:refersToIngredient c:i7685b1cef48a0abecb42f422 ;
     r:role "可选或替代" ;
     r:usageEvidence "C51a4793a1e08:6" ;
-    c:raw "肉末" .
+    c:raw "肉末" ;
+    c:signal "肉" .
 
 c:C51a4793a1e08u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10702,7 +10792,8 @@ c:C547705f2774cu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i91274184e7864220 ;
     r:role "主方案" ;
     r:usageEvidence "C547705f2774c:2" ;
-    c:raw "鲈鱼" .
+    c:raw "鲈鱼" ;
+    c:signal "鱼" .
 
 c:C547705f2774cu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10711,7 +10802,8 @@ c:C547705f2774cu2 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "C547705f2774c:3" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:C547705f2774cu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10835,7 +10927,8 @@ c:C54b72d4f7cf8u1 a r:IngredientUsage,
     r:refersToIngredient c:i2d65e0ed10ed2063a047c3c3 ;
     r:role "主方案" ;
     r:usageEvidence "C54b72d4f7cf8:2" ;
-    c:raw "白豆腐" .
+    c:raw "白豆腐" ;
+    c:signal "大豆" .
 
 c:C54b72d4f7cf8u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10975,7 +11068,8 @@ c:C558559ec84a0u1 a r:IngredientUsage,
     r:refersToIngredient c:i9afd17e2a4d9710bccc3e748 ;
     r:role "主方案" ;
     r:usageEvidence "C558559ec84a0:2" ;
-    c:raw "排骨" .
+    c:raw "排骨" ;
+    c:signal "肉" .
 
 c:C558559ec84a0u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10984,7 +11078,8 @@ c:C558559ec84a0u2 a r:IngredientUsage,
     r:refersToIngredient pantry:i54fec7d8536f5a3c ;
     r:role "主方案" ;
     r:usageEvidence "C558559ec84a0:3" ;
-    c:raw "苦瓜" .
+    c:raw "苦瓜" ;
+    c:signal "蔬菜" .
 
 c:C558559ec84a0u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10993,7 +11088,8 @@ c:C558559ec84a0u3 a r:IngredientUsage,
     r:refersToIngredient r:New00fa4e8d1e8600 ;
     r:role "主方案" ;
     r:usageEvidence "C558559ec84a0:4" ;
-    c:raw "虾皮" .
+    c:raw "虾皮" ;
+    c:signal "虾" .
 
 c:C558559ec84a0u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11038,7 +11134,8 @@ c:C558559ec84a0u8 a r:IngredientUsage,
     r:refersToIngredient pantry:i40efdd424ef5f90a ;
     r:role "可选或替代" ;
     r:usageEvidence "C558559ec84a0:9" ;
-    c:raw "瑶柱" .
+    c:raw "瑶柱" ;
+    c:signal "贝类" .
 
 c:C575da7e2ff66p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -11118,7 +11215,7 @@ c:C575da7e2ff66s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2|摘要顺序1→2" ;
     r:stepEvidence "C575da7e2ff66:12" ;
     r:stepIndex 1 ;
-    r:stepText "约两人量，鱼去腮脏鳞和黏液，划刀加姜片可放猪油，筷垫盘底。" .
+    r:stepText "鱼去腮脏鳞和黏液，划刀加姜片可放猪油，筷垫盘底。" .
 
 c:C575da7e2ff66u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11127,7 +11224,8 @@ c:C575da7e2ff66u1 a r:IngredientUsage,
     r:refersToIngredient pantry:ic6f81c730156ad92 ;
     r:role "主方案" ;
     r:usageEvidence "C575da7e2ff66:2" ;
-    c:raw "鳜鱼" .
+    c:raw "鳜鱼" ;
+    c:signal "鱼" .
 
 c:C575da7e2ff66u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11145,7 +11243,8 @@ c:C575da7e2ff66u2 a r:IngredientUsage,
     r:refersToIngredient pantry:i6db8ed4f7390bd80 ;
     r:role "主方案" ;
     r:usageEvidence "C575da7e2ff66:3" ;
-    c:raw "大葱" .
+    c:raw "大葱" ;
+    c:signal "葱" .
 
 c:C575da7e2ff66u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11154,7 +11253,8 @@ c:C575da7e2ff66u3 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C575da7e2ff66:4" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C575da7e2ff66u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11534,7 +11634,8 @@ c:C5f3a3719b0e0u1 a r:IngredientUsage,
     r:refersToIngredient c:i027ec2a9821cead40003dd6b ;
     r:role "主方案" ;
     r:usageEvidence "C5f3a3719b0e0:2" ;
-    c:raw "里脊肉" .
+    c:raw "里脊肉" ;
+    c:signal "肉" .
 
 c:C5f3a3719b0e0u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11660,7 +11761,8 @@ c:C5f3a3719b0e0u7 a r:IngredientUsage,
     r:refersToIngredient pantry:i386365c9c00e36c0 ;
     r:role "主方案" ;
     r:usageEvidence "C5f3a3719b0e0:8" ;
-    c:raw "蛋清" .
+    c:raw "蛋清" ;
+    c:signal "鸡蛋" .
 
 c:C5f3a3719b0e0u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11968,7 +12070,8 @@ c:C648523905ae1u4 a r:IngredientUsage,
     r:refersToIngredient c:i0476dd7e0d80caab3615583d ;
     r:role "主方案" ;
     r:usageEvidence "C648523905ae1:5" ;
-    c:raw "瘦肉" .
+    c:raw "瘦肉" ;
+    c:signal "肉" .
 
 c:C648523905ae1u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11977,7 +12080,8 @@ c:C648523905ae1u5 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C648523905ae1:6" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C648523905ae1u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12093,7 +12197,8 @@ c:C6573f2eb3d7fu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i201ef732defdf752 ;
     r:role "主方案" ;
     r:usageEvidence "C6573f2eb3d7f:2" ;
-    c:raw "茄子" .
+    c:raw "茄子" ;
+    c:signal "蔬菜" .
 
 c:C6573f2eb3d7fu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12129,7 +12234,8 @@ c:C6573f2eb3d7fu5 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C6573f2eb3d7f:6" ;
-    c:raw "蒜蓉" .
+    c:raw "蒜蓉" ;
+    c:signal "蒜" .
 
 c:C6573f2eb3d7fu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12305,7 +12411,9 @@ c:C683225505a87u1 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "C683225505a87:2" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C683225505a87u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12478,7 +12586,7 @@ c:C68c7a9333f5es1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C68c7a9333f5es2|摘要顺序1→2" ;
     r:stepEvidence "C68c7a9333f5e:13" ;
     r:stepIndex 1 ;
-    r:stepText "猪肉切约2.5厘米块，另用冷水加姜片和料酒煮开捞出。" ;
+    r:stepText "带皮五花肉切约2.5厘米块，另用冷水加姜片和料酒煮开捞出。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:ef2654d82269cf3261315 .
 
@@ -12489,7 +12597,9 @@ c:C68c7a9333f5eu1 a r:IngredientUsage,
     r:refersToIngredient c:i4bc14754b42207a1d2048656 ;
     r:role "主方案" ;
     r:usageEvidence "C68c7a9333f5e:2" ;
-    c:raw "带皮五花肉" .
+    c:raw "带皮五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C68c7a9333f5eu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12561,7 +12671,8 @@ c:C68c7a9333f5eu7 a r:IngredientUsage,
     r:refersToIngredient c:if77e7ff7adcb277140442212 ;
     r:role "主方案" ;
     r:usageEvidence "C68c7a9333f5e:8" ;
-    c:raw "葱白" .
+    c:raw "葱白" ;
+    c:signal "葱" .
 
 c:C68c7a9333f5eu8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12570,7 +12681,8 @@ c:C68c7a9333f5eu8 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "可选或替代" ;
     r:usageEvidence "C68c7a9333f5e:9" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C68c7a9333f5eu9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12579,7 +12691,8 @@ c:C68c7a9333f5eu9 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "C68c7a9333f5e:10" ;
-    c:raw "生姜" .
+    c:raw "生姜" ;
+    c:signal "姜" .
 
 c:C6a4a7145b136p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -12693,7 +12806,10 @@ c:C6a4a7145b136u1 a r:IngredientUsage,
     r:refersToIngredient c:ied091ec24518881f3cd83cf4 ;
     r:role "主方案" ;
     r:usageEvidence "C6a4a7145b136:2" ;
-    c:raw "鸭子" .
+    c:raw "鸭子" ;
+    c:signal "禽肉",
+        "肉",
+        "鸭肉" .
 
 c:C6a4a7145b136u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12729,7 +12845,8 @@ c:C6a4a7145b136u13 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "主方案" ;
     r:usageEvidence "C6a4a7145b136:14" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:C6a4a7145b136u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12783,7 +12900,9 @@ c:C6a4a7145b136u7 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "可选或替代" ;
     r:usageEvidence "C6a4a7145b136:8" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C6a4a7145b136u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12935,7 +13054,8 @@ c:C6bb8f801a8b8u7 a r:IngredientUsage,
     r:refersToIngredient c:id9f36df628568e20ab86b492 ;
     r:role "主方案" ;
     r:usageEvidence "C6bb8f801a8b8:8" ;
-    c:raw "火腿" .
+    c:raw "火腿" ;
+    c:signal "肉" .
 
 c:C6bb8f801a8b8u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12944,7 +13064,8 @@ c:C6bb8f801a8b8u8 a r:IngredientUsage,
     r:refersToIngredient c:id61144c7cb61a693ae7a52f2 ;
     r:role "主方案" ;
     r:usageEvidence "C6bb8f801a8b8:9" ;
-    c:raw "芝士片" .
+    c:raw "芝士片" ;
+    c:signal "牛奶" .
 
 c:C6e1381b6647ep a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -13032,7 +13153,8 @@ c:C6e1381b6647eu1 a r:IngredientUsage,
     r:refersToIngredient c:i4e83c12f595f235fc8dd288f ;
     r:role "主方案" ;
     r:usageEvidence "C6e1381b6647e:2" ;
-    c:raw "瘦肉" .
+    c:raw "瘦肉" ;
+    c:signal "肉" .
 
 c:C6e1381b6647eu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13161,7 +13283,7 @@ c:C6f41690d80c8s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C6f41690d80c8s2|摘要顺序1→2" ;
     r:stepEvidence "C6f41690d80c8:8" ;
     r:stepIndex 1 ;
-    r:stepText "约两人量，菜洗切段，罐头约250g，鱼去大刺切段，蒜切末。" ;
+    r:stepText "菜洗切段，罐头约250g，鱼去大刺切段，蒜切末。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C6f41690d80c8u1 a r:IngredientUsage,
@@ -13171,7 +13293,8 @@ c:C6f41690d80c8u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i2ea2922adf8e2e05 ;
     r:role "主方案" ;
     r:usageEvidence "C6f41690d80c8:2" ;
-    c:raw "油麦菜" .
+    c:raw "油麦菜" ;
+    c:signal "蔬菜" .
 
 c:C6f41690d80c8u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13180,7 +13303,8 @@ c:C6f41690d80c8u2 a r:IngredientUsage,
     r:refersToIngredient c:i3665ef44db1db5e7f91b24df ;
     r:role "主方案" ;
     r:usageEvidence "C6f41690d80c8:3" ;
-    c:raw "鲮鱼罐头" .
+    c:raw "鲮鱼罐头" ;
+    c:signal "鱼" .
 
 c:C6f41690d80c8u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13310,7 +13434,8 @@ c:C708eac43f729u3 a r:IngredientUsage,
     r:refersToIngredient c:i35d5975428f66eac14a25cb8 ;
     r:role "主方案" ;
     r:usageEvidence "C708eac43f729:4" ;
-    c:raw "火腿肠" .
+    c:raw "火腿肠" ;
+    c:signal "肉" .
 
 c:C708eac43f729u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13441,7 +13566,8 @@ c:C77632e4f909du1 a r:IngredientUsage,
     r:refersToIngredient pantry:i719c32c185515bb1 ;
     r:role "主方案" ;
     r:usageEvidence "C77632e4f909d:2" ;
-    c:raw "茭白" .
+    c:raw "茭白" ;
+    c:signal "蔬菜" .
 
 c:C77632e4f909du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13459,7 +13585,8 @@ c:C77632e4f909du2 a r:IngredientUsage,
     r:refersToIngredient c:ibb29bd7e24dff81d9a626ac7 ;
     r:role "主方案" ;
     r:usageEvidence "C77632e4f909d:3" ;
-    c:raw "瘦肉" .
+    c:raw "瘦肉" ;
+    c:signal "肉" .
 
 c:C77632e4f909du3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13590,7 +13717,8 @@ c:C7af0ebbb09feu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i61caf43cf76a4261 ;
     r:role "主方案" ;
     r:usageEvidence "C7af0ebbb09fe:2" ;
-    c:raw "荷兰豆" .
+    c:raw "荷兰豆" ;
+    c:signal "蔬菜" .
 
 c:C7af0ebbb09feu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13626,7 +13754,8 @@ c:C7af0ebbb09feu5 a r:IngredientUsage,
     r:refersToIngredient r:New5b48dcb398f159 ;
     r:role "主方案" ;
     r:usageEvidence "C7af0ebbb09fe:6" ;
-    c:raw "花生油" .
+    c:raw "花生油" ;
+    c:signal "花生" .
 
 c:C7af0ebbb09feu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13709,7 +13838,9 @@ c:C824114aa00bdu1 a r:IngredientUsage,
     r:refersToIngredient pantry:ic7174b5661aa69ce ;
     r:role "主方案" ;
     r:usageEvidence "C824114aa00bd:2" ;
-    c:raw "牛里脊" .
+    c:raw "牛里脊" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:C824114aa00bdu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13718,7 +13849,8 @@ c:C824114aa00bdu2 a r:IngredientUsage,
     r:refersToIngredient pantry:i56196ea501c80aad ;
     r:role "主方案" ;
     r:usageEvidence "C824114aa00bd:3" ;
-    c:raw "芹菜" .
+    c:raw "芹菜" ;
+    c:signal "蔬菜" .
 
 c:C824114aa00bdu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13883,7 +14015,8 @@ c:C83c2759e7cb2u10 a r:IngredientUsage,
     r:refersToIngredient c:if29bf3a8e5350fa2e0e3aeb1 ;
     r:role "主方案" ;
     r:usageEvidence "C83c2759e7cb2:11" ;
-    c:raw "花生碎" .
+    c:raw "花生碎" ;
+    c:signal "花生" .
 
 c:C83c2759e7cb2u11 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14049,7 +14182,8 @@ c:C8b9856cd2047u1 a r:IngredientUsage,
     r:refersToIngredient c:i8208e9c00e80a28a356d07ac ;
     r:role "主方案" ;
     r:usageEvidence "C8b9856cd2047:2" ;
-    c:raw "青菜" .
+    c:raw "青菜" ;
+    c:signal "蔬菜" .
 
 c:C8b9856cd2047u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14058,7 +14192,8 @@ c:C8b9856cd2047u2 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C8b9856cd2047:3" ;
-    c:raw "蒜瓣" .
+    c:raw "蒜瓣" ;
+    c:signal "蒜" .
 
 c:C8b9856cd2047u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14195,7 +14330,8 @@ c:C902ce562e226u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i0bc77307750fa02f ;
     r:role "主方案" ;
     r:usageEvidence "C902ce562e226:2" ;
-    c:raw "四季豆" .
+    c:raw "四季豆" ;
+    c:signal "蔬菜" .
 
 c:C902ce562e226u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14222,7 +14358,9 @@ c:C902ce562e226u2 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "C902ce562e226:3" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C902ce562e226u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14240,7 +14378,8 @@ c:C902ce562e226u4 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C902ce562e226:5" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C902ce562e226u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14414,7 +14553,8 @@ c:C9190d44233e7u2 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C9190d44233e7:3" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C9190d44233e7u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14549,7 +14689,8 @@ c:C92f286f58f84u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i4f57545fed995c3e ;
     r:role "主方案" ;
     r:usageEvidence "C92f286f58f84:2" ;
-    c:raw "西兰花" .
+    c:raw "西兰花" ;
+    c:signal "蔬菜" .
 
 c:C92f286f58f84u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14558,7 +14699,8 @@ c:C92f286f58f84u2 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C92f286f58f84:3" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C92f286f58f84u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14697,7 +14839,9 @@ c:C949bd05cd61fu1 a r:IngredientUsage,
     r:refersToIngredient c:id9714da062cbad986bfb0c04 ;
     r:role "主方案" ;
     r:usageEvidence "C949bd05cd61f:2" ;
-    c:raw "羊肉" .
+    c:raw "羊肉" ;
+    c:signal "羊肉",
+        "肉" .
 
 c:C949bd05cd61fu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14706,7 +14850,8 @@ c:C949bd05cd61fu10 a r:IngredientUsage,
     r:refersToIngredient c:i9027836eedfc8253bcff47cf ;
     r:role "可选或替代" ;
     r:usageEvidence "C949bd05cd61f:11" ;
-    c:raw "羊杂" .
+    c:raw "羊杂" ;
+    c:signal "肉" .
 
 c:C949bd05cd61fu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14733,7 +14878,8 @@ c:C949bd05cd61fu4 a r:IngredientUsage,
     r:refersToIngredient pantry:i6db8ed4f7390bd80 ;
     r:role "主方案" ;
     r:usageEvidence "C949bd05cd61f:5" ;
-    c:raw "大葱" .
+    c:raw "大葱" ;
+    c:signal "葱" .
 
 c:C949bd05cd61fu5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14859,7 +15005,10 @@ c:C95eb9c00a57fu1 a r:IngredientUsage,
     r:refersToIngredient pantry:ia56c776988edbc95 ;
     r:role "主方案" ;
     r:usageEvidence "C95eb9c00a57f:2" ;
-    c:raw "鸡腿" .
+    c:raw "鸡腿" ;
+    c:signal "禽肉",
+        "肉",
+        "鸡肉" .
 
 c:C95eb9c00a57fu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15138,7 +15287,8 @@ c:C9835d25396e1u4 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C9835d25396e1:5" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:C9835d25396e1u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15183,7 +15333,8 @@ c:C9835d25396e1u9 a r:IngredientUsage,
     r:refersToIngredient c:i7bbacbf4af71a5cd044f6e1c ;
     r:role "主方案" ;
     r:usageEvidence "C9835d25396e1:10" ;
-    c:raw "青菜" .
+    c:raw "青菜" ;
+    c:signal "蔬菜" .
 
 c:C9990afe9babep a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -15270,7 +15421,8 @@ c:C9990afe9babeu1 a r:IngredientUsage,
     r:refersToIngredient c:i1b373d9fe9108c0adb16d650 ;
     r:role "主方案" ;
     r:usageEvidence "C9990afe9babe:2" ;
-    c:raw "老豆腐" .
+    c:raw "老豆腐" ;
+    c:signal "大豆" .
 
 c:C9990afe9babeu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15428,7 +15580,8 @@ c:C9a222b1883cau2 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "C9a222b1883ca:3" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:C9a222b1883cau3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15473,7 +15626,8 @@ c:C9a222b1883cau7 a r:IngredientUsage,
     r:refersToIngredient c:i7a4171414dbea0f2165899f3 ;
     r:role "可选或替代" ;
     r:usageEvidence "C9a222b1883ca:8" ;
-    c:raw "青菜" .
+    c:raw "青菜" ;
+    c:signal "蔬菜" .
 
 c:C9a222b1883cau8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15570,7 +15724,8 @@ c:C9c598d5ae097u1 a r:IngredientUsage,
     r:refersToIngredient c:i68f4c027d3060156c9465442 ;
     r:role "主方案" ;
     r:usageEvidence "C9c598d5ae097:2" ;
-    c:raw "蛏子" .
+    c:raw "蛏子" ;
+    c:signal "贝类" .
 
 c:C9c598d5ae097u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15780,7 +15935,8 @@ c:C9d5b2964d96au3 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "C9d5b2964d96a:4" ;
-    c:raw "蒜瓣" .
+    c:raw "蒜瓣" ;
+    c:signal "蒜" .
 
 c:C9d5b2964d96au4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15919,7 +16075,8 @@ c:C9fa6e6906317u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i2ea2922adf8e2e05 ;
     r:role "主方案" ;
     r:usageEvidence "C9fa6e6906317:2" ;
-    c:raw "油麦菜" .
+    c:raw "油麦菜" ;
+    c:signal "蔬菜" .
 
 c:C9fa6e6906317u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15946,7 +16103,8 @@ c:C9fa6e6906317u4 a r:IngredientUsage,
     r:refersToIngredient c:i153a774504dcbab21e372be7 ;
     r:role "主方案" ;
     r:usageEvidence "C9fa6e6906317:5" ;
-    c:raw "芝麻酱" .
+    c:raw "芝麻酱" ;
+    c:signal "芝麻" .
 
 c:C9fa6e6906317u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16186,7 +16344,8 @@ c:Ca05b627440bbu4 a r:IngredientUsage,
     r:refersToIngredient c:ia2bdfeb74ad2d65419c6cbb9 ;
     r:role "主方案" ;
     r:usageEvidence "Ca05b627440bb:5" ;
-    c:raw "午餐肉" .
+    c:raw "午餐肉" ;
+    c:signal "肉" .
 
 c:Ca05b627440bbu5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16195,7 +16354,8 @@ c:Ca05b627440bbu5 a r:IngredientUsage,
     r:refersToIngredient c:i856ee920fb955fc9906572bb ;
     r:role "可选或替代" ;
     r:usageEvidence "Ca05b627440bb:6" ;
-    c:raw "火腿肠" .
+    c:raw "火腿肠" ;
+    c:signal "肉" .
 
 c:Ca05b627440bbu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16366,7 +16526,8 @@ c:Ca1461f502066u7 a r:IngredientUsage,
     r:refersToIngredient r:Newd8d52a697ccbda ;
     r:role "可选或替代" ;
     r:usageEvidence "Ca1461f502066:8" ;
-    c:raw "芝麻香油" .
+    c:raw "芝麻香油" ;
+    c:signal "芝麻" .
 
 c:Ca1461f502066u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16375,7 +16536,8 @@ c:Ca1461f502066u8 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "可选或替代" ;
     r:usageEvidence "Ca1461f502066:9" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:Ca1b0c1fdfc06p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -16441,7 +16603,8 @@ c:Ca1b0c1fdfc06u1 a r:IngredientUsage,
     r:refersToIngredient pantry:ifc59110664becd20 ;
     r:role "主方案" ;
     r:usageEvidence "Ca1b0c1fdfc06:2" ;
-    c:raw "空心菜" .
+    c:raw "空心菜" ;
+    c:signal "蔬菜" .
 
 c:Ca1b0c1fdfc06u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16450,7 +16613,8 @@ c:Ca1b0c1fdfc06u2 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Ca1b0c1fdfc06:3" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:Ca1b0c1fdfc06u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16596,7 +16760,7 @@ c:Ca2902089367es1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ca2902089367es2|摘要顺序1→2" ;
     r:stepEvidence "Ca2902089367e:16" ;
     r:stepIndex 1 ;
-    r:stepText "约两人量，芹菜去叶切段，香干切条，切蒜片与椒圈。" ;
+    r:stepText "芹菜去叶切段，香干切条，切蒜片与椒圈。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:Ca2902089367eu1 a r:IngredientUsage,
@@ -16606,7 +16770,8 @@ c:Ca2902089367eu1 a r:IngredientUsage,
     r:refersToIngredient c:i2004b830bffb283d91260ec0 ;
     r:role "主方案" ;
     r:usageEvidence "Ca2902089367e:2" ;
-    c:raw "豆干" .
+    c:raw "豆干" ;
+    c:signal "大豆" .
 
 c:Ca2902089367eu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16669,7 +16834,9 @@ c:Ca2902089367eu3 a r:IngredientUsage,
     r:refersToIngredient r:I21 ;
     r:role "主方案" ;
     r:usageEvidence "Ca2902089367e:4" ;
-    c:raw "猪肉" .
+    c:raw "猪肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Ca2902089367eu4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16678,7 +16845,8 @@ c:Ca2902089367eu4 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Ca2902089367e:5" ;
-    c:raw "蒜头" .
+    c:raw "蒜头" ;
+    c:signal "蒜" .
 
 c:Ca2902089367eu5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16791,7 +16959,8 @@ c:Ca294a849e9a5u1 a r:IngredientUsage,
     r:refersToIngredient c:iefc1dfa0984ed484fad3e232 ;
     r:role "主方案" ;
     r:usageEvidence "Ca294a849e9a5:2" ;
-    c:raw "莴笋叶" .
+    c:raw "莴笋叶" ;
+    c:signal "蔬菜" .
 
 c:Ca294a849e9a5u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17001,7 +17170,8 @@ c:Ca4b59bbb9852u12 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "Ca4b59bbb9852:13" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:Ca4b59bbb9852u13 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17010,7 +17180,8 @@ c:Ca4b59bbb9852u13 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "Ca4b59bbb9852:14" ;
-    c:raw "姜末" .
+    c:raw "姜末" ;
+    c:signal "姜" .
 
 c:Ca4b59bbb9852u14 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17037,7 +17208,8 @@ c:Ca4b59bbb9852u16 a r:IngredientUsage,
     r:refersToIngredient pantry:i4f57545fed995c3e ;
     r:role "主方案" ;
     r:usageEvidence "Ca4b59bbb9852:17" ;
-    c:raw "西蓝花" .
+    c:raw "西蓝花" ;
+    c:signal "蔬菜" .
 
 c:Ca4b59bbb9852u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17208,7 +17380,8 @@ c:Ca4fb0751e170u2 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "Ca4fb0751e170:3" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:Ca4fb0751e170u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17217,7 +17390,8 @@ c:Ca4fb0751e170u3 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Ca4fb0751e170:4" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:Ca4fb0751e170u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17354,7 +17528,8 @@ c:Ca5e465c95847u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i992beda3c634d8b4 ;
     r:role "主方案" ;
     r:usageEvidence "Ca5e465c95847:2" ;
-    c:raw "莲藕" .
+    c:raw "莲藕" ;
+    c:signal "蔬菜" .
 
 c:Ca5e465c95847u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17363,7 +17538,8 @@ c:Ca5e465c95847u2 a r:IngredientUsage,
     r:refersToIngredient pantry:i6db8ed4f7390bd80 ;
     r:role "主方案" ;
     r:usageEvidence "Ca5e465c95847:3" ;
-    c:raw "大葱" .
+    c:raw "大葱" ;
+    c:signal "葱" .
 
 c:Ca5e465c95847u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17500,7 +17676,9 @@ c:Caa59c235ffc2u1 a r:IngredientUsage,
     r:refersToIngredient pantry:id36948c36f251afe ;
     r:role "主方案" ;
     r:usageEvidence "Caa59c235ffc2:2" ;
-    c:raw "牛肉" .
+    c:raw "牛肉" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:Caa59c235ffc2u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17633,7 +17811,9 @@ c:Cac2a51206643u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i8380f521d27990b3 ;
     r:role "主方案" ;
     r:usageEvidence "Cac2a51206643:2" ;
-    c:raw "猪蹄" .
+    c:raw "猪蹄" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cac2a51206643u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17642,7 +17822,8 @@ c:Cac2a51206643u2 a r:IngredientUsage,
     r:refersToIngredient pantry:i992beda3c634d8b4 ;
     r:role "主方案" ;
     r:usageEvidence "Cac2a51206643:3" ;
-    c:raw "莲藕" .
+    c:raw "莲藕" ;
+    c:signal "蔬菜" .
 
 c:Cac2a51206643u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17765,7 +17946,8 @@ c:Cae415e5e8699u3 a r:IngredientUsage,
     r:refersToIngredient r:New5b48dcb398f159 ;
     r:role "主方案" ;
     r:usageEvidence "Cae415e5e8699:4" ;
-    c:raw "花生油" .
+    c:raw "花生油" ;
+    c:signal "花生" .
 
 c:Cae415e5e8699u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17969,7 +18151,8 @@ c:Cafde2c6a3418u8 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "Cafde2c6a3418:9" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:Cafde2c6a3418u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17978,7 +18161,8 @@ c:Cafde2c6a3418u9 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "Cafde2c6a3418:10" ;
-    c:raw "姜末" .
+    c:raw "姜末" ;
+    c:signal "姜" .
 
 c:Cb435c11c8067p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -18101,7 +18285,8 @@ c:Cb435c11c8067u4 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "主方案" ;
     r:usageEvidence "Cb435c11c8067:5" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:Cb435c11c8067u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18128,7 +18313,8 @@ c:Cb435c11c8067u7 a r:IngredientUsage,
     r:refersToIngredient pantry:i8bdd27144ffe9618 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cb435c11c8067:8" ;
-    c:raw "虾仁" .
+    c:raw "虾仁" ;
+    c:signal "虾" .
 
 c:Cb435c11c8067u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18146,7 +18332,8 @@ c:Cb435c11c8067u9 a r:IngredientUsage,
     r:refersToIngredient r:New00fa4e8d1e8600 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cb435c11c8067:10" ;
-    c:raw "虾皮" .
+    c:raw "虾皮" ;
+    c:signal "虾" .
 
 c:Cb8edc500b99ep a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -18223,7 +18410,8 @@ c:Cb8edc500b99eu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i6858a2bc60a0c6b4 ;
     r:role "主方案" ;
     r:usageEvidence "Cb8edc500b99e:2" ;
-    c:raw "韭菜" .
+    c:raw "韭菜" ;
+    c:signal "蔬菜" .
 
 c:Cb8edc500b99eu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18232,7 +18420,8 @@ c:Cb8edc500b99eu2 a r:IngredientUsage,
     r:refersToIngredient pantry:i8bdd27144ffe9618 ;
     r:role "主方案" ;
     r:usageEvidence "Cb8edc500b99e:3" ;
-    c:raw "虾仁" .
+    c:raw "虾仁" ;
+    c:signal "虾" .
 
 c:Cb8edc500b99eu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18437,8 +18626,7 @@ c:Cba3ce0d2e767p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "文中提到的设备，含可能替代工具" ;
-    r:requiresEquipment r:Tool9599983cb9485d,
-        c:eae773e90eada020ab722 .
+    r:requiresEquipment r:Tool9599983cb9485d .
 
 c:Cba3ce0d2e767q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -18541,7 +18729,8 @@ c:Cba3ce0d2e767u1 a r:IngredientUsage,
     r:refersToIngredient c:ibeeb6d993e33445b4dc01aff ;
     r:role "主方案" ;
     r:usageEvidence "Cba3ce0d2e767:2" ;
-    c:raw "肋排" .
+    c:raw "肋排" ;
+    c:signal "肉" .
 
 c:Cba3ce0d2e767u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18568,7 +18757,8 @@ c:Cba3ce0d2e767u12 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cba3ce0d2e767:13" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:Cba3ce0d2e767u13 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18577,7 +18767,8 @@ c:Cba3ce0d2e767u13 a r:IngredientUsage,
     r:refersToIngredient pantry:i0d01626746a2a8e2 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cba3ce0d2e767:14" ;
-    c:raw "白芝麻" .
+    c:raw "白芝麻" ;
+    c:signal "芝麻" .
 
 c:Cba3ce0d2e767u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18595,7 +18786,8 @@ c:Cba3ce0d2e767u3 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cba3ce0d2e767:4" ;
-    c:raw "蒜蓉" .
+    c:raw "蒜蓉" ;
+    c:signal "蒜" .
 
 c:Cba3ce0d2e767u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18604,7 +18796,8 @@ c:Cba3ce0d2e767u4 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "Cba3ce0d2e767:5" ;
-    c:raw "姜末" .
+    c:raw "姜末" ;
+    c:signal "姜" .
 
 c:Cba3ce0d2e767u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18785,7 +18978,8 @@ c:Cbd0928f82e92u1 a r:IngredientUsage,
     r:refersToIngredient c:ibe4dbc9863be4b8c7a1f0d15 ;
     r:role "主方案" ;
     r:usageEvidence "Cbd0928f82e92:2" ;
-    c:raw "剑骨鱼" .
+    c:raw "剑骨鱼" ;
+    c:signal "鱼" .
 
 c:Cbd0928f82e92u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18857,7 +19051,8 @@ c:Cbd0928f82e92u2 a r:IngredientUsage,
     r:refersToIngredient pantry:ie8482f099c872cd6 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cbd0928f82e92:3" ;
-    c:raw "鲤鱼" .
+    c:raw "鲤鱼" ;
+    c:signal "鱼" .
 
 c:Cbd0928f82e92u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18911,7 +19106,8 @@ c:Cbd0928f82e92u8 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cbd0928f82e92:9" ;
-    c:raw "大蒜" .
+    c:raw "大蒜" ;
+    c:signal "蒜" .
 
 c:Cbd0928f82e92u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -18920,7 +19116,8 @@ c:Cbd0928f82e92u9 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "Cbd0928f82e92:10" ;
-    c:raw "生姜" .
+    c:raw "生姜" ;
+    c:signal "姜" .
 
 c:Cbf3ccf273f05p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -19050,7 +19247,8 @@ c:Cbf3ccf273f05u4 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "主方案" ;
     r:usageEvidence "Cbf3ccf273f05:5" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:Cbf3ccf273f05u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19209,7 +19407,9 @@ c:Cc57bcc7e9419u1 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "Cc57bcc7e9419:2" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cc57bcc7e9419u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19677,7 +19877,8 @@ c:Cc76a2b7f954au1 a r:IngredientUsage,
     r:refersToIngredient c:ia014f40a60c9031d39460e64 ;
     r:role "主方案" ;
     r:usageEvidence "Cc76a2b7f954a:2" ;
-    c:raw "蒜苔" .
+    c:raw "蒜苔" ;
+    c:signal "蔬菜" .
 
 c:Cc76a2b7f954au2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19686,7 +19887,9 @@ c:Cc76a2b7f954au2 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "Cc76a2b7f954a:3" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cc76a2b7f954au3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19704,7 +19907,8 @@ c:Cc76a2b7f954au4 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cc76a2b7f954a:5" ;
-    c:raw "蒜瓣" .
+    c:raw "蒜瓣" ;
+    c:signal "蒜" .
 
 c:Cc76a2b7f954au5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19854,7 +20058,8 @@ c:Cceb4b4a04f90u10 a r:IngredientUsage,
     r:refersToIngredient pantry:i6db8ed4f7390bd80 ;
     r:role "主方案" ;
     r:usageEvidence "Cceb4b4a04f90:11" ;
-    c:raw "大葱" .
+    c:raw "大葱" ;
+    c:signal "葱" .
 
 c:Cceb4b4a04f90u11 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19890,7 +20095,8 @@ c:Cceb4b4a04f90u2 a r:IngredientUsage,
     r:refersToIngredient c:i8f1875996a57332e90ebdee2 ;
     r:role "主方案" ;
     r:usageEvidence "Cceb4b4a04f90:3" ;
-    c:raw "肉末" .
+    c:raw "肉末" ;
+    c:signal "肉" .
 
 c:Cceb4b4a04f90u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19953,7 +20159,8 @@ c:Cceb4b4a04f90u9 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cceb4b4a04f90:10" ;
-    c:raw "蒜头" .
+    c:raw "蒜头" ;
+    c:signal "蒜" .
 
 c:Ccf76d9b00d1dp a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -20007,7 +20214,8 @@ c:Ccf76d9b00d1du1 a r:IngredientUsage,
     r:refersToIngredient pantry:i6858a2bc60a0c6b4 ;
     r:role "主方案" ;
     r:usageEvidence "Ccf76d9b00d1d:2" ;
-    c:raw "韭菜" .
+    c:raw "韭菜" ;
+    c:signal "蔬菜" .
 
 c:Ccf76d9b00d1du2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20130,7 +20338,8 @@ c:Cd3e98d659448u1 a r:IngredientUsage,
     r:refersToIngredient c:i8ec8b8fbde17ec5b183cdf98 ;
     r:role "主方案" ;
     r:usageEvidence "Cd3e98d659448:2" ;
-    c:raw "豆角" .
+    c:raw "豆角" ;
+    c:signal "蔬菜" .
 
 c:Cd3e98d659448u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20261,7 +20470,8 @@ c:Cd50d59c1ca77u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i6ed0acd295e123cb ;
     r:role "主方案" ;
     r:usageEvidence "Cd50d59c1ca77:2" ;
-    c:raw "毛豆" .
+    c:raw "毛豆" ;
+    c:signal "大豆" .
 
 c:Cd50d59c1ca77u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20369,7 +20579,7 @@ c:Cd8458160fd68s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd8458160fd68s2|摘要顺序1→2" ;
     r:stepEvidence "Cd8458160fd68:12" ;
     r:stepIndex 1 ;
-    r:stepText "原文鱼种写作sea carp，亦可换欧洲海鲈。" .
+    r:stepText "鱼去脏鳞洗净，约隔一英寸划刀彻底吸干，另烧水保热。" .
 
 c:Cd8458160fd68u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20378,7 +20588,8 @@ c:Cd8458160fd68u1 a r:IngredientUsage,
     r:refersToIngredient c:i3b4351d938938f0eb8c76166 ;
     r:role "主方案" ;
     r:usageEvidence "Cd8458160fd68:2" ;
-    c:raw "海鱼" .
+    c:raw "海鱼" ;
+    c:signal "鱼" .
 
 c:Cd8458160fd68u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20396,7 +20607,8 @@ c:Cd8458160fd68u2 a r:IngredientUsage,
     r:refersToIngredient c:if8b819be7fbe9f9c7c8ac89e ;
     r:role "可选或替代" ;
     r:usageEvidence "Cd8458160fd68:3" ;
-    c:raw "欧洲海鲈" .
+    c:raw "欧洲海鲈" ;
+    c:signal "鱼" .
 
 c:Cd8458160fd68u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20450,7 +20662,8 @@ c:Cd8458160fd68u8 a r:IngredientUsage,
     r:refersToIngredient c:ibcfd46ede36ecf09d311e74f ;
     r:role "主方案" ;
     r:usageEvidence "Cd8458160fd68:9" ;
-    c:raw "硬豆腐" .
+    c:raw "硬豆腐" ;
+    c:signal "大豆" .
 
 c:Cd8458160fd68u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20573,7 +20786,8 @@ c:Cd916492c172du1 a r:IngredientUsage,
     r:refersToIngredient c:ic8541fb9c615b667140eaa87 ;
     r:role "主方案" ;
     r:usageEvidence "Cd916492c172d:2" ;
-    c:raw "肉丁" .
+    c:raw "肉丁" ;
+    c:signal "肉" .
 
 c:Cd916492c172du10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20609,7 +20823,8 @@ c:Cd916492c172du13 a r:IngredientUsage,
     r:refersToIngredient c:i4df6eb66119e2660e7a6bac4 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cd916492c172d:14" ;
-    c:raw "白菜" .
+    c:raw "白菜" ;
+    c:signal "蔬菜" .
 
 c:Cd916492c172du14 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20627,7 +20842,8 @@ c:Cd916492c172du2 a r:IngredientUsage,
     r:refersToIngredient c:i5724ae9a58daeb81824a3bab ;
     r:role "可选或替代" ;
     r:usageEvidence "Cd916492c172d:3" ;
-    c:raw "肉末" .
+    c:raw "肉末" ;
+    c:signal "肉" .
 
 c:Cd916492c172du3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20785,7 +21001,10 @@ c:Cd9904098db67u1 a r:IngredientUsage,
     r:refersToIngredient pantry:i24da55a596e9cbf0 ;
     r:role "主方案" ;
     r:usageEvidence "Cd9904098db67:2" ;
-    c:raw "鸡胸肉" .
+    c:raw "鸡胸肉" ;
+    c:signal "禽肉",
+        "肉",
+        "鸡肉" .
 
 c:Cd9904098db67u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20957,7 +21176,8 @@ c:Cdea3a1be2e77u4 a r:IngredientUsage,
     r:refersToIngredient c:ia14f92863fd74a1c643fdd8e ;
     r:role "主方案" ;
     r:usageEvidence "Cdea3a1be2e77:5" ;
-    c:raw "芝麻粒" .
+    c:raw "芝麻粒" ;
+    c:signal "芝麻" .
 
 c:Cdea3a1be2e77u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21116,7 +21336,8 @@ c:Ce1403c7d4ce7u2 a r:IngredientUsage,
     r:refersToIngredient c:ibeb244a3620789b0c7622fe2 ;
     r:role "主方案" ;
     r:usageEvidence "Ce1403c7d4ce7:3" ;
-    c:raw "嫩豆腐" .
+    c:raw "嫩豆腐" ;
+    c:signal "大豆" .
 
 c:Ce1403c7d4ce7u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21284,7 +21505,9 @@ c:Ce412eb1903fcu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i7642b1db9bede2a6 ;
     r:role "主方案" ;
     r:usageEvidence "Ce412eb1903fc:2" ;
-    c:raw "牛肉末" .
+    c:raw "牛肉末" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:Ce412eb1903fcu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21365,7 +21588,8 @@ c:Ce412eb1903fcu7 a r:IngredientUsage,
     r:refersToIngredient c:iea8450e05c689b589156df0e ;
     r:role "主方案" ;
     r:usageEvidence "Ce412eb1903fc:8" ;
-    c:raw "嫩豆腐" .
+    c:raw "嫩豆腐" ;
+    c:signal "大豆" .
 
 c:Ce412eb1903fcu8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21383,7 +21607,8 @@ c:Ce412eb1903fcu9 a r:IngredientUsage,
     r:refersToIngredient pantry:i386365c9c00e36c0 ;
     r:role "主方案" ;
     r:usageEvidence "Ce412eb1903fc:10" ;
-    c:raw "蛋清" .
+    c:raw "蛋清" ;
+    c:signal "鸡蛋" .
 
 c:Ce511d3a4430ap a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -21470,7 +21695,9 @@ c:Ce511d3a4430as1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce511d3a4430as2|摘要顺序1→2" ;
     r:stepEvidence "Ce511d3a4430a:12" ;
     r:stepIndex 1 ;
-    r:stepText "鱼可换沙光鱼。" .
+    r:stepText "清理鱼腹洗净，用料酒、姜片10g和盐5g腌15分钟，豆腐切块泡冷水5分钟沥出。" ;
+    r:usesMethod c:ea0deb249a3edcdc4f33d,
+        c:ee58b2f6103854e05d98d .
 
 c:Ce511d3a4430au1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21479,7 +21706,8 @@ c:Ce511d3a4430au1 a r:IngredientUsage,
     r:refersToIngredient c:ide97434688839cbb6d5781ed ;
     r:role "主方案" ;
     r:usageEvidence "Ce511d3a4430a:2" ;
-    c:raw "昂刺鱼" .
+    c:raw "昂刺鱼" ;
+    c:signal "鱼" .
 
 c:Ce511d3a4430au10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21497,7 +21725,8 @@ c:Ce511d3a4430au2 a r:IngredientUsage,
     r:refersToIngredient c:i11aa8144e232fb750d19a70b ;
     r:role "可选或替代" ;
     r:usageEvidence "Ce511d3a4430a:3" ;
-    c:raw "沙光鱼" .
+    c:raw "沙光鱼" ;
+    c:signal "鱼" .
 
 c:Ce511d3a4430au3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21506,7 +21735,8 @@ c:Ce511d3a4430au3 a r:IngredientUsage,
     r:refersToIngredient c:id3b81a56d4794d0ff57c2088 ;
     r:role "主方案" ;
     r:usageEvidence "Ce511d3a4430a:4" ;
-    c:raw "豆腐" .
+    c:raw "豆腐" ;
+    c:signal "大豆" .
 
 c:Ce511d3a4430au4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21515,7 +21745,8 @@ c:Ce511d3a4430au4 a r:IngredientUsage,
     r:refersToIngredient r:Newb266e198e3e6ed ;
     r:role "主方案" ;
     r:usageEvidence "Ce511d3a4430a:5" ;
-    c:raw "香葱" .
+    c:raw "香葱" ;
+    c:signal "葱" .
 
 c:Ce511d3a4430au5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21659,7 +21890,8 @@ c:Ce53cc385a1a0u5 a r:IngredientUsage,
     r:refersToIngredient r:I43 ;
     r:role "主方案" ;
     r:usageEvidence "Ce53cc385a1a0:6" ;
-    c:raw "葱花" .
+    c:raw "葱花" ;
+    c:signal "葱" .
 
 c:Ce53cc385a1a0u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21906,7 +22138,8 @@ c:Ce9ddad293a47u4 a r:IngredientUsage,
     r:refersToIngredient c:i199d40972b39d856aacf804f ;
     r:role "主方案" ;
     r:usageEvidence "Ce9ddad293a47:5" ;
-    c:raw "熟腊肉" .
+    c:raw "熟腊肉" ;
+    c:signal "肉" .
 
 c:Ce9ddad293a47u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21915,7 +22148,8 @@ c:Ce9ddad293a47u5 a r:IngredientUsage,
     r:refersToIngredient pantry:i201ef732defdf752 ;
     r:role "主方案" ;
     r:usageEvidence "Ce9ddad293a47:6" ;
-    c:raw "茄子" .
+    c:raw "茄子" ;
+    c:signal "蔬菜" .
 
 c:Ce9ddad293a47u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22229,7 +22463,9 @@ c:Cf64edf0ff466u2 a r:IngredientUsage,
     r:refersToIngredient pantry:icdef72f39db2e974 ;
     r:role "主方案" ;
     r:usageEvidence "Cf64edf0ff466:3" ;
-    c:raw "五花肉" .
+    c:raw "五花肉" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cf64edf0ff466u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22238,7 +22474,8 @@ c:Cf64edf0ff466u3 a r:IngredientUsage,
     r:refersToIngredient c:i31ef07e8e834e82965ada28a ;
     r:role "主方案" ;
     r:usageEvidence "Cf64edf0ff466:4" ;
-    c:raw "蒜薹" .
+    c:raw "蒜薹" ;
+    c:signal "蔬菜" .
 
 c:Cf64edf0ff466u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22408,7 +22645,8 @@ c:Cf8c41af7879au1 a r:IngredientUsage,
     r:refersToIngredient pantry:ie8482f099c872cd6 ;
     r:role "主方案" ;
     r:usageEvidence "Cf8c41af7879a:2" ;
-    c:raw "鲤鱼" .
+    c:raw "鲤鱼" ;
+    c:signal "鱼" .
 
 c:Cf8c41af7879au10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22624,7 +22862,8 @@ c:Cfba50d40b080u10 a r:IngredientUsage,
     r:refersToIngredient r:Newffbbf953d08474 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cfba50d40b080:11" ;
-    c:raw "小葱" .
+    c:raw "小葱" ;
+    c:signal "葱" .
 
 c:Cfba50d40b080u11 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22633,7 +22872,9 @@ c:Cfba50d40b080u11 a r:IngredientUsage,
     r:refersToIngredient pantry:i7642b1db9bede2a6 ;
     r:role "可选或替代" ;
     r:usageEvidence "Cfba50d40b080:12" ;
-    c:raw "牛肉末" .
+    c:raw "牛肉末" ;
+    c:signal "牛肉",
+        "肉" .
 
 c:Cfba50d40b080u2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22642,7 +22883,9 @@ c:Cfba50d40b080u2 a r:IngredientUsage,
     r:refersToIngredient pantry:i21eb00ef74456251 ;
     r:role "主方案" ;
     r:usageEvidence "Cfba50d40b080:3" ;
-    c:raw "猪肉末" .
+    c:raw "猪肉末" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cfba50d40b080u3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22687,7 +22930,8 @@ c:Cfba50d40b080u7 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cfba50d40b080:8" ;
-    c:raw "蒜末" .
+    c:raw "蒜末" ;
+    c:signal "蒜" .
 
 c:Cfba50d40b080u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22696,7 +22940,8 @@ c:Cfba50d40b080u8 a r:IngredientUsage,
     r:refersToIngredient r:I17 ;
     r:role "主方案" ;
     r:usageEvidence "Cfba50d40b080:9" ;
-    c:raw "姜末" .
+    c:raw "姜末" ;
+    c:signal "姜" .
 
 c:Cfba50d40b080u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22786,7 +23031,8 @@ c:Cfc120554b9fcu1 a r:IngredientUsage,
     r:refersToIngredient pantry:i95fa26f713d04765 ;
     r:role "主方案" ;
     r:usageEvidence "Cfc120554b9fc:2" ;
-    c:raw "莴笋" .
+    c:raw "莴笋" ;
+    c:signal "蔬菜" .
 
 c:Cfc120554b9fcu2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22822,7 +23068,8 @@ c:Cfc120554b9fcu5 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cfc120554b9fc:6" ;
-    c:raw "蒜头" .
+    c:raw "蒜头" ;
+    c:signal "蒜" .
 
 c:Cfc120554b9fcu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22992,7 +23239,10 @@ c:Cfce469feac21u1 a r:IngredientUsage,
     r:refersToIngredient pantry:ia0fdac6065481a37 ;
     r:role "主方案" ;
     r:usageEvidence "Cfce469feac21:2" ;
-    c:raw "鸭肉" .
+    c:raw "鸭肉" ;
+    c:signal "禽肉",
+        "肉",
+        "鸭肉" .
 
 c:Cfce469feac21u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23109,7 +23359,8 @@ c:Cfce469feac21u6 a r:IngredientUsage,
     r:refersToIngredient r:I06 ;
     r:role "主方案" ;
     r:usageEvidence "Cfce469feac21:7" ;
-    c:raw "蒜头" .
+    c:raw "蒜头" ;
+    c:signal "蒜" .
 
 c:Cfce469feac21u7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23278,7 +23529,8 @@ c:Cfd7f7c26bb57u1 a r:IngredientUsage,
     r:refersToIngredient c:i9d9247ff8e8e742b86af4ac2 ;
     r:role "主方案" ;
     r:usageEvidence "Cfd7f7c26bb57:2" ;
-    c:raw "白肉鱼片" .
+    c:raw "白肉鱼片" ;
+    c:signal "鱼" .
 
 c:Cfd7f7c26bb57u10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23314,7 +23566,8 @@ c:Cfd7f7c26bb57u13 a r:IngredientUsage,
     r:refersToIngredient c:i776d21e43f4e415dfed87c11 ;
     r:role "主方案" ;
     r:usageEvidence "Cfd7f7c26bb57:14" ;
-    c:raw "午餐肉" .
+    c:raw "午餐肉" ;
+    c:signal "肉" .
 
 c:Cfd7f7c26bb57u14 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23323,7 +23576,8 @@ c:Cfd7f7c26bb57u14 a r:IngredientUsage,
     r:refersToIngredient pantry:if6f6662f9a9dd793 ;
     r:role "主方案" ;
     r:usageEvidence "Cfd7f7c26bb57:15" ;
-    c:raw "竹笋" .
+    c:raw "竹笋" ;
+    c:signal "蔬菜" .
 
 c:Cfd7f7c26bb57u15 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23431,7 +23685,8 @@ c:Cfd7f7c26bb57u9 a r:IngredientUsage,
     r:refersToIngredient r:New5b48dcb398f159 ;
     r:role "主方案" ;
     r:usageEvidence "Cfd7f7c26bb57:10" ;
-    c:raw "花生油" .
+    c:raw "花生油" ;
+    c:signal "花生" .
 
 c:e03947581f049d5e3522b a r:Dish,
         owl:NamedIndividual ;
@@ -23793,10 +24048,6 @@ c:e9caf6fcf22a82ca62104 a r:Dish,
         t:ColdDish,
         owl:NamedIndividual ;
     rdfs:label "雷椒皮蛋"@zh .
-
-c:e9cb9ed30c6f87dea6473 a r:Equipment,
-        owl:NamedIndividual ;
-    rdfs:label "刮皮刀"@zh .
 
 c:e9cd73c310943b6ca944c a r:Unit,
         owl:NamedIndividual ;
@@ -24489,6 +24740,12 @@ c:i0f708bd15bdd97e374fae6e4 a r:CompoundIngredient,
     pantry:alignedIngredient pantry:i265d3f1e99098773 .
 
 c:i0f708bd15bdd97e374fae6e4a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i0fdc0ad96b0f4f6b41d2629ba a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -25505,6 +25762,7 @@ c:i3665ef44db1db5e7f91b24df a r:CompoundIngredient,
     r:componentBasis "依制品而异，配方未核" ;
     r:componentListComplete false ;
     r:hasAssessment c:i3665ef44db1db5e7f91b24dfa ;
+    r:hasComponent c:i0fdc0ad96b0f4f6b41d2629b ;
     r:originStatus "unknown" .
 
 c:i3665ef44db1db5e7f91b24dfa a r:Assessment,
@@ -25899,6 +26157,7 @@ c:i4b77f6d07fac5a8fe306b7d1a a r:Assessment,
     r:target "composition" .
 
 c:i4bc14754b42207a1d2048656 a r:Ingredient,
+        t:Pork,
         owl:NamedIndividual ;
     rdfs:label "带皮五花肉"@zh ;
     r:hasAssessment c:i4bc14754b42207a1d2048656a ;
@@ -28036,9 +28295,12 @@ c:iaf28a980d2ad244a2bb28dfda a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ib0237e78bdb2380d9e48afd0 a r:Ingredient,
+c:ib0237e78bdb2380d9e48afd0 a r:CompoundIngredient,
+        r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "灯影牛肉丝"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
     r:hasAssessment c:ib0237e78bdb2380d9e48afd0a ;
     r:originStatus "unknown" .
 
@@ -28151,9 +28413,12 @@ c:ib616cecadd9e29c4b174d221a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ib6286ec55581bce23e152d79 a r:Ingredient,
+c:ib6286ec55581bce23e152d79 a r:CompoundIngredient,
+        r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "卤肉"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
     r:hasAssessment c:ib6286ec55581bce23e152d79a ;
     r:originStatus "unknown" .
 
@@ -28836,9 +29101,12 @@ c:id602775183ddb99cdde359aca a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:id61144c7cb61a693ae7a52f2 a r:Ingredient,
+c:id61144c7cb61a693ae7a52f2 a r:CompoundIngredient,
+        r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "芝士片"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
     r:hasAssessment c:id61144c7cb61a693ae7a52f2a ;
     r:originStatus "unknown" .
 
@@ -29396,6 +29664,7 @@ c:iec7945857abd922a05cb0934a a r:Assessment,
     r:target "composition" .
 
 c:ied091ec24518881f3cd83cf4 a r:Ingredient,
+        t:Poultry,
         owl:NamedIndividual ;
     rdfs:label "鸭子"@zh ;
     r:hasAssessment c:ied091ec24518881f3cd83cf4a ;
@@ -29836,6 +30105,7 @@ c:ife7cfeb8d1e9991a9e832f67a a r:Assessment,
     r:target "composition" .
 
 c:iffe5ff6e14ad80dfc0a0014e a r:Ingredient,
+        t:Shellfish,
         owl:NamedIndividual ;
     rdfs:label "螺蛳肉"@zh ;
     r:hasAssessment c:iffe5ff6e14ad80dfc0a0014ea ;
@@ -29846,6 +30116,12 @@ c:iffe5ff6e14ad80dfc0a0014ea a r:Assessment,
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
     r:target "composition" .
+
+pantry:i40efdd424ef5f90a a t:Shellfish .
+
+pantry:i91274184e7864220 a t:Fish .
+
+pantry:ic6f81c730156ad92 a t:Fish .
 
 c:C00350cbfad20s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -31452,7 +31728,8 @@ c:Cd8458160fd68s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd8458160fd68s3|摘要顺序2→3" ;
     r:stepEvidence "Cd8458160fd68:13" ;
     r:stepIndex 2 ;
-    r:stepText "鱼去脏鳞洗净，约隔一英寸划刀彻底吸干，另烧水保热。" .
+    r:stepText "炒锅中大火热油，下鱼静煎3至4分钟至褐，翻面加姜片葱白再煎3至4分钟。" ;
+    r:usesMethod c:eb4b548bfe1be59a5905c .
 
 c:Cd8458160fd68s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -31460,22 +31737,13 @@ c:Cd8458160fd68s3 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd8458160fd68s4|摘要顺序3→4" ;
     r:stepEvidence "Cd8458160fd68:14" ;
     r:stepIndex 3 ;
-    r:stepText "炒锅中大火热油，下鱼静煎3至4分钟至褐，翻面加姜片葱白再煎3至4分钟。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
-
-c:Cd8458160fd68s4 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:Cd8458160fd68s5 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd8458160fd68s5|摘要顺序4→5" ;
-    r:stepEvidence "Cd8458160fd68:15" ;
-    r:stepIndex 4 ;
     r:stepText "沿边淋酒，铲松鱼后小心沿边加沸水，大火煮开转中大火盖锅保持翻滚10分钟。" ;
     r:usesMethod c:ef2654d82269cf3261315 .
 
-c:Cd8458160fd68s5 a r:CookingStep,
+c:Cd8458160fd68s4 a r:CookingStep,
         owl:NamedIndividual ;
-    r:stepEvidence "Cd8458160fd68:16" ;
-    r:stepIndex 5 ;
+    r:stepEvidence "Cd8458160fd68:15" ;
+    r:stepIndex 4 ;
     r:stepText "豆腐切块与盐入汤续煮10分钟，关火可加白胡椒，撒葱绿。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:ef2654d82269cf3261315 .
@@ -31559,9 +31827,8 @@ c:Ce511d3a4430as2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce511d3a4430as3|摘要顺序2→3" ;
     r:stepEvidence "Ce511d3a4430a:13" ;
     r:stepIndex 2 ;
-    r:stepText "清理鱼腹洗净，用料酒、姜片10g和盐5g腌15分钟，豆腐切块泡冷水5分钟沥出。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ee58b2f6103854e05d98d .
+    r:stepText "姜擦锅后热油，煎鱼2至3分钟，晃锅并翻一次。" ;
+    r:usesMethod c:eb4b548bfe1be59a5905c .
 
 c:Ce511d3a4430as3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -31569,22 +31836,13 @@ c:Ce511d3a4430as3 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce511d3a4430as4|摘要顺序3→4" ;
     r:stepEvidence "Ce511d3a4430a:14" ;
     r:stepIndex 3 ;
-    r:stepText "姜擦锅后热油，煎鱼2至3分钟，晃锅并翻一次。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
-
-c:Ce511d3a4430as4 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:Ce511d3a4430as5 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce511d3a4430as5|摘要顺序4→5" ;
-    r:stepEvidence "Ce511d3a4430a:15" ;
-    r:stepIndex 4 ;
     r:stepText "冲入开水，加姜片和5ml料酒，盖上大火煮10分钟。" ;
     r:usesMethod c:ef2654d82269cf3261315 .
 
-c:Ce511d3a4430as5 a r:CookingStep,
+c:Ce511d3a4430as4 a r:CookingStep,
         owl:NamedIndividual ;
-    r:stepEvidence "Ce511d3a4430a:16" ;
-    r:stepIndex 5 ;
+    r:stepEvidence "Ce511d3a4430a:15" ;
+    r:stepIndex 4 ;
     r:stepText "汤白后加豆腐中火5分钟，原操作用盐10g、胡椒粉3g收尾并撒葱。" .
 
 c:Ce53cc385a1a0s2 a r:CookingStep,
@@ -31800,6 +32058,17 @@ c:ef28213024d608bab7c5d a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "煎锅"@zh .
 
+c:i0fdc0ad96b0f4f6b41d2629b a r:Ingredient,
+        t:Fish,
+        owl:NamedIndividual ;
+    rdfs:label "鲮鱼"@zh ;
+    r:hasAssessment c:i0fdc0ad96b0f4f6b41d2629ba ;
+    r:originStatus "unknown" .
+
+pantry:i7642b1db9bede2a6 a t:Beef .
+
+pantry:ie8482f099c872cd6 a t:Fish .
+
 c:C558559ec84a0s4 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C558559ec84a0:13" ;
@@ -31830,6 +32099,10 @@ c:e79efa7a7b151c5b33407 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "收汁"@zh .
 
+c:e25a5ee6ae261abfb46a1 a r:Equipment,
+        owl:NamedIndividual ;
+    rdfs:label "小碗"@zh .
+
 c:eb545165e092087365d7f a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "杯"@zh .
@@ -31842,21 +32115,17 @@ c:e0f1c31737dd729de3328 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "炸"@zh .
 
-c:e25a5ee6ae261abfb46a1 a r:Equipment,
-        owl:NamedIndividual ;
-    rdfs:label "小碗"@zh .
-
 c:ed132f0a4b3cf610cdd14 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "焖"@zh .
 
-c:e1f5e3c3a7a85c8df3ce4 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "炖"@zh .
-
 c:ec33394984810ae783d30 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "大碗"@zh .
+
+c:e1f5e3c3a7a85c8df3ce4 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "炖"@zh .
 
 c:e61ead2ae7e6377889ab2 a r:CookingMethod,
         owl:NamedIndividual ;

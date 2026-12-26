@@ -1,0 +1,13 @@
+花生过敏 {'require': [], 'avoid': [], 'allergens': ['花生'], 'forms': [], 'minutes': None, 'unknown': []} 13
+对花生过敏 {'require': [], 'avoid': [], 'allergens': ['花生'], 'forms': [], 'minutes': None, 'unknown': []} 13
+想吃鱼但花生过敏 {'require': ['鱼'], 'avoid': [], 'allergens': ['花生'], 'forms': [], 'minutes': None, 'unknown': []} 0
+不吃花生、牛奶 {'require': [], 'avoid': ['花生', '牛奶'], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 0
+肉 {'require': ['肉'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 50
+禽肉 {'require': ['禽肉'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 8
+鱼 {'require': ['鱼'], 'avoid': [], 'allergens': [], 'forms': [], 'minutes': None, 'unknown': []} 11
+鱼汤 {'require': ['鱼'], 'avoid': [], 'allergens': [], 'forms': ['汤羹'], 'minutes': None, 'unknown': []} 4
+排骨苦瓜汤 贝类 冲突 ['贝类 · 干贝 → 干贝 瑶柱 可选或替代 L9']
+豆豉鲮鱼油麦菜 鱼 冲突 ['鱼 · 鲮鱼罐头 → 鲮鱼罐头、鲮鱼 鲮鱼罐头 必选 L3']
+手抓饼 牛奶 冲突 ['牛奶 · 芝士片 → 芝士片 芝士片 必选 L9']
+螺蛳粉 贝类 冲突 ['贝类 · 螺蛳肉 → 螺蛳肉 螺蛳肉 可选或替代 L9']
+凉粉 花生 冲突 ['花生 · 花生碎 → 花生碎 花生碎 必选 L11']

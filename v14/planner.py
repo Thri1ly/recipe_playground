@@ -77,7 +77,7 @@ def category(row):
     if row["form"] in ("饮品", "糕点") or row["key"] in {"R33", "R44", "R49", "R52", "R53"}:
         return "点心饮品或调料"
     tags = {tag for i in row["ingredients"] if not i["optional"] for tag in i["groups"]}
-    if tags & {"鱼", "虾", "牛肉", "猪肉", "禽肉", "贝类"} or row["key"] == "R12":
+    if tags & {"鱼", "虾", "肉", "牛肉", "猪肉", "禽肉", "贝类"}:
         return "荤菜"
     if "蔬菜" in tags:
         return "蔬菜"

@@ -1,0 +1,8 @@
+...                                                                      [100%]
+============================= slowest 6 durations =============================
+158.75s call     v13/test_roundtrip.py::test_roundtrip
+111.57s call     v13/test_negatives.py::test_disjoint_and_realized_negatives
+3.38s call     v13/test_negatives.py::test_compound_identity
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+3 passed in 274.18s (0:04:34)

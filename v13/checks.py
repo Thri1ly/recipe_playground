@@ -1,5 +1,6 @@
 """Fail-closed validation on the staged import closure. Never follow remote imports."""
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, ExitStack
 from contextvars import ContextVar
 import json
@@ -16,7 +17,8 @@ from rdflib import BNode, Graph, RDF, OWL, SH
 from rdflib.compare import isomorphic
 from rdflib.plugins.sparql import prepareQuery
 
-from .catalog import ROOT, R, T, P, digest, extension
+from . import incremental
+from .catalog import ROOT, R, T, P, digest, extension, fast_enabled
 
 ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
 
@@ -28,7 +30,7 @@ RULES = tuple(ROOT / path for path in (
     "pantry/review.tsv", "v12/shapes.ttl", "ontology/recipe_shapes.shacl.ttl",
     "v13/personal.ttl", "v13/personal.shacl.ttl", "pantry/__init__.py", "v13/build.py",
     "v13/catalog.py", "v13/contract.py", "v13/ingest.py", "v13/checks.py", "v13/risk.py",
-    "v13/library.py", "v13/store.py", "v13/receipts.py", "v14/lab.py", "v13/web.py"))
+    "v13/extension_guard.py", "v13/incremental.py", "v13/food.py", "v13/library.py", "v13/store.py", "v13/receipts.py", "v14/lab.py", "v13/web.py"))
 
 
 _pins = ContextVar("locked_files", default=None)
@@ -110,12 +112,18 @@ def runtime_version():
 
 
 class StagingGraph(Graph):
-    """Keep compiled SHACL queries local to this graph. Always evaluate every focus node."""
+    """Keep compiled SHACL queries local to this graph. Limit targets only on a guarded replay."""
     def __init__(self, shape_graph):
         super().__init__()
         self.shape_graph = shape_graph
         self.separate_classes = False
         self._queries = {}
+        self.version = ()
+        self.previous = self.audit = None
+        self.focus_count = 0
+        self.reused_shapes = False
+        self.static = None
+        self.guarded = False
 
     def query(self, query_object, processor="sparql", result="sparql", initNs=None,
               initBindings=None, use_store_provided=True, **kwargs):
@@ -143,13 +151,18 @@ def shapes(base):
 
 def shacl(graph, base):
     rules = graph.shape_graph if isinstance(graph, StagingGraph) else shapes(base)
+    if isinstance(graph,StagingGraph) and graph.separate_classes:
+        rules = incremental.restrict(graph,rules,graph.previous,graph.version)
     ok, _, report = validate(graph, shacl_graph=rules, inference="none")
     if ok is not True:
         raise ValueError("SHACL 校验失败 " + str(report)[:1000])
 
 
 def run(*args):
-    result = subprocess.run(["java", "-Xmx2g", *args], timeout=2400, capture_output=True)
+    # Small, short-lived tasks rarely amortize level-4 JIT compilation.
+    options = ["-XX:TieredStopAtLevel=1"] if fast_enabled() and (
+        args[0] == "-jar" or "--guarded-extension" in args) else []
+    result = subprocess.run(["java", "-Xmx2g", *options, *args], timeout=2400, capture_output=True)
     if result.returncode:
         raise ValueError("Java 校验失败 " + (result.stderr or result.stdout).decode("utf8", "replace")[:500])
     if b"org.semanticweb.owlapi/error#" in result.stderr + result.stdout:
@@ -174,32 +187,59 @@ def reason(graph, *, realize=False):
     hermit = Path(owlready2.__file__).parent / "hermit"
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "staging.nt"
-        graph.serialize(path, format="nt", encoding="utf-8")
         split = isinstance(graph, StagingGraph) and graph.separate_classes and not realize
-        if not (exact_roundtrip(path, graph) if split else isomorphic(Graph().parse(path, format="nt"), graph)):
-            raise ValueError("暂存图序列化不一致")
+        if split and graph.version:
+            incremental.encode(graph,path,exact_roundtrip)
+        else:
+            graph.serialize(path, format="nt", encoding="utf-8")
+            strict = split or (realize and fast_enabled())
+            if not (exact_roundtrip(path, graph) if strict else isomorphic(Graph().parse(path, format="nt"), graph)):
+                raise ValueError("暂存图序列化不一致")
         report = path.with_suffix(".txt")
-        run("-jar", str(jar), "validate-profile", "--profile", "DL", "--input", str(path),
-            "--output", str(report))
-        if "Ontology and imports closure in profile" not in report.read_text("utf8"):
-            raise ValueError("ROBOT OWL 2 DL 校验失败")
         cp = os.pathsep.join(map(str, (hermit, hermit / "HermiT.jar")))
+        def profile():
+            run("-jar", str(jar), "validate-profile", "--profile", "DL", "--input", str(path),
+                "--output", str(report))
+            if "Ontology and imports closure in profile" not in report.read_text("utf8"):
+                raise ValueError("ROBOT OWL 2 DL 校验失败")
+
+        status = None
+        if split and graph.guarded:
+            # Both children read the same complete staged NT. No persistent process.
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pending = pool.submit(profile)
+                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(),
+                             "--guarded-extension").strip()
+                pending.result()
+        else:
+            profile()
         results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
         kinds = (T.FishRecipe, T.SoupRecipe, T.FishSoupRecipe)
         if realize and all((kind, RDF.type, OWL.Class) in graph for kind in kinds):
-            lines = run("-cp", cp, str(ROOT / "v13/Realize.java"), path.as_uri(),
-                        *map(str, kinds)).splitlines()
+            lines = ["FALLBACK"]
+            if fast_enabled():
+                lines = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(),
+                            *map(str, kinds)).splitlines()
+            if lines == ["FALLBACK"]:
+                lines = run("-cp", cp, str(ROOT / "v13/Realize.java"), path.as_uri(),
+                            *map(str, kinds)).splitlines()
             if len(lines) != 4 or lines[-1] != "CONSISTENT CLASSIFIED REALIZED":
                 raise ValueError("HermiT 实例查询结果不完整")
             for kind, line in zip(kinds, lines):
-                target, *ids = line.split("\t")
+                # Java always emits a separator. An empty payload is the empty
+                # set, whereas an empty member inside a nonempty list is invalid.
+                target, sep, payload = line.partition("\t")
+                if not sep:
+                    raise ValueError("HermiT 实例查询缺少分隔符")
+                ids = payload.split("\t") if payload else []
                 if target != str(kind) or ids != sorted(set(ids)) or "" in ids:
                     raise ValueError("HermiT 实例查询输出异常")
                 results[kind.split("#")[-1]] = ids
             return results
         if split:
-            status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri()).strip()
-            if status == "CONSISTENT CLASSIFIED":
+            if status is None:
+                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri()).strip()
+            if status == ("CONSISTENT CLASSIFIED EXTENSION" if graph.guarded else "CONSISTENT CLASSIFIED"):
                 return results
             if status != "FALLBACK":
                 raise ValueError("HermiT 校验结果异常")

@@ -9,7 +9,6 @@
     "category": "aquatic",
     "license": "Unlicense",
     "tools": [
-      "小碗",
       "锅"
     ],
     "references": [
@@ -483,7 +482,6 @@
     "category": "meat_dish",
     "license": "Unlicense",
     "tools": [
-      "筷子",
       "锅"
     ],
     "references": []
@@ -633,8 +631,7 @@
     "category": "soup",
     "license": "Unlicense",
     "tools": [
-      "砂锅",
-      "大碗"
+      "砂锅"
     ],
     "references": []
   },
@@ -722,7 +719,6 @@
     "category": "soup",
     "license": "Unlicense",
     "tools": [
-      "刮皮刀",
       "锅",
       "碗"
     ],
@@ -867,8 +863,8 @@
     "license": "Unlicense",
     "tools": [
       "电饼铛",
-      "平底锅",
-      "小碗"
+      "小碗",
+      "锅"
     ],
     "references": []
   },
@@ -1242,6 +1238,7 @@
     "license": "Unlicense",
     "tools": [
       "锅铲",
+      "锅",
       "碗"
     ],
     "references": []
@@ -1372,6 +1369,7 @@
     "license": "Unlicense",
     "tools": [
       "锅铲",
+      "锅",
       "碗"
     ],
     "references": []
@@ -1430,7 +1428,8 @@
     "license": "Unlicense",
     "tools": [
       "锅铲",
-      "小碗"
+      "小碗",
+      "锅"
     ],
     "references": []
   },
@@ -1460,6 +1459,7 @@
     "license": "Unlicense",
     "tools": [
       "锅铲",
+      "锅",
       "碗"
     ],
     "references": []

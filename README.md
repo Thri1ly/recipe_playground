@@ -1,5 +1,7 @@
 # HowToCook 食谱本体 · 执行版 1.1
 
+> [P0 数据修正、P1 性能和独立演示](corpus/revision/REPORT.md) · [本机试用](http://127.0.0.1:8746/)
+
 > 当前看板默认加载 168 篇食谱。见[中餐扩库执行报告、演示与复建](corpus/REPORT.md)及[新增 114 篇来源清单](corpus/index.csv)。下文保留原执行版的评估口径。
 
 **PARTIAL，尚未独立人工冻结。** 请先读 [自包含 HTML](reports/evaluation_report.html) 或 [Markdown 报告](reports/evaluation_report.md)。[四篇试建](reports/pilot/evaluation_report.html) 与全量隔离。评估 0 为 PASS，1 为 FAIL，2 为 PARTIAL。当前结果仅用于这 24 篇文本的配料证据核查，不能推断成品安全。

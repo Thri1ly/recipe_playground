@@ -57,12 +57,15 @@ def lock():
         text = '\n'.join(lines[a-1:b])
         ops = next((i for i in range(a,b+1) if lines[i-1].startswith('## 操作')),a)
         end = next((i-1 for i in range(ops,b+1) if lines[i-1].startswith('## 附加')),b)
-        tools = [t for t in TOOLS if t in text]
-        if not any('锅' in t for t in tools) and re.search('锅[中里底内]|入锅|热锅|下锅|起锅',text):
+        # Exclude serving rhetoric, measured portions and image captions from tool evidence.
+        tool_text = '\n'.join(l for l in lines[a-1:end] if not l.lstrip().startswith('!'))
+        tool_text = re.sub(r'(?:来上|喝|盛上|水|汤|油|汁)\s*[一二三四五半两\d.]+\s*[大小]?碗','',tool_text)
+        tools = [t for t in TOOLS if t in tool_text]
+        if not any(t.endswith('锅') for t in tools) and re.search('锅[中里底内]|入锅|热锅|下锅|起锅',tool_text):
             tools.append('锅')
-        if not any('碗' in t for t in tools) and ('碗中' in text or '碗底' in text):
+        if not any('碗' in t for t in tools) and ('碗中' in tool_text or '碗底' in tool_text):
             tools.append('碗')
-        if not tools and '盘子' in text:
+        if not tools and '盘子' in tool_text:
             tools.append('盘子')
         sources[title] = dict(author=who, version=version, url=url, source_path=path if not span else path+'#'+title,
             sha256=sha256(raw).hexdigest(), locator=f'L{a}–{b}，操作 L{ops}–{end}', category=category,

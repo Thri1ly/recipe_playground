@@ -3,30 +3,40 @@ from rdflib import RDF, Namespace
 import pantry
 from .catalog import CORE, R, T, label
 from .build import ALIASES
+from .food import families
 
 X = Namespace(f"{CORE}/v12#")
 TARGETS = {"虾": "shrimp", "花生": "peanut", "葱": "onion", "洋葱": "onion", "蒜": "garlic", "姜": "ginger"}
 GROUPS = {"鱼": T.Fish, "虾": T.Shrimp, "牛肉": T.Beef, "猪肉": T.Pork,
           "禽肉": T.Poultry, "贝类": T.Shellfish, "蔬菜": T.Vegetable,
           "水果": T.Fruit, "谷物": T.Grain, "植物": R.PlantIngredient}
-RELATED = {"贝类": {"牡蛎汁", "牡蛎", "生蚝", "鲍鱼"}, "牛奶": {"乳原料", "淡奶油", "全脂牛奶", "重奶油"},
+# Broth and animal fat can trigger restrictions without being cuts of meat.
+RELATED = {"肉":{"鸡汤","猪油","猪油渣"},"禽肉":{"鸡汤"},"鸡肉":{"鸡汤"},
+           "猪肉":{"猪油","猪油渣"},"鱼":{"鱼露"},"贝类": {"牡蛎汁", "牡蛎", "生蚝", "鲍鱼"}, "牛奶": {"乳原料", "淡奶油", "全脂牛奶", "重奶油"},
            "小麦": {"小麦系", "小麦粉"}, "大豆": {"大豆系", "大豆油"}, "鸡蛋": {"蛋黄", "蛋清"},
            "花生": {"花生油", "花生酱"}, "虾": {"虾皮", "虾仁", "罗氏虾"}}
 
 
 def canonical(s):
-    return {"奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
+    return {"禽":"禽肉","肉类":"肉","奶制品":"牛奶","奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
             "虾类": "虾", **ALIASES[R.Ingredient]}.get(s, pantry.preferred(s))
 
 
 def matches(name, target):
-    return canonical(name) == target or name in RELATED.get(target, ())
+    return canonical(name) == target or target in families(name) or name in RELATED.get(target, ())
 
 
-def assess(g, recipe, kitchen, extra=()):
-    roots = {g.value(u, R.refersToIngredient) for u in g.objects(recipe, R.hasIngredientUsage)}
+def assess(g, recipe, kitchen, extra=(), allergies=()):
+    evidence = {}
+    for u in g.objects(recipe,R.hasIngredientUsage):
+        node = g.value(u,R.refersToIngredient)
+        ref = str(g.value(u,R.usageEvidence) or "").split(":")[-1]
+        role = "可选或替代" if g.value(u,R.isOptional) else "必选"
+        raw = g.value(u,Namespace(f"{CORE}/corpus#").raw) or g.value(u,Namespace(f"{CORE}/personal#").originalTerm)
+        evidence.setdefault(node,[]).append(f"{raw or label(g,node)} {role} L{ref}")
+    roots = set(evidence)
     roots.update(g.objects(recipe, X.declaresIngredient))
-    allergens = set(map(canonical, kitchen.allergens))
+    allergens = set(map(canonical, [*kitchen.allergens,*allergies]))
     restrictions = allergens | set(map(canonical, [*kitchen.avoid, *extra]))
     known, unknown, personal, unresolved, declarations = [], [], [], [], []
     for target in sorted(restrictions):
@@ -48,7 +58,8 @@ def assess(g, recipe, kitchen, extra=()):
                             and str(g.value(a, R.status)) == "present"):
                         reasons.append("原料评估命中")
             if reasons:
-                known.append(f"{target} · {name} → " + "、".join(dict.fromkeys(reasons)))
+                known.append(f"{target} · {name} → " + "、".join(dict.fromkeys(reasons))
+                             + " " + " / ".join(sorted(evidence.get(root,()))))
             statuses = {str(g.value(a, R.status)) for a in g.objects(root, R.hasAssessment)
                         if str(g.value(a, R.target)) == TARGETS.get(target, target)}
             if any(matches(v, target) for v in kitchen.contains.get(name, [])):

@@ -8,11 +8,16 @@ import pantry
 
 from v13.catalog import Catalog, R, T, digest, label, form_for_title
 from v13.build import ALIASES, props, instance, put, quantity
+from v13.food import families, PRODUCTS
 from . import C, FILES, HERE
 from .collect import export
 
 CLASSES = {s:T.Fish for s in '鲫鱼 昂刺鱼 海鱼 欧洲海鲈 白肉鱼片 鳜鱼 剑骨鱼 鲤鱼 鲈鱼 鳊鱼 沙光鱼'.split()}
-CLASSES.update(牛肉末=T.Beef, 海虾=T.Shrimp, 蛏子=T.Shellfish)
+CLASSES.update(牛肉末=T.Beef, 海虾=T.Shrimp, 蛏子=T.Shellfish, 螺蛳肉=T.Shellfish,
+               瑶柱=T.Shellfish, 鸭子=T.Poultry, 带皮五花肉=T.Pork)
+NOTES = {'昂刺鱼豆腐汤':'鱼可换沙光鱼。','奶白鱼汤':'原文鱼种写作 sea carp，亦可换欧洲海鲈。',
+         '豆豉鲮鱼油麦菜':'约两人量。','香干芹菜炒肉':'约两人量。','清蒸鳜鱼':'约两人量。',
+         '鳊鱼炖豆腐':'约两三人量。','炒茄子':'菜籽油可换花生油。'}
 FORMS = {s:T.DryNoodles for s in '酱拌荞麦面 陕西油泼面 炸酱面'.split()}
 FORMS.update(老友猪肉粉=T.SoupNoodles, 螺蛳粉=T.SoupNoodles, 冬瓜茶=T.Drink,
              皮蛋豆腐=T.ColdDish, 雷椒皮蛋=T.ColdDish, 凉粉=T.ColdDish)
@@ -33,9 +38,11 @@ def ingredient(base,g,k,name):
     candidates = base.entity_index.get((R.Ingredient,normal),())
     ambiguous = pantry.norm(name) in pantry.ambiguous() or pantry.norm(normal) in pantry.ambiguous()
     target = None if ambiguous else (URIRef(entry['IRI']) if entry else candidates[0] if len(candidates)==1 else None)
-    compound = (name in MIXES or (entry and entry['按制品核配方']=='是') or
+    compound = (name in MIXES or name in PRODUCTS or (entry and entry['按制品核配方']=='是') or
                 any((i,RDF.type,R.CompoundIngredient) in base.base for i in candidates))
     if target and not compound:
+        if name in CLASSES:
+            g.add((target,RDF.type,CLASSES[name]))
         return target,'复用',normal
     item = instance(g,C['i'+digest(k+name)[:24]],R.Ingredient,name)
     status = instance(g,URIRef(str(item)+'a'),R.Assessment)
@@ -64,7 +71,7 @@ def build():
     for prefix,ns in [('c',C),('r',R),('t',T),('pantry',pantry.NS),('owl',OWL),('rdfs',RDFS),('rdf',RDF)]:
         g.bind(prefix,ns)
     g.add((C.Publication,RDF.type,OWL.Class))
-    for prop in 'author url license accessed locator sha256 version raw'.split():
+    for prop in 'author url license accessed locator sha256 version raw signal note'.split():
         g.add((C[prop],RDF.type,OWL.DatatypeProperty))
     records, rows, bindings = {},[],[]
     old = {r['dish'] for r in base.records.values()}
@@ -95,6 +102,9 @@ def build():
         src['accessed']='2026-12-26'
         for prop in 'author url license accessed locator sha256 version'.split():
             put(g,rec,C[prop],src[prop])
+        if title in NOTES:
+            src['note']=NOTES[title]
+            put(g,rec,C.note,src['note'])
         if serv=='-':
             props(g,rec,servingUnknown='无确定人数')
         elif '-' in serv:
@@ -130,6 +140,15 @@ def build():
             props(g,u,refersToIngredient=item,hasQuantity=q,isOptional=opt,
                   usageEvidence=f'{k}:{len(lines)}',role='可选或替代' if opt else '主方案')
             put(g,u,C.raw,name)
+            for family in sorted(families(name)|families(normal)):
+                put(g,u,C.signal,family)
+            if name=='鲮鱼罐头':
+                # The source explicitly removes large bones and cuts the fish.
+                # An atomic fish cannot also be the compound can in this ontology.
+                fish,_,_=ingredient(base,g,k,'鲮鱼')
+                g.add((fish,RDF.type,T.Fish))
+                props(g,item,hasComponent=fish)
+                props(g,rec,usesIngredient=fish)
             values,unit = (dict(quantityKind='Qualitative',description=amount,rawQuantityText=amount),None) if amount.startswith('0-') else quantity(amount)
             m = re.fullmatch(r'(\d+(?:\.\d+)?)(只|头|把|袋|盒|朵|粒|瓶|棵|株|圈|段|枚|节|叶|扎|包|罐|汤匙|茶匙|杯|盎司|小块|小根|小碗)',amount)
             if m:
@@ -161,7 +180,7 @@ def build():
                         form=str(kind).split('#')[-1] if kind else '')
         rows.append(dict(编号=k,名称=title,归类='中餐',来源=src['author'],分类=src['category'],形态=records[k]['form'],
                          人数=serv,总分钟=time if time.isdigit() else '',约分钟=time[1:] if time.startswith('~') else '',
-                         投料=i,对齐=hits,步骤=j,工具='、'.join(src['tools']),摘要=summary,许可=src['license'],
+                         投料=i,对齐=hits,步骤=j,工具='、'.join(src['tools']),摘要=summary,附注=src.get('note',''),许可=src['license'],
                          访问=src['accessed'],版本=src['version'],定位=src['locator'],链接=src['url'],SHA256=src['sha256']))
     assert len(records)==len(sources)
     export('index.csv',rows)

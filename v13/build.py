@@ -7,6 +7,7 @@ import re
 from rdflib import Graph, RDF, RDFS, OWL, Literal, URIRef
 import pantry
 
+from .food import PRODUCTS
 from .catalog import R, P, digest, label, form_for_title, fast_enabled
 
 ALIASES = {
@@ -78,6 +79,8 @@ class Builder:
         if entry:
             compound = entry["按制品核配方"] == "是"
             candidates = [URIRef(entry["IRI"])]
+        if cls==R.Ingredient and name in PRODUCTS:
+            compound=True
         if review:
             candidates = []
         if candidates and not compound:

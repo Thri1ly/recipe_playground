@@ -158,9 +158,9 @@ class Catalog:
     def entity_index(self):
         return self.build_index()
 
-    def staging_overlay(self, personal):
+    def staging_overlay(self, personal, into=None):
         """Reason over referenced entries only, retaining their schema and evidence."""
-        graph = Graph()
+        graph = Graph() if into is None else into
         graph += self.taxonomy
         graph += self.corpus
         directory = self.directory
@@ -190,7 +190,8 @@ class Catalog:
                 item = data.value(event, R.refersToIngredient)
                 ref = str(data.value(event, R.usageEvidence))
                 n = int(ref.split(":")[1])
-                for kind in self.overlay.objects(item, RDF.type):
+                for kind in {kind for part in self.overlay.transitive_objects(item,R.hasComponent)
+                             for kind in self.overlay.objects(part,RDF.type)}:
                     if not str(kind).startswith(str(T)):
                         continue
                     evidence.append(dict(ingredient=label(data, item) or label(self.base,item), iri=str(item),

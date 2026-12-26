@@ -99,7 +99,7 @@ def multi(pipe, realize=False):
     pre = pipe.preview(draft, realize=realize, **args)
     if realize:
         assert str(P[pre["key"]]) in pre["checks"]["FishSoupRecipe"]
-        assert stages.get("hermit_jvm") and not stages.get("classify_jvm")
+        assert stages.get("realize_jvm") and not stages.get("classify_jvm")
         assert db.snapshot() == snap
         return dict(classification=pre["checks"], unchanged=True)
     saved = pipe.confirm(draft, pre["token"], confirmed=True, accept_new=True, **args)
@@ -121,10 +121,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("cases", nargs="*", default=["tool", "missing", "cycle", "dl", "disjoint",
                                                     "cross", "timeout", "bad_output", "multi", "realize"])
+    parser.add_argument("--mode", choices=("0","1","both"), default="both")
     args = parser.parse_args()
     instrument()
     reference = {}
-    for fast in ("0", "1"):
+    for fast in (("0","1") if args.mode=="both" else (args.mode,)):
         os.environ["RECIPE_INFERENCE_FAST"] = fast
         catalog = Catalog()
         for case in args.cases:

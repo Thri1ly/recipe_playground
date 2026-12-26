@@ -66,10 +66,11 @@ function cards(data,find=false){
  }).join('');
  grid.querySelectorAll('button').forEach(el=>el.onclick=()=>detail(el.dataset.key))
 }
-const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r.private,'鱼虾海鲜':r=>r.ingredients.some(i=>i.groups.some(g=>['鱼','虾','贝类'].includes(g))),'蔬菜':r=>r.ingredients.some(i=>i.groups.includes('蔬菜')),'汤羹':r=>r.form==='汤羹','主食':r=>['粥','拌面','汤面','米饭'].includes(r.form),'30 分钟内':r=>r.minutes&&r.minutes<=30};
+const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r.private,'鱼虾海鲜':r=>r.ingredients.some(i=>i.groups.some(g=>['鱼','虾','贝类'].includes(g))),'蔬菜':r=>r.ingredients.some(i=>i.groups.includes('蔬菜'))&&!r.ingredients.some(i=>!i.optional&&i.groups.some(g=>['肉','鱼','虾','贝类'].includes(g))),'汤羹':r=>r.form==='汤羹','主食':r=>['粥','拌面','汤面','米饭'].includes(r.form),'30 分钟内':r=>r.minutes&&r.minutes<=30};
 function browse(){
  const q=$('search').value.trim();
- const filtered=rows.filter(r=>tabs[tab](r)&&(['鱼汤','牛肉汤'].includes(q)?r.form==='汤羹'&&r.ingredients.some(i=>!i.optional&&i.groups.includes(q.slice(0,-1))):[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])]),...r.plans.flatMap(p=>p.names)].some(s=>s.toLowerCase().includes(q.toLowerCase()))));
+ const group=({'禽':'禽肉','禽类':'禽肉','肉类':'肉','鱼类':'鱼'})[q]||q;
+ const filtered=rows.filter(r=>tabs[tab](r)&&(['肉','鱼','虾','贝类','禽肉','鸡肉','鸭肉','猪肉','牛肉','羊肉'].includes(group)?r.ingredients.some(i=>!i.optional&&i.groups.includes(group)):['鱼汤','牛肉汤'].includes(q)?r.form==='汤羹'&&r.ingredients.some(i=>!i.optional&&i.groups.includes(q.slice(0,-1))):[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])]),...r.plans.flatMap(p=>p.names)].some(s=>s.toLowerCase().includes(q.toLowerCase()))));
  $('count').textContent=filtered.length+' 篇';
  $('tabs').innerHTML=Object.keys(tabs).map(k=>'<button class="'+(tab===k?'on':'')+'">'+k+'</button>').join('');
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;browse()});
@@ -96,7 +97,7 @@ async function recommend(){
  const seq=++serial;
  const q={text:$('wish').value.trim(),ingredient:$('food').value,form:$('form').value,minutes:+$('time').value||null,in_stock:$('stock').checked,tools_ready:$('ready').checked};
  const d=await api('recommend',q);if(seq!==serial)return;
- const i=d.intent, conditions=[...new Set([...i.require,...i.forms,...i.avoid.map(x=>'避开'+x)])];
+ const i=d.intent, conditions=[...new Set([...i.require,...i.forms,...i.avoid.map(x=>'避开'+x),...(i.allergens||[]).map(x=>'过敏排除 '+x)])];
  if(i.minutes!==null)conditions.push(i.minutes+' 分钟内');
  $('profile').textContent='本地规则 · '+(kitchen.enabled?'使用厨房档案':'不使用库存与调料声明')+' · 忌口与过敏原 '+([...kitchen.avoid,...kitchen.allergens].join('、')||'未设置');
  $('criteria').innerHTML='<h2>'+d.results.length+' 道符合 <small>'+esc(conditions.join(' ＋ ')||'不限食材与形态')+'</small></h2>'+(i.unknown.length?'<p class="warn">暂未识别 '+esc(i.unknown.join('、'))+'，请换个说法或使用筛选。</p>':'')+'<p class="muted">'+esc(Object.entries(d.excluded).map(([k,v])=>k+' '+v+' 道').join(' · '))+'</p>';
@@ -108,7 +109,7 @@ $('query').onchange=e=>{if(e.target.id!=='wish')recommend()};
 for(const s of ['想吃鱼且要喝汤','想吃虾','想喝汤','30 分钟内']){
  const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>{$('wish').value=s;recommend()};$('ideas').append(b)
 }
-for(const [id,items] of Object.entries({food:'鱼 虾 贝类 禽肉 猪肉 牛肉 鸡蛋 蔬菜 水果 谷物'.split(' '),form:'汤羹 汤面 粥 米饭 蒸蛋羹 拌面 饮品 炒菜 凉拌 糕点'.split(' ')}))for(const v of items)$(id).add(new Option(v,v));
+for(const [id,items] of Object.entries({food:'鱼 虾 贝类 肉 禽肉 猪肉 牛肉 鸡蛋 蔬菜 水果 谷物'.split(' '),form:'汤羹 汤面 粥 米饭 蒸蛋羹 拌面 饮品 炒菜 凉拌 糕点'.split(' ')}))for(const v of items)$(id).add(new Option(v,v));
 function route(){
  serial++;const find=location.hash==='#find', week=location.hash==='#week', lab=location.hash==='#lab';
  $('find').hidden=!find;$('book').hidden=find||week||lab;$('week').hidden=!week;$('grid').hidden=week||lab;$('lab').hidden=!lab;
@@ -138,7 +139,7 @@ async function detail(key){
  d.ingredients.map(i=>'<div class="row"><b>'+esc(i.name)+(i.optional?'（可选）':'')+'</b><span>'+esc(i.amount)+'　<small>L'+i.line+'</small></span></div>').join('')+
  '<h3>需要的厨具</h3>'+esc(d.plans.map(p=>p.names.join('、')+(p.complete?'':'（未核全）')).join(' 或 ')||'未知')+
  '<h3>厨房核查</h3>'+comparison(d)+'<small>仅核对已登记成分，不能证明成品安全。</small>'+
- '<h3>制作步骤</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
+ (d.source.note?'<p>附注 · '+esc(d.source.note)+'</p>':'')+'<h3>制作步骤</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
  '</ol><h3>'+(d.supplement?'来源与摘要':d.lineage?'改良稿记录':'来源与原文')+'</h3><small>'+esc(d.lineage?'实验室生成，非底菜原文':origin)+'</small><details><summary>'+(d.supplement?'核对摘要与定位':'逐行核对原文')+'</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
  if(d.private){
   if(!d.lineage)$('change').onclick=()=>edit(d);
