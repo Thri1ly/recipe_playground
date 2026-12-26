@@ -25,7 +25,7 @@ def main():
         path = Path(tmp) / "staged.nt"
         staged.serialize(path, format="nt", encoding="utf-8")
         cp = os.pathsep.join(map(str, (tmp, hermit, hermit / "HermiT.jar")))
-        subprocess.run(["javac", "-proc:none", "-cp", cp, "-d", tmp, "v13/Classify.java",
+        subprocess.run(["javac", "-proc:none", "-sourcepath", tmp, "-cp", cp, "-d", tmp, "v13/Classify.java",
                         "scripts/CompareClasses.java"], check=True, timeout=60)
         subprocess.run(["java", "-Xmx2g", "-cp", cp, "CompareClasses", path.as_uri()],
                        check=True, timeout=600)
