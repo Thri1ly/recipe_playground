@@ -74,6 +74,8 @@ class UserKB:
     def kitchen(self):
         if self.file.exists():
             with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+                if not db.execute("SELECT 1 FROM sqlite_master WHERE name='kitchen'").fetchone():
+                    return Kitchen()
                 row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone()
                 if row:
                     return Kitchen.model_validate_json(row[0])
@@ -81,6 +83,9 @@ class UserKB:
 
     @staticmethod
     def _snapshot(db):
+        # The initial CREATE TABLE is rolled back too if the first write fails.
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='recipes'").fetchone():
+            return Snapshot()
         rows = db.execute("SELECT key,source,fingerprint,payload,triples FROM recipes ORDER BY key")
         return Snapshot(tuple(Entry(*row) for row in rows))
 

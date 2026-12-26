@@ -1,0 +1,16 @@
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix p: <http://example.org/ontology/recipe/personal#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+p:PersonalRecipe a owl:Class ; rdfs:subClassOf rec:Recipe .
+p:sourceText a owl:DatatypeProperty .
+p:sourceHash a owl:DatatypeProperty .
+p:extractor a owl:DatatypeProperty .
+p:titleLine a owl:DatatypeProperty .
+p:sourceUrl a owl:DatatypeProperty .
+p:fetchedAt a owl:DatatypeProperty .
+p:equipmentEvidence a owl:DatatypeProperty .
+p:fitStatus a owl:DatatypeProperty .
+p:originalTerm a owl:DatatypeProperty .
+p:selectedTerm a owl:DatatypeProperty .

@@ -50,7 +50,7 @@ FORMS = {
 
 def form_for_title(name):
     # Only form, never ingredients. A soup base or 汤圆 does not imply soup.
-    if name.endswith(("鸡蛋羹", "蒸蛋羹", "蒸水蛋")):
+    if name.endswith(("蛋羹", "蒸水蛋")):
         return T.Custard
     if name.endswith(("汤面", "汤粉", "汤米线")):
         return T.SoupNoodles
