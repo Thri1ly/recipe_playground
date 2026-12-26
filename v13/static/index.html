@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三餐小记 · 我的食谱手账</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><div class="frame bar">
+<a class="logo" href="#book"><svg viewBox="0 0 52 50" width="46" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 21Q26 24 47 21Q43 40 26 41Q9 40 5 21Z" fill="currentColor"/><path d="M17 44h18M15 17c-8-8 9-6 2-13M26 16c-6-6 8-7 3-14M36 16l11-10"/><path d="M13 26q2 6 8 8" stroke="#fff7e9"/></svg>三餐小记</a>
+<nav><a href="#book" id="bookLink">食谱库</a><a href="#find" id="findLink">智能推荐</a></nav>
+<div class="actions"><button id="kitchen">我的厨房</button><button class="primary" id="add">录菜</button></div>
+</div></header>
+<main class="frame">
+<section id="book">
+<div id="hero"></div>
+<div class="heading"><h1>食谱手账 <small id="count"></small></h1><label class="search"><span id="mag"></span><input type="search" id="search" placeholder="搜索菜名、食材或厨具" aria-label="搜索菜名、食材或厨具"></label></div>
+<div class="tabs" id="tabs"></div></section>
+<section id="find" hidden>
+<div class="finder"><div class="eyebrow">今天吃什么</div><h1>说说你想吃的</h1>
+<form id="query"><div class="prompt"><input id="wish" maxlength="180" placeholder="例如，想吃鱼且要喝汤" aria-label="说说你想吃的"><button class="primary">找食谱</button></div>
+<div id="ideas"></div>
+<div class="filters">
+<label>食材<select id="food"><option value="">不限食材</option></select></label>
+<label>形态<select id="form"><option value="">不限形态</option></select></label>
+<label>总时长<select id="time"><option value="">不限时间</option><option value="15">15 分钟内</option><option value="30">30 分钟内</option><option value="60">60 分钟内</option></select></label>
+<label><input type="checkbox" id="stock">只用现有食材</label>
+<label><input type="checkbox" id="ready">厨具齐全</label>
+<button type="button" id="reset">重置</button></div></form>
+<div id="profile"></div></div>
+<div id="criteria"></div>
+</section>
+<section id="grid" aria-live="polite">正在翻开手账…</section>
+<footer>三餐小记 &nbsp; / &nbsp; 本机保存 &nbsp; · &nbsp; HowToCook 公开食谱与个人收藏</footer>
+</main>
+<dialog id="sheet"><div class="top"><h2 id="caption"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

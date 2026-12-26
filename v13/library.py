@@ -1,0 +1,205 @@
+"""Read models and deterministic intent parser. All explicit conditions are conjunctive."""
+import json
+import re
+from collections import Counter
+from typing import Protocol
+
+from rdflib import RDF
+from pydantic import Field
+
+from .catalog import ROOT, P, R, T, label
+from .build import ALIASES
+from .risk import GROUPS, assess, canonical
+from .store import Contract, Names
+
+NUTRI = json.loads((ROOT / "v12/out/contributions.json").read_bytes())
+FORMS = ["汤羹", "汤面", "粥", "米饭", "蒸蛋羹", "拌面", "饮品", "炒菜", "凉拌", "糕点"]
+PHOTOS = {p.stem for p in (ROOT / "v13/static/photos").glob("*.webp")}
+ORDER = "R11 R19 R45 R27 R25 R06 R42 R37 R04 R30 R18 R12 R38 R05 R14 R20 R31 R44 R46 R51 R33".split()
+
+
+class Conditions(Contract):
+    require: Names = []
+    avoid: Names = []
+    forms: Names = []
+    minutes: int | None = Field(None, gt=0, le=1440)
+    unknown: Names = []
+
+
+class Request(Contract):
+    text: str = Field("", max_length=180)
+    ingredient: str = Field("", max_length=64)
+    form: str = Field("", max_length=32)
+    minutes: int | None = Field(None, gt=0, le=1440)
+    in_stock: bool = False
+    tools_ready: bool = False
+
+
+class IntentParser(Protocol):
+    def __call__(self, text: str, vocabulary: set[str]) -> Conditions: ...
+
+
+def local_parser(text, vocabulary):
+    aliases = {"鱼类":"鱼", "猪":"猪肉", "牛":"牛肉", "禽":"禽肉", "汤":"汤羹", "羹":"汤羹",
+               "鸡":"鸡肉", "青菜":"蔬菜", "虾类":"虾", "番茄":"西红柿", "喝的":"饮品"}
+    terms = sorted(vocabulary | set(aliases) | set(FORMS) | set(GROUPS), key=lambda v: (-len(v),v))
+    rest = text.strip()
+    result = Conditions()
+    negative = False
+    list_negative = False
+    while rest:
+        if m := re.match(r"[\s，、,。？?！!]+|而且|并且|还要|还想|同时|且|和|也", rest):
+            rest = rest[m.end():]
+            negative = list_negative and m[0] in ("、","和")
+        elif m := re.match(r"(?:不想吃|不要|不吃|不含|忌口|避开|别放|无|去掉)", rest):
+            rest = rest[m.end():]
+            negative = True
+        elif m := re.match(r"(?:我|今天|晚餐|午餐|晚上|中午|想要|想|要|吃|喝|做|来|点|一碗|一些|有|的|推荐|给我|请|含|个|道|菜谱|以内)", rest):
+            rest = rest[m.end():]
+        elif m := re.match(r"(\d{1,4})\s*分钟(?:内|以内)?", rest):
+            result.minutes = int(m[1])
+            rest = rest[m.end():]
+        elif rest.startswith("鱼香"):
+            result.unknown.append("鱼香是口味，请到食谱库搜菜名")
+            break
+        elif word := next((v for v in terms if rest.startswith(v)), None):
+            item = aliases.get(word, canonical(word))
+            if negative and item in FORMS:
+                result.unknown.append("暂不支持排除形态")
+            else:
+                destination = result.avoid if negative else result.forms if item in FORMS else result.require
+                destination.append(item)
+            list_negative = negative
+            negative = False
+            rest = rest[len(word):]
+        else:
+            result.unknown.append(rest[:50])
+            break
+    if negative:
+        result.unknown.append("请补充忌口")
+    return result
+
+
+def quantity(g, node):
+    q = g.value(node, R.hasQuantity)
+    kind = str(g.value(q,R.quantityKind))
+    unit = g.value(q,R.hasUnit)
+    suffix = label(g,unit) if unit else ""
+    if kind == "Exact":
+        return f"{g.value(q,R.amount)} {suffix}"
+    if kind == "Range":
+        return f"{g.value(q,R['lower'])}–{g.value(q,R['upper'])} {suffix}"
+    if kind == "Unknown":
+        return "用量未知"
+    return str(g.value(q,R.description) or g.value(q,R.rawQuantityText) or "用量未知")
+
+
+def line(g, node, field):
+    return int(str(g.value(node, field)).split(":")[-1])
+
+
+class Library:
+    def __init__(self, catalog, snapshot):
+        self.catalog, self.snapshot = catalog, snapshot
+        self.graph = catalog.base + catalog.overlay + snapshot.graph()
+        self.private = {e.key: json.loads(e.payload) for e in snapshot.entries}
+        ids = [*self.private, *ORDER, *(i for i in catalog.records if i not in ORDER)]
+        self.rows = {i:self.project(i) for i in ids}
+
+    def project(self,key):
+        c, g = self.catalog, self.graph
+        draft = self.private.get(key)
+        rec = P[key] if draft else R[key]
+        ingredients = []
+        for u in g.objects(rec,R.hasIngredientUsage):
+            node = g.value(u,R.refersToIngredient)
+            tags = [tag for tag,cls in GROUPS.items() if (node,RDF.type,cls) in g]
+            if any((node,RDF.type,cls) in g for cls in (T.Vegetable,T.Grain,T.Aromatic,T.Fruit)) and "植物" not in tags:
+                tags.append("植物")
+            ingredients.append(dict(name=label(g,node), amount=quantity(g,u), groups=tags,
+                                    optional=bool(g.value(u,R.isOptional)), line=line(g,u,R.usageEvidence)))
+        ingredients.sort(key=lambda v:v["line"])
+        plans = []
+        for plan in sorted(g.objects(rec,R.hasEquipmentPlan)):
+            if not g.value(plan,R.compatible):
+                continue
+            plans.append(dict(names=sorted(label(g,n) for n in g.objects(plan,R.requiresEquipment)),
+                              complete=bool(g.value(plan,R.planComplete))))
+        cls, refs = c.forms.get(key,(None,[]))
+        form = str(g.value(rec,P.personalForm) or "") if draft else label(c.overlay,cls) if cls else ""
+        if draft and form:
+            refs = [draft["title"]["line"]]
+        minutes = g.value(rec,R.totalTimeMinutes)
+        approx = g.value(rec,R.estimatedTimeMinutes)
+        nut = NUTRI.get(key)
+        nutrition = None
+        if nut:
+            nutrition = {k:nut[k] for k in ("covered","total","status","subtotal")}
+        return dict(key=key, title=label(g,rec), private=bool(draft), form=form, form_lines=refs,
+                    ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,
+                    estimate=float(approx) if approx else None, time_ref=str(g.value(rec,R.timeSource)),
+                    complete=bool(g.value(rec,R.ingredientListComplete)), nutrition=nutrition,
+                    photo=key in PHOTOS)
+
+    def detail(self, key, kitchen):
+        row = self.rows[key]
+        g = self.graph
+        draft = self.private.get(key)
+        rec = P[key] if draft else R[key]
+        source = draft["source"] if draft else self.catalog.records[key]
+        lines = source["text"].splitlines() if draft else self.catalog.sources[key]
+        steps = sorted(g.objects(rec,R.hasStep),key=lambda s:int(g.value(s,R.stepIndex)))
+        return dict(**row, revision=self.snapshot.revision, draft=draft, source=source,
+                    lines=lines, steps=[dict(text=str(g.value(s,R.stepText)),line=line(g,s,R.stepEvidence))
+                                        for s in steps], **assess(g,rec,kitchen))
+
+    def recommend(self, query, kitchen, parser: IntentParser = local_parser):
+        vocabulary = {x["name"] for row in self.rows.values() for x in row["ingredients"]}
+        intent = parser(query.text, vocabulary)
+        if query.ingredient:
+            intent.require.append(canonical(query.ingredient))
+        if query.form:
+            intent.forms.append(query.form)
+        if query.minutes:
+            intent.minutes = min(intent.minutes or query.minutes,query.minutes)
+        required = set(intent.require)
+        stock = {canonical(i) for i in kitchen.ingredients} if kitchen.enabled else set()
+        tools = {ALIASES[R.Equipment].get(i,i) for i in kitchen.equipment} if kitchen.enabled else set()
+        results, excluded = [], Counter()
+        for key,row in self.rows.items():
+            items = row["ingredients"]
+            hits = [x for x in items if not x["optional"]]
+            terms = {t for x in hits for t in [x["name"],*x["groups"]]}
+            if intent.unknown or not required <= terms or any(f!=row["form"] for f in intent.forms):
+                excluded["食材或形态不符"] += 1
+                continue
+            if intent.minutes is not None and (not row["minutes"] or row["minutes"]>intent.minutes):
+                excluded["耗时超限或缺少明确总时长"] += 1
+                continue
+            rec = P[key] if row["private"] else R[key]
+            checks = assess(self.graph,rec,kitchen,intent.avoid)
+            effective = checks["personal_override" if kitchen.enabled else "public_conservative"]
+            if effective["status"] in ("冲突","未知"):
+                excluded["忌口或过敏原" + effective["status"]] += 1
+                continue
+            missing = sorted({x["name"] for x in hits} - stock)
+            choices = [(sorted(set(p["names"])-tools), p["complete"]) for p in row["plans"]]
+            needed, ready = min(choices or [([],False)],key=lambda p:(not p[1],len(p[0])))
+            if query.in_stock and (missing or not row["complete"] or not stock):
+                excluded["缺料或投料未知"] += 1
+                continue
+            if query.tools_ready and (needed or not ready or not tools):
+                excluded["厨具不足或方案未知"] += 1
+                continue
+            reasons = [f'{x["name"]} L{x["line"]}' for x in hits if required.intersection([x["name"],*x["groups"]])]
+            if intent.forms:
+                reasons.append(row["form"]+" L"+",".join(map(str,row["form_lines"])))
+            if intent.minutes:
+                reasons.append(f'{row["minutes"]:g} 分钟')
+            if stock:
+                reasons.append(f"现有 {len({x['name'] for x in hits} & stock)} 种")
+            results.append(dict(key=key,reasons=reasons,missing=missing if stock else None,
+                                tools=needed if tools else None, plan_complete=ready, **checks))
+        if stock or tools:
+            results.sort(key=lambda r:(len(r["missing"] or []),len(r["tools"] or [])))
+        return dict(intent=intent.model_dump(), results=results, excluded=excluded, profile=kitchen.enabled)
