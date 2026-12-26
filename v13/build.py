@@ -5,6 +5,7 @@ from decimal import Decimal
 import re
 
 from rdflib import Graph, RDF, RDFS, OWL, Literal, URIRef
+import pantry
 
 from .catalog import R, P, digest, label, form_for_title
 
@@ -70,16 +71,30 @@ class Builder:
     def resolve(self, cls, spelling, line):
         g = self.graph
         name = ALIASES.get(cls, {}).get(spelling, spelling)
+        entry = pantry.lookup(spelling) if cls == R.Ingredient else None
+        review = pantry.ambiguous().get(pantry.norm(spelling)) if cls == R.Ingredient else None
+        if entry:
+            name = entry["简中名"]
         candidates = self.index[cls, name]
         # A branded or unresolved compound is scoped to its evidence in v1.2.
         # Never inherit a different recipe's formulation or negative assessments.
         compound = cls == R.Ingredient and any(
             (v, RDF.type, R.CompoundIngredient) in self.catalog.base for v in candidates)
+        if entry:
+            compound = entry["按制品核配方"] == "是"
+            candidates = [URIRef(entry["IRI"])]
+        if review:
+            candidates = []
         if candidates and not compound:
             node = candidates[0]
             decision = "复用" if spelling == name else "别名"
+            # Preserve personal evidence types without redefining release entities.
+            if entry and entry["复用旧IRI"] == "否":
+                category = self.catalog.terms.get(name)
+                if category:
+                    g.add((node, RDF.type, category))
         else:
-            scope = self.key if compound else ""
+            scope = self.key if compound or review else ""
             node = P[cls.split("#")[-1] + digest(scope + name)[:24]]
             reused = (node, RDF.type, cls) in self.existing
             decision = "复用个人实体" if reused else "待确认"
@@ -87,18 +102,24 @@ class Builder:
             # of another recipe cannot leave an orphan.
             instance(g, node, cls, name)
             if cls == R.Ingredient:
-                category = self.catalog.terms.get(name)
+                category = None if review else self.catalog.terms.get(name)
                 if category and not compound:
                     g.add((node, RDF.type, category))
                 if compound:
                     g.add((node, RDF.type, R.CompoundIngredient))
                     props(g, node, componentListComplete=False, componentBasis="未核对当前制品的配方")
+                    if entry:
+                        put(g, node, pantry.NS.alignedIngredient, candidates[0])
                 assessment = instance(g, P[node.split("#")[-1] + "_status"], R.Assessment)
                 props(g, node, originStatus="lexical" if category and not compound else "unknown",
                       hasAssessment=assessment)
                 props(g, assessment, target="composition", status="unknown", basis="个人原文未核全，不排除忌口成分")
         self.matches.append(dict(kind=TYPES[cls], line=line, raw=spelling, name=name, iri=str(node),
                                  status=decision, alternatives=[str(v) for v in candidates if v != node]))
+        if entry:
+            self.matches[-1].update(directory=entry["IRI"], group=entry["分类"])
+        if review:
+            self.matches[-1]["review"] = review
         return node
 
     def build(self, draft):
@@ -140,9 +161,10 @@ class Builder:
         for idx, event in enumerate(draft.ingredients, 1):
             name = event.choice or event.text
             item = self.resolve(R.Ingredient, name, event.line)
-            kind = (None if (item, RDF.type, R.CompoundIngredient) in g
+            kind = (None if (item, RDF.type, R.CompoundIngredient) in g or self.matches[-1].get("review")
                     else self.catalog.terms.get(self.matches[-1]["name"]))
-            self.matches[-1]["category"] = label(self.catalog.overlay, kind) if kind else None
+            self.matches[-1]["category"] = (label(self.catalog.overlay, kind) if kind
+                                            else self.matches[-1].get("group"))
             usage = instance(g, P[f"{key}_u{idx}"], R.IngredientUsage)
             q = instance(g, P[f"{key}_q{idx}"], R.QuantitySpecification)
             props(g, rec, hasIngredientUsage=usage)

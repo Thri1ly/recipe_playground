@@ -1,5 +1,6 @@
 """Evidence in the public graph and household declarations stay separate."""
 from rdflib import RDF, Namespace
+import pantry
 from .catalog import CORE, R, T, label
 from .build import ALIASES
 
@@ -15,7 +16,7 @@ RELATED = {"贝类": {"牡蛎汁", "牡蛎", "生蚝", "鲍鱼"}, "牛奶": {"�
 
 def canonical(s):
     return {"奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
-            "虾类": "虾", **ALIASES[R.Ingredient]}.get(s, s)
+            "虾类": "虾", **ALIASES[R.Ingredient]}.get(s, pantry.preferred(s))
 
 
 def matches(name, target):

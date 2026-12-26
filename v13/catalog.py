@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, URIRef, Literal
+import pantry
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = URIRef("http://example.org/ontology/recipe")
@@ -108,6 +109,32 @@ class Catalog:
         if set(self.base.subjects(RDF.type, R.Recipe)) != {R[k] for k in self.records} or len(self.records) != 54:
             raise ValueError("发布集不完整")
         self.overlay.add((P.formEvidence, RDF.type, OWL.DatatypeProperty))
+        self.taxonomy = self.overlay
+        self.directory = pantry.graph()
+        self.overlay = self.taxonomy + self.directory
+        for node, cls in self.directory.subject_objects(RDF.type):
+            if str(cls).startswith(str(T)):
+                self.terms.setdefault(label(self.directory, node), cls)
+
+    def staging_overlay(self, personal):
+        """Reason over referenced entries only, retaining their schema and evidence."""
+        graph = Graph()
+        graph += self.taxonomy
+        directory = self.directory
+        nodes = set(personal.objects(None, R.refersToIngredient))
+        nodes.update(personal.objects(None, pantry.NS.alignedIngredient))
+        for node in list(nodes):
+            nodes.update(directory.objects(node, R.hasAssessment))
+            nodes.update(directory.objects(node, pantry.NS.source))
+            for group in directory.objects(node, pantry.NS.inGroup):
+                nodes.add(group)
+                nodes.update(directory.objects(group, pantry.NS.broader))
+        for kind in (OWL.Class, OWL.AnnotationProperty, OWL.ObjectProperty, OWL.DatatypeProperty):
+            nodes.update(directory.subjects(RDF.type, kind))
+        for node in nodes:
+            for triple in directory.triples((node, None, None)):
+                graph.add(triple)
+        return graph
 
     def audit(self):
         for key, row in self.records.items():
@@ -117,7 +144,7 @@ class Catalog:
                 item = self.base.value(event, R.refersToIngredient)
                 ref = str(self.base.value(event, R.usageEvidence))
                 n = int(ref.split(":")[1])
-                for kind in self.overlay.objects(item, RDF.type):
+                for kind in self.taxonomy.objects(item, RDF.type):
                     evidence.append(dict(ingredient=label(self.base, item), iri=str(item),
                                          category=label(self.overlay, kind), ref=ref,
                                          quote=self.sources[key][n-1]))

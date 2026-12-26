@@ -69,7 +69,7 @@ function cards(data,find=false){
 const tabs={'全部':()=>true,'我的食谱':r=>r.private,'鱼虾海鲜':r=>r.ingredients.some(i=>i.groups.some(g=>['鱼','虾','贝类'].includes(g))),'蔬菜':r=>r.ingredients.some(i=>i.groups.includes('蔬菜')),'汤羹':r=>r.form==='汤羹','主食':r=>['粥','拌面','汤面','米饭'].includes(r.form),'30 分钟内':r=>r.minutes&&r.minutes<=30};
 function browse(){
  const q=$('search').value.trim();
- const filtered=rows.filter(r=>tabs[tab](r)&&[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups]),...r.plans.flatMap(p=>p.names)].some(s=>s.includes(q)));
+ const filtered=rows.filter(r=>tabs[tab](r)&&[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])]),...r.plans.flatMap(p=>p.names)].some(s=>s.toLowerCase().includes(q.toLowerCase())));
  $('count').textContent=filtered.length+' 道';
  $('tabs').innerHTML=Object.keys(tabs).map(k=>'<button class="'+(tab===k?'on':'')+'">'+k+'</button>').join('');
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;browse()});
@@ -79,6 +79,19 @@ function browse(){
 }
 function clearBook(){tab='全部';$('search').value='';browse()}
 $('search').oninput=browse;
+$('directory').onclick=()=>{
+ sheet('食材与调料查询','<label>名称、别名或分类<input id="term" type="search" maxlength="64" placeholder="例如，郫县豆瓣、oregano、高汤"></label><small>仅供查词，不代表已有库存。可调味是一种用途，配方和忌口成分需另核。</small><div id="lookup" aria-live="polite"></div>');
+ const input=$('term'), out=$('lookup');
+ let request=0;
+ input.oninput=async()=>{
+  const id=++request, d=await api('ingredients?q='+encodeURIComponent(input.value.trim()));
+  if(id!==request)return;
+  out.innerHTML=(d.review?'<p class="notice">需确认 · '+esc(d.review.说明)+' · '+esc(d.review.候选)+'</p>':'')+
+   '<p>共 '+d.count+' 项'+(d.count>d.items.length?'，显示前 '+d.items.length+' 项，请细化检索':'')+'</p>'+
+   d.items.map(r=>'<div class="row"><div><b>'+esc(r.简中名)+'</b> · '+esc(r.英文名)+'<br><small>'+esc(r.分类)+(r.可调味==='是'?' · 可调味':'')+(r.按制品核配方==='是'?' · 配方待核':'')+'<br>'+esc(r.别名.split('|').join('、'))+'</small></div><a target="_blank" rel="noreferrer" href="'+esc(r.来源网址)+'">'+esc(r.来源+' · '+r.记录定位)+'</a></div>').join('');
+ };
+ input.value=$('search').value.slice(0,64);input.focus();input.oninput();
+};
 async function recommend(){
  const seq=++serial;
  const q={text:$('wish').value.trim(),ingredient:$('food').value,form:$('form').value,minutes:+$('time').value||null,in_stock:$('stock').checked,tools_ready:$('ready').checked};
@@ -220,7 +233,8 @@ function preview(existing,body,p){
  sheet('入库预览 · '+d.title.text,'<div class="notice">SHACL、OWL 2 DL、HermiT 均通过 · '+p.checks.triples+' 条三元组</div><p>'+esc(d.source.url||'本地摘文')+' · '+esc(d.source.fetched_at||d.extractor)+' · '+esc(p.form||'形态未知')+'</p>'+
  '<h3>用料</h3>'+d.ingredients.map(i=>'<div class="row"><b>'+esc(i.choice||i.text)+(i.optional?'（可选）':'')+'</b><span>'+esc(i.amount||'用量未知')+' · L'+i.line+'</span></div>').join('')+
  '<h3>厨具</h3>'+esc(d.equipment.map(i=>i.text+' L'+i.line).join('、')||'未知')+'<h3>步骤</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' · L'+s.line+'</li>').join('')+'</ol>'+
- '<details><summary>核对实体、别名与原文</summary>'+p.matches.map(m=>'<p>'+esc(m.raw+' → '+m.name+' · '+m.status)+'<br><small>'+esc(m.iri+' · L'+m.line+' '+lines[m.line-1])+'</small></p>').join('')+'</details>'+
+ '<details><summary>核对实体、别名与原文</summary>'+p.matches.map(m=>'<p>'+esc(m.raw+' → '+m.name+' · '+m.status+(m.group?' · '+m.group:''))+'<br><small>'+esc(m.iri+' · L'+m.line+' '+lines[m.line-1])+'</small></p>').join('')+'</details>'+
+ p.matches.filter(m=>m.review).map(m=>'<p class="notice">'+esc(m.raw+' 未自动匹配 · '+m.review.说明+' · '+m.review.候选)+'</p>').join('')+
  (p.pending.length?'<label><input type="checkbox" id="accept"> 确认新增 '+esc(p.pending.join('、'))+'</label>':'')+
  '<div class="actions">'+button('back','返回修订')+button('save','确认保存','primary')+'</div><div id="status"></div>');
  $('back').onclick=()=>correct(existing,d);

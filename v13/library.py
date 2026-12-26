@@ -5,6 +5,7 @@ from collections import Counter
 from typing import Protocol
 
 from rdflib import RDF
+import pantry
 from pydantic import Field
 
 from .catalog import ROOT, P, R, T, label
@@ -42,7 +43,8 @@ class IntentParser(Protocol):
 def local_parser(text, vocabulary):
     aliases = {"鱼类":"鱼", "猪":"猪肉", "牛":"牛肉", "禽":"禽肉", "汤":"汤羹", "羹":"汤羹",
                "鸡":"鸡肉", "青菜":"蔬菜", "虾类":"虾", "番茄":"西红柿", "喝的":"饮品"}
-    terms = sorted(vocabulary | set(aliases) | set(FORMS) | set(GROUPS), key=lambda v: (-len(v),v))
+    terms = sorted(vocabulary | set(aliases) | set(FORMS) | set(GROUPS) | set(pantry.ambiguous()),
+                   key=lambda v: (-len(v),v))
     rest = text.strip()
     result = Conditions()
     negative = False
@@ -62,9 +64,11 @@ def local_parser(text, vocabulary):
         elif rest.startswith("鱼香"):
             result.unknown.append("鱼香是口味，请到食谱库搜菜名")
             break
-        elif word := next((v for v in terms if rest.startswith(v)), None):
+        elif word := next((v for v in terms if rest[:len(v)].casefold() == v.casefold()), None):
             item = aliases.get(word, canonical(word))
-            if negative and item in FORMS:
+            if pantry.norm(word) in pantry.ambiguous():
+                result.unknown.append(word + " 需要确认具体原料")
+            elif negative and item in FORMS:
                 result.unknown.append("暂不支持排除形态")
             else:
                 destination = result.avoid if negative else result.forms if item in FORMS else result.require
@@ -117,7 +121,10 @@ class Library:
             tags = [tag for tag,cls in GROUPS.items() if (node,RDF.type,cls) in g]
             if any((node,RDF.type,cls) in g for cls in (T.Vegetable,T.Grain,T.Aromatic,T.Fruit)) and "植物" not in tags:
                 tags.append("植物")
-            ingredients.append(dict(name=label(g,node), amount=quantity(g,u), groups=tags,
+            name = label(g,node)
+            entry = pantry.lookup(name)
+            ingredients.append(dict(name=name, amount=quantity(g,u), groups=tags,
+                                    aliases=pantry.words(entry) if entry else [],
                                     optional=bool(g.value(u,R.isOptional)), line=line(g,u,R.usageEvidence)))
         ingredients.sort(key=lambda v:v["line"])
         plans = []
@@ -164,7 +171,8 @@ class Library:
                                         for s in steps], **assess(g,rec,kitchen))
 
     def recommend(self, query, kitchen, parser: IntentParser = local_parser):
-        vocabulary = {x["name"] for row in self.rows.values() for x in row["ingredients"]}
+        vocabulary = {term for row in self.rows.values() for x in row["ingredients"]
+                      for term in [x["name"], *x["aliases"]]}
         intent = parser(query.text, vocabulary)
         if query.ingredient:
             intent.require.append(canonical(query.ingredient))
@@ -179,7 +187,7 @@ class Library:
         for key,row in self.rows.items():
             items = row["ingredients"]
             hits = [x for x in items if not x["optional"]]
-            terms = {t for x in hits for t in [x["name"],*x["groups"]]}
+            terms = {t for x in hits for t in [canonical(x["name"]),*x["groups"]]}
             if intent.unknown or not required <= terms or any(f!=row["form"] for f in intent.forms):
                 excluded["食材或形态不符"] += 1
                 continue
@@ -192,7 +200,7 @@ class Library:
             if effective["status"] in ("冲突","未知"):
                 excluded["忌口或过敏原" + effective["status"]] += 1
                 continue
-            missing = sorted({x["name"] for x in hits} - stock)
+            missing = sorted({x["name"] for x in hits if canonical(x["name"]) not in stock})
             choices = [(sorted(set(p["names"])-tools), p["complete"]) for p in row["plans"]]
             needed, ready = min(choices or [([],False)],key=lambda p:(not p[1],len(p[0])))
             if query.in_stock and (missing or not row["complete"] or not stock):
@@ -201,13 +209,13 @@ class Library:
             if query.tools_ready and (needed or not ready or not tools):
                 excluded["厨具不足或方案未知"] += 1
                 continue
-            reasons = [f'{x["name"]} L{x["line"]}' for x in hits if required.intersection([x["name"],*x["groups"]])]
+            reasons = [f'{x["name"]} L{x["line"]}' for x in hits if required.intersection([canonical(x["name"]),*x["groups"]])]
             if intent.forms:
                 reasons.append(row["form"]+" L"+",".join(map(str,row["form_lines"])))
             if intent.minutes:
                 reasons.append(f'{row["minutes"]:g} 分钟')
             if stock:
-                reasons.append(f"现有 {len({x['name'] for x in hits} & stock)} 种")
+                reasons.append(f"现有 {len({canonical(x['name']) for x in hits} & stock)} 种")
             results.append(dict(key=key,reasons=reasons,missing=missing if stock else None,
                                 tools=needed if tools else None, plan_complete=ready, **checks))
         if stock or tools:

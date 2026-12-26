@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, StringConstraints, model_validator
+import pantry
 
 from .store import Contract, Name
 
@@ -141,6 +142,10 @@ def offline(text: str):
                 data["equipment"].append(Ref(line=n, text=part))
                 continue
             m = re.fullmatch(rf"([一-鿿]+?)\s*({QTY})?", part)
+            if not m:
+                match = re.fullmatch(rf"(.+?)\s*({QTY})?", part)
+                if match and (pantry.lookup(match[1]) or pantry.norm(match[1]) in pantry.ambiguous()):
+                    m = match
             if not m or re.search("或者|可选|适量.+|少许.+", part):
                 raise ValueError(f"L{n} 无法可靠拆分用料，请人工修订")
             data["ingredients"].append(Ingredient(line=n, text=m[1], amount=m[2]))

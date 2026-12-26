@@ -5,6 +5,7 @@ import unicodedata
 from urllib.parse import unquote
 
 from rdflib import Graph
+import pantry
 
 from . import checks
 from .build import ALIASES, Builder, put
@@ -19,7 +20,7 @@ def normalized(text):
 
 def fingerprint(draft):
     aliases = ALIASES[R.Ingredient]
-    items = sorted((aliases.get(i.choice or i.text, i.choice or i.text),
+    items = sorted((pantry.preferred(aliases.get(i.choice or i.text, i.choice or i.text)),
                     re.sub(r"\s+", "", i.amount or ""), i.optional) for i in draft.ingredients)
     return digest(json.dumps([items, [normalized(s.text) for s in draft.steps]], ensure_ascii=False))
 
@@ -95,7 +96,7 @@ class Pipeline:
                 raise ValueError("草稿或库版本已变化，请重新预览")
             if pending and accept_new is not True:
                 raise ValueError("请先核对并明确接受所有待确认实体")
-        staged = (self.catalog.base + self.catalog.overlay + Graph().parse(ROOT / "v13/personal.ttl")
+        staged = (self.catalog.base + self.catalog.staging_overlay(personal + delta) + Graph().parse(ROOT / "v13/personal.ttl")
                   + personal + delta)
         result = checks.check(staged, self.catalog.base, realize=realize)
         return dict(**preview, token=stamp, checks=result), entry

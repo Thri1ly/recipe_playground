@@ -1,5 +1,7 @@
 # 三餐小记 v1.4 · 本机使用
 
+新增[食材与调料目录](../pantry/README.md) · [清单](../pantry/ingredients.csv) · [数据与验证报告](../pantry/REPORT.md)。[8743 独立演示](http://127.0.0.1:8743/#book)使用新目录，启动命令为 `./notebook.ps1 start -Demo -Port 8743`。以下 8742 是上一版试用实例。
+
 [食谱库](http://127.0.0.1:8742/#book) · [智能推荐](http://127.0.0.1:8742/#find) · [周计划](http://127.0.0.1:8742/#week) · [创新实验室](http://127.0.0.1:8742/#lab)
 
 [执行报告与终审步骤](ACCEPTANCE.md) · [风味出处](SOURCES.md) · [周计划中期复核](REVIEW.md)

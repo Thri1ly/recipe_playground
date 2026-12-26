@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
 import uvicorn
+import pantry
 
 from .catalog import ROOT
 from .contract import Draft, offline, Text
@@ -91,6 +92,12 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/api/session")
     def session():
         return dict(token=token,pid=os.getpid(),app="recipe-v13",port=port)
+
+    @app.get("/api/ingredients")
+    def ingredients(q: str = ""):
+        if len(q) > 64:
+            raise HTTPException(422, "检索词过长")
+        return pantry.search(q)
 
     @app.get("/api/recipes")
     def listing():
