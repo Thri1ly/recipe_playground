@@ -10,9 +10,9 @@ from rdflib.paths import Path as RDFPath
 import pantry
 from pydantic import Field
 
-from .catalog import ROOT, P, R, T, label, fast_enabled
+from .catalog import ROOT, P, R, T, label, fast_enabled, digest
 from .build import ALIASES
-from .food import ALLERGY_TERMS, families
+from .food import ALLERGY_TERMS, families, browse_tags
 from .risk import GROUPS, assess, canonical
 from .store import Contract, Names
 
@@ -22,7 +22,21 @@ PHOTOS = {p.stem for p in (ROOT / "v13/static/photos").glob("*.webp")}
 ORDER = "R11 R19 R45 R27 R25 R06 R42 R37 R04 R30 R18 R12 R38 R05 R14 R20 R31 R44 R46 R51 R33".split()
 
 
+def vegetarian_evidence():
+    raw = (ROOT/"v12/out/extended.json").read_bytes()
+    if digest(raw) != "fd26ac0af92862e7e714c103c75b1095a86352595a7972a6fcaf80037c011886":
+        raise ValueError("原有素食推理证据版本不匹配")
+    return {key for key,cls in json.loads(raw)["cq6"] if cls=="VegetarianRecipe"}
+
+
+VEGETARIAN = vegetarian_evidence()
+DEFINITIONS = {"素菜":"仅限有蛋奶素推理证据的食谱，含纯素，可含蛋奶",
+               "荤菜":"必选投料含肉、禽、鱼、虾或贝类，含汤和主食",
+               "快手":"明确总时长不超过 20 分钟，不采用估时"}
+
+
 class Conditions(Contract):
+    styles: Names = []
     require: Names = []
     avoid: Names = []
     allergens: Names = []
@@ -51,6 +65,7 @@ def local_parser(text, vocabulary):
     if "过敏" not in text:
         return _parse_food(text,vocabulary)
     invalid = Conditions(unknown=["请确认过敏原，例：对花生和牛奶过敏。歧义或不支持的说法请在厨房核对"])
+    text = re.sub(r"(?<=过敏)\s+(?=我?想|要|不|忌|避开|我?对)", "；", text)
     text = re.sub(r"\s*([，,])\s*(?=(?:我?对|想|要|不|忌|避开))", "；",text)
     parts = re.split(r"但是|但|不过(?=我?对)|并且|而且|同时|[；;。]|(?<=过敏)[，,、和且]|(?<=过敏)(?=想|要|不)|且", text)
     foods, allergens = [], []
@@ -109,8 +124,14 @@ def _parse_food(text, vocabulary):
             if m[0].startswith("想"):
                 negative = list_negative = False
             rest = rest[m.end():]
+        elif m := re.match(r"(素菜|荤菜|快手)(?:菜)?", rest):
+            if negative:
+                result.unknown.append("请直接指定需要的类别")
+                break
+            result.styles.append(m[1])
+            rest=rest[m.end():]
         elif m := re.match(r"(\d{1,4})\s*分钟(?:内|以内)?", rest):
-            result.minutes = int(m[1])
+            result.minutes = min(result.minutes or 1440,int(m[1]))
             rest = rest[m.end():]
         elif rest.startswith("鱼香"):
             result.unknown.append("鱼香是口味，请到食谱库搜菜名")
@@ -130,6 +151,10 @@ def _parse_food(text, vocabulary):
         else:
             result.unknown.append(rest[:50])
             break
+    if "快手" in result.styles:
+        result.minutes=min(result.minutes if result.minutes is not None else 20,20)
+    if {"素菜","荤菜"} <= set(result.styles):
+        result.unknown.append("素菜与荤菜不能同时指定")
     if negative:
         result.unknown.append("请补充忌口")
     return result
@@ -140,10 +165,12 @@ def quantity(g, node):
     kind = str(g.value(q,R.quantityKind))
     unit = g.value(q,R.hasUnit)
     suffix = label(g,unit) if unit else ""
+    def display(n):
+        return re.sub(r"^([+-]?\d+)\.0+$",r"\1",str(n))
     if kind == "Exact":
-        return f"{g.value(q,R.amount)} {suffix}"
+        return f"{display(g.value(q,R.amount))} {suffix}"
     if kind == "Range":
-        return f"{g.value(q,R['lower'])}–{g.value(q,R['upper'])} {suffix}"
+        return f"{display(g.value(q,R['lower']))}–{display(g.value(q,R['upper']))} {suffix}"
     if kind == "Unknown":
         return "用量未知"
     return str(g.value(q,R.description) or g.value(q,R.rawQuantityText) or "用量未知")
@@ -231,11 +258,17 @@ class Library:
         nutrition = None
         if nut:
             nutrition = {k:nut[k] for k in ("covered","total","status","subtotal")}
-        return dict(key=key, title=label(g,rec), supplement=key in c.versions, private=bool(draft), form=form, form_lines=refs,
+        row = dict(key=key, title=label(g,rec), supplement=key in c.versions, private=bool(draft), form=form, form_lines=refs,
                     ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,
                     estimate=float(approx) if approx else None, time_ref=str(g.value(rec,R.timeSource)),
                     complete=bool(g.value(rec,R.ingredientListComplete)), nutrition=nutrition,
-                    photo=key in PHOTOS)
+                    photo=key in PHOTOS, derived=bool(g.value(rec,P.derivedFrom)))
+        # Kneaded wrappers with a filling belong with staples, even when the
+        # second filling is seafood. Require both flour and actual step evidence.
+        if any(i["name"]=="面粉" and not i["optional"] for i in ingredients):
+            steps = "".join(str(g.value(step,R.stepText)) for step in g.objects(rec,R.hasStep))
+            row["wrapped"] = "擀" in steps and "包入" in steps
+        return dict(**row, **browse_tags(row))
 
     def detail(self, key, kitchen):
         row = self.rows[key]
@@ -272,12 +305,19 @@ class Library:
         stock = {canonical(i) for i in kitchen.ingredients} if kitchen.enabled else set()
         tools = {ALIASES[R.Equipment].get(i,i) for i in kitchen.equipment} if kitchen.enabled else set()
         results, excluded = [], Counter()
+        incomplete = 0
         for key,row in self.rows.items():
             items = row["ingredients"]
             hits = [x for x in items if not x["optional"]]
             terms = {t for x in hits for t in [canonical(x["name"]),*x["groups"]]}
             if intent.unknown or not required <= terms or any(f!=row["form"] for f in intent.forms):
                 excluded["食材或形态不符"] += 1
+                continue
+            if "素菜" in intent.styles and (key not in VEGETARIAN or row["private"] or not row["complete"]):
+                excluded["无蛋奶素证据"] += 1
+                continue
+            if "荤菜" in intent.styles and not terms.intersection({"肉","鱼","虾","贝类","禽肉"}):
+                excluded["未见必选荤料"] += 1
                 continue
             if intent.minutes is not None and (not row["minutes"] or row["minutes"]>intent.minutes):
                 excluded["耗时超限或缺少明确总时长"] += 1
@@ -287,6 +327,7 @@ class Library:
             effective = checks["personal_override" if kitchen.enabled else "public_conservative"]
             if effective["status"] in ("冲突","未知"):
                 excluded["忌口或过敏原" + effective["status"]] += 1
+                incomplete += int(effective["status"]=="未知" and not row["complete"])
                 continue
             missing = sorted({x["name"] for x in hits if canonical(x["name"]) not in stock})
             choices = [(sorted(set(p["names"])-tools), p["complete"]) for p in row["plans"]]
@@ -308,4 +349,5 @@ class Library:
                                 tools=needed if tools else None, plan_complete=ready, **checks))
         if stock or tools:
             results.sort(key=lambda r:(len(r["missing"] or []),len(r["tools"] or [])))
-        return dict(intent=intent.model_dump(), results=results, excluded=excluded, profile=kitchen.enabled)
+        return dict(intent=intent.model_dump(), results=results, excluded=excluded, profile=kitchen.enabled,
+                    incomplete=incomplete, definitions={k:DEFINITIONS[k] for k in intent.styles})

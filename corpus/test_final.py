@@ -1,0 +1,118 @@
+"""End-to-end API boundaries on fresh SQLite databases, independent of the UI."""
+from fastapi.testclient import TestClient
+import pytest
+from v13.web import create_app
+from v13.catalog import ROOT
+from v13.library import local_parser
+from v13.contract import offline
+
+WEEK="/api/weeks/2027-01-04"
+
+
+@pytest.fixture(scope="module")
+def api(tmp_path_factory):
+    with TestClient(create_app(tmp_path_factory.mktemp("final")),base_url="http://127.0.0.1:8731") as c:
+        c.headers["X-Notebook"]=c.get("/api/session").json()["token"]
+        yield c
+
+
+def test_types_and_source(api):
+    src=offline((ROOT/"v14/beef.txt").read_text(encoding="utf8"))
+    assert [s.line for s in src.steps]==[5,6,7] and "来源说明" in src.source.text
+    assert api.get("/favicon.ico").headers["content-type"].startswith("image/svg+xml")
+    rows=api.get("/api/recipes").json()["rows"]
+    assert len(rows)==168
+    sea={r["title"] for r in rows if r["seafood"]}
+    veg={r["title"] for r in rows if r["vegetable"]}
+    assert {"豆豉鲮鱼油麦菜","白灼虾","奶白鱼汤"}<=sea
+    assert not sea.intersection({"排骨苦瓜汤","韭菜盒子","炒茄子","鱼香肉丝"})
+    assert not veg.intersection({"手抓饼","鱼香肉丝","豆豉鲮鱼油麦菜","昂刺鱼豆腐汤"})
+    assert any("." in i["amount"] for r in rows for i in r["ingredients"])
+    assert not any(i["amount"].endswith(".0 g") for r in rows for i in r["ingredients"])
+
+
+def test_style_and_allergy(api):
+    for phrase in ("花生过敏 想吃鱼","对花生过敏  我想吃鱼","想吃鱼但花生过敏"):
+        i=local_parser(phrase,set())
+        assert i.require==["鱼"] and i.allergens==["花生"] and not i.unknown
+    for phrase in ("花生过敏 想吃花生","麻油过敏 想吃鱼","花生不过敏","想吃荤菜和素菜"):
+        assert local_parser(phrase,set()).unknown
+    def search(text):
+        return api.post("/api/recommend",json={"text":text}).raise_for_status().json()
+    rows={r["key"]:r for r in api.get("/api/recipes").json()["rows"]}
+    def keys(text):
+        return {x["key"] for x in search(text)["results"]}
+    veggie=keys("素菜")
+    fast=keys("快手")
+    assert veggie and all(rows[k]["complete"] and not rows[k]["supplement"] for k in veggie)
+    assert "R27" not in veggie
+    assert fast=={k for k,r in rows.items() if r["minutes"] and 0<r["minutes"]<=20}
+    assert keys("快手素菜")==fast&veggie
+    assert keys("荤菜且快手")==keys("荤菜")&fast
+    assert search("快手菜 15分钟内")["intent"]["minutes"]==15
+    d=search("花生过敏")
+    assert d["incomplete"]>0 and d["incomplete"]<=d["excluded"]["忌口或过敏原未知"]
+    assert len(d["results"])+sum(d["excluded"].values())==168
+    assert not keys("花生过敏 想吃鱼") and len(keys("鱼汤"))==4
+
+
+def test_atomic_week(api):
+    ids={r["title"]:r["key"] for r in api.get("/api/recipes").json()["rows"]}
+    a,b=ids["清炒菜心"],ids["番茄牛肉蛋花汤"]
+    def read():
+        return api.get(WEEK).json()
+    def change(w,action="batch",code=200,**kw):
+        res=api.post(WEEK,json=dict(action=action,slot=w["slots"][0]["id"],revision=w["revision"],**kw))
+        assert res.status_code==code,res.text[:160]
+        return res.json()
+    def reject(w,keys):
+        before=read()
+        change(w,keys=keys,code=422)
+        assert before==read()
+    orig=read()
+    for bad in ([],[a,a],[a,"missing"]):
+        reject(orig,bad)
+    w=change(orig,keys=[a,b])
+    assert [x["key"] for x in w["slots"][0]["dishes"]]==[a,b]
+    assert w["days"][w["start"]]["valid_dishes"]==2
+    indices=[i for group in w["pending_groups"].values() for variant in group.values() for i in variant]
+    assert sorted(indices)==list(range(len(w["pending"])))
+    assert {i["name"]:i["amount"] for i in w["items"]}["牛肉"]=="300"
+    reject(orig,["R06"])
+    reject(w,["R06",b])
+    locked=change(w,"lock")
+    reject(locked,["R06"])
+    w=change(locked,"unlock")
+    w=change(w,keys=["R06"])
+    assert len(w["slots"][0]["dishes"])==3
+    assert w["days"][w["start"]]["covered"]>0
+    w=change(w,"swap",key=b)
+    assert [x["key"] for x in w["slots"][0]["dishes"]][::2]==[a,"R06"]
+    api.post("/api/kitchen",json={"allergens":["花生"]}).raise_for_status()
+    try:
+        w=read()
+        assert not w["slots"][0]["valid"] and not w["pending"] and not w["items"]
+        reject(w,["R02"])
+        k=ids["凉粉"]
+        hits=api.get("/api/recipes/"+k).json()["public_conservative"]["hits"]
+        assert any(h.count("花生碎")==1 and "L11" in h for h in hits)
+        other="/api/weeks/2027-02-01"
+        before=api.get(other).json()
+        allowed=next(k for k,v in before["options"].items() if not v["weekday"])
+        res=api.post(other,json=dict(action="batch",revision=before["revision"],
+                     slot=before["slots"][0]["id"],keys=[allowed,k]))
+        assert res.status_code==422 and api.get(other).json()==before
+        assert not api.post("/api/recommend",json={"text":"快手鱼汤"}).json()["results"]
+        assert api.get("/api/kitchen").json()["allergens"]==["花生"]
+    finally:
+        api.post("/api/kitchen",json={}).raise_for_status()
+
+
+def test_pairs(api):
+    for goal in ("增甜","去腥","解腻"):
+        d=api.post("/api/lab/availability",json={"goal":goal}).raise_for_status().json()
+        assert len(d)==168 and set(d.values())=={"可试搭配","暂无依据"}
+        for k in (k for k in d if d[k]=="可试搭配"):
+            assert api.post("/api/lab/options",json={"base":k,"goal":goal}).json()["options"]
+    d=api.post("/api/lab/availability",json={"goal":"增甜","minutes":60}).json()
+    assert set(d.values())=={"条件受限"}

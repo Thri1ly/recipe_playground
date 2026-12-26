@@ -1,6 +1,8 @@
 # HowToCook 食谱本体 · 执行版 1.1
 
-> [P0 数据修正、P1 性能和独立演示](corpus/revision/REPORT.md) · [本机试用](http://127.0.0.1:8746/)
+> [最终交付报告和复验步骤](corpus/final/REPORT.md) · [本机试用四页新版](http://127.0.0.1:8747/)
+>
+> [中期记录 · P0 数据修正与 P1 性能](corpus/revision/REPORT.md)
 
 > 当前看板默认加载 168 篇食谱。见[中餐扩库执行报告、演示与复建](corpus/REPORT.md)及[新增 114 篇来源清单](corpus/index.csv)。下文保留原执行版的评估口径。
 

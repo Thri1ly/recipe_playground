@@ -34,3 +34,31 @@ ALLERGY_TERMS = set('鱼 虾 贝类 花生 牛奶 鸡蛋 芝麻 大豆 小麦 �
 
 def families(word):
     return SIGNALS.get(word,set())
+
+
+def category(row):
+    if row["form"] == "汤羹":
+        return "汤"
+    if row.get("wrapped") or row["form"] in ("粥", "拌面", "汤面", "米饭") or row["key"] in {"R34", "R40", "R41", "R43", "R54"}:
+        return "主食"
+    if row["form"] in ("饮品", "糕点") or row["key"] in {"R33", "R44", "R49", "R52", "R53"}:
+        return "点心饮品或调料"
+    tags = {tag for i in row["ingredients"] if not i["optional"] for tag in i["groups"]}
+    if tags & {"鱼", "虾", "肉", "牛肉", "猪肉", "禽肉", "贝类"}:
+        return "荤菜"
+    if "蔬菜" in tags:
+        return "蔬菜"
+    return "其他"
+
+
+def browse_tags(row):
+    # Use ingredient order as the stated main-role heuristic. A garnish or an
+    # optional substitution is not a seafood dish. Search still covers all items.
+    main = [i for i in row["ingredients"] if not i["optional"] and
+            i["name"] not in {"油","水","食用油","盐","清水","虾皮","干贝"}]
+    kind = category(row)
+    first = main[:2]
+    sea = any(set(i["groups"]) & {"鱼","虾","贝类"} for i in first)
+    veg = any("蔬菜" in i["groups"] for i in first)
+    return dict(kind=kind, seafood=sea and kind in ("汤","荤菜"),
+                vegetable=veg and kind=="蔬菜")

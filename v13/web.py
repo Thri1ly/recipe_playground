@@ -89,6 +89,10 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     def home():
         return FileResponse(STATIC / "index.html")
 
+    @app.get("/favicon.ico")
+    def icon():
+        return FileResponse(STATIC / "bowl.svg",media_type="image/svg+xml")
+
     @app.get("/api/session")
     def session():
         return dict(token=token,pid=os.getpid(),app="recipe-v13",port=port)
@@ -102,7 +106,7 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/api/recipes")
     def listing():
         lib = library()
-        return dict(rows=list(lib.rows.values()), kitchen=store.kitchen(), revision=lib.snapshot.revision)
+        return dict(rows=list(lib.rows.values()), kitchen=store.kitchen(), revision=lib.snapshot.revision, batch=True)
 
     @app.get("/api/recipes/{key}")
     def detail(key:str):
@@ -147,6 +151,10 @@ def create_app(directory=ROOT / "user_kb", port=8731):
             raise HTTPException(503, "校验工具或存储不可用")
         finally:
             validating.release()
+
+    @app.post("/api/lab/availability")
+    def lab_availability(data: lab.Criteria):
+        return lab.availability(library(), store.kitchen(), data)
 
     @app.post("/api/lab/options")
     def lab_options(data: lab.Query):

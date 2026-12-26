@@ -7,9 +7,10 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from v13.build import ALIASES
+from v13.food import category
 from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
-from v13.store import Contract
+from v13.store import Contract, Names
 from .shopping import portion, summary
 
 MEALS = ("早餐", "午餐", "晚餐")
@@ -40,14 +41,20 @@ class Settings(Contract):
 
 class Change(Contract):
     revision: str = Field(min_length=64, max_length=64)
-    action: Literal["generate", "apply", "pick", "add", "remove", "swap", "recheck", "lock", "unlock", "clear"]
+    action: Literal["generate", "apply", "pick", "add", "batch", "remove", "swap", "recheck", "lock", "unlock", "clear"]
     settings: Settings | None = None
     slot: str | None = Field(None, max_length=20)
     key: str | None = Field(None, min_length=1, max_length=64)
+    keys: Names | None = None
     confirm_drop: bool = False
 
     @model_validator(mode="after")
     def check_action(self):
+        if self.action == "batch":
+            if not self.keys or len(set(self.keys)) != len(self.keys) or self.key is not None:
+                raise ValueError("一次至少选一道菜，不能重复或混用单选")
+        elif self.keys is not None:
+            raise ValueError("多选需要使用批量添加")
         global_action = self.action in ("apply", "generate")
         if global_action == bool(self.slot) or (not global_action and self.settings is not None):
             raise ValueError("请分别修改周设置和餐位")
@@ -67,21 +74,6 @@ def family(lib, rec):
     g = lib.graph
     dish = g.value(rec, R.realizesDish)
     return label(g, g.value(dish, P.alignedDish) or dish)
-
-
-def category(row):
-    if row["form"] == "汤羹":
-        return "汤"
-    if row["form"] in ("粥", "拌面", "汤面", "米饭") or row["key"] in {"R34", "R40", "R41", "R43", "R54"}:
-        return "主食"
-    if row["form"] in ("饮品", "糕点") or row["key"] in {"R33", "R44", "R49", "R52", "R53"}:
-        return "点心饮品或调料"
-    tags = {tag for i in row["ingredients"] if not i["optional"] for tag in i["groups"]}
-    if tags & {"鱼", "虾", "肉", "牛肉", "猪肉", "禽肉", "贝类"}:
-        return "荤菜"
-    if "蔬菜" in tags:
-        return "蔬菜"
-    return "其他"
 
 
 class Planner:
@@ -225,6 +217,20 @@ class Planner:
                 meal["locked"] = action == "lock"
             elif meal and meal["locked"]:
                 raise ValueError("请先解锁该餐")
+            elif action == "batch":
+                # Work on a separate list, publish only after every normal check.
+                if any(self.conflicts(pos,d) for d in dishes):
+                    raise ValueError("请先重核或移除本餐待处理的菜")
+                self.picks[pos] = dict(locked=False,dishes=list(dishes))
+                try:
+                    for key in data.keys:
+                        self.choose(pos,key,"手动选菜")
+                except ValueError:
+                    if meal:
+                        self.picks[pos] = meal
+                    else:
+                        del self.picks[pos]
+                    raise
             elif action in ("pick", "add"):
                 self.choose(pos, data.key, "手动选菜")
             else:

@@ -39,3 +39,37 @@
  .pairCard{padding:16px}
  .pairCard button{width:100%}
 }
+#labQuery .basePick{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:relative}
+#labQuery label,.basePick{min-width:0}
+#baseCount{position:absolute;left:0;top:100%;width:max-content;max-width:150%;font-size:13px;color:var(--sage)}
+#labKitchen{margin-top:35px}
+.picker{display:flex;flex-direction:column;max-height:66dvh}
+.pickFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+#content .pickFilters label{margin:0 0 9px}
+.pickFilters select{display:block;margin-top:4px}
+#choices{overflow-y:auto;overscroll-behavior:contain;min-height:100px;margin:8px 0 0}
+#choices [aria-pressed=true],#selectedDishes button{background:#e5efde;color:#304c32}
+#basket{padding-top:10px;border-top:1px solid var(--line)}
+#selectedDishes{display:flex;gap:5px;max-height:11dvh;overflow:auto;flex-wrap:wrap}
+#selectedDishes button{font-size:13px;padding:4px 10px;max-width:100%;overflow-wrap:anywhere}
+#basket .heading{margin:10px 0 0}
+#list .occurrence{padding:7px 0;border-top:1px solid var(--line)}
+#list .pendingGroup strong{font-variant-numeric:tabular-nums}
+@media(max-width:1100px){
+ #labQuery .basePick{grid-column:1/-1}
+ #labQuery{grid-template-columns:1fr 1fr auto auto}
+ #baseCount{position:static;grid-column:1/-1;max-width:100%}
+ #labKitchen{margin-top:12px}
+}
+@media(max-width:700px){
+ #pageBar span{width:100%;text-align:center}
+ #pageBar button,#pageBar select{padding:7px 10px;font-size:14px}
+ #pageBar{justify-content:center}
+ #labQuery{grid-template-columns:1fr 1fr}
+ #labQuery .basePick{grid-template-columns:1fr}
+ #labQuery .basePick label{grid-column:auto}
+ #choiceKind{max-width:125px}
+ #choices small{font-size:12px}
+ #choices button{font-size:14px;padding:7px 11px}
+ .picker{max-height:65dvh}
+}

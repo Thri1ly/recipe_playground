@@ -33,7 +33,8 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
         ref = str(g.value(u,R.usageEvidence) or "").split(":")[-1]
         role = "可选或替代" if g.value(u,R.isOptional) else "必选"
         raw = g.value(u,Namespace(f"{CORE}/corpus#").raw) or g.value(u,Namespace(f"{CORE}/personal#").originalTerm)
-        evidence.setdefault(node,[]).append(f"{raw or label(g,node)} {role} L{ref}")
+        alias = f"{raw} " if raw and str(raw)!=label(g,node) else ""
+        evidence.setdefault(node,[]).append(f"{alias}{role} L{ref}")
     roots = set(evidence)
     roots.update(g.objects(recipe, X.declaresIngredient))
     allergens = set(map(canonical, [*kitchen.allergens,*allergies]))
@@ -58,8 +59,11 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
                             and str(g.value(a, R.status)) == "present"):
                         reasons.append("原料评估命中")
             if reasons:
-                known.append(f"{target} · {name} → " + "、".join(dict.fromkeys(reasons))
-                             + " " + " / ".join(sorted(evidence.get(root,()))))
+                details = [t for t in dict.fromkeys(reasons) if t!=name]
+                path = target if target==name else f"{target} · {name}"
+                if details:
+                    path += " → " + "、".join(details)
+                known.append(" ".join(filter(None,[path, " / ".join(sorted(evidence.get(root,())))])))
             statuses = {str(g.value(a, R.status)) for a in g.objects(root, R.hasAssessment)
                         if str(g.value(a, R.target)) == TARGETS.get(target, target)}
             if any(matches(v, target) for v in kitchen.contains.get(name, [])):

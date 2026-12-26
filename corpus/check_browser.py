@@ -33,7 +33,11 @@ with sync_playwright() as pw, httpx.Client(base_url=url,trust_env=False,timeout=
     p.locator("#bookLink").click()
     for term,n in [("鱼",11),("禽肉",8),("肉",50)]:
         p.locator("#search").fill(term)
-        expect(p.locator("#grid .card")).to_have_count(n)
+        if p.locator("#pageBar").count():
+            expect(p.locator("#count")).to_contain_text(str(n)+" 篇")
+            expect(p.locator("#grid .card")).to_have_count(min(n,12))
+        else:
+            expect(p.locator("#grid .card")).to_have_count(n)
         if term=="鱼":
             expect(p.locator("#grid")).not_to_contain_text("鱼香肉丝")
         print("book",term,n)

@@ -1,0 +1,7 @@
+...                                                                      [100%]
+============================= slowest 4 durations =============================
+144.84s call     v13/test_roundtrip.py::test_roundtrip
+102.44s call     v13/test_negatives.py::test_disjoint_and_realized_negatives
+3.33s call     v13/test_negatives.py::test_compound_identity
+0.01s setup    v13/test_roundtrip.py::test_roundtrip
+3 passed in 251.10s (0:04:11)

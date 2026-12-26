@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/bowl.svg">
 <title>三餐小记 · 我的食谱手账</title>
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/week.css">
@@ -19,8 +20,8 @@
 <main class="frame">
 <section id="book">
 <div id="hero"></div>
-<div class="heading"><h1>食谱手账 <small id="count"></small></h1><label class="search"><span id="mag"></span><input type="search" id="search" placeholder="搜索菜名、食材或厨具" aria-label="搜索菜名、食材或厨具"></label></div>
-<div class="heading"><div class="tabs" id="tabs"></div><button id="directory">食材与调料查询</button></div></section>
+<div class="heading" id="bookTop"><h1>食谱手账 <small id="count"></small></h1><label class="search"><span id="mag"></span><input type="search" id="search" placeholder="搜索菜名、食材或厨具" aria-label="搜索菜名、食材或厨具"></label></div>
+<div class="heading"><div class="tabs" id="tabs"></div><button id="directory">食材与调料查询</button></div><p id="bookRule" class="muted"></p></section>
 <section id="find" hidden>
 <div class="finder"><div class="eyebrow">今天吃什么</div><h1>说说你想吃的</h1>
 <form id="query"><div class="prompt"><input id="wish" maxlength="180" placeholder="例如，想吃鱼且要喝汤" aria-label="说说你想吃的"><button class="primary">找食谱</button></div>
@@ -60,7 +61,8 @@
 <div class="finder">
 <div class="eyebrow">厨房试作</div><h1>食谱创新实验室</h1>
 <form id="labQuery">
-<label>选一道底菜<select id="base"></select></label>
+<div class="basePick"><label>查找底菜<input type="search" id="baseTerm" placeholder="菜名、食材或编号"></label>
+<label>选一道底菜<select id="base"></select></label><small id="baseCount" role="status"></small></div>
 <label>想要的变化<select id="goal"><option>增甜</option><option>去腥</option><option>解腻</option></select></label>
 <label>总时长上限（分钟）<input id="labTime" type="number" min="1" max="1440" placeholder="不限"></label>
 <label><input type="checkbox" id="labTools"> 厨具齐全</label>
@@ -70,6 +72,7 @@
 <div id="labResults" aria-live="polite"></div>
 </section>
 <section id="grid" aria-live="polite">正在翻开手账…</section>
+<div id="pageBar" hidden></div>
 <footer>三餐小记 &nbsp; / &nbsp; 本机保存 &nbsp; · &nbsp; 多来源公开食谱与个人收藏</footer>
 </main>
 <dialog id="sheet"><div class="top"><h2 id="caption"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>

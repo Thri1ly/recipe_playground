@@ -46,6 +46,9 @@ def act(p, selector):
 def choose(p, index, key):
     p.locator(".meal").nth(index).locator('[data-do="pick"]').click()
     p.locator("#filterChoice").fill(key)
+    if p.locator("#addBatch").is_visible():
+        p.locator(f'[data-pick="{key}"]').click()
+        return act(p,"#addBatch")
     return act(p, f'[data-pick="{key}"]')
 
 

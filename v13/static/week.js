@@ -138,24 +138,73 @@ $('days').onclick=e=>{
 };
 function picker(s){
  const all=Object.values(weekData.options).filter(x=>!x[s.period].length);
- const selected=new Set(s.dishes.map(d=>d.key));
- const label=selected.size?(legacyWeek?'手选替换':'添加菜品'):'手动选菜';
- sheet(s.date+' · '+s.meal,`<label>${label}<input id="filterChoice" type="search" placeholder="按菜名或编号搜索"></label><div id="choices"></div>`);
- function filter(){
-  const text=$('filterChoice').value.trim();
-  $('choices').innerHTML=all.filter(x=>x.title.includes(text)||x.key.includes(text)).map(x=>`<div class="row">
-   <div><b>${esc(x.title)}</b> · ${x.private?'个人食谱':esc(x.key)}<br><small>${esc(x.basis)} · 公开 ${x.public} / 自家 ${x.personal}</small></div>
-   <button data-pick="${esc(x.key)}" ${selected.has(x.key)?'disabled>已选':'>选用'}</button></div>`).join('')||'未找到符合限制的菜';
+ const existing=new Set(s.dishes.map(d=>d.key)),chosen=new Set();
+ const kinds=['全部',...new Set(all.map(x=>x.kind))];
+ sheet(s.date+' · '+s.meal,`<div class="picker">
+  <div class="pickFilters"><label>菜名、食材或编号<input id="filterChoice" type="search" placeholder="例如，豆腐"></label>
+  <label>类别<select id="choiceKind">${kinds.map(k=>'<option>'+esc(k)+'</option>').join('')}</select></label></div>
+  <div id="pickInfo" role="status"></div><div id="choices"></div>
+  <div id="basket" ${supportsBatch?'':'hidden'}><div id="selectedDishes"></div>
+  <div class="heading">${button('cancelPick','取消')}${button('addBatch','加入本餐','primary')}</div></div></div>`);
+ function update(){
+  $('addBatch').disabled=!chosen.size;
+  $('addBatch').textContent='加入本餐 · 已选 '+chosen.size+' 道';
+  $('selectedDishes').innerHTML=[...chosen].map(k=>`<button data-drop="${esc(k)}" aria-label="取消选择${esc(weekData.options[k].title)}">${esc(weekData.options[k].title)} ×</button>`).join('');
  }
- $('filterChoice').oninput=filter;
+ function filter(){
+  const text=$('filterChoice').value.trim(), kind=$('choiceKind').value;
+  const found=all.filter(x=>(kind==='全部'||kind===x.kind)&&
+   (x.title.includes(text)||x.key.includes(text)||getRow(x.key)&&contains(getRow(x.key),text)));
+  found.sort((a,b)=>Number(b.title===text)-Number(a.title===text));
+  $('pickInfo').textContent=found.length+' 道符合 · 本餐已有 '+existing.size+' 道'+(supportsBatch?' · 可跨类别多选':'');
+  $('choices').innerHTML=found.map(x=>`<div class="row">
+   <div><b>${esc(x.title)}</b> · ${esc(x.kind)}<br><small>${esc(x.basis)} · 公开 ${x.public} / 自家 ${x.personal}</small></div>
+   <button data-pick="${esc(x.key)}" ${existing.has(x.key)?'disabled':''} aria-pressed="${chosen.has(x.key)}">${existing.has(x.key)?'本餐已有':chosen.has(x.key)?'✓ 已选':'选用'}</button></div>`).join('')||'<p>没有符合的菜，请换关键词或类别。</p>';
+  $('choices').scrollTop=0;update()
+ }
+ $('filterChoice').oninput=filter;$('choiceKind').onchange=filter;
  $('choices').onclick=e=>{
-  if(e.target.dataset.pick)changeWeek(legacyWeek?'pick':'add',{slot:s.id,key:e.target.dataset.pick})
+  const btn=e.target.closest('[data-pick]');if(!btn||btn.disabled)return;
+  const key=btn.dataset.pick;
+  if(!supportsBatch)return changeWeek(legacyWeek?'pick':'add',{slot:s.id,key});
+  if(chosen.has(key))chosen.delete(key);else chosen.add(key);
+  btn.setAttribute('aria-pressed',String(chosen.has(key)));
+  btn.textContent=chosen.has(key)?'✓ 已选':'选用';update()
+ };
+ $('selectedDishes').onclick=e=>{if(chosen.delete(e.target.dataset.drop))filter()};
+ $('cancelPick').onclick=()=>$('sheet').close();
+ $('addBatch').onclick=async()=>{
+  if(!chosen.size||weekBusy)return;
+  const panel=$('basket').parentElement;
+  panel.inert=true;
+  try{await changeWeek('batch',{slot:s.id,keys:[...chosen]})}
+  finally{panel.inert=false}
  };
  filter()
 }
 
+function pendingList(w){
+ const folds=new Map();
+ for(const [name,variants] of Object.entries(w.pending_groups||{})){
+  folds.set(name,Object.values(variants).map(ids=>ids.map(i=>w.pending[i])))
+ }
+ if(!folds.size)w.pending.forEach((x,i)=>folds.set(x.name+' '+(i+1),[[x]]));
+ return `<h3 id="pendingTitle">逐项待核 · ${folds.size} 组 / ${w.pending.length} 条</h3>
+ <p>按规范名折叠，保留每份原量，不计入合计。</p>`+[...folds].map(([name,variants])=>{
+  const lines=variants.flat(),separate=variants.length>1||lines.some(x=>x.separate);
+  return `<details class="pendingGroup"><summary>${esc(name)}${lines.some(x=>x.stock)?' · 已有待核':''}<strong>${lines.length} 条</strong>
+   <small>${separate?'同名配方分列 · ':''}${esc([...new Set(lines.map(x=>x.reason))].join(' / '))}</small></summary>
+   ${variants.map((group,i)=>(separate?'<b>配方 '+(i+1)+' · '+esc(group[0].name)+'</b>':'')+
+    group.map(x=>'<p class="occurrence">'+esc(x.name+' · '+refText(x.source)+' · '+x.reason)+'</p>').join('')).join('')}</details>`
+ }).join('')
+}
+
 const stockText=x=>(x.stock?' · 已有待核':'')+(x.separate?' · 同名配方未确认，分列':'');
-const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?'改良稿 ':s.key.startsWith('C')?'摘要 ':''}L${s.line} · ${s.raw} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
+const originalAmount=s=>{
+ const raw=s.original||s.raw;
+ return s.unit&&!raw.includes(s.unit)&&!/[a-zA-Z\u4e00-\u9fff]/.test(raw)?raw+' '+s.unit:raw
+};
+const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?'改良稿 ':s.key.startsWith('C')?'摘要 ':''}L${s.line} · ${originalAmount(s)} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
 function renderList(w,valid,count){
  $('showList').textContent='采购单 · 合计 '+w.items.length+' / 待核 '+w.pending.length;
  $('list').innerHTML=`<div class="heading"><h2>采购单</h2><button id="export" ${count?'':'disabled'}>导出清单 ↓</button></div>
@@ -163,9 +212,7 @@ function renderList(w,valid,count){
  <div class="groceries">
  <h3>可合计 · ${w.items.length}</h3>
  ${w.items.map(x=>`<details><summary>${esc(x.name+stockText(x))}<strong>${x.amount} ${x.unit}</strong></summary>${x.sources.map(s=>'<p>'+esc(refText(s,x.unit))+'</p>').join('')}</details>`).join('')||'<p>暂无可精确折算的投料</p>'}
- <h3>逐项待核 · ${w.pending.length}</h3><p>保留原方用量，未计入合计</p>
- ${w.pending.map(x=>`<details><summary>${esc(x.name+stockText(x))} · ${esc(x.reason)}<small>${esc(x.source.raw)}</small></summary>
- <p>${esc(refText(x.source))}</p></details>`).join('')}</div>`;
+ ${pendingList(w)}</div>`;
  $('export').onclick=async()=>{
   if(dirty)return notify('请先保存设置或重新安排');
   const current=await api('weeks/'+w.start);
@@ -174,7 +221,7 @@ function renderList(w,valid,count){
     '库存只核名称，未扣量。空位与冲突未计入。','', '可合计'];
   for(const x of w.items)lines.push(`□ ${x.name}  ${x.amount} ${x.unit}${stockText(x)}`,...x.sources.map(s=>'  '+refText(s,x.unit)));
   lines.push('','逐项待核 · 原方用量，未计入合计');
-  for(const x of w.pending)lines.push(`□ ${x.name} ${x.reason}${stockText(x)}`,'  '+refText(x.source));
+  for(const x of w.pending)lines.push(`□ ${x.name} ${x.reason}${stockText(x)}`,'  '+refText(x.source)+(x.separate?' · 配方标识 '+x.ingredient:''));
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
   a.download='采购单-'+w.start+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)

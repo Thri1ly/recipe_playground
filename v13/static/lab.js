@@ -7,27 +7,66 @@ function lineageNote(x){
   <div class="evidence">${Object.entries(x.evidence).map(([n,t])=>esc('L'+n+'　'+t)).join('\n')}</div>
   搭配依据 · ${esc(x.why)}<br>${esc(x.url)}</details></div>`
 }
+let labIndex={}, indexVersion=0;
+const labGroups=['可试搭配','条件受限','暂无依据'];
 function openLab(){
- const previous=$('base').value;
- const sorted=[...rows].sort((a,b)=>a.title.localeCompare(b.title,'zh'));
- $('base').replaceChildren(...sorted.map(r=>new Option((r.private?'个人 · ':r.supplement?'新增 · ':r.key+' · ')+r.title,r.key)));
- $('base').value=getRow(previous)?previous:'R09';
+ return rankBases($('base').value||'R09')
+}
+async function rankBases(previous){
+ const req=++indexVersion;
+ ++serial;
+ $('base').disabled=true;
+ $('baseCount').textContent='正在核对搭配依据…';
+ $('labResults').replaceChildren();
+ const {base,...criteria}=labQuery();
+ try{
+  const index=supportsBatch?await api('lab/availability',criteria):{};
+  if(req!==indexVersion)return;
+  labIndex=index;
+  return filterBases(previous||base,true)
+ }catch(e){
+  if(req===indexVersion)$('baseCount').textContent='选配失败，请重新选配。'+e.message
+ }
+}
+function filterBases(previous,preferAvailable=false){
+ const term=$('baseTerm').value.trim(),select=$('base');
+ const matches=rows.filter(r=>contains(r,term)).sort((a,b)=>Number(b.title===term)-Number(a.title===term)||a.title.localeCompare(b.title,'zh'));
+ select.replaceChildren();
+ const counts=[];
+ for(const group of (supportsBatch?labGroups:['全部'])){
+  const items=matches.filter(r=>!supportsBatch||labIndex[r.key]===group);
+  if(!items.length)continue;
+  const section=document.createElement('optgroup');
+  section.label=group+' · '+items.length+' 道';counts.push(section.label);
+  for(const r of items)section.append(new Option((r.derived?'改良稿 · ':r.private?'个人 · ':'')+r.title,r.key));
+  select.append(section)
+ }
+ select.disabled=!select.options.length;
+ $('baseCount').textContent=matches.length+' / '+rows.length+' 道 · '+(counts.join('　')||'无匹配，请更换关键词');
+ if(select.disabled){++serial;$('labResults').replaceChildren();return}
+ if(matches.some(r=>r.key===previous)&&(!preferAvailable||!supportsBatch||labIndex[previous]==='可试搭配'))select.value=previous;
  return labSearch()
 }
+$('baseTerm').oninput=()=>{if(!$('base').disabled||$('baseCount').textContent.includes(' / '))filterBases('')};
 function labQuery(){
  return {base:$('base').value,goal:$('goal').value,tools_ready:$('labTools').checked,minutes:+$('labTime').value||null}
 }
-$('labQuery').onsubmit=e=>{e.preventDefault();labSearch()};
+$('labQuery').onsubmit=e=>{e.preventDefault();rankBases()};
 $('labTime').oninput=()=>{
- ++serial;
- $('labResults').textContent='时长条件已修改，请重新选配。'
+ ++serial;++indexVersion;
+ $('base').disabled=true;
+ $('baseCount').textContent='时长条件已修改';
+ $('labResults').textContent='请重新选配。'
 };
-$('labQuery').onchange=()=>{if($('labQuery').reportValidity())labSearch()};
+$('labQuery').onchange=e=>{
+ if(e.target.id==='baseTerm'||!$('labQuery').reportValidity())return;
+ if(e.target.id==='base')labSearch();else rankBases()
+};
 async function labSearch(){
  const seq=++serial, q=labQuery(), area=$('labResults');
  area.textContent='正在核对主料、技法与厨房档案…';
  let r;
- try{r=await api('lab/options',q)}catch(e){area.textContent=e.message;return}
+ try{r=await api('lab/options',q)}catch(e){if(seq===serial)area.textContent=e.message;return}
  if(seq!==serial)return;
  const dish=getRow(q.base);
  $('labKitchen').textContent=(r.profile?'使用自家声明':'仅按公开证据')+' · 忌口和过敏原 '+([...kitchen.avoid,...kitchen.allergens].join('、')||'未设置')+' · 条件启用后，证据不足将排除';
@@ -47,7 +86,7 @@ async function labSearch(){
     <a class="sourceLink" target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${esc(x.source)} ↗</a>
     <button class="primary" data-pair="${x.pair}">试用${esc(x.name)} ${icon('arrow')}</button></article>`).join('')}</div>
   ${r.rejected.map(x=>`<details class="notice"><summary>已排除 · ${esc(x.name)}　公开 ${x.public_conservative.status} / 自家 ${x.personal_override.status}</summary>${esc([...r.errors,...x.errors].join('；'))}</details>`).join('')}
-  ${!r.rejected.length&&!r.options.length?'<div class="empty">暂无新的搭配证据。可试「烤鸡翅」去腥或「清蒸南瓜」增甜。</div>':''}
+  ${!r.errors.length&&!r.rejected.length&&!r.options.length?'<div class="empty">当前目标缺少适用的主料和技法证据。请查找「可试搭配」组，或换一个目标。</div>':''}
   </div></div>`;
  $('labBase').onclick=()=>detail(q.base);
  area.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>editTrial(q,r,b.dataset.pair))
@@ -82,7 +121,7 @@ function editTrial(q,r,id,prior){
  }
  form.onchange=()=>{if(form.isConnected)redraw()};redraw();
  form.onsubmit=async e=>{
-  e.preventDefault();const data=body();
+  e.preventDefault();++counter;const data=body();
   const preview=await validate('lab/preview',data);
   if(!preview)return;
   sheet('确认另存 · '+data.title,lineageNote(preview.lineage)+

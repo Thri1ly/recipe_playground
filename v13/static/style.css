@@ -116,3 +116,12 @@ summary{cursor:pointer;color:var(--sage);font-weight:600}
 #ideas button{padding:4px 8px;font-size:12px}
 }
 @media(max-width:380px){#kitchen .ico{display:none}.actions button{padding:6px}.entry .meta .ico{display:none}.filters select{max-width:115px}}
+
+#bookRule:empty{display:none}
+#bookRule{margin:0 0 18px}
+#bookTop{scroll-margin-top:16px}
+#pageBar,#pageBar>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#pageBar{margin:27px 0 16px;border-top:1px solid var(--line);padding:22px 0 0;justify-content:space-between}
+#pageBar span,#pickInfo{color:var(--sage);font-size:14px}
+#elapsed{font-variant-numeric:tabular-nums}
+#criteria .notice{color:var(--ink)}

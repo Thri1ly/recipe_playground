@@ -132,6 +132,9 @@ def offline(text: str):
             if not s:
                 continue
         if section in ("做法", "操作", "步骤"):
+            # A labelled citation remains in the raw extract with its line number.
+            if re.match(r"^(?:来源说明|出处|来源)\s*[:：]",s):
+                continue
             data["steps"].append(Step(line=n, text=clean_step(line)))
             continue
         if not section:

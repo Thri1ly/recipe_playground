@@ -25,7 +25,7 @@ ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
 RULES = tuple(ROOT / path for path in (
     "corpus/__init__.py", "corpus/shapes.ttl", "corpus/recipes.ttl", "corpus/records.json",
     "corpus/recipes.txt", "corpus/sources.json", "corpus/lock.json", "v13/Classify.java", "v13/Realize.java",
-    "v12/out/full.ttl", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
+    "v12/out/full.ttl", "v12/out/extended.json", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
     "ontology/recipe_flavor_psv.ttl", "pantry/ingredients.ttl", "pantry/ingredients.csv",
     "pantry/review.tsv", "v12/shapes.ttl", "ontology/recipe_shapes.shacl.ttl",
     "v13/personal.ttl", "v13/personal.shacl.ttl", "pantry/__init__.py", "v13/build.py",

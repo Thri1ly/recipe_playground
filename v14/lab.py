@@ -20,11 +20,14 @@ VERSION = digest(PATH.read_bytes())
 GOALS = Literal["增甜", "去腥", "解腻"]
 
 
-class Query(Contract):
-    base: Name
+class Criteria(Contract):
     goal: GOALS
     tools_ready: bool = False
     minutes: int | None = Field(None, ge=1, le=1440)
+
+
+class Query(Criteria):
+    base: Name
 
 
 class Trial(Query):
@@ -150,6 +153,16 @@ def inspect(lib, kitchen, query):
     return dict(context=context, version=version, options=options, rejected=rejected, errors=base_errors,
                 title=d["title"], steps=d["steps"], ingredients=d["ingredients"], profile=kitchen.enabled,
                 public_conservative=d["public_conservative"], personal_override=d["personal_override"])
+
+
+def availability(lib, kitchen, criteria):
+    """Index using exactly the same admissibility checks as the individual trial."""
+    index = {}
+    for key in lib.rows:
+        record = inspect(lib,kitchen,Query(base=key,**criteria.model_dump()))
+        index[key] = ("可试搭配" if record["options"] else
+                      "条件受限" if record["errors"] or record["rejected"] else "暂无依据")
+    return index
 
 
 def experiment(pipeline, lib, kitchen, query, mode):

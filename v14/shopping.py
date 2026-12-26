@@ -76,7 +76,11 @@ def summary(lib, slots, people, stock):
             item = g.value(usage, R.refersToIngredient)
             name = label(g, item)
             raw, reason, unit, value = purchase(g, usage, ratio)
-            ref = dict(**src, line=line(g, usage, R.usageEvidence), raw=raw)
+            q = g.value(usage, R.hasQuantity)
+            original_unit = g.value(q,R.hasUnit) if q else None
+            ref = dict(**src, line=line(g, usage, R.usageEvidence), raw=raw,
+                       original=str(g.value(q,R.rawQuantityText) or raw) if q else raw,
+                       unit=label(g,original_unit) if original_unit else "")
             common = dict(name=name, ingredient=str(item), stock=canonical(name) in stock)
             if reason:
                 if size:
@@ -128,4 +132,10 @@ def summary(lib, slots, people, stock):
         row["separate"] = len(compounds[row["name"]]) > 1
     for group in groups.values():
         group["amount"] = number(group["amount"])
-    return dict(items=list(groups.values()), pending=pending, days=days)
+    # Folding by display name never authorizes arithmetic or identity merging.
+    # Each variant points to every original occurrence in the flat export list.
+    folds = {}
+    for idx,row in enumerate(pending):
+        variants = folds.setdefault(canonical(row["name"]),{})
+        variants.setdefault(row["ingredient"],[]).append(idx)
+    return dict(items=list(groups.values()), pending=pending, pending_groups=folds, days=days)
