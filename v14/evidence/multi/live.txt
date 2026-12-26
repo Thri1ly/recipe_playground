@@ -1,0 +1,7 @@
+Demo http://127.0.0.1:8742 PID 43764 .\.tools\demo-8742
+week.js SHA-256 2260f0ce8ea2fa4deaa4de6400a69663167f061eaffd2fbda584becc249c32ea no-cache
+Chrome 159.0.8154.113 http://127.0.0.1:8742/#book 食谱库 OK
+Chrome 159.0.8154.113 http://127.0.0.1:8742/#find 智能推荐 OK
+Chrome 159.0.8154.113 http://127.0.0.1:8742/#lab 创新实验室 OK
+Chrome 159.0.8154.113 http://127.0.0.1:8742/#week 周计划 OK
+54 recipes / recommendations / 2 lab options / 14 empty meal pickers and 54 choices / no demo SQLite created

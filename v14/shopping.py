@@ -1,4 +1,4 @@
-"""Rebuild shopping and daily estimates exclusively from currently valid slots."""
+"""Rebuild shopping and daily estimates exclusively from currently valid dishes."""
 from fractions import Fraction
 
 from v13.catalog import P, R, label
@@ -60,16 +60,9 @@ def purchase(g, usage, ratio):
 def summary(lib, slots, people, stock):
     g = lib.graph
     groups, pending, days = {}, [], {}
-    for slot in slots:
-        day = days.setdefault(slot["date"], dict(meals=0, valid=0, covered=0, total=0,
-                                                  gaps=[], kcal=None, batches=[]))
-        day["meals"] += 1
+
+    def include(day, slot, key):
         meal = slot["meal"]
-        if not slot["valid"]:
-            day["gaps"].append(meal + "未计入（空位或待处理）")
-            continue
-        day["valid"] += 1
-        key = slot["key"]
         row = lib.rows[key]
         rec = P[key] if row["private"] else R[key]
         size, basis = portion(g, rec)
@@ -99,7 +92,7 @@ def summary(lib, slots, people, stock):
         if not nut or not size or not nut["covered"]:
             why = "份数不确定" if not size else "无已覆盖投料"
             day["gaps"].append(f"{meal} {row['title']} 未计入 · {why}")
-            continue
+            return
         day["covered"] += nut["covered"]
         day["batches"].append(f"{meal} {row['title']} · {basis}")
         if day["kcal"] is None:
@@ -108,9 +101,23 @@ def summary(lib, slots, people, stock):
             day["kcal"][idx] += Fraction(kcal) * ratio
         missing = [c["ingredient"] for c in nut["contributions"] if c.get("missing")]
         if missing:
-            day["gaps"].append(meal + " 缺 " + "、".join(missing))
+            day["gaps"].append(f"{meal} {row['title']} 缺 " + "、".join(missing))
         if not row["complete"]:
-            day["gaps"].append(meal + " 投料清单未核全")
+            day["gaps"].append(f"{meal} {row['title']} 投料清单未核全")
+
+    for slot in slots:
+        day = days.setdefault(slot["date"], dict(meals=0, valid=0, valid_dishes=0, covered=0,
+                                                 total=0, gaps=[], kcal=None, batches=[]))
+        day["meals"] += 1
+        day["valid"] += int(slot["valid"])
+        if not slot["dishes"]:
+            day["gaps"].append(slot["meal"] + "未计入（空位）")
+        for dish in slot["dishes"]:
+            if dish["valid"]:
+                day["valid_dishes"] += 1
+                include(day, slot, dish["key"])
+            else:
+                day["gaps"].append(f"{slot['meal']} {dish['title']} 未计入 · 待处理")
     for day in days.values():
         if day["kcal"] is not None:
             day["kcal"] = [round(float(x), 1) for x in day["kcal"]]

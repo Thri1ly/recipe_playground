@@ -9,7 +9,7 @@ import httpx
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / ".tools/week-evidence"
+OUT = ROOT / ".tools/multi-evidence"
 START = "2026-12-28"
 PATH = "/api/weeks/" + START
 
@@ -49,15 +49,58 @@ def choose(p, index, key):
     return act(p, f'[data-pick="{key}"]')
 
 
+def export(p, name):
+    with p.expect_download() as wait:
+        p.locator("#export").click()
+    content = wait.value.path().read_text("utf-8-sig")
+    (OUT / (name + ".txt")).write_text(content, "utf8", newline="\n")
+    return content
+
+
+def lunch(p, key, action="remove"):
+    return act(p, f'.day:first-child .meal:first-child [data-key="{key}"] [data-do="{action}"]')
+
+
 def before(browser, base, client):
     assert not client.get(PATH).json()["saved"], "Use a new Demo port"
     assert len(client.get("/api/recipes").json()["rows"]) == 54
     assert client.post("/api/kitchen", json={"ingredients":["食盐", "清水","鸡蛋","蒜"]}).is_success
     p = load(browser, base)
+    meal = p.locator(".meal").first
+    for key in ("R02", "R06", "R22"):
+        w = choose(p, 0, key)
+        expect(meal.locator(".addDish")).to_have_text("＋ 添加菜品")
+    expect(meal.locator(".dish")).to_have_count(3)
+    meal.locator(".addDish").click()
+    expect(p.locator('[data-pick="R06"]')).to_be_disabled()
+    p.locator("#close").click()
+    assert w["days"][START]["kcal"] == [275,386.7] and len(w["pending"]) == 9
+    p.locator(".groceries summary").filter(has_text="盐 · 已有待核").first.click()
+    p.locator(".day").first.evaluate("el=>el.scrollIntoView({block:'center'})")
+    shot(p, "three")
+    content = export(p, "three")
+    assert all(t in content for t in ("R02 L", "R06 L", "R22 L", "9 g", "3050 ml"))
+    w = lunch(p, "R06")
+    assert [d["key"] for d in w["slots"][0]["dishes"]] == ["R02","R22"]
+    assert w["days"][START]["kcal"] == [8.9,13.4] and len(w["pending"]) == 5
+    expect(p.locator(".nutrition").first).to_contain_text("4/10")
+    content = export(p, "two")
+    assert "R06" not in content and all(t in content for t in ("R02 L", "R22 L", "3 g", "3050 ml"))
+    p.locator(".nutrition summary").first.click()
+    shot(p, "two")
+    lunch(p, "R02")
+    w = lunch(p, "R22")
+    assert not w["items"] and not w["pending"] and not w["days"][START]["total"]
+    expect(meal).to_contain_text("尚未安排")
+    expect(p.locator("#export")).to_be_disabled()
+    assert len(client.get("/api/recipes").json()["rows"]) == 54
+    print("3 dishes / duplicate disabled / remove middle + last / export, kcal and coverage updated OK", flush=True)
     p.locator("#people").fill("3")
     w = act(p, "#generate")
-    assert len(w["slots"]) == 14 and all(s["valid"] for s in w["slots"])
-    choose(p, 0, "R02")
+    assert len(w["slots"]) == 14 and all(s["valid"] and len(s["dishes"]) == 1 for s in w["slots"])
+    lunch(p, w["slots"][0]["key"])
+    for key in ("R02","R06","R22"):
+        choose(p, 0, key)
     locked = act(p, '[data-do="lock"]')
     original = locked["slots"][1]["key"]
     swapped = act(p, '[data-do="swap"]')
@@ -67,18 +110,17 @@ def before(browser, base, client):
     w = act(p, "#generate")
     assert w["slots"][0] == locked["slots"][0]
     assert w["slots"][1:] != swapped["slots"][1:]
-    w = choose(p, 1, "R22")
+    if w["slots"][1]["key"] != "R22":
+        act(p, '.day:first-child .meal:nth-child(2) [data-do="remove"]')
+        w = choose(p, 1, "R22")
     assert any(x["name"] == "水" and x["stock"] and len(x["sources"]) >= 3 for x in w["items"])
     assert w["days"][START]["gaps"] and w["pending"]
     p.locator(".nutrition summary").first.click()
     p.locator(".groceries summary").filter(has_text="水 · 已有待核").first.click()
     p.evaluate("window.scrollTo(0,0)")
     shot(p, "desktop")
-    with p.expect_download() as wait:
-        p.locator("#export").click()
-    content = wait.value.path().read_text("utf-8-sig")
+    content = export(p, "sample")
     assert all(x in content for x in ["逐项待核","已有待核","午餐","R02 L","晚餐","R22 L","原方","3000 ml"])
-    (OUT/"sample.txt").write_text(content, "utf8")
     assert not act(p,"#later")["saved"]
     assert act(p,"#earlier") == w
     p.locator("#findLink").click()
@@ -95,7 +137,17 @@ def after(browser, base, client):
     p = load(browser, base, mobile=True)
     expect(p.locator(".meal.fixed")).to_have_count(1)
     expect(p.locator("#people")).to_have_value("3")
+    expect(p.locator(".meal.fixed .dish")).to_have_count(3)
+    expect(p.locator(".meal.fixed .removeDish")).to_have_count(0)
+    act(p, '[data-do="unlock"]')
+    lunch(p, "R06")
+    choose(p, 0, "R06")
+    p.locator(".meal").first.evaluate("el => el.scrollIntoView({block:'center'})")
     shot(p, "mobile")
+    swapped = lunch(p, "R22", "swap")
+    keys = [d["key"] for d in swapped["slots"][0]["dishes"]]
+    assert keys[::2] == ["R02","R06"] and keys[1] not in ("R02","R06","R22")
+    act(p, '[data-do="lock"]')
     p.locator("#showList").click()
     p.locator(".groceries summary").filter(has_text="水 · 已有待核").first.click()
     p.locator("#showList").scroll_into_view_if_needed()
@@ -104,7 +156,9 @@ def after(browser, base, client):
     p.locator("#showDays").click()
     mobile = act(p, '[data-do="swap"]')
     assert mobile["slots"][1]["key"] != "R22"
-    choose(p, 1, "R09")
+    if mobile["slots"][1]["key"] != "R09":
+        act(p, '.day:first-child .meal:nth-child(2) [data-do="remove"]')
+        choose(p, 1, "R09")
     p.locator("#kitchen").click()
     p.locator("#kallergens").fill("未核清成分")
     p.locator("#saveKitchen").click()
@@ -119,7 +173,9 @@ def after(browser, base, client):
     assert all(s["key"] is None for s in no["slots"][1:])
     assert not no["excluded"]["weekday"]["available"]
     act(p, '[data-do="unlock"]')
-    act(p, '[data-do="clear"]')
+    for key in keys:
+        lunch(p, key)
+    expect(p.locator(".meal").first).to_contain_text("尚未安排")
     p.evaluate("window.scrollTo(0,0)")
     shot(p, "empty")
     assert client.post("/api/kitchen",json=w["kitchen"]).is_success
@@ -157,6 +213,10 @@ def personal(browser, base, client):
     assert len(selected["pending"]) == 9 and selected["days"][START]["kcal"] is None
     assert all("份数不确定" in x["reason"] for x in selected["pending"])
     assert selected["kitchen"]["ingredients"] == ["盐", "豆腐"]
+    mixed = choose(p, 0, "R02")
+    assert len(mixed["slots"][0]["dishes"]) == 2 and mixed["items"]
+    restored = lunch(p, "R02")
+    assert restored["slots"] == selected["slots"] and restored["pending"] == selected["pending"]
     act(p, '[data-do="lock"]')
     p.locator(".meal details summary").first.click()
     p.locator(".groceries summary").first.click()
@@ -173,7 +233,7 @@ if __name__ == "__main__":
     parser.add_argument("phase", choices=["before","after","personal"])
     parser.add_argument("--port",type=int,default=8814)
     args = parser.parse_args()
-    if args.port == 8731 or not 1024 <= args.port <= 65535:
+    if args.port in (8731, 8741, 8742) or not 1024 <= args.port <= 65535:
         raise ValueError("Use a separate demo port")
     base = f"http://127.0.0.1:{args.port}"
     marker = ROOT / f".tools/demo-{args.port}/server-{args.port}.json"

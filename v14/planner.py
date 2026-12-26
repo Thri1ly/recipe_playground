@@ -40,18 +40,19 @@ class Settings(Contract):
 
 class Change(Contract):
     revision: str = Field(min_length=64, max_length=64)
-    action: Literal["generate", "apply", "pick", "swap", "lock", "unlock", "clear"]
+    action: Literal["generate", "apply", "pick", "add", "remove", "swap", "recheck", "lock", "unlock", "clear"]
     settings: Settings | None = None
     slot: str | None = Field(None, max_length=20)
-    key: str | None = Field(None, max_length=64)
+    key: str | None = Field(None, min_length=1, max_length=64)
+    confirm_drop: bool = False
 
     @model_validator(mode="after")
     def check_action(self):
         global_action = self.action in ("apply", "generate")
         if global_action == bool(self.slot) or (not global_action and self.settings is not None):
             raise ValueError("请分别修改周设置和餐位")
-        if (self.action == "pick") != bool(self.key):
-            raise ValueError("选菜需要食谱编号")
+        if self.action != "swap" and (self.action in ("pick", "add", "remove", "recheck")) != bool(self.key):
+            raise ValueError("请核对操作和食谱编号")
         return self
 
 
@@ -84,7 +85,7 @@ def category(row):
 
 
 class Planner:
-    def __init__(self, lib, kitchen, monday, state, settings=None):
+    def __init__(self, lib, kitchen, monday, state, settings=None, confirm_drop=False):
         self.lib, self.kitchen, self.monday = lib, kitchen, monday
         self.settings = settings or Settings.model_validate(state.get("settings", {}))
         self.roll = state.get("roll", 0)
@@ -94,11 +95,16 @@ class Planner:
             for meal in self.settings.meals:
                 self.positions[day + "/" + meal] = "weekday" if offset < 5 else "weekend"
         self.picks = {}
-        for pos, pick in state.get("picks", {}).items():
+        for pos, meal in state.get("picks", {}).items():
+            # Older weeks stored a single dish and its lock together. Upgrade in memory only.
+            if "dishes" not in meal:
+                meal = dict(locked=meal["locked"], dishes=[{k: v for k, v in meal.items() if k != "locked"}])
             if pos in self.positions:
-                self.picks[pos] = pick
-            elif pick["locked"]:
+                self.picks[pos] = meal
+            elif meal["locked"]:
                 raise ValueError("取消该餐次前，请先解锁其中的锁餐")
+            elif not confirm_drop:
+                raise ValueError("取消餐次会移除其中的菜，请先确认")
         self.stock = {canonical(i) for i in kitchen.ingredients} if kitchen.enabled else set()
         self.tools = {ALIASES[R.Equipment].get(i, i) for i in kitchen.equipment} if kitchen.enabled else set()
         self.foods = {}
@@ -144,26 +150,34 @@ class Planner:
             errors.append("规则已更新，请重新选择")
         return errors
 
-    def choose(self, pos, key, explanation):
+    def choose(self, pos, key, explanation, target=None):
         if key not in self.options:
             raise ValueError("找不到这道菜")
         errors = self.options[key][self.positions[pos]]
         if errors:
             raise ValueError("、".join(errors))
-        self.picks[pos] = dict(key=key, title=self.options[key]["title"], locked=False,
-                               version=self.versions.get(key, FULL_SHA), rules=RULES, reason=explanation)
+        dishes = self.picks.setdefault(pos, dict(locked=False, dishes=[]))["dishes"]
+        if any(d["key"] == key and d is not target for d in dishes):
+            raise ValueError("本餐已有这道菜")
+        dish = dict(key=key, title=self.options[key]["title"],
+                    version=self.versions.get(key, FULL_SHA), rules=RULES, reason=explanation)
+        if target is None:
+            dishes.append(dish)
+        else:
+            dishes[dishes.index(target)] = dish
 
-    def best(self, pos, previous=None, swap=False):
-        valid = {p: self.options[x["key"]] for p, x in self.picks.items()
-                 if p != pos and not self.conflicts(p, x)}
-        families = Counter(x["family"] for x in valid.values())
-        kinds = Counter(x["kind"] for x in valid.values())
+    def best(self, pos, previous=None, swap=False, target=None):
+        chosen = {d["key"] for d in self.picks.get(pos, {}).get("dishes", [])}
+        valid = [(p, self.options[d["key"]]) for p, meal in self.picks.items() for d in meal["dishes"]
+                 if d is not target and not self.conflicts(p, d)]
+        families = Counter(x["family"] for _, x in valid)
+        kinds = Counter(x["kind"] for _, x in valid)
         positions = list(self.positions)
-        adjacent = [x for p, x in valid.items() if abs(positions.index(p) - positions.index(pos)) == 1]
-        shared = set().union(*(self.foods[x["key"]] for x in valid.values())) - {"盐", "水", "食用油", "油"}
+        adjacent = [x for p, x in valid if abs(positions.index(p) - positions.index(pos)) == 1]
+        shared = set().union(*(self.foods[x["key"]] for _, x in valid)) - {"盐", "水", "食用油", "油"}
         ranked = []
         for key, opt in self.options.items():
-            if opt[self.positions[pos]] or (swap and key == previous):
+            if opt[self.positions[pos]] or key in chosen:
                 continue
             kind, dish = opt["kind"], opt["family"]
             stock = sorted(self.foods[key] & self.stock)
@@ -188,33 +202,44 @@ class Planner:
                 raise ValueError("没有其他合规菜，已保留原餐位")
             return
         _, _, key, reason = max(ranked)
-        self.choose(pos, key, reason)
+        self.choose(pos, key, reason, target)
 
     def change(self, data):
         action, pos = data.action, data.slot
         if action == "generate":
             old = self.picks
-            self.picks = {p: x for p, x in old.items() if x["locked"]}
+            self.picks = {p: x for p, x in old.items() if x["locked"] or len(x["dishes"]) > 1}
             self.roll += 1
             for p in self.positions:
                 if p not in self.picks:
-                    self.best(p, old.get(p, {}).get("key"))
+                    self.best(p, old[p]["dishes"][0]["key"] if p in old else None)
         elif action != "apply":
             if pos not in self.positions:
                 raise ValueError("无此餐位")
-            pick = self.picks.get(pos)
+            meal = self.picks.get(pos)
+            dishes = meal["dishes"] if meal else []
             if action in ("lock", "unlock"):
-                if not pick or (action == "lock" and self.conflicts(pos, pick)):
+                if not meal or (action == "lock" and any(self.conflicts(pos, d) for d in dishes)):
                     raise ValueError("仅能锁定有效餐位")
-                pick["locked"] = action == "lock"
-            elif pick and pick["locked"]:
+                meal["locked"] = action == "lock"
+            elif meal and meal["locked"]:
                 raise ValueError("请先解锁该餐")
-            elif action == "clear":
-                self.picks.pop(pos, None)
-            elif action == "pick":
+            elif action in ("pick", "add"):
                 self.choose(pos, data.key, "手动选菜")
-            elif action == "swap":
-                self.best(pos, pick and pick["key"], swap=True)
+            else:
+                if not data.key and len(dishes) > 1:
+                    raise ValueError("本餐有多道菜，请指定其中一道")
+                target = next((d for d in dishes if not data.key or d["key"] == data.key), None)
+                if data.key and not target:
+                    raise ValueError("本餐没有这道菜")
+                if action == "swap":
+                    self.best(pos, target and target["key"], swap=True, target=target)
+                elif action == "recheck":
+                    self.choose(pos, data.key, "重新选用当前版本", target)
+                elif target:  # remove, or legacy clear on a single dish
+                    dishes.remove(target)
+                    if not dishes:
+                        del self.picks[pos]
         return json.dumps(dict(settings=self.settings.model_dump(), picks=self.picks, roll=self.roll),
                           ensure_ascii=False, sort_keys=True)
 
@@ -226,11 +251,19 @@ class Planner:
                                     reasons=[dict(name=e, count=n, hint=HINTS[e]) for e, n in sorted(counts.items())])
         for pos, period in self.positions.items():
             day, meal = pos.split("/")
-            pick = self.picks.get(pos, {})
-            errors = self.conflicts(pos, pick) if pick else []
-            slots.append(dict(id=pos, date=day, meal=meal, period=period, key=pick.get("key"),
-                              title=pick.get("title"), locked=pick.get("locked", False), errors=errors,
-                              valid=bool(pick) and not errors, reason=pick.get("reason")))
+            selection = self.picks.get(pos, {})
+            dishes = []
+            for pick in selection.get("dishes", []):
+                errors = self.conflicts(pos, pick)
+                dishes.append(dict(key=pick["key"], title=pick["title"], reason=pick["reason"],
+                                   valid=not errors, errors=errors))
+            # Keep first-dish fields for existing readers of single-dish weeks.
+            first = dishes[0] if dishes else {}
+            errors = list(dict.fromkeys(e for d in dishes for e in d["errors"]))
+            slots.append(dict(id=pos, date=day, meal=meal, period=period, dishes=dishes,
+                              locked=selection.get("locked", False), errors=errors,
+                              valid=bool(dishes) and not errors, key=first.get("key"),
+                              title=first.get("title"), reason=first.get("reason")))
         public = [x for x in self.options.values() if not x["private"]]
         return dict(coverage=dict(reliable=sum(bool(x["servings"]) for x in public), total=len(public)),
                     start=self.monday.isoformat(), settings=self.settings.model_dump(), roll=self.roll,
@@ -248,7 +281,8 @@ def weekly(store, library, start, change=None):
 
     if change and change.revision != revision(saved):
         raise ValueError("档案、食谱或本周已变化，请刷新后重试")
-    planner = Planner(library(snapshot), kitchen, monday, json.loads(saved or "{}"), change and change.settings)
+    planner = Planner(library(snapshot), kitchen, monday, json.loads(saved or "{}"),
+                      change and change.settings, change and change.confirm_drop)
     if change:
         saved = planner.change(change)
     result = dict(**planner.render(), revision=revision(saved), saved=saved is not None)

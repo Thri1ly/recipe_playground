@@ -36,6 +36,15 @@
 .meal .recipeTitle{border:0;padding:0;text-align:left;color:var(--ink);font:bold 19px/1.4 var(--serif);background:none;gap:10px}
 .mini{display:block;width:56px;height:44px;overflow:hidden;border-radius:10px;flex:none}
 .mealActions{margin-top:10px}
+.dish+.dish{border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.dish .mealActions{margin-top:5px}
+.meal .removeDish{background:transparent;color:var(--accent);border-color:transparent}
+.meal .removeDish:hover{background:#ffece0}
+.dish+.mealActions .addDish{width:100%;border:1px dashed var(--sage);background:#f4f7ee}
+.dish+.mealActions .addDish:hover{background:#e7efde}
+.meal .recipeTitle{max-width:100%}
+#choices .row>div{min-width:0;flex:1;overflow-wrap:anywhere}
+#choices button{flex:none}
 .meal details summary{font-weight:400;color:var(--soft)}
 .meal details p{margin:3px 0}
 .nutrition{grid-column:2;padding:9px 12px 0;border-top:1px dashed var(--line)}

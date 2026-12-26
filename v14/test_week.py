@@ -1,6 +1,7 @@
 """Integration through the shared application, with private temporary SQLite files."""
 from datetime import date
 from fractions import Fraction
+import json
 import sqlite3
 
 import pytest
@@ -167,6 +168,72 @@ def test_app_lock_and_revision(api):
     assert swapped["slots"][1:] == z["slots"][1:] and z["items"] != swapped["items"]
 
 
+def test_multi_dish_actions_and_summary(api):
+    c, _ = api
+    initial = c.get(URL).json()
+    w = post(c, initial, "pick", slot=SLOT, key="R02")
+    w = post(c, w, "add", slot=SLOT, key="R06")
+    w = post(c, w, "pick", slot=SLOT, key="R22")
+    dishes = w["slots"][0]["dishes"]
+    assert [x["key"] for x in dishes] == ["R02", "R06", "R22"]
+    assert w["days"][START]["kcal"] == [275, 386.7] and len(w["pending"]) == 9
+    assert w["days"][START]["covered"] == 8 and w["days"][START]["total"] == 16
+    salt, = [x for x in w["items"] if x["name"] == "盐"]
+    assert salt["amount"] == "9" and {x["key"] for x in salt["sources"]} == {"R02", "R06"}
+    for action, key in [("add","R02"), ("remove","R09"), ("clear",None), ("swap",None)]:
+        post(c, w, action, expected=422, slot=SLOT, key=key)
+    post(c, w, "apply", expected=422, settings={"meals":["晚餐"]})
+    assert c.get(URL).json() == w
+    w = post(c, w, "lock", slot=SLOT)
+    for action in ("swap", "remove", "recheck", "add"):
+        post(c, w, action, expected=422, slot=SLOT, key="R04" if action=="add" else "R06")
+    post(c, w, "generate", expected=422, settings={"meals":["晚餐"]}, confirm_drop=True)
+    w = post(c, w, "unlock", slot=SLOT)
+    w = post(c, w, "remove", slot=SLOT, key="R06")
+    assert w["slots"][0]["dishes"] == dishes[::2]
+    assert w["days"][START]["kcal"] == [8.9, 13.4] and len(w["pending"]) == 5
+    assert w["days"][START]["covered"] == 4 and w["days"][START]["total"] == 10
+    assert all(s["key"] != "R06" for i in w["items"] for s in i["sources"])
+    assert all(i["source"]["key"] != "R06" for i in w["pending"])
+    for key in ("R02", "R22"):
+        w = post(c, w, "remove", slot=SLOT, key=key)
+    for k in ("slots", "days", "items", "pending", "options"):
+        assert w[k] == initial[k]
+
+
+def test_legacy_week_recheck_and_partial_conflict(api):
+    c, db = api
+    old = dict(key="R04", title="糖拌西红柿", locked=True, version=FULL_SHA, rules="1.4.1", reason="手动选菜")
+    saved = json.dumps(dict(picks={SLOT: old}, roll=2, settings=Settings().model_dump()))
+    db.save_week(START, saved, db.week_context(START))
+    w = c.get(URL).json()
+    assert db.week_context(START)[2] == saved and w["roll"] == 2
+    assert w["slots"][0]["locked"] and w["slots"][0]["dishes"][0]["valid"]
+    w = post(c, w, "unlock", slot=SLOT)
+    for key in ("R09","R24"):
+        w = post(c, w, "add", slot=SLOT, key=key)
+    original = w["slots"][0]
+    w = post(c, w, "generate")
+    assert w["slots"][0] == original
+    w = post(c, w, "swap", slot=SLOT, key="R09")
+    changed = w["slots"][0]["dishes"]
+    assert changed[::2] == original["dishes"][::2]
+    assert changed[1]["key"] not in ("R04", "R09", "R24")
+    w = post(c, w, "lock", slot=SLOT)
+    db.save_kitchen(Kitchen(allergens=["花生"]))
+    w = c.get(URL).json()
+    s = w["slots"][0]
+    assert s["locked"] and not s["valid"] and s["dishes"][0]["valid"]
+    assert "忌口或过敏原冲突" in s["dishes"][2]["errors"]
+    assert any(src["key"] == "R04" for i in w["items"] for src in i["sources"])
+    assert not any(src["key"] == "R24" for i in w["items"] for src in i["sources"])
+    w = post(c, w, "unlock", slot=SLOT)
+    for action, key in (("recheck","R24"), ("add","R09"), ("lock",None)):
+        post(c, w, action, slot=SLOT, key=key, expected=422)
+    w = post(c, w, "apply", settings={"meals":["晚餐"]}, confirm_drop=True)
+    assert all(s["meal"] == "晚餐" for s in w["slots"])
+
+
 def test_recheck_conflicts_and_no_solution(api, monkeypatch):
     c, db = api
     w = post(c, c.get(URL).json(), "pick", slot=SLOT, key="R09")
@@ -212,9 +279,15 @@ def test_old_database_and_personal_replacement(lib, tmp_path):
     assert read() == w
     db._append(Entry(key,key,key,payload,triples+"\n"), before.revision, key)
     assert "已修改" in read()["slots"][0]["errors"][0]
+    w = read()
+    for action, target in (("unlock", None), ("add", "R02"), ("recheck", key), ("lock", None)):
+        w = read(planner.Change(action=action, slot=SLOT, revision=w["revision"], key=target))
+    assert w["slots"][0]["valid"] and len(w["slots"][0]["dishes"]) == 2
     db.remove(key, db.snapshot().revision)
     missing = read()
-    assert missing["slots"][0]["locked"] and not missing["pending"]
+    assert missing["slots"][0]["locked"] and not missing["slots"][0]["valid"]
+    assert missing["slots"][0]["dishes"][1]["valid"] and missing["items"]
+    assert missing["pending"] and all(i["source"]["key"] == "R02" for i in missing["pending"])
     assert "删除" in missing["slots"][0]["errors"][0]
     assert digest(FULL.read_bytes()) == FULL_SHA
 

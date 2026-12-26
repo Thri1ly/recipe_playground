@@ -1,0 +1,9 @@
+8862 before and after restarting the demo server
+Chrome 159.0.8154.113 before
+3 dishes / duplicate disabled / remove middle + last / export, kcal and coverage updated OK
+Desktop generation / pick / lock / swap / regenerate / export / switch week / legacy tabs OK
+Chrome 159.0.8154.113 after
+Restart / mobile swap + picker / allergy recheck / conflicts / empty / 21 meals / weekday limits OK
+8863 legacy recipe / kitchen demo
+Chrome 159.0.8154.113 personal
+Archived v1.3 SQLite / personal pick + lock / 9 unresolved / old recipe and kitchen rows unchanged OK
