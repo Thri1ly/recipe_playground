@@ -109,7 +109,8 @@ class Planner:
         self.tools = {ALIASES[R.Equipment].get(i, i) for i in kitchen.equipment} if kitchen.enabled else set()
         self.foods = {}
         self.options = {}
-        self.versions = {e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries}
+        self.versions = {**lib.catalog.versions}
+        self.versions.update({e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries})
         for key, row in lib.rows.items():
             self.options[key] = self.inspect(key, row)
 

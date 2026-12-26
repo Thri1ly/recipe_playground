@@ -25,7 +25,8 @@ def test_disjoint_and_realized_negatives():
         graph += b.graph
     report = check(graph, catalog.base, realize=True)
     print(report)
-    assert not report["FishSoupRecipe"]
+    assert set(report["FishSoupRecipe"]) == {str(R[k]) for k,row in catalog.records.items()
+        if row["title"] in ("昂刺鱼豆腐汤","鲫鱼豆腐汤","宋嫂鱼羹","奶白鱼汤")}
     assert str(P["U" + "0"*20]) in report["FishRecipe"]
     assert str(R.R19) in report["FishRecipe"]
     assert str(R.R16) in report["SoupRecipe"]

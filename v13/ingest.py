@@ -35,13 +35,15 @@ def duplicate(catalog, snapshot, draft, signature):
     for key, row in catalog.records.items():
         if content == normalized("\n".join(catalog.sources[key])):
             return key
-        if url and unquote(url).endswith("/" + row["source_path"]):
+        if url and (unquote(url).split("#")[0].endswith("/" + row["source_path"])
+                    or unquote(url) == unquote(row.get("url",""))):
             return key
         if draft.title.text in (row["title"], row["dish"]):
-            steps = sorted(catalog.base.objects(R[key], R.hasStep),
-                           key=lambda s: int(catalog.base.value(s, R.stepIndex)))
+            graph = catalog.corpus if key in catalog.versions else catalog.base
+            steps = sorted(graph.objects(R[key], R.hasStep),
+                           key=lambda s: int(graph.value(s, R.stepIndex)))
             if [normalized(s.text) for s in draft.steps] == [
-                    normalized(str(catalog.base.value(s, R.stepText))) for s in steps]:
+                    normalized(str(graph.value(s, R.stepText))) for s in steps]:
                 return key
     for row in snapshot.entries:
         src = json.loads(row.payload)["source"]
@@ -102,7 +104,7 @@ class Pipeline:
         except Exception:
             self.receipts.invalidate()
             raise
-        return [checks.LOADED_RULES, runtime, fast_enabled(), self.cli,
+        return [checks.LOADED_RULES, runtime, sorted(self.catalog.versions.items()), fast_enabled(), self.cli,
                 None if self.cli else [id(f) for f in (checks.check, checks.shacl, checks.validate,
                                                        checks.reason, checks.run)]]
 

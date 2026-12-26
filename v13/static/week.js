@@ -155,7 +155,7 @@ function picker(s){
 }
 
 const stockText=x=>(x.stock?' · 已有待核':'')+(x.separate?' · 同名配方未确认，分列':'');
-const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?'改良稿 ':''}L${s.line} · ${s.raw} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
+const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?'改良稿 ':s.key.startsWith('C')?'摘要 ':''}L${s.line} · ${s.raw} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
 function renderList(w,valid,count){
  $('showList').textContent='采购单 · 合计 '+w.items.length+' / 待核 '+w.pending.length;
  $('list').innerHTML=`<div class="heading"><h2>采购单</h2><button id="export" ${count?'':'disabled'}>导出清单 ↓</button></div>

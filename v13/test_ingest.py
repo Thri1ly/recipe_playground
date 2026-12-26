@@ -146,12 +146,13 @@ def test_failed_recheck(monkeypatch, tmp_path, catalog):
 
     monkeypatch.setattr(checks, "runtime_version", lambda: "tools")
     monkeypatch.setattr(checks, "check", validate)
-    preview = p.preview(sample())
+    draft = offline("故障测试汤\n食材：鸡蛋 1个\n步骤：煮熟。")
+    preview = p.preview(draft)
     available = False
     with pytest.raises(ValueError, match="validator unavailable"):
-        p.confirm(sample(), preview["token"], confirmed=True, accept_new=True)
+        p.confirm(draft, preview["token"], confirmed=True, accept_new=True)
     with pytest.raises(ValueError, match="显式"):
-        p.confirm(sample(), preview["token"], confirmed=False)
+        p.confirm(draft, preview["token"], confirmed=False)
     assert not db.file.exists()
 
 

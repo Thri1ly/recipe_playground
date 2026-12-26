@@ -21,7 +21,8 @@ from .catalog import ROOT, R, T, P, digest, extension
 ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
 
 RULES = tuple(ROOT / path for path in (
-    "v13/Classify.java",
+    "corpus/__init__.py", "corpus/shapes.ttl", "corpus/recipes.ttl", "corpus/records.json",
+    "corpus/recipes.txt", "corpus/sources.json", "corpus/lock.json", "v13/Classify.java", "v13/Realize.java",
     "v12/out/full.ttl", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
     "ontology/recipe_flavor_psv.ttl", "pantry/ingredients.ttl", "pantry/ingredients.csv",
     "pantry/review.tsv", "v12/shapes.ttl", "ontology/recipe_shapes.shacl.ttl",
@@ -136,7 +137,7 @@ def shapes(base):
             legacy.remove((shape, SH.targetClass, cls))
             for entity in base.subjects(RDF.type, cls):
                 legacy.add((shape, SH.targetNode, entity))
-    return (legacy + Graph().parse(ROOT / "ontology/recipe_shapes.shacl.ttl")
+    return (legacy + Graph().parse(ROOT / "corpus/shapes.ttl") + Graph().parse(ROOT / "ontology/recipe_shapes.shacl.ttl")
             + Graph().parse(ROOT / "v13/personal.shacl.ttl"))
 
 
@@ -148,7 +149,7 @@ def shacl(graph, base):
 
 
 def run(*args):
-    result = subprocess.run(["java", "-Xmx2g", *args], timeout=600, capture_output=True)
+    result = subprocess.run(["java", "-Xmx2g", *args], timeout=2400, capture_output=True)
     if result.returncode:
         raise ValueError("Java 校验失败 " + (result.stderr or result.stdout).decode("utf8", "replace")[:500])
     if b"org.semanticweb.owlapi/error#" in result.stderr + result.stdout:
@@ -184,6 +185,18 @@ def reason(graph, *, realize=False):
             raise ValueError("ROBOT OWL 2 DL 校验失败")
         cp = os.pathsep.join(map(str, (hermit, hermit / "HermiT.jar")))
         results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
+        kinds = (T.FishRecipe, T.SoupRecipe, T.FishSoupRecipe)
+        if realize and all((kind, RDF.type, OWL.Class) in graph for kind in kinds):
+            lines = run("-cp", cp, str(ROOT / "v13/Realize.java"), path.as_uri(),
+                        *map(str, kinds)).splitlines()
+            if len(lines) != 4 or lines[-1] != "CONSISTENT CLASSIFIED REALIZED":
+                raise ValueError("HermiT 实例查询结果不完整")
+            for kind, line in zip(kinds, lines):
+                target, *ids = line.split("\t")
+                if target != str(kind) or ids != sorted(set(ids)) or "" in ids:
+                    raise ValueError("HermiT 实例查询输出异常")
+                results[kind.split("#")[-1]] = ids
+            return results
         if split:
             status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri()).strip()
             if status == "CONSISTENT CLASSIFIED":

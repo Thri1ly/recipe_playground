@@ -1,6 +1,6 @@
 # 三餐小记 · 食谱本体 v1.3 一期
 
-本机入口为 [食谱库](http://127.0.0.1:8731/) 和 [智能推荐](http://127.0.0.1:8731/#find)。公开的 54 篇只读，原审校与冻结状态不变。查看 [一期执行记录与复核步骤](ACCEPTANCE.md) 和 [中期记录](REVIEW.md)。
+本机入口为 [食谱库](http://127.0.0.1:8731/) 和 [智能推荐](http://127.0.0.1:8731/#find)。公开的 54 篇与[增补 114 篇](../corpus/REPORT.md)只读，原审校与冻结状态不变。查看 [一期执行记录与复核步骤](ACCEPTANCE.md) 和 [中期记录](REVIEW.md)。
 
 ## Windows 日常使用
 
@@ -17,7 +17,7 @@ pwsh -NoProfile -File .\notebook.ps1 restart
 
 1. **食谱库** 支持按菜名、食材和厨具检索。点卡片查看用量、步骤、营养覆盖、原文行号和厨房核查。个人食谱详情可以修改、删除。手机可左右滑动类别栏。
 2. **我的厨房** 记录食材、厨具、忌口、过敏原。只按实际商品标签填声明，每行一项，如“酱油：小麦、大豆”。关闭档案比对会停用库存、厨具和自家调料声明，仍按原文与公开证据核查已登记的忌口和过敏原。只有普通忌口的复合料未知项可由明确的不含声明补充。已知冲突、未知过敏原、未核全的清单都不会因不含声明而放行。结果仅供核对，不证明成品安全。
-3. **智能推荐** 试试“想喝汤”“想吃鱼且要喝汤”“想吃虾”。文字条件和下拉条件同时生效。可检查识别条件、排除数、缺料、设备和命中行号。点击卡片查看依据。总时长上限仅采用已确认的总分钟。首次查询鱼汤应为零，点击“录入食谱”即可补充。
+3. **智能推荐** 试试“想喝汤”“想吃鱼且要喝汤”“想吃虾”。文字条件和下拉条件同时生效。可检查识别条件、排除数、缺料、设备和命中行号。点击卡片查看依据。总时长上限仅采用已确认的总分钟。空白库首次查询鱼汤应有 4 篇。示例 fish.json 与新增昂刺鱼豆腐汤同源，导入时会提示重复。
 4. **录菜** 选粘贴原文或 Skill JSON。核对行号、食材和步骤，修正源文后重新解析，或编辑提取字段。预览跑全套校验。请在 10 分钟内核对新增实体并确认保存。网页会复核预览与库版本，失效时须重新预览。保存成功前不写入个人图。个人库在 `user_kb/notebook.sqlite3`，备份请先停止服务并复制到私有位置。
 
 ## 运行条件
@@ -61,13 +61,15 @@ Skill 包是 [skills/recipe-ingest/](../skills/recipe-ingest/SKILL.md)，宿主�
 
 ~~~powershell
 $demo=(New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid()))).FullName
-$draft='skills/recipe-ingest/examples/fish.json'
-$preview=& $py -m v13 --kb $demo preview $draft --realize | ConvertFrom-Json
+$draft=Join-Path $demo 'paste.json'
+& $py -m v13 parse skills/recipe-ingest/examples/paste.txt | Set-Content -Encoding utf8 $draft
+if ($LASTEXITCODE -ne 0) { throw '请修订摘文' }
+$preview=& $py -m v13 --kb $demo preview $draft | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw '预览失败' }
 $preview | ConvertTo-Json -Depth 10
 ~~~
 
-先核对菜名、料酒总量缺失、盐量范围、备选用鱼和实体。编辑草稿后重做预览。在确认这个**临时演练样例**及全部新增项后才运行下一段。实际录入若没有 pending 可省略 `--accept-new`。
+若需额外查询实例类型，可在 preview 后加 `--realize`，跨进程确认会再做一次完整分类，耗时超过凭据有效期时请重新预览。先核对鲫鱼豆腐汤的用量、步骤和实体。此为同名不同做法的演练稿。编辑草稿后重做预览。在确认这个**临时演练样例**及全部新增项后才运行下一段。实际录入若没有 pending 可省略 `--accept-new`。
 
 ~~~powershell
 & $py -m v13 --kb $demo confirm $draft --token $preview.token --confirm --accept-new
@@ -75,14 +77,7 @@ if ($LASTEXITCODE -ne 0) { throw '未保存' }
 & $py -m v13 --kb $demo list
 ~~~
 
-离线回退要求菜名独占首行、分段标明食材、厨具和步骤，一行一步。用量支持常见正数、区间和部分中文计数，含糊表达保留原词，无法确定时停下修订。下面仅生成临时草稿。
-
-~~~powershell
-$draft=Join-Path $demo 'paste.json'
-& $py -m v13 parse skills/recipe-ingest/examples/paste.txt | Set-Content -Encoding utf8 $draft
-if ($LASTEXITCODE -ne 0) { throw '请修订摘文' }
-& $py -m v13 --kb $demo preview $draft
-~~~
+离线回退要求菜名独占首行、分段标明食材、厨具和步骤，一行一步。用量支持常见正数、区间和部分中文计数，含糊表达保留原词，无法确定时停下修订。上面的 parse 命令只生成临时草稿。
 
 ## Python 接口与契约
 

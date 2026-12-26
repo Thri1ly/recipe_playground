@@ -40,20 +40,26 @@ def test_loopback(app):
 def test_library(app):
     c,db = app
     data = c.get("/api/recipes").json()
-    assert len(data["rows"]) == 54
+    assert len(data["rows"]) == 168
     assert all("None" not in i["amount"] for r in data["rows"] for i in r["ingredients"])
     assert c.get("/api/recipes/R19").json()["lines"][26].startswith("- 三文鱼")
     h = hdr(c)
-    for q in ["想吃鱼且要喝汤","想吃鱼、想喝汤","鱼香肉丝","鱼汤","吃鱼或喝汤"]:
+    names = {r["key"]:r["title"] for r in data["rows"]}
+    expected = {"昂刺鱼豆腐汤","鲫鱼豆腐汤","宋嫂鱼羹","奶白鱼汤"}
+    def titles(**query):
+        return {names[r["key"]] for r in c.post("/api/recommend", headers=h, json=query).json()["results"]}
+    for q in ["想吃鱼且要喝汤","想吃鱼、想喝汤","鱼汤"]:
+        assert titles(text=q) == expected
+    for q in ["鱼香肉丝","吃鱼或喝汤"]:
         assert not c.post("/api/recommend",headers=h,json={"text":q}).json()["results"]
     d = c.post("/api/recommend",headers=h,json={"text":"鱼"}).json()
-    assert [r["key"] for r in d["results"]] == ["R19"]
-    assert c.post("/api/recommend",headers=h,json={"text":"吃鱼","form":"汤羹"}).json()["results"] == []
-    assert c.post("/api/recommend",headers=h,json={"text":"鱼","minutes":60}).json()["results"] == []
+    assert [r["key"] for r in d["results"] if r["key"].startswith("R")] == ["R19"]
+    assert titles(text="吃鱼",form="汤羹") == expected
+    assert titles(text="鱼",minutes=60) == {"奶白鱼汤","宋嫂鱼羹"}
     assert c.post("/api/recommend",headers=h,json={"text":"想喝汤","tools_ready":True}).json()["results"] == []
     assert c.post("/api/recommend",headers=h,json={"text":"想喝汤","in_stock":True}).json()["results"] == []
     d = c.post("/api/recommend",headers=h,json={"text":"想喝汤"}).json()
-    assert {r["key"] for r in d["results"]} == {"R14","R16","R17"}
+    assert {r["key"] for r in d["results"] if r["key"].startswith("R")} == {"R14","R16","R17"}
 
 
 def test_kitchen_switch(app):
@@ -89,6 +95,6 @@ def test_food_form_conjunction(tmp_path):
     lib = Library(c, db.snapshot())
     for q in ("想吃鱼且要喝汤","想吃鱼、想喝汤"):
         hits = lib.recommend(Request(text=q),Kitchen())["results"]
-        assert [r["key"] for r in hits] == ["U00000000000000000004"]
+        assert [r["key"] for r in hits if r["key"].startswith("U")] == ["U00000000000000000004"]
         assert "鲫鱼 L2" in hits[0]["reasons"]
         assert not lib.recommend(Request(text=q),Kitchen(allergens=["花生"]))["results"]

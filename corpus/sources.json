@@ -1,0 +1,1719 @@
+{
+  "油焖大虾": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE.md#L1-L55",
+    "source_path": "dishes/aquatic/油焖大虾/油焖大虾.md",
+    "sha256": "f7d0a6c69cdd4253e3db8816a2d8bacf61fd75bf0ac7c256f4acd2ce42f29c39",
+    "locator": "L1–55，操作 L28–50",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "小碗",
+      "锅"
+    ],
+    "references": [
+      "https://www.bilibili.com/video/BV17f4y1W7z9"
+    ]
+  },
+  "清蒸鲈鱼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC.md#L1-L56",
+    "source_path": "dishes/aquatic/清蒸鲈鱼/清蒸鲈鱼.md",
+    "sha256": "fe51b4171a90f9f8f2b194f24ac8da7e1966518ca7f437935418bf339a21ff1a",
+    "locator": "L1–56，操作 L31–46",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "蒜蓉虾": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E8%92%9C%E8%93%89%E8%99%BE/%E8%92%9C%E8%93%89%E8%99%BE.md#L1-L37",
+    "source_path": "dishes/aquatic/蒜蓉虾/蒜蓉虾.md",
+    "sha256": "d8965d8b868bdba8892843fabf5c58fcad6a46fe1b92da25eaec07895e471881",
+    "locator": "L1–37，操作 L25–34",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "蛏抱蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/%E8%9B%8F%E6%8A%B1%E8%9B%8B.md#L1-L50",
+    "source_path": "dishes/aquatic/蛏抱蛋/蛏抱蛋.md",
+    "sha256": "328e71351946eb93ba64dbf49021639bf66aacbb495755c97f9ce8d824d6b962",
+    "locator": "L1–50，操作 L33–43",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "阳朔啤酒鱼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC.md#L1-L72",
+    "source_path": "dishes/aquatic/阳朔啤酒鱼/阳朔啤酒鱼.md",
+    "sha256": "72cf8b32ec2bba0b6d27fe84c07a7369ce32bd68d111bfc2427c81c41676d2fc",
+    "locator": "L1–72，操作 L50–62",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://www.bilibili.com/video/BV1rt4y1976z"
+    ]
+  },
+  "鲤鱼炖白菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E9%B2%A4%E9%B1%BC%E7%82%96%E7%99%BD%E8%8F%9C/%E9%B2%A4%E9%B1%BC%E7%82%96%E7%99%BD%E8%8F%9C.md#L1-L58",
+    "source_path": "dishes/aquatic/鲤鱼炖白菜/鲤鱼炖白菜.md",
+    "sha256": "d8296a55129d022054f274f45f296ffb4294133116160b0398cae535472dc203",
+    "locator": "L1–58，操作 L45–53",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "鳊鱼炖豆腐": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90.md#L1-L69",
+    "source_path": "dishes/aquatic/鳊鱼炖豆腐/鳊鱼炖豆腐.md",
+    "sha256": "9251244cee7014524ffbfc0426d47b2f16cdde8d4881e54e3cae4522629715a1",
+    "locator": "L1–69，操作 L53–62",
+    "category": "aquatic",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "手抓饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/breakfast/%E6%89%8B%E6%8A%93%E9%A5%BC.md#L1-L63",
+    "source_path": "dishes/breakfast/手抓饼.md",
+    "sha256": "beabe3569bde8a2149a357ee7158ff3447c2fd56f0c255b6295b22be5382fb88",
+    "locator": "L1–63，操作 L43–53",
+    "category": "breakfast",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "煎饺": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/breakfast/%E7%85%8E%E9%A5%BA.md#L1-L38",
+    "source_path": "dishes/breakfast/煎饺.md",
+    "sha256": "dac3578391d6d6c8b17a42aea22b6fb6dca4622d28421b5cb95c83d45650c1a5",
+    "locator": "L1–38，操作 L21–33",
+    "category": "breakfast",
+    "license": "Unlicense",
+    "tools": [
+      "平底锅"
+    ],
+    "references": []
+  },
+  "茶叶蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/breakfast/%E8%8C%B6%E5%8F%B6%E8%9B%8B.md#L1-L55",
+    "source_path": "dishes/breakfast/茶叶蛋.md",
+    "sha256": "23a66f6f45b353962254e0d90733ebaba4010aca3f868402dba0d4c8a93225bd",
+    "locator": "L1–55，操作 L37–47",
+    "category": "breakfast",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "蛋煎糍粑": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md#L1-L42",
+    "source_path": "dishes/breakfast/蛋煎糍粑.md",
+    "sha256": "c3704c9c8c680b273c9b9daed48447b0bbca96f71cf72158f45c8a8b2da0d284",
+    "locator": "L1–42，操作 L25–33",
+    "category": "breakfast",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": [
+      "https://www.dachu.co/recipe/378826"
+    ]
+  },
+  "反沙芋头": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/dessert/%E5%8F%8D%E6%B2%99%E8%8A%8B%E5%A4%B4/%E5%8F%8D%E6%B2%99%E8%8A%8B%E5%A4%B4.md#L1-L39",
+    "source_path": "dishes/dessert/反沙芋头/反沙芋头.md",
+    "sha256": "f74d93a38759cc44b6eb021ea23fefb7bc354ce4aab6227c23de817cc1f38e29",
+    "locator": "L1–39，操作 L24–33",
+    "category": "dessert",
+    "license": "Unlicense",
+    "tools": [
+      "筷子"
+    ],
+    "references": []
+  },
+  "冬瓜茶": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/drink/%E5%86%AC%E7%93%9C%E8%8C%B6.md#L1-L40",
+    "source_path": "dishes/drink/冬瓜茶.md",
+    "sha256": "aaa50c51c372d94f2c786aade68c07aadd9fbef7921b3e813c6d62a3615661f5",
+    "locator": "L1–40，操作 L26–34",
+    "category": "drink",
+    "license": "Unlicense",
+    "tools": [
+      "过滤网",
+      "锅"
+    ],
+    "references": []
+  },
+  "凉拌鸡丝": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D.md#L1-L61",
+    "source_path": "dishes/meat_dish/凉拌鸡丝/凉拌鸡丝.md",
+    "sha256": "9e61031ea3b77c4686b05fb40bf54f50928c9ff807acd81d9a1dcdf3b1345c18",
+    "locator": "L1–61，操作 L34–56",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "啤酒鸭": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%95%A4%E9%85%92%E9%B8%AD/%E5%95%A4%E9%85%92%E9%B8%AD.md#L1-L62",
+    "source_path": "dishes/meat_dish/啤酒鸭/啤酒鸭.md",
+    "sha256": "f0af11c89a037641d7576d28ed77ea135f8623118bc497b6675b1c8439615251",
+    "locator": "L1–62，操作 L49–57",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "炒锅"
+    ],
+    "references": []
+  },
+  "姜炒鸡": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%A7%9C%E7%82%92%E9%B8%A1/%E5%A7%9C%E7%82%92%E9%B8%A1.md#L1-L50",
+    "source_path": "dishes/meat_dish/姜炒鸡/姜炒鸡.md",
+    "sha256": "08edc8550ace0dac55a00228d2c175e52f43770dfacc8e71096d4b05ac09e5d3",
+    "locator": "L1–50，操作 L38–47",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "姜葱捞鸡": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1.md#L1-L47",
+    "source_path": "dishes/meat_dish/姜葱捞鸡/姜葱捞鸡.md",
+    "sha256": "cf54de8a4ba26efcd84a9c549758cec1ded911a0193ea553e87042475021dcf0",
+    "locator": "L1–47，操作 L29–42",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "蒸锅",
+      "碗"
+    ],
+    "references": [
+      "https://b23.tv/2trBdqJ"
+    ]
+  },
+  "小炒黄牛肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89.md#L1-L47",
+    "source_path": "dishes/meat_dish/小炒黄牛肉/小炒黄牛肉.md",
+    "sha256": "02b20428ae93648cc9de76dc8040cfa8285fcb2641185418a00aec0d9f104fe5",
+    "locator": "L1–47，操作 L31–42",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "小米辣炒肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%B0%8F%E7%B1%B3%E8%BE%A3%E7%82%92%E8%82%89.md#L1-L49",
+    "source_path": "dishes/meat_dish/小米辣炒肉.md",
+    "sha256": "8bd75d7ec3191a2e2de137f1dfdd9064af65b2249ce6fdc9ac691235baa0ded8",
+    "locator": "L1–49，操作 L38–44",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "尖椒炒牛肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%B0%96%E6%A4%92%E7%82%92%E7%89%9B%E8%82%89.md#L1-L58",
+    "source_path": "dishes/meat_dish/尖椒炒牛肉.md",
+    "sha256": "2eb23c0b34b5e368a7e7fea6f18a42a51968eccd59f43d143ad0ad75b56e30b3",
+    "locator": "L1–58，操作 L29–52",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "清蒸鳜鱼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC.md#L1-L55",
+    "source_path": "dishes/meat_dish/清蒸鳜鱼/清蒸鳜鱼.md",
+    "sha256": "ad51e761fb8cd83de4632b011fc1de24c6230e8e540b2da3088412496bde4feb",
+    "locator": "L1–55，操作 L33–48",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "湖南家常红烧肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89.md#L1-L55",
+    "source_path": "dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md",
+    "sha256": "b42f460c021f503494281c4c164bd95e803c4e7fa4db455b5b554d3ca91aeb39",
+    "locator": "L1–55，操作 L44–52",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "湘祁米夫鸭": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD/%E6%B9%98%E7%A5%81%E7%B1%B3%E5%A4%AB%E9%B8%AD.md#L1-L65",
+    "source_path": "dishes/meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
+    "sha256": "c2f4dcb20f2276f6d03fa8452e8fcc9eeff2480fad728acd5401aec08bf585d3",
+    "locator": "L1–65，操作 L41–50",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "高压锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "瘦肉土豆片": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E7%98%A6%E8%82%89%E5%9C%9F%E8%B1%86%E7%89%87/%E7%98%A6%E8%82%89%E5%9C%9F%E8%B1%86%E7%89%87.md#L1-L49",
+    "source_path": "dishes/meat_dish/瘦肉土豆片/瘦肉土豆片.md",
+    "sha256": "0ec7cf74e5ee4602413adeaa9dff718f6ed791bc540baa7cc9d1a1670150e789",
+    "locator": "L1–49，操作 L33–43",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "白菜猪肉炖粉条": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E7%99%BD%E8%8F%9C%E7%8C%AA%E8%82%89%E7%82%96%E7%B2%89%E6%9D%A1.md#L1-L52",
+    "source_path": "dishes/meat_dish/白菜猪肉炖粉条.md",
+    "sha256": "ff930ac08e956ace8584c99e0b30de2f45879a39e5d0ceab9db864aa7e7a1508",
+    "locator": "L1–52，操作 L33–46",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "腐乳肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%85%90%E4%B9%B3%E8%82%89.md#L1-L56",
+    "source_path": "dishes/meat_dish/腐乳肉.md",
+    "sha256": "3a92212a8363cfb0e62aa572b9660aeb6c6a0e44ccb14b43e05a8837ae60e5c8",
+    "locator": "L1–56，操作 L39–48",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://www.xiachufang.com/recipe/102507/"
+    ]
+  },
+  "茭白炒肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89/%E8%8C%AD%E7%99%BD%E7%82%92%E8%82%89.md#L1-L57",
+    "source_path": "dishes/meat_dish/茭白炒肉/茭白炒肉.md",
+    "sha256": "cb8bbdfde0034b54a38c633f3231fc8d2bbd55b1138dd4b85324d520bdb33b34",
+    "locator": "L1–57，操作 L35–52",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "荷兰豆炒腊肠": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%8D%B7%E5%85%B0%E8%B1%86%E7%82%92%E8%85%8A%E8%82%A0/%E8%8D%B7%E5%85%B0%E8%B1%86%E7%82%92%E8%85%8A%E8%82%A0.md#L1-L50",
+    "source_path": "dishes/meat_dish/荷兰豆炒腊肠/荷兰豆炒腊肠.md",
+    "sha256": "67609e743f9f79d425788c8820cbd779f1e61bbcd4e7b65da4472f308f49de0e",
+    "locator": "L1–50，操作 L29–44",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "蒜苔炒肉末": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%92%9C%E8%8B%94%E7%82%92%E8%82%89%E6%9C%AB.md#L1-L46",
+    "source_path": "dishes/meat_dish/蒜苔炒肉末.md",
+    "sha256": "8bfcca2a4b34cd1e68588c9d2433dc9fb01813f24d73dd391f7bb7d05437b154",
+    "locator": "L1–46，操作 L29–40",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "蚂蚁上树": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%9A%82%E8%9A%81%E4%B8%8A%E6%A0%91.md#L1-L55",
+    "source_path": "dishes/meat_dish/蚂蚁上树.md",
+    "sha256": "547feef7fc58df68756bac4e753ef9519e6f23426b734a90252f3f5cb4184e7e",
+    "locator": "L1–55，操作 L36–48",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子"
+    ],
+    "references": []
+  },
+  "西红柿牛腩": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9.md#L1-L47",
+    "source_path": "dishes/meat_dish/西红柿牛腩/西红柿牛腩.md",
+    "sha256": "82f1ae878a443d109e8fd9291f0d0854d41f586080440351417fc665726f2c31",
+    "locator": "L1–47，操作 L27–39",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "砂锅",
+      "高压锅",
+      "筷子"
+    ],
+    "references": []
+  },
+  "豆豉鲮鱼油麦菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C.md#L1-L50",
+    "source_path": "dishes/meat_dish/豆豉鲮鱼油麦菜/豆豉鲮鱼油麦菜.md",
+    "sha256": "c681e57c88a55666cbbadd2e29b7d5e0e016bea5070ab642bcd7b6898212d2cb",
+    "locator": "L1–50，操作 L31–44",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "豉汁排骨": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%B1%89%E6%B1%81%E6%8E%92%E9%AA%A8.md#L1-L60",
+    "source_path": "dishes/meat_dish/豉汁排骨.md",
+    "sha256": "30588f2ca2fccbab5b5df30d659941314dba0db3f8fa0c866cd946d353f96120",
+    "locator": "L1–60，操作 L43–52",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "酱排骨": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/%E9%85%B1%E6%8E%92%E9%AA%A8.md#L1-L57",
+    "source_path": "dishes/meat_dish/酱排骨/酱排骨.md",
+    "sha256": "58ad1b84b77ffde771670a23df17cba1eacaba7114902a69e1d00725d1a9f941",
+    "locator": "L1–57，操作 L39–50",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "香干芹菜炒肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%A6%99%E5%B9%B2%E8%8A%B9%E8%8F%9C%E7%82%92%E8%82%89/%E9%A6%99%E5%B9%B2%E8%8A%B9%E8%8F%9C%E7%82%92%E8%82%89.md#L1-L63",
+    "source_path": "dishes/meat_dish/香干芹菜炒肉/香干芹菜炒肉.md",
+    "sha256": "fcdae4756f703173e37f67a691484e1aea6d38dd0a566fb32fc9c17b0efc776d",
+    "locator": "L1–63，操作 L43–56",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://www.xiachufang.com/recipe/105987156/"
+    ]
+  },
+  "香煎五花肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%A6%99%E7%85%8E%E4%BA%94%E8%8A%B1%E8%82%89/%E9%A6%99%E7%85%8E%E4%BA%94%E8%8A%B1%E8%82%89.md#L1-L40",
+    "source_path": "dishes/meat_dish/香煎五花肉/香煎五花肉.md",
+    "sha256": "5e29124f9e5db5b0b6aa6305c4ee1bd0308162d3d4a057285572a7b2822f300b",
+    "locator": "L1–40，操作 L27–35",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "鱼香肉丝": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%B1%BC%E9%A6%99%E8%82%89%E4%B8%9D.md#L1-L74",
+    "source_path": "dishes/meat_dish/鱼香肉丝.md",
+    "sha256": "62470993d67fb07ce6805b4c5de7b8a956da00118c9dfe73fa408c19efadac52",
+    "locator": "L1–74，操作 L31–71",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "黄瓜炒肉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E9%BB%84%E7%93%9C%E7%82%92%E8%82%89.md#L1-L48",
+    "source_path": "dishes/meat_dish/黄瓜炒肉.md",
+    "sha256": "433df432c2ac472174832c7989e4fd44a874cdeaa08916d645538be2bf9a31fc",
+    "locator": "L1–48，操作 L33–45",
+    "category": "meat_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "山药南瓜炖鸡汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E5%B1%B1%E8%8D%AF%E5%8D%97%E7%93%9C%E7%82%96%E9%B8%A1%E6%B1%A4.md#L1-L47",
+    "source_path": "dishes/soup/山药南瓜炖鸡汤.md",
+    "sha256": "301fc76b507ef7ee811a003896045afa0c6c107988f44c063d85a227e603a011",
+    "locator": "L1–47，操作 L33–41",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "排骨山药玉米汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E6%8E%92%E9%AA%A8%E5%B1%B1%E8%8D%AF%E7%8E%89%E7%B1%B3%E6%B1%A4/%E6%8E%92%E9%AA%A8%E5%B1%B1%E8%8D%AF%E7%8E%89%E7%B1%B3%E6%B1%A4.md#L1-L68",
+    "source_path": "dishes/soup/排骨山药玉米汤/排骨山药玉米汤.md",
+    "sha256": "b9c8dcab784b83bd2f8fa767c78b17a81374a8d211e6085243de9b7edbcb8781",
+    "locator": "L1–68，操作 L38–61",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "砂锅",
+      "汤锅"
+    ],
+    "references": []
+  },
+  "排骨苦瓜汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E6%8E%92%E9%AA%A8%E8%8B%A6%E7%93%9C%E6%B1%A4/%E6%8E%92%E9%AA%A8%E8%8B%A6%E7%93%9C%E6%B1%A4.md#L1-L54",
+    "source_path": "dishes/soup/排骨苦瓜汤/排骨苦瓜汤.md",
+    "sha256": "36d75f3cbd182307c485074117fabbfccf2235aabc27f6a573d50036ab6eb29a",
+    "locator": "L1–54，操作 L32–49",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "电压力锅",
+      "砂锅",
+      "汤锅",
+      "炒锅"
+    ],
+    "references": []
+  },
+  "昂刺鱼豆腐汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4/%E6%98%82%E5%88%BA%E9%B1%BC%E8%B1%86%E8%85%90%E6%B1%A4.md#L1-L49",
+    "source_path": "dishes/soup/昂刺鱼豆腐汤/昂刺鱼豆腐汤.md",
+    "sha256": "7110103995849df347fa9103e1e648e3309780c6a809a438fa153e0a03815918",
+    "locator": "L1–49，操作 L33–46",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "玉米排骨汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4.md#L1-L63",
+    "source_path": "dishes/soup/玉米排骨汤/玉米排骨汤.md",
+    "sha256": "8358b596b156a615ca980b74754c673f43e9ea2d18e6561037941ff1e8aa85ac",
+    "locator": "L1–63，操作 L39–58",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "砂锅",
+      "大碗"
+    ],
+    "references": []
+  },
+  "番茄牛肉蛋花汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%95%AA%E8%8C%84%E7%89%9B%E8%82%89%E8%9B%8B%E8%8A%B1%E6%B1%A4.md#L1-L57",
+    "source_path": "dishes/soup/番茄牛肉蛋花汤.md",
+    "sha256": "968a779af81eb85f75f09afde118a0ffc0a33c5b9bdbcdfa39d887dd6c9a7096",
+    "locator": "L1–57，操作 L28–51",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "白萝卜丝清汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%99%BD%E8%90%9D%E5%8D%9C%E4%B8%9D%E6%B8%85%E6%B1%A4.md#L1-L46",
+    "source_path": "dishes/soup/白萝卜丝清汤.md",
+    "sha256": "831984fffffa783d7e624c7f48c39c726bccad6cbe50955db98a3cf2e01deb97",
+    "locator": "L1–46，操作 L31–39",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "擦丝器",
+      "锅"
+    ],
+    "references": []
+  },
+  "皮蛋瘦肉粥": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%9A%AE%E8%9B%8B%E7%98%A6%E8%82%89%E7%B2%A5.md#L1-L74",
+    "source_path": "dishes/soup/皮蛋瘦肉粥.md",
+    "sha256": "89b7c3fa44c7195fad86bd61b1716ad3360d7e94fede903b9e53203d8e41e267",
+    "locator": "L1–74，操作 L45–69",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "电饭锅",
+      "小碗"
+    ],
+    "references": []
+  },
+  "紫菜蛋花汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%B4%AB%E8%8F%9C%E8%9B%8B%E8%8A%B1%E6%B1%A4.md#L1-L40",
+    "source_path": "dishes/soup/紫菜蛋花汤.md",
+    "sha256": "8b83438660e9d15b9658644b4b9c8d16eecf1207cf33ac7e2fd526aa3f760020",
+    "locator": "L1–40，操作 L27–34",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "羊肉汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E7%BE%8A%E8%82%89%E6%B1%A4/%E7%BE%8A%E8%82%89%E6%B1%A4.md#L1-L51",
+    "source_path": "dishes/soup/羊肉汤/羊肉汤.md",
+    "sha256": "67bb1e702aa8f78f908381c4bb137ab5ee98de2dc6167e0a53bd86d0119cddc1",
+    "locator": "L1–51，操作 L36–46",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "黄瓜皮蛋汤": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/soup/%E9%BB%84%E7%93%9C%E7%9A%AE%E8%9B%8B%E6%B1%A4.md#L1-L50",
+    "source_path": "dishes/soup/黄瓜皮蛋汤.md",
+    "sha256": "b315493368d8590502fe6f171f52069093269ab2279a3525b30f4f154215800a",
+    "locator": "L1–50，操作 L34–42",
+    "category": "soup",
+    "license": "Unlicense",
+    "tools": [
+      "刮皮刀",
+      "锅",
+      "碗"
+    ],
+    "references": [
+      "https://www.xiachufang.com/recipe/103991291/"
+    ]
+  },
+  "中式馅饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E4%B8%AD%E5%BC%8F%E9%A6%85%E9%A5%BC/%E4%B8%AD%E5%BC%8F%E9%A6%85%E9%A5%BC.md#L1-L75",
+    "source_path": "dishes/staple/中式馅饼/中式馅饼.md",
+    "sha256": "938e755f1d1462e9f2469c93a87e3caafd12ebc488e5596f7ee9bf53ff38626c",
+    "locator": "L1–75，操作 L44–69",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "炒锅",
+      "平底锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "凉粉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E5%87%89%E7%B2%89/%E5%87%89%E7%B2%89.md#L1-L87",
+    "source_path": "dishes/staple/凉粉/凉粉.md",
+    "sha256": "a178b27f6d5c91627a45d7a5fed0a50589d021a542c146dcc86bdf4a84ddafdf",
+    "locator": "L1–87，操作 L41–82",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://www.zhms.cn/recipe/mzvyy.html?source=2"
+    ]
+  },
+  "咸肉菜饭": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E5%92%B8%E8%82%89%E8%8F%9C%E9%A5%AD.md#L1-L54",
+    "source_path": "dishes/staple/咸肉菜饭.md",
+    "sha256": "90dd704c5316f68b7769e0a6840f40d3d520545e8f2dcc703d13fe7b8b06926a",
+    "locator": "L1–54，操作 L36–47",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "电饭煲",
+      "锅"
+    ],
+    "references": [
+      "https://wuu.wikipedia.org/wiki/%E5%92%B8%E8%82%89%E8%8F%9C%E9%A5%AD"
+    ]
+  },
+  "河南蒸面条": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E6%B2%B3%E5%8D%97%E8%92%B8%E9%9D%A2%E6%9D%A1/%E6%B2%B3%E5%8D%97%E8%92%B8%E9%9D%A2%E6%9D%A1.md#L1-L88",
+    "source_path": "dishes/staple/河南蒸面条/河南蒸面条.md",
+    "sha256": "5cbe8158982cbdc7cbf5eec9d13a2a8b51cadc8961a3f59c250c1aaac240dec4",
+    "locator": "L1–88，操作 L47–80",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "蒸篦子",
+      "砧板",
+      "菜刀",
+      "锅"
+    ],
+    "references": []
+  },
+  "炒凉粉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89/%E7%82%92%E5%87%89%E7%B2%89.md#L1-L57",
+    "source_path": "dishes/staple/炒凉粉/炒凉粉.md",
+    "sha256": "1a94aca8ff16ff2deed087de0cfcc47f51915a70e59b31fa5a238b446eee7ad9",
+    "locator": "L1–57，操作 L41–52",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "炒年糕": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%82%92%E5%B9%B4%E7%B3%95.md#L1-L47",
+    "source_path": "dishes/staple/炒年糕.md",
+    "sha256": "ada23e2c0120b77c6ae0784c724035be297c2776bf9bfac0f99c58aaf32cefc1",
+    "locator": "L1–47，操作 L29–41",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": [
+      "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md"
+    ]
+  },
+  "炸酱面": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%82%B8%E9%85%B1%E9%9D%A2.md#L1-L51",
+    "source_path": "dishes/staple/炸酱面.md",
+    "sha256": "dc8249046f936141ba2e95c0a6d206825692c42c5eedb2f443245c174375ed99",
+    "locator": "L1–51，操作 L33–42",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "大碗"
+    ],
+    "references": []
+  },
+  "烙饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%83%99%E9%A5%BC/%E7%83%99%E9%A5%BC.md#L1-L39",
+    "source_path": "dishes/staple/烙饼/烙饼.md",
+    "sha256": "26a1242207f5f46acb47f53bd7c96f6393c1562445d36040ec5c6f5ad8b246db",
+    "locator": "L1–39，操作 L23–36",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "电饼铛",
+      "锅"
+    ],
+    "references": []
+  },
+  "芝麻烧饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%83%A7%E9%A5%BC/%E8%8A%9D%E9%BA%BB%E7%83%A7%E9%A5%BC.md#L1-L35",
+    "source_path": "dishes/staple/烧饼/芝麻烧饼.md",
+    "sha256": "6c7ee42c75c9e3512a7791b8ef5d0e768ad96d24c90e0fda5dc61753eca5f6ea",
+    "locator": "L1–35，操作 L23–29",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "电饼铛",
+      "平底锅",
+      "小碗"
+    ],
+    "references": []
+  },
+  "猪油拌饭": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E7%8C%AA%E6%B2%B9%E6%8B%8C%E9%A5%AD.md#L1-L47",
+    "source_path": "dishes/staple/猪油拌饭.md",
+    "sha256": "ff92fd105af1b1f205b529183fee8daf66d00a033f7d3c21973d7df775528513",
+    "locator": "L1–47，操作 L33–40",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "碗"
+    ],
+    "references": [
+      "https://zh.wikipedia.org/wiki/%E8%B1%AC%E6%B2%B9%E6%8B%8C%E9%A3%AF"
+    ]
+  },
+  "老友猪肉粉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E8%80%81%E5%8F%8B%E7%8C%AA%E8%82%89%E7%B2%89/%E8%80%81%E5%8F%8B%E7%8C%AA%E8%82%89%E7%B2%89.md#L1-L60",
+    "source_path": "dishes/staple/老友猪肉粉/老友猪肉粉.md",
+    "sha256": "ad91d3064531f7d32c761e29e71544d039e99fef6da9a30639b7b53470ff7c8f",
+    "locator": "L1–60，操作 L47–55",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "茄子肉煎饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E8%8C%84%E5%AD%90%E8%82%89%E7%85%8E%E9%A5%BC/%E8%8C%84%E5%AD%90%E8%82%89%E7%85%8E%E9%A5%BC.md#L1-L67",
+    "source_path": "dishes/staple/茄子肉煎饼/茄子肉煎饼.md",
+    "sha256": "b791429b6e60e7154cf5465fe6b415e6cde3844bd0cc00442dc7d41a0de6e5b7",
+    "locator": "L1–67，操作 L35–62",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "平底锅",
+      "筷子"
+    ],
+    "references": []
+  },
+  "蛋炒饭": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E8%9B%8B%E7%82%92%E9%A5%AD.md#L1-L66",
+    "source_path": "dishes/staple/蛋炒饭.md",
+    "sha256": "4b061d24b4e8c6a3dd3791f84de5303b3ff38ab41f8560c5226d76a3e56554e1",
+    "locator": "L1–66，操作 L44–59",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "电饭煲",
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "螺蛳粉": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E8%9E%BA%E8%9B%B3%E7%B2%89.md#L1-L52",
+    "source_path": "dishes/staple/螺蛳粉.md",
+    "sha256": "0e7baf84512c8dfde0ace61363835589ba32468fa27fef46c35593418d38a0da",
+    "locator": "L1–52，操作 L35–45",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "煮锅",
+      "筷子",
+      "碗"
+    ],
+    "references": []
+  },
+  "酱拌荞麦面": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2.md#L1-L41",
+    "source_path": "dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+    "sha256": "ee253318dee83882497b63fa08ec1c6663de135c2e69da5fd0eddd24471f4b72",
+    "locator": "L1–41，操作 L25–33",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "盘子"
+    ],
+    "references": []
+  },
+  "醪糟小汤圆": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E9%86%AA%E7%B3%9F%E5%B0%8F%E6%B1%A4%E5%9C%86.md#L1-L42",
+    "source_path": "dishes/staple/醪糟小汤圆.md",
+    "sha256": "1449462c523baf3e63113536b271ef31045b0dd308577b1117fd9c0229455c39",
+    "locator": "L1–42，操作 L28–35",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "陕西油泼面": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2/%E9%99%95%E8%A5%BF%E6%B2%B9%E6%B3%BC%E9%9D%A2.md#L1-L71",
+    "source_path": "dishes/staple/陕西油泼面/陕西油泼面.md",
+    "sha256": "eedf4ff3226d8624df082a96b11cfae812d7fe511cd03959130dea6b62b7539f",
+    "locator": "L1–71，操作 L37–58",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "炒锅",
+      "擀面杖",
+      "筷子",
+      "碗"
+    ],
+    "references": []
+  },
+  "韭菜盒子": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E9%9F%AD%E8%8F%9C%E7%9B%92%E5%AD%90.md#L1-L44",
+    "source_path": "dishes/staple/韭菜盒子.md",
+    "sha256": "1bffe395c2a9f311da7a72247eb42141a1ad1e830398247e29a104af33031da0",
+    "locator": "L1–44，操作 L31–38",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "麻油拌面": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/staple/%E9%BA%BB%E6%B2%B9%E6%8B%8C%E9%9D%A2.md#L1-L42",
+    "source_path": "dishes/staple/麻油拌面.md",
+    "sha256": "051515b5f6888aabc020561a06bd0143bc53d3626899ecd64f9a1066aa4d584b",
+    "locator": "L1–42，操作 L30–39",
+    "category": "staple",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "上汤娃娃菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C/%E4%B8%8A%E6%B1%A4%E5%A8%83%E5%A8%83%E8%8F%9C.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/上汤娃娃菜/上汤娃娃菜.md",
+    "sha256": "3f78058f94d453648d94822db0384aafcb2b24736d8d6f4d60189fc6b21643db",
+    "locator": "L1–48，操作 L30–45",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "凉拌木耳": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3.md#L1-L60",
+    "source_path": "dishes/vegetable_dish/凉拌木耳/凉拌木耳.md",
+    "sha256": "1fb8a605ac51d7ff2f64d3d4451731b13396fb0d2aad9444e3aeae6f329d9735",
+    "locator": "L1–60，操作 L35–54",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "凉拌油麦菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%B2%B9%E9%BA%A6%E8%8F%9C.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/凉拌油麦菜.md",
+    "sha256": "3a31ea73324f7656ffa025d0963c117946e570a846f2d4c12b51782f4294f9b0",
+    "locator": "L1–48，操作 L36–42",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "碗"
+    ],
+    "references": []
+  },
+  "凉拌莴笋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E8%8E%B4%E7%AC%8B/%E5%87%89%E6%8B%8C%E8%8E%B4%E7%AC%8B.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/凉拌莴笋/凉拌莴笋.md",
+    "sha256": "3ac67ce68b0837211daf0d62671806453aa5670e254ed53c19ac22d8f531acb7",
+    "locator": "L1–48，操作 L31–40",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "凉拌金针菇": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E9%87%91%E9%92%88%E8%8F%87.md#L1-L57",
+    "source_path": "dishes/vegetable_dish/凉拌金针菇.md",
+    "sha256": "3ffc9ae8bf9ffe5bb388fa98dd763a8a250f96042d04e05a5d4c2c1f6a04211f",
+    "locator": "L1–57，操作 L35–50",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "小碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "包菜炒鸡蛋粉丝": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%8C%85%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B%E7%B2%89%E4%B8%9D/%E5%8C%85%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B%E7%B2%89%E4%B8%9D.md#L1-L49",
+    "source_path": "dishes/vegetable_dish/包菜炒鸡蛋粉丝/包菜炒鸡蛋粉丝.md",
+    "sha256": "fb541726293a9f75400f609ae5731dc3fc9dd4b67818ed40a37f22c1c9005361",
+    "locator": "L1–49，操作 L31–46",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "地三鲜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%9C%B0%E4%B8%89%E9%B2%9C/%E5%9C%B0%E4%B8%89%E9%B2%9C.md#L1-L73",
+    "source_path": "dishes/vegetable_dish/地三鲜/地三鲜.md",
+    "sha256": "0db707103ad5e9a63677f47628e8719ee46b350a3f820da08cbbfdceda1dd010",
+    "locator": "L1–73，操作 L35–66",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "小炒藕丁": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E5%B0%8F%E7%82%92%E8%97%95%E4%B8%81/%E5%B0%8F%E7%82%92%E8%97%95%E4%B8%81.md#L1-L53",
+    "source_path": "dishes/vegetable_dish/小炒藕丁/小炒藕丁.md",
+    "sha256": "be3cea3e09f01471722afe9c845e6dfa570d513562e232a55acf39a65498a669",
+    "locator": "L1–53，操作 L36–47",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "炒锅"
+    ],
+    "references": []
+  },
+  "拔丝土豆": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/拔丝土豆/拔丝土豆.md",
+    "sha256": "3cb6e552ffa6e80bb5db737d86dbd1eefed26b8855c338773b8e4bccac9efda7",
+    "locator": "L1–48，操作 L29–42",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "松仁玉米": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%9D%BE%E4%BB%81%E7%8E%89%E7%B1%B3.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/松仁玉米.md",
+    "sha256": "b99130478840b83495f3e20014a3feabbcf13844eaf4d2df16e774f809b9fa6c",
+    "locator": "L1–48，操作 L33–41",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "椒盐玉米": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3/%E6%A4%92%E7%9B%90%E7%8E%89%E7%B1%B3.md#L1-L52",
+    "source_path": "dishes/vegetable_dish/椒盐玉米/椒盐玉米.md",
+    "sha256": "89a6d5a30bf8a19e16214d510be63945a032cdace78c6c418c5a7f8180ffeb84",
+    "locator": "L1–52，操作 L28–44",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "榄菜肉末四季豆": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%A6%84%E8%8F%9C%E8%82%89%E6%9C%AB%E5%9B%9B%E5%AD%A3%E8%B1%86/%E6%A6%84%E8%8F%9C%E8%82%89%E6%9C%AB%E5%9B%9B%E5%AD%A3%E8%B1%86.md#L1-L43",
+    "source_path": "dishes/vegetable_dish/榄菜肉末四季豆/榄菜肉末四季豆.md",
+    "sha256": "9c856825d7aa2e17d3fe19fb4d8605346452fede4ca4bdbe07e538bc7caec397",
+    "locator": "L1–43，操作 L27–40",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "油醋爆蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%B2%B9%E9%86%8B%E7%88%86%E8%9B%8B.md#L1-L50",
+    "source_path": "dishes/vegetable_dish/油醋爆蛋.md",
+    "sha256": "101f2ae70ddd003749c6ee921426b629dc951461a2c512de1a2e1ca47f58baf4",
+    "locator": "L1–50，操作 L37–45",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "小碗"
+    ],
+    "references": []
+  },
+  "洋葱炒鸡蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E9%B8%A1%E8%9B%8B/%E6%B4%8B%E8%91%B1%E7%82%92%E9%B8%A1%E8%9B%8B.md#L1-L39",
+    "source_path": "dishes/vegetable_dish/洋葱炒鸡蛋/洋葱炒鸡蛋.md",
+    "sha256": "d744b2afa5588f756970ee237cbe0393434eaac84d4d0f04f15c773afb9c85b2",
+    "locator": "L1–39，操作 L29–36",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "炒茄子": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%82%92%E8%8C%84%E5%AD%90.md#L1-L64",
+    "source_path": "dishes/vegetable_dish/炒茄子.md",
+    "sha256": "485066469ccde3eb1a0b5b8d2a60dfbe4a6791fd8a81f94afb134f41530dcc22",
+    "locator": "L1–64，操作 L38–54",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅铲",
+      "碗"
+    ],
+    "references": []
+  },
+  "炒青菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%82%92%E9%9D%92%E8%8F%9C.md#L1-L41",
+    "source_path": "dishes/vegetable_dish/炒青菜.md",
+    "sha256": "3196880e12a33d0c331c4a0634d2a83b48c59331750c034eaead2dac1bf5c2e8",
+    "locator": "L1–41，操作 L26–36",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "烤茄子": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%83%A4%E8%8C%84%E5%AD%90/%E7%83%A4%E8%8C%84%E5%AD%90.md#L1-L57",
+    "source_path": "dishes/vegetable_dish/烤茄子/烤茄子.md",
+    "sha256": "c190f31061f860d07c6eaadf649fc3ff28599eef19a36ad4434753cf96791396",
+    "locator": "L1–57，操作 L31–44",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "烤箱",
+      "碗"
+    ],
+    "references": []
+  },
+  "皮蛋豆腐": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%9A%AE%E8%9B%8B%E8%B1%86%E8%85%90.md#L1-L52",
+    "source_path": "dishes/vegetable_dish/皮蛋豆腐.md",
+    "sha256": "efafaaf488fb839634e9146ec98298c86a33e0507a0838cedf4aa17c115e5127",
+    "locator": "L1–52，操作 L39–45",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [],
+    "references": [
+      "https://icook.tw/recipes/437531"
+    ]
+  },
+  "素炒豆角": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%B4%A0%E7%82%92%E8%B1%86%E8%A7%92.md#L1-L50",
+    "source_path": "dishes/vegetable_dish/素炒豆角.md",
+    "sha256": "25bd80eaf19f3e9ccc786e4af8daeea295538ed6d0aee22ca85eefd60d204ae6",
+    "locator": "L1–50，操作 L33–45",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "红烧冬瓜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C/%E7%BA%A2%E7%83%A7%E5%86%AC%E7%93%9C.md#L1-L53",
+    "source_path": "dishes/vegetable_dish/红烧冬瓜/红烧冬瓜.md",
+    "sha256": "7cbc1b2c95167592c2bc80307fb106f24e51b109bdbd7744fc06b219015dff77",
+    "locator": "L1–53，操作 L37–50",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "大碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "脆皮豆腐": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%84%86%E7%9A%AE%E8%B1%86%E8%85%90.md#L1-L45",
+    "source_path": "dishes/vegetable_dish/脆皮豆腐.md",
+    "sha256": "5340e493a47aa2b3b98e6f31658b4df3782422bcb266378d03cb62f91505e46d",
+    "locator": "L1–45，操作 L32–42",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "平底锅"
+    ],
+    "references": []
+  },
+  "茄子炖土豆": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%8C%84%E5%AD%90%E7%82%96%E5%9C%9F%E8%B1%86.md#L1-L52",
+    "source_path": "dishes/vegetable_dish/茄子炖土豆.md",
+    "sha256": "9840bcfe42c526255ed9d55170c4896cf36557bcedc990ceb9015c5c41bc0187",
+    "locator": "L1–52，操作 L35–47",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "莴笋叶煎饼": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC/%E8%8E%B4%E7%AC%8B%E5%8F%B6%E7%85%8E%E9%A5%BC.md#L1-L44",
+    "source_path": "dishes/vegetable_dish/莴笋叶煎饼/莴笋叶煎饼.md",
+    "sha256": "ad9ef92dab5e2ab6dcf569714053276dfe163464669c7f4f504483b8d7ee99b5",
+    "locator": "L1–44，操作 L29–38",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "菠菜炒鸡蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B.md#L1-L40",
+    "source_path": "dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.md",
+    "sha256": "5f9053270d84462f8006f3bb69a9132d7c3d4f46497d39f6f31cb312c70e1bf7",
+    "locator": "L1–40，操作 L27–37",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅铲",
+      "碗"
+    ],
+    "references": []
+  },
+  "葱煎豆腐": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%91%B1%E7%85%8E%E8%B1%86%E8%85%90.md#L1-L46",
+    "source_path": "dishes/vegetable_dish/葱煎豆腐.md",
+    "sha256": "e9be582d6f84daf9c638c2b3f6fe238c28eea106ff4f69a2d4c568d4aa2bf811",
+    "locator": "L1–46，操作 L32–43",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "平底锅"
+    ],
+    "references": []
+  },
+  "蒜蓉空心菜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C.md#L1-L46",
+    "source_path": "dishes/vegetable_dish/蒜蓉空心菜/蒜蓉空心菜.md",
+    "sha256": "74716bf9bba5c7ac89ef9a71b3f5d40902d471d014563bf6025a14a64a63e4cf",
+    "locator": "L1–46，操作 L29–39",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "蒜蓉西兰花": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md#L1-L46",
+    "source_path": "dishes/vegetable_dish/蒜蓉西兰花.md",
+    "sha256": "59a8c2a875182a8a59dd253e58a7c26c66fb03448891bb025ec0189e4baab940",
+    "locator": "L1–46，操作 L29–40",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "虎皮青椒": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/虎皮青椒/虎皮青椒.md",
+    "sha256": "b49f516f967eb74688024ba32c332ee3893ad85ab0706de61ed87d6cd33e71da",
+    "locator": "L1–48，操作 L32–43",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅铲",
+      "小碗"
+    ],
+    "references": []
+  },
+  "蚝油三鲜菇": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87/%E8%9A%9D%E6%B2%B9%E4%B8%89%E9%B2%9C%E8%8F%87.md#L1-L66",
+    "source_path": "dishes/vegetable_dish/蚝油三鲜菇/蚝油三鲜菇.md",
+    "sha256": "c2581b940bc3682d53fe0d1911f225195829e153d25fc059c1f3deadaedd43e5",
+    "locator": "L1–66，操作 L48–63",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "小碗",
+      "锅"
+    ],
+    "references": []
+  },
+  "西红柿炒鸡蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md#L1-L67",
+    "source_path": "dishes/vegetable_dish/西红柿炒鸡蛋.md",
+    "sha256": "6ef54c60c7701866ba212e3e7cbc19a2d84c109e142824084d1f467dc701dc2f",
+    "locator": "L1–67，操作 L31–57",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅铲",
+      "碗"
+    ],
+    "references": []
+  },
+  "西红柿豆腐汤羹": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9.md#L1-L49",
+    "source_path": "dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹.md",
+    "sha256": "d4d41279075a56094a4e3ef1dcf5db1db68c04f80a9871a25fbf58af6e54c88d",
+    "locator": "L1–49，操作 L37–46",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "话梅煮毛豆": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E8%AF%9D%E6%A2%85%E7%85%AE%E6%AF%9B%E8%B1%86/%E8%AF%9D%E6%A2%85%E7%85%AE%E6%AF%9B%E8%B1%86.md#L1-L33",
+    "source_path": "dishes/vegetable_dish/话梅煮毛豆/话梅煮毛豆.md",
+    "sha256": "cabe2b4a0bb5f1a6817b2c9e092c3f6408e091e23f337264ff81c069c9e0e70e",
+    "locator": "L1–33，操作 L23–30",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "酸辣土豆丝": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%85%B8%E8%BE%A3%E5%9C%9F%E8%B1%86%E4%B8%9D.md#L1-L51",
+    "source_path": "dishes/vegetable_dish/酸辣土豆丝.md",
+    "sha256": "c6bf903ae1c79e1089f32bffb79a14dd4d2bea58d1a2f90330f164b0b4f3f3cb",
+    "locator": "L1–51，操作 L36–45",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "金针菇日本豆腐煲": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%87%91%E9%92%88%E8%8F%87%E6%97%A5%E6%9C%AC%E8%B1%86%E8%85%90%E7%85%B2.md#L1-L45",
+    "source_path": "dishes/vegetable_dish/金针菇日本豆腐煲.md",
+    "sha256": "63e116fba2f6f6fa079fa1a998ef81ecedb7d9231e640b3f71e2e67b8e8cd036",
+    "locator": "L1–45，操作 L34–39",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": []
+  },
+  "金钱蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%87%91%E9%92%B1%E8%9B%8B.md#L1-L62",
+    "source_path": "dishes/vegetable_dish/金钱蛋.md",
+    "sha256": "6a327ef3702f5f5cc30485c4459fd6b50d17851fdbe1a576d73b59be69381dc9",
+    "locator": "L1–62，操作 L41–53",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://www.xiachufang.com/recipe/107161729/"
+    ]
+  },
+  "雷椒皮蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%9B%B7%E6%A4%92%E7%9A%AE%E8%9B%8B.md#L1-L56",
+    "source_path": "dishes/vegetable_dish/雷椒皮蛋.md",
+    "sha256": "34c016bbcefff7f48cfe41ac35173271b70c848e0c1f04ebd349e939c473f2e3",
+    "locator": "L1–56，操作 L38–53",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "擀面杖",
+      "筷子",
+      "锅"
+    ],
+    "references": []
+  },
+  "韭菜炒蛋": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%9F%AD%E8%8F%9C%E7%82%92%E8%9B%8B/%E9%9F%AD%E8%8F%9C%E7%82%92%E8%9B%8B.md#L1-L44",
+    "source_path": "dishes/vegetable_dish/韭菜炒蛋/韭菜炒蛋.md",
+    "sha256": "b6adaa156b2a5d821069e12fd84544e323e02f7fe305c65645dc93fb03669561",
+    "locator": "L1–44，操作 L27–38",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "鸡蛋火腿炒黄瓜": {
+    "author": "Anduin2017/HowToCook 贡献者",
+    "version": "060a7433067336951686c23c9c9c0cf0bc87a32b",
+    "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E9%B8%A1%E8%9B%8B%E7%81%AB%E8%85%BF%E7%82%92%E9%BB%84%E7%93%9C.md#L1-L48",
+    "source_path": "dishes/vegetable_dish/鸡蛋火腿炒黄瓜.md",
+    "sha256": "aed1ca323c2ef072dfb82bd7bffd4e3289d69222bbeb416f636c59b62924dd7e",
+    "locator": "L1–48，操作 L32–43",
+    "category": "vegetable_dish",
+    "license": "Unlicense",
+    "tools": [
+      "筷子",
+      "锅",
+      "碗"
+    ],
+    "references": []
+  },
+  "春葱玉指": {
+    "author": "xiongwilee/recipes 贡献者",
+    "version": "5e881f9d3b4cc61498e5869dfe4bc647c8082e5c",
+    "url": "https://github.com/xiongwilee/recipes/blob/5e881f9d3b4cc61498e5869dfe4bc647c8082e5c/README.md#L183-L204",
+    "source_path": "README.md#春葱玉指",
+    "sha256": "3f06f592f4c02ff2d88954f8e302e7c700918072bb369dd14e655428945742db",
+    "locator": "L183–204，操作 L183–204",
+    "category": "README",
+    "license": "未见许可，仅事实",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "https://wx2.sinaimg.cn/mw690/7709ac50gy1forv635hphj20qo0yb456.jpg"
+    ]
+  },
+  "鲫鱼豆腐汤": {
+    "author": "xiongwilee/recipes 贡献者",
+    "version": "5e881f9d3b4cc61498e5869dfe4bc647c8082e5c",
+    "url": "https://github.com/xiongwilee/recipes/blob/5e881f9d3b4cc61498e5869dfe4bc647c8082e5c/README.md#L207-L243",
+    "source_path": "README.md#鲫鱼豆腐汤",
+    "sha256": "3f06f592f4c02ff2d88954f8e302e7c700918072bb369dd14e655428945742db",
+    "locator": "L207–243，操作 L207–243",
+    "category": "README",
+    "license": "未见许可，仅事实",
+    "tools": [
+      "锅"
+    ],
+    "references": [
+      "http://wx2.sinaimg.cn/large/7171171cgy1fpg47v4tsnj21400u0jv4.jpg"
+    ]
+  },
+  "清炒菜心": {
+    "author": "Maggie Zhu",
+    "version": "2024-03-16T15:13:27+00:00",
+    "url": "https://omnivorescookbook.com/yu-choy-stir-fry/",
+    "source_path": "yu-choy-stir-fry/",
+    "sha256": "e4d5eab578469c9cd1bea86337ee6b321d42ca1c2a8f9306be21dbcde397b7f4",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "煎锅",
+      "炒锅"
+    ],
+    "references": [],
+    "yieldText": "4 servings",
+    "total": "PT10M"
+  },
+  "西湖牛肉羹": {
+    "author": "Maggie Zhu",
+    "version": "2025-04-11T14:24:00+00:00",
+    "url": "https://omnivorescookbook.com/west-lake-beef-soup/",
+    "source_path": "west-lake-beef-soup/",
+    "sha256": "ce539f4c128ffd4d3caf5767fa2790a27cf00510102383f2304ccbe2953039ee",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "锅",
+      "碗"
+    ],
+    "references": [],
+    "yieldText": "4 servings",
+    "total": "PT30M"
+  },
+  "白菜豆腐汤": {
+    "author": "Maggie Zhu",
+    "version": "2022-12-28T08:39:42+00:00",
+    "url": "https://omnivorescookbook.com/napa-cabbage-tofu-soup/",
+    "source_path": "napa-cabbage-tofu-soup/",
+    "sha256": "0367669fc2eed954b3090f4a19cbb720efdc6663ae160ef788adc850c8b01486",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "锅"
+    ],
+    "references": [],
+    "yieldText": "4 servings",
+    "total": "PT20M"
+  },
+  "奶白鱼汤": {
+    "author": "Maggie Zhu",
+    "version": "2026-02-20T16:51:07+00:00",
+    "url": "https://omnivorescookbook.com/chinese-milky-fish-soup/",
+    "source_path": "chinese-milky-fish-soup/",
+    "sha256": "5430c37b1227afc080ac128919b21c1e3060c465d4045367caccd6a46f3f563e",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "炒锅"
+    ],
+    "references": [],
+    "yieldText": "4 servings",
+    "total": "PT45M"
+  },
+  "宋嫂鱼羹": {
+    "author": "Maggie Zhu",
+    "version": "2021-06-17T14:25:43+00:00",
+    "url": "https://omnivorescookbook.com/chinese-fish-soup/",
+    "source_path": "chinese-fish-soup/",
+    "sha256": "97edb03dd124e0ad6b39cfc2cd7bb42c0a6070ccc2a1b74cf00c1d8c188260df",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "蒸锅",
+      "锅",
+      "碗"
+    ],
+    "references": [],
+    "yieldText": "4 to 6 servings",
+    "total": "PT40M"
+  },
+  "荸荠炒荷兰豆": {
+    "author": "Maggie Zhu",
+    "version": "2014-04-21T12:29:51+00:00",
+    "url": "https://omnivorescookbook.com/stir-fried-snow-peas-and-water-chestnuts/",
+    "source_path": "stir-fried-snow-peas-and-water-chestnuts/",
+    "sha256": "83622233a8c92c333089a2de0ab84bc17c5c3da58e3d01e0b892ba6292eebf5d",
+    "license": "© Omnivore’s Cookbook，仅事实",
+    "locator": "JSON-LD Recipe.recipeIngredient / recipeInstructions / recipeYield / totalTime",
+    "category": "Recipe",
+    "tools": [
+      "煎锅"
+    ],
+    "references": [],
+    "yieldText": "2",
+    "total": null
+  }
+}

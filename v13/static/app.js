@@ -48,7 +48,7 @@ function art(r){
 }
 function comparison(r){
  const box=(name,d)=>'<div><b>'+name+' · '+d.status+'</b><br>'+esc([...d.hits,...d.unknown,...d.notes].join('；'))+'</div>';
- return '<div class="notice">'+box('原文与公开证据',r.public_conservative)+box('结合自家声明',r.personal_override)+'</div>';
+ return '<div class="notice">'+box('公开证据',r.public_conservative)+box('结合自家声明',r.personal_override)+'</div>';
 }
 function cards(data,find=false){
  const grid=$('grid');
@@ -57,20 +57,20 @@ function cards(data,find=false){
   $('emptyAdd').onclick=()=>edit();$('clear').onclick=()=>find?reset():clearBook();return
  }
  grid.innerHTML=data.map(d=>{
-  const r=getRow(d.key);const subs=r.ingredients.map(x=>x.name).filter(x=>!['水','盐','食用油'].includes(x));
+  const r=getRow(d.key);const subs=r.ingredients.filter(x=>!x.optional).map(x=>x.name).filter(x=>!['水','盐','食用油'].includes(x));
   let explanation='';
   if(find){
-    explanation='<div class="reason">'+esc(d.reasons.join(' · ')||'符合当前筛选')+'<small>'+esc(d.missing===null?'未启用库存比对':d.missing.length?'缺 '+d.missing.join('、'):'已列食材齐全')+'</small><small>'+esc(d.tools===null?'未启用厨具比对':(d.tools.length?'缺 '+d.tools.join('、'):'已列厨具齐全')+(d.plan_complete?'':' · 方案未核全'))+'</small><small>原文 '+d.public_conservative.status+' / 自家 '+d.personal_override.status+' · '+(r.nutrition?.covered?'营养覆盖 '+r.nutrition.covered+'/'+r.nutrition.total:'营养未知')+'</small></div>'
+    explanation='<div class="reason">'+esc(d.reasons.join(' · ')||'符合当前筛选')+'<small>'+esc(d.missing===null?'未启用库存比对':d.missing.length?'缺 '+d.missing.join('、'):'已列食材齐全')+'</small><small>'+esc(d.tools===null?'未启用厨具比对':(d.tools.length?'缺 '+d.tools.join('、'):'已列厨具齐全')+(d.plan_complete?'':' · 方案未核全'))+'</small><small>公开 '+d.public_conservative.status+' / 自家 '+d.personal_override.status+' · '+(r.nutrition?.covered?'营养覆盖 '+r.nutrition.covered+'/'+r.nutrition.total:'营养未知')+'</small></div>'
   }
   return '<button class="card" data-key="'+r.key+'"><div class="picture">'+(r.photo?'<img class="cover" loading="lazy" src="/static/photos/'+r.key+'.webp" alt="">':art(r))+(r.private||r.form?'<span class="badge">'+(r.private?'我的食谱':esc(r.form))+'</span>':'')+'</div><div class="entry"><h3>'+esc(r.title)+'</h3><p>'+esc((subs.length?subs:r.ingredients.map(x=>x.name)).join(' · '))+'</p>'+meta(r)+explanation+'</div></button>'
  }).join('');
  grid.querySelectorAll('button').forEach(el=>el.onclick=()=>detail(el.dataset.key))
 }
-const tabs={'全部':()=>true,'我的食谱':r=>r.private,'鱼虾海鲜':r=>r.ingredients.some(i=>i.groups.some(g=>['鱼','虾','贝类'].includes(g))),'蔬菜':r=>r.ingredients.some(i=>i.groups.includes('蔬菜')),'汤羹':r=>r.form==='汤羹','主食':r=>['粥','拌面','汤面','米饭'].includes(r.form),'30 分钟内':r=>r.minutes&&r.minutes<=30};
+const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r.private,'鱼虾海鲜':r=>r.ingredients.some(i=>i.groups.some(g=>['鱼','虾','贝类'].includes(g))),'蔬菜':r=>r.ingredients.some(i=>i.groups.includes('蔬菜')),'汤羹':r=>r.form==='汤羹','主食':r=>['粥','拌面','汤面','米饭'].includes(r.form),'30 分钟内':r=>r.minutes&&r.minutes<=30};
 function browse(){
  const q=$('search').value.trim();
- const filtered=rows.filter(r=>tabs[tab](r)&&[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])]),...r.plans.flatMap(p=>p.names)].some(s=>s.toLowerCase().includes(q.toLowerCase())));
- $('count').textContent=filtered.length+' 道';
+ const filtered=rows.filter(r=>tabs[tab](r)&&(['鱼汤','牛肉汤'].includes(q)?r.form==='汤羹'&&r.ingredients.some(i=>!i.optional&&i.groups.includes(q.slice(0,-1))):[r.title,r.form,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])]),...r.plans.flatMap(p=>p.names)].some(s=>s.toLowerCase().includes(q.toLowerCase()))));
+ $('count').textContent=filtered.length+' 篇';
  $('tabs').innerHTML=Object.keys(tabs).map(k=>'<button class="'+(tab===k?'on':'')+'">'+k+'</button>').join('');
  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;browse()});
  const first=['R06','R27','R46','R18'];
@@ -130,16 +130,16 @@ function kcal(n){
 }
 async function detail(key){
  const d=await api('recipes/'+key);
- const origin=d.private?(d.source.url||'本地摘文')+' '+(d.source.fetched_at||''):'HowToCook · '+d.key+' · '+d.source.source_path;
+ const origin=d.private?(d.source.url||'本地摘文')+' '+(d.source.fetched_at||''):d.supplement?d.source.author+' · '+d.source.locator+' · '+d.source.license:'HowToCook · '+d.key+' · '+d.source.source_path;
  sheet(d.title,(d.photo?'<img class="photo" src="/static/photos/'+key+'.webp" alt="">':'')+
- meta(d)+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
+ meta(d)+(d.supplement?'<p class="notice">来源做法摘要 · '+(d.source.servings==='-'?'人数未明':esc(d.source.servings)+' 人份')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source.url)+'">查看原文 ↗</a><br>可选和替代项见步骤。计时以实际熟度为准，未注明时点的备料请查原文。</p>':'')+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
  (d.private?'<div class="actions">'+(d.lineage?'':button('change','修改食谱'))+button('delete','删除','warn')+'</div>':'')+
- '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+(d.lineage?' · L 为改良稿行号':' · L 为原文行号')+'</small>'+
+ '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+(d.supplement?' · L 为摘要行号':d.lineage?' · L 为改良稿行号':' · L 为原文行号')+'</small>'+
  d.ingredients.map(i=>'<div class="row"><b>'+esc(i.name)+(i.optional?'（可选）':'')+'</b><span>'+esc(i.amount)+'　<small>L'+i.line+'</small></span></div>').join('')+
  '<h3>需要的厨具</h3>'+esc(d.plans.map(p=>p.names.join('、')+(p.complete?'':'（未核全）')).join(' 或 ')||'未知')+
  '<h3>厨房核查</h3>'+comparison(d)+'<small>仅核对已登记成分，不能证明成品安全。</small>'+
  '<h3>制作步骤</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
- '</ol><h3>'+(d.lineage?'改良稿记录':'来源与原文')+'</h3><small>'+esc(d.lineage?'实验室生成，非底菜原文':origin)+'</small><details><summary>逐行核对原文</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
+ '</ol><h3>'+(d.supplement?'来源与摘要':d.lineage?'改良稿记录':'来源与原文')+'</h3><small>'+esc(d.lineage?'实验室生成，非底菜原文':origin)+'</small><details><summary>'+(d.supplement?'核对摘要与定位':'逐行核对原文')+'</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
  if(d.private){
   if(!d.lineage)$('change').onclick=()=>edit(d);
   $('delete').onclick=()=>{

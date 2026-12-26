@@ -20,27 +20,34 @@ def test_roundtrip(tmp_path):
         return json.loads(run.stderr if fail else run.stdout)
 
     db = UserKB(tmp_path)
-    preview = cli("preview", EXAMPLE, "--realize")
+    assert "重复" in cli("preview", EXAMPLE, fail=True)["error"]
+    variant = tmp_path / "variant.json"
+    body = json.loads(EXAMPLE.read_bytes())
+    body["source"]["url"] = "https://example.org/fixture.md"
+    body["source"]["text"] = body["source"]["text"].replace("昂刺鱼豆腐汤","试制昂刺鱼豆腐汤")
+    body["title"]["text"] = "试制昂刺鱼豆腐汤"
+    variant.write_text(json.dumps(body),"utf8")
+    preview = cli("preview", variant, "--realize")
     print(preview["checks"], preview["pending"], flush=True)
     assert not db.file.exists()
-    assert preview["checks"]["FishSoupRecipe"] == [str(P[preview["key"]])]
-    assert preview["pending"] == sorted(["昂刺鱼豆腐汤", "昂刺鱼", "豆腐", "料酒", "条"])
-    assert preview["hash"] == digest(EXAMPLE.with_name("fish.md").read_bytes())
+    assert [v for v in preview["checks"]["FishSoupRecipe"] if v.startswith(str(P))] == [str(P[preview["key"]])]
+    assert preview["pending"] == sorted(["试制昂刺鱼豆腐汤", "昂刺鱼", "豆腐", "料酒", "条"])
+    assert preview["hash"] == digest(body["source"]["text"])
     confirm = ("--token", preview["token"], "--confirm")
-    error = cli("confirm", EXAMPLE, *confirm, fail=True)
+    error = cli("confirm", variant, *confirm, fail=True)
     assert "待确认" in error["error"] and not db.file.exists()
     edit = tmp_path / "edit.json"
-    data = json.loads(EXAMPLE.read_bytes())
+    data = json.loads(variant.read_bytes())
     data["ingredients"][0]["choice"] = "沙光鱼"
     edit.write_text(json.dumps(data), "utf8")
     assert "重新预览" in cli("confirm", edit, *confirm, "--accept-new", fail=True)["error"]
     assert not db.file.exists()
-    saved = cli("confirm", EXAMPLE, *confirm, "--accept-new")
+    saved = cli("confirm", variant, *confirm, "--accept-new")
     print(saved, flush=True)
     assert saved["saved"] == preview["key"]
-    assert cli("list") == [dict(key=saved["saved"], hash=preview["hash"], title="昂刺鱼豆腐汤")]
+    assert cli("list") == [dict(key=saved["saved"], hash=preview["hash"], title="试制昂刺鱼豆腐汤")]
     before = db.snapshot()
-    assert "重复" in cli("preview", EXAMPLE, fail=True)["error"]
+    assert "重复" in cli("preview", variant, fail=True)["error"]
     assert db.snapshot() == before
     g = before.graph()
     rec = P[saved["saved"]]

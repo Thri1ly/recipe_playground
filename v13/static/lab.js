@@ -10,7 +10,7 @@ function lineageNote(x){
 function openLab(){
  const previous=$('base').value;
  const sorted=[...rows].sort((a,b)=>a.title.localeCompare(b.title,'zh'));
- $('base').replaceChildren(...sorted.map(r=>new Option((r.private?'个人 · ':r.key+' · ')+r.title,r.key)));
+ $('base').replaceChildren(...sorted.map(r=>new Option((r.private?'个人 · ':r.supplement?'新增 · ':r.key+' · ')+r.title,r.key)));
  $('base').value=getRow(previous)?previous:'R09';
  return labSearch()
 }

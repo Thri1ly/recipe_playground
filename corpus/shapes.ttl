@@ -1,0 +1,13 @@
+@prefix c: <http://example.org/ontology/recipe/corpus#> .
+@prefix r: <http://example.org/ontology/recipe#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+c:Published a sh:NodeShape ; sh:targetClass c:Publication ;
+ sh:class r:Recipe ;
+ sh:property [ sh:path c:sha256 ; sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path c:url ; sh:pattern "^https://" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path c:locator ; sh:minCount 1 ] ;
+ sh:property [ sh:path r:ingredientListComplete ; sh:hasValue false ] ;
+ sh:property [ sh:path r:realizesDish ; sh:class r:Dish ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path r:hasStep ; sh:minCount 2 ] ;
+ sh:property [ sh:path (r:hasStep r:stepEvidence) ; sh:pattern "^C[a-f0-9]{12}:[1-9][0-9]*$" ] ;
+ sh:property [ sh:path (r:hasIngredientUsage r:usageEvidence) ; sh:pattern "^C[a-f0-9]{12}:[1-9][0-9]*$" ] .

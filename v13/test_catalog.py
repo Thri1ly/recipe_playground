@@ -10,7 +10,9 @@ def test_classification():
     assert list(Graph().parse(TAXONOMY).objects(None, OWL.imports)) == [CORE]
     assert not list(Graph().parse(ROOT / "ontology/recipe_core.ttl").objects(None, OWL.imports))
     assert not list(c.base.triples((None, RDF.type, T.Fish)))
-    rows = list(c.audit())
+    all_rows = list(c.audit())
+    assert len(all_rows) == 168
+    rows = [r for r in all_rows if r["id"].startswith("R")]
     assert len(rows) == 54
     assert [row["id"] for row in rows if row["fish"]] == ["R19"]
     assert [row["id"] for row in rows if row["soup"]] == ["R14", "R16", "R17"]

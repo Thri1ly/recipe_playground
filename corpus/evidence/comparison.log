@@ -1,0 +1,10 @@
+pool Counter({('Anduin2017/HowToCook', '本轮未选'): 206, ('Anduin2017/HowToCook', '纳入'): 106, ('Anduin2017/HowToCook', '旧集同源'): 54, ('xiongwilee/recipes', '本轮未选'): 22, ('Omnivore’s Cookbook', '纳入'): 6, ('Anduin2017/HowToCook', '数量或时间冲突待核'): 5, ('Anduin2017/HowToCook', '操作风险待审'): 4, ('xiongwilee/recipes', '空节或步骤不全'): 3, ('xiongwilee/recipes', '同名或别名未重复收录'): 3, ('xiongwilee/recipes', '纳入'): 2})
+bindings Counter({'复用': 708, '配方隔离对齐': 238, '待核': 136, '歧义待核': 24}) Counter({'Exact': 801, 'Qualitative': 122, 'Unknown': 111, 'Range': 72})
+alignment by spellings 282 175
+recipes 168 dishes 164
+new 114 fixed 47 range 13 total 5 estimate 95 steps 348 tools 113 methods 114
+forms Counter({'': 57, '炒菜': 22, '汤羹': 16, '凉拌': 8, '拌面': 4, '米饭': 3, '汤面': 2, '粥': 1, '饮品': 1})
+pairs 12597 food [(0.8, 0.02, '蒸箱鸡蛋羹', '菠菜炒鸡蛋'), (0.6111111111111112, 0.10982658959537572, '湖南家常红烧肉', '鳊鱼炖豆腐'), (0.6, 0.015748031496062992, '蒸箱鸡蛋羹', '韭菜炒蛋'), (0.5714285714285714, 0.15873015873015872, '排骨山药玉米汤', '玉米排骨汤'), (0.5714285714285714, 0.06172839506172839, '鳊鱼炖豆腐', '啤酒鸭')] steps [(0.3333333333333333, 0.16071428571428573, '凉拌金针菇', '凉拌木耳'), (0.5714285714285714, 0.15873015873015872, '排骨山药玉米汤', '玉米排骨汤'), (0.23076923076923078, 0.14728682170542637, '蒜苔炒肉末', '茄子炖土豆'), (0.35714285714285715, 0.14, '瘦肉土豆片', '白菜猪肉炖粉条'), (0.38461538461538464, 0.13513513513513514, '素炒豆角', '小炒藕丁')]
+fish soup {'Ce511d3a4430a', 'Cfd7f7c26bb57', 'Cd8458160fd68', 'C40592a1584ef'}
+full 96774 starting validation
+HermiT CLI -k -U -c -I on this full input was stopped during InstanceManager.realize at 1844 s. No verdict from this comparison. See realized.log for the full OWLAPI run and parity.log for the small CLI cross-check.

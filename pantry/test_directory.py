@@ -50,7 +50,7 @@ def test_lookup_http(tmp_path):
         assert client.get("/api/ingredients?q=混合香料").json()["count"] >= 30
         assert client.get("/api/ingredients?q="+"x"*65).status_code == 422
         assert client.get("/api/kitchen").json()["ingredients"] == []
-        assert len(client.get("/api/recipes").json()["rows"]) == 54
+        assert len(client.get("/api/recipes").json()["rows"]) == 168
         assert not UserKB(tmp_path).file.exists()
 
 
@@ -64,13 +64,14 @@ def test_real_directory_pipeline(tmp_path, catalog):
     start = time.perf_counter()
     preview = pipeline.preview(draft, realize=True)
     print("preview", round(time.perf_counter()-start,2), preview["checks"], flush=True)
-    assert not preview["checks"]["FishSoupRecipe"]
+    assert len(preview["checks"]["FishSoupRecipe"]) == 4
+    assert not any(k.startswith(str(P)) for k in preview["checks"]["FishSoupRecipe"])
     assert not db.file.exists()
     start = time.perf_counter()
     saved = pipeline.confirm(draft, preview["token"], confirmed=True, accept_new=True)
     print("confirm", round(time.perf_counter()-start,2), saved["checks"], flush=True)
     lib = Library(catalog,db.snapshot())
-    assert len(lib.rows) == 55 and not db.kitchen().ingredients
+    assert len(lib.rows) == 169 and not db.kitchen().ingredients
     g = lib.graph
     key = saved["saved"]
     nodes = {g.value(u,R.refersToIngredient) for u in g.objects(P[key],R.hasIngredientUsage)}

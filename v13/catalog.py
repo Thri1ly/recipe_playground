@@ -81,7 +81,7 @@ def form_for_title(name):
 
 
 class Catalog:
-    def __init__(self):
+    def __init__(self, *, extended=True):
         raw = FULL.read_bytes()
         if digest(raw) != FULL_SHA:
             raise ValueError("v1.2 发布图摘要不符")
@@ -127,8 +127,14 @@ class Catalog:
         for node, cls in self.directory.subject_objects(RDF.type):
             if str(cls).startswith(str(T)):
                 self.terms.setdefault(label(self.directory, node), cls)
+        self.corpus = Graph()
+        self.versions = {}
+        if extended:
+            from corpus import attach
+            attach(self)
+            self.overlay += self.corpus
         if fast_enabled():
-            for name in ("base", "taxonomy", "directory", "overlay"):
+            for name in ("base", "taxonomy", "directory", "overlay", "corpus"):
                 setattr(self, name, ReadOnlyGraphAggregate([getattr(self, name)]))
 
     def build_index(self):
@@ -137,6 +143,8 @@ class Catalog:
             for node in sorted(self.base.subjects(RDF.type, cls)):
                 index[cls, label(self.base, node)].append(node)
         for row in self.records.values():
+            if row["id"] in self.versions:
+                continue
             index[R.Dish, row["title"]] = index[R.Dish, row["dish"]]
         return MappingProxyType({key: tuple(nodes) for key, nodes in index.items()})
 
@@ -154,8 +162,11 @@ class Catalog:
         """Reason over referenced entries only, retaining their schema and evidence."""
         graph = Graph()
         graph += self.taxonomy
+        graph += self.corpus
         directory = self.directory
         nodes = set(personal.objects(None, R.refersToIngredient))
+        nodes.update(self.corpus.objects(None, R.refersToIngredient))
+        nodes.update(self.corpus.objects(None, pantry.NS.alignedIngredient))
         nodes.update(personal.objects(None, pantry.NS.alignedIngredient))
         for node in list(nodes):
             nodes.update(directory.objects(node, R.hasAssessment))
@@ -174,12 +185,15 @@ class Catalog:
         for key, row in self.records.items():
             cls, refs = self.forms.get(key, (None, []))
             evidence = []
-            for event in self.base.objects(R[key], R.hasIngredientUsage):
-                item = self.base.value(event, R.refersToIngredient)
-                ref = str(self.base.value(event, R.usageEvidence))
+            data = self.overlay if key in self.versions else self.base
+            for event in data.objects(R[key], R.hasIngredientUsage):
+                item = data.value(event, R.refersToIngredient)
+                ref = str(data.value(event, R.usageEvidence))
                 n = int(ref.split(":")[1])
-                for kind in self.taxonomy.objects(item, RDF.type):
-                    evidence.append(dict(ingredient=label(self.base, item), iri=str(item),
+                for kind in self.overlay.objects(item, RDF.type):
+                    if not str(kind).startswith(str(T)):
+                        continue
+                    evidence.append(dict(ingredient=label(data, item) or label(self.base,item), iri=str(item),
                                          category=label(self.overlay, kind), ref=ref,
                                          quote=self.sources[key][n-1]))
             yield dict(id=key, title=row["title"], form=label(self.overlay, cls) if cls else None,

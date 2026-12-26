@@ -64,7 +64,7 @@ def test_views_across_updates(tmp_path, monkeypatch):
     db = UserKB(tmp_path)
     pipe = Pipeline(db, c)
     empty = Library(c, Snapshot())
-    assert len(empty.rows) == 54
+    assert len(empty.rows) == 168
     for amount in ("1克", "2克"):
         d = offline(sample().source.text.replace("1克", amount))
         snap = db.snapshot()
@@ -76,7 +76,7 @@ def test_views_across_updates(tmp_path, monkeypatch):
             updated = Library(c, state)
             assert project.call_count == 1
         assert not any(isinstance(g, ReadOnlyGraphAggregate) for g in updated.graph.graphs)
-        assert len(updated.rows) == 55 and len(empty.rows) == 54
+        assert len(updated.rows) == 169 and len(empty.rows) == 168
         with monkeypatch.context() as m:
             m.setenv("RECIPE_INFERENCE_FAST", "0")
             full = Library(c, state)

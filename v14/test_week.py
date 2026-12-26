@@ -306,7 +306,7 @@ def test_distinct_formulations_and_public_coverage(lib):
     for pos, key in zip(p.positions, ["R07", "R26"]):
         p.choose(pos, key, "手动选菜")
     w = p.render()
-    assert w["coverage"] == {"reliable": 15, "total": 54}
+    assert w["coverage"] == {"reliable": 62, "total": 168}
     soy = [x for x in w["items"] if x["name"] == "生抽"]
     assert len({x["ingredient"] for x in soy}) == 2
     assert all(x["separate"] and len(x["sources"]) == 1 for x in soy)

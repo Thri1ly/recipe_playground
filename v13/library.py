@@ -178,7 +178,7 @@ class Library:
         nutrition = None
         if nut:
             nutrition = {k:nut[k] for k in ("covered","total","status","subtotal")}
-        return dict(key=key, title=label(g,rec), private=bool(draft), form=form, form_lines=refs,
+        return dict(key=key, title=label(g,rec), supplement=key in c.versions, private=bool(draft), form=form, form_lines=refs,
                     ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,
                     estimate=float(approx) if approx else None, time_ref=str(g.value(rec,R.timeSource)),
                     complete=bool(g.value(rec,R.ingredientListComplete)), nutrition=nutrition,
@@ -197,7 +197,7 @@ class Library:
         if lineage:
             from .catalog import digest, FULL_SHA
             parent = lineage["base"]
-            version = FULL_SHA if parent in self.catalog.records else next(
+            version = self.catalog.versions.get(parent, FULL_SHA) if parent in self.catalog.records else next(
                 (digest(e.payload + e.triples) for e in self.snapshot.entries if e.key == parent), None)
             lineage["state"] = "底菜已删除或替换" if not version else (
                 "底菜版本一致" if version == lineage["version"] else "底菜版本已变化")
