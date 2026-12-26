@@ -7,11 +7,13 @@
 <link rel="stylesheet" href="/static/week.css">
 <script defer src="/static/app.js"></script>
 <script defer src="/static/week.js"></script>
+<script defer src="/static/lab.js"></script>
+<link rel="stylesheet" href="/static/lab.css">
 </head>
 <body>
 <header><div class="frame bar">
 <a class="logo" href="#book"><svg viewBox="0 0 52 50" width="46" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 21Q26 24 47 21Q43 40 26 41Q9 40 5 21Z" fill="currentColor"/><path d="M17 44h18M15 17c-8-8 9-6 2-13M26 16c-6-6 8-7 3-14M36 16l11-10"/><path d="M13 26q2 6 8 8" stroke="#fff7e9"/></svg>三餐小记</a>
-<nav><a href="#book" id="bookLink">食谱库</a><a href="#find" id="findLink">智能推荐</a><a href="#week" id="weekLink">周计划</a></nav>
+<nav><a href="#book" id="bookLink">食谱库</a><a href="#find" id="findLink">智能推荐</a><a href="#week" id="weekLink">周计划</a><a href="#lab" id="labLink">创新实验室</a></nav>
 <div class="actions"><button id="kitchen">我的厨房</button><button class="primary" id="add">录菜</button></div>
 </div></header>
 <main class="frame">
@@ -53,6 +55,19 @@
 <div id="planInfo"></div>
 <div class="tabs weekTabs"><button id="showDays" class="on">每日安排</button><button id="showList">采购单</button></div>
 <div class="weekBody"><div id="days"></div><aside id="list"></aside></div>
+</section>
+<section id="lab" hidden>
+<div class="finder">
+<div class="eyebrow">厨房试作</div><h1>食谱创新实验室</h1>
+<form id="labQuery">
+<label>选一道底菜<select id="base"></select></label>
+<label>想要的变化<select id="goal"><option>增甜</option><option>去腥</option><option>解腻</option></select></label>
+<label>总时长上限（分钟）<input id="labTime" type="number" min="1" max="1440" placeholder="不限"></label>
+<label><input type="checkbox" id="labTools"> 厨具齐全</label>
+<button class="primary">重新选配</button>
+</form>
+<div id="labKitchen"></div></div>
+<div id="labResults" aria-live="polite"></div>
 </section>
 <section id="grid" aria-live="polite">正在翻开手账…</section>
 <footer>三餐小记 &nbsp; / &nbsp; 本机保存 &nbsp; · &nbsp; HowToCook 公开食谱与个人收藏</footer>

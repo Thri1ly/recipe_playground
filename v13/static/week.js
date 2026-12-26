@@ -76,7 +76,7 @@ function showWeek(w){
  $('weekKitchen').textContent=`${kitchen.enabled?'启用自家声明与库存':'仅用公开证据，库存及厨具停用'}　·　忌口 ${kitchen.avoid.join('、')||'未设'}　·　过敏原 ${kitchen.allergens.join('、')||'未设'}`;
  const breakdown=Object.entries(w.excluded).map(([period,x])=>`<p class="${!x.available?'warn':''}"><b>${period==='weekday'?'工作日':'周末'}可选 ${x.available} 道</b>　${x.reasons.map(r=>esc(r.name+' '+r.count+' 道，'+r.hint)).join('。')}</p>`).join('');
  $('planInfo').innerHTML=(conflicts?`<div class="notice warn">${conflicts} 餐待处理，已从采购与营养中排除。锁餐需先解锁，再选菜或清空。</div>`:'')+
-  `<details ${!w.excluded.weekday.available?'open':''}><summary>排餐依据与排除项 · 工作日 ${w.excluded.weekday.available} 道可选，周末 ${w.excluded.weekend.available} 道</summary>
+  `<details ${!w.excluded.weekday.available?'open':''}><summary>每餐一道 · 工作日 ${w.excluded.weekday.available} 道可选，周末 ${w.excluded.weekend.available} 道</summary>
   ${breakdown}<p>每餐安排一道。启用的限制缺证据时留空，一道菜可能有多项排除原因。仅核对登记成分，不能证明成品安全。</p>
   <p>先保留锁餐，逐餐按分数选菜。荤、蔬、汤、主食优先，每种库存加 3 分、共用加 2 分（各限 3 种）。同菜不同做法按同一菜品扣分。平分按餐位、轮次和编号确定。当前第 ${w.roll} 轮。</p></details>`;
  $('days').innerHTML=Object.entries(w.days).map(([date,day],i)=>`
@@ -132,12 +132,12 @@ function picker(s){
  filter()
 }
 
-const stockText=x=>x.stock?' · 已有待核':'';
-const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} L${s.line} · ${s.raw} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
+const stockText=x=>(x.stock?' · 已有待核':'')+(x.separate?' · 同名配方未确认，分列':'');
+const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?'改良稿 ':''}L${s.line} · ${s.raw} · ${s.basis}${unit?' → '+s.amount+' '+unit:''}`;
 function renderList(w,valid){
- $('showList').textContent='采购单 · '+w.items.length+' 项';
+ $('showList').textContent='采购单 · 合计 '+w.items.length+' / 待核 '+w.pending.length;
  $('list').innerHTML=`<div class="heading"><h2>采购单</h2><button id="export" ${valid?'':'disabled'}>导出清单 ↓</button></div>
- <p>${valid} 餐 · ${w.settings.people} 人份计划　库存仅核名称，未扣量</p>
+ <p>${valid} 餐 · ${w.settings.people} 人份计划　库存仅核名称，未扣量</p><p>公开食谱 ${w.coverage.reliable}/${w.coverage.total} 有确定份数。份数未知或为区间，按原方单列待核。</p>
  <div class="groceries">
  <h3>可合计 · ${w.items.length}</h3>
  ${w.items.map(x=>`<details><summary>${esc(x.name+stockText(x))}<strong>${x.amount} ${x.unit}</strong></summary>${x.sources.map(s=>'<p>'+esc(refText(s,x.unit))+'</p>').join('')}</details>`).join('')||'<p>暂无可精确折算的投料</p>'}

@@ -19,6 +19,7 @@ from .ingest import Pipeline
 from .library import Library, Request as Query
 from .store import Contract, Kitchen, UserKB
 from v14.planner import Change, weekly
+from v14 import lab
 
 STATIC = ROOT / "v13/static"
 
@@ -128,6 +129,34 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     def parse(data: Paste):
         return offline(data.text)
 
+    def trial(data, mode):
+        if mode in ("options", "draft"):
+            return lab.experiment(pipeline, library(), store.kitchen(), data, mode)
+        if not validating.acquire(blocking=False):
+            raise HTTPException(409, "正在校验其他草稿，请稍后重试")
+        try:
+            return lab.experiment(pipeline, library(), store.kitchen(), data, mode)
+        except (OSError, subprocess.TimeoutExpired, sqlite3.Error):
+            raise HTTPException(503, "校验工具或存储不可用")
+        finally:
+            validating.release()
+
+    @app.post("/api/lab/options")
+    def lab_options(data: lab.Query):
+        return trial(data, "options")
+
+    @app.post("/api/lab/draft")
+    def lab_draft(data: lab.Trial):
+        return trial(data, "draft")
+
+    @app.post("/api/lab/preview")
+    def lab_preview(data: lab.Trial):
+        return trial(data, "preview")
+
+    @app.post("/api/lab/confirm")
+    def lab_confirm(data: lab.Confirm):
+        return trial(data, "confirm")
+
     def validate(data, commit):
         if not validating.acquire(blocking=False):
             raise HTTPException(409,"有一份草稿正在校验，请稍后重试")
@@ -164,6 +193,10 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/static/week.js")
     def week_javascript():
         return FileResponse(STATIC / "week.js", media_type="text/javascript")
+
+    @app.get("/static/lab.js")
+    def lab_javascript():
+        return FileResponse(STATIC / "lab.js", media_type="text/javascript")
 
     app.mount("/static",StaticFiles(directory=STATIC))
     return app

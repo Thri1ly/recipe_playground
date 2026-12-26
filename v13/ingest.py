@@ -7,8 +7,8 @@ from urllib.parse import unquote
 from rdflib import Graph
 
 from . import checks
-from .build import ALIASES, Builder
-from .catalog import ROOT, Catalog, R, digest
+from .build import ALIASES, Builder, put
+from .catalog import ROOT, Catalog, P, R, digest
 from .contract import Draft
 from .store import Entry, UserKB, Snapshot
 
@@ -51,11 +51,19 @@ class Pipeline:
         self.store = store
         self.catalog = catalog or Catalog()
 
-    def _stage(self, data, token=None, *, accept_new=False, realize=False, replace=None, revision=None):
+    def _stage(self, data, token=None, *, accept_new=False, realize=False, replace=None, revision=None,
+               derivation=None):
         draft = Draft.model_validate(data.model_dump() if isinstance(data, Draft) else data)
         snapshot = self.store.snapshot()
         current = snapshot.revision
+        if derivation is not None:
+            if replace or current != revision:
+                raise ValueError("底菜或个人库已变化，请重新预览")
+        elif draft.source.text.startswith("【实验室改良稿】"):
+            raise ValueError("改良稿请在创新实验室预览")
         if replace:
+            if snapshot.graph().value(P[replace], P.derivedFrom):
+                raise ValueError("派生食谱保留历史版本，请在实验室另建改良稿")
             if current != revision or not any(e.key == replace for e in snapshot.entries):
                 raise ValueError("个人食谱已变化，重新打开后修改")
             snapshot = Snapshot(tuple(e for e in snapshot.entries if e.key != replace))
@@ -68,6 +76,11 @@ class Pipeline:
         personal = snapshot.graph()
         builder = Builder(self.catalog, key, personal)
         form = builder.build(draft)
+        if derivation is not None:
+            parent = derivation["base"]
+            put(builder.graph, P[key], P.derivedFrom, R[parent] if parent in self.catalog.records else P[parent])
+            put(builder.graph, P[key], P.baseVersion, derivation["version"])
+            put(builder.graph, P[key], P.derivation, json.dumps(derivation, ensure_ascii=False, sort_keys=True))
         triples = "\n".join(sorted(builder.graph.serialize(format="nt").rstrip("\n").split("\n"))) + "\n"
         delta = Graph().parse(data=triples, format="nt")
         if set(delta) != set(builder.graph):

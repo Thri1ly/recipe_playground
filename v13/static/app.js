@@ -97,10 +97,12 @@ for(const s of ['想吃鱼且要喝汤','想吃虾','想喝汤','30 分钟内'])
 }
 for(const [id,items] of Object.entries({food:'鱼 虾 贝类 禽肉 猪肉 牛肉 鸡蛋 蔬菜 水果 谷物'.split(' '),form:'汤羹 汤面 粥 米饭 蒸蛋羹 拌面 饮品 炒菜 凉拌 糕点'.split(' ')}))for(const v of items)$(id).add(new Option(v,v));
 function route(){
- serial++;const find=location.hash==='#find', week=location.hash==='#week';
- $('find').hidden=!find;$('book').hidden=find||week;$('week').hidden=!week;$('grid').hidden=week;
- $('findLink').classList.toggle('on',find);$('bookLink').classList.toggle('on',!find&&!week);
+ serial++;const find=location.hash==='#find', week=location.hash==='#week', lab=location.hash==='#lab';
+ $('find').hidden=!find;$('book').hidden=find||week||lab;$('week').hidden=!week;$('grid').hidden=week||lab;$('lab').hidden=!lab;
+ $('findLink').classList.toggle('on',find);$('bookLink').classList.toggle('on',!find&&!week&&!lab);
  $('weekLink').classList.toggle('on',week);
+ $('labLink').classList.toggle('on',lab);
+ if(lab)return openLab();
  if(week)return loadWeek();
  if(find)return recommend();browse()
 }
@@ -117,16 +119,16 @@ async function detail(key){
  const d=await api('recipes/'+key);
  const origin=d.private?(d.source.url||'本地摘文')+' '+(d.source.fetched_at||''):'HowToCook · '+d.key+' · '+d.source.source_path;
  sheet(d.title,(d.photo?'<img class="photo" src="/static/photos/'+key+'.webp" alt="">':'')+
- meta(d)+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
- (d.private?'<div class="actions">'+button('change','修改食谱')+button('delete','删除','warn')+'</div>':'')+
- '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+' · L 为原文行号</small>'+
+ meta(d)+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
+ (d.private?'<div class="actions">'+(d.lineage?'':button('change','修改食谱'))+button('delete','删除','warn')+'</div>':'')+
+ '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+(d.lineage?' · L 为改良稿行号':' · L 为原文行号')+'</small>'+
  d.ingredients.map(i=>'<div class="row"><b>'+esc(i.name)+(i.optional?'（可选）':'')+'</b><span>'+esc(i.amount)+'　<small>L'+i.line+'</small></span></div>').join('')+
  '<h3>需要的厨具</h3>'+esc(d.plans.map(p=>p.names.join('、')+(p.complete?'':'（未核全）')).join(' 或 ')||'未知')+
  '<h3>厨房核查</h3>'+comparison(d)+'<small>仅核对已登记成分，不能证明成品安全。</small>'+
  '<h3>制作步骤</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
- '</ol><h3>来源与原文</h3><small>'+esc(origin)+'</small><details><summary>逐行核对原文</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
+ '</ol><h3>'+(d.lineage?'改良稿记录':'来源与原文')+'</h3><small>'+esc(d.lineage?'实验室生成，非底菜原文':origin)+'</small><details><summary>逐行核对原文</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
  if(d.private){
-  $('change').onclick=()=>edit(d);
+  if(!d.lineage)$('change').onclick=()=>edit(d);
   $('delete').onclick=()=>{
    sheet('删除个人食谱','<p>确认删除「'+esc(d.title)+'」？删除后无法恢复。</p>'+button('yes','确认删除','primary')+' '+button('no','取消'));
    $('no').onclick=()=>detail(key);
@@ -206,7 +208,7 @@ function correct(existing,draft){
 }
 async function validate(path,body){
  busy=true;
- const controls=[...$('sheet').querySelectorAll('button,textarea,input')];controls.forEach(el=>el.disabled=true);
+ const controls=[...$('sheet').querySelectorAll('button,textarea,input,select')];controls.forEach(el=>el.disabled=true);
  $('status').innerHTML='<p>正在运行 SHACL、OWL 2 DL 和 HermiT，通常需要几十秒。请保持窗口打开。</p><progress></progress>';
  $('error').textContent='';
  $('status').scrollIntoView({block:'nearest'});

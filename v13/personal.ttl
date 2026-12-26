@@ -16,3 +16,6 @@ p:personalForm a owl:DatatypeProperty .
 p:alignedDish a owl:ObjectProperty .
 p:originalTerm a owl:DatatypeProperty .
 p:selectedTerm a owl:DatatypeProperty .
+p:derivedFrom a owl:ObjectProperty .
+p:baseVersion a owl:DatatypeProperty .
+p:derivation a owl:DatatypeProperty .

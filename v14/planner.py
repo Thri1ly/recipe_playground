@@ -231,7 +231,9 @@ class Planner:
             slots.append(dict(id=pos, date=day, meal=meal, period=period, key=pick.get("key"),
                               title=pick.get("title"), locked=pick.get("locked", False), errors=errors,
                               valid=bool(pick) and not errors, reason=pick.get("reason")))
-        return dict(start=self.monday.isoformat(), settings=self.settings.model_dump(), roll=self.roll,
+        public = [x for x in self.options.values() if not x["private"]]
+        return dict(coverage=dict(reliable=sum(bool(x["servings"]) for x in public), total=len(public)),
+                    start=self.monday.isoformat(), settings=self.settings.model_dump(), roll=self.roll,
                     kitchen=self.kitchen, slots=slots, options=self.options, excluded=excluded,
                     **summary(self.lib, slots, self.settings.people, self.stock))
 

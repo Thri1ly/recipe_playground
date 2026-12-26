@@ -226,3 +226,14 @@ def test_concurrent_change_rolls_back(tmp_path):
     with pytest.raises(ValueError, match="已变化"):
         db.save_week(START, "{}", previous)
     assert not db.week_context(START)[2]
+
+
+def test_distinct_formulations_and_public_coverage(lib):
+    p = plan(lib)
+    for pos, key in zip(p.positions, ["R07", "R26"]):
+        p.choose(pos, key, "手动选菜")
+    w = p.render()
+    assert w["coverage"] == {"reliable": 15, "total": 54}
+    soy = [x for x in w["items"] if x["name"] == "生抽"]
+    assert len({x["ingredient"] for x in soy}) == 2
+    assert all(x["separate"] and len(x["sources"]) == 1 for x in soy)

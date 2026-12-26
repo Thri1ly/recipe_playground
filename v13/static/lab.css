@@ -1,0 +1,41 @@
+#labQuery,.labLayout,.pairGrid{display:grid;gap:20px}
+#labQuery{grid-template-columns:minmax(160px,2fr) 1fr 1fr auto auto;align-items:end}
+#labQuery label{font-size:14px;font-weight:600}
+#labQuery :is(select,input:not([type=checkbox])),#trialForm select{width:100%;display:block;margin-top:5px;font-weight:400}
+#labQuery label:has([type=checkbox]){align-self:center;padding-top:19px}
+#labKitchen{font-size:14px;color:var(--soft);margin-top:16px}
+.labLayout{grid-template-columns:minmax(0,30%) minmax(0,1fr);align-items:start;gap:30px;overflow-wrap:anywhere}
+.pairGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.baseCard,.pairCard{border:1px solid var(--line);border-radius:19px;background:#fffef9;overflow:hidden}
+.baseCard h2,.pairCard h2{font-size:24px;margin:6px 0}
+.baseCard .entry p{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.pairCard{display:flex;flex-direction:column;padding:22px}
+.pairCard:nth-child(even) .eyebrow{color:var(--sage)}
+.trialNote{margin:13px 0;color:var(--sage);background:#eef1e5;border-radius:10px;padding:10px 12px}
+.sourceLink{display:block;color:var(--accent);font-size:14px;margin:9px 0 19px;text-decoration:underline;text-underline-offset:4px}
+.pairCard button{margin-top:auto;align-self:start}
+#trialText{margin:14px 0}
+@media(max-width:1100px){nav{gap:12px}nav a{gap:4px;padding-inline:1px}#labQuery{gap:11px}}
+@media(max-width:940px){
+ .bar{height:auto;padding-top:12px}
+ nav{order:3;width:100%;justify-content:space-around;height:45px;gap:5px}
+ #labQuery{grid-template-columns:1fr 1fr}
+ #labQuery label:first-child{grid-column:1/-1}
+ .labLayout{grid-template-columns:100%;gap:16px}
+ .baseCard{display:grid;grid-template-columns:28% 1fr;align-items:stretch}
+ .baseCard .picture{aspect-ratio:auto;min-height:115px}
+ .baseCard .entry{min-width:0;padding:12px}
+ .baseCard .entry p{margin:4px 0;padding:0;border:0}
+ .baseCard button{font-size:13px;padding:5px 9px}
+}
+@media(max-width:600px){
+ nav a{font-size:14px}nav a .ico{display:none}
+ .pairGrid{grid-template-columns:100%;gap:12px}
+ #lab .finder{margin-bottom:13px;padding:15px}
+ #labQuery label:has([type=checkbox]){padding-top:0}
+ #labKitchen,.labFood{font-size:13px}
+ .baseCard .eyebrow{display:none}
+ .baseCard h2{font-size:19px;margin:0}
+ .pairCard{padding:16px}
+ .pairCard button{width:100%}
+}

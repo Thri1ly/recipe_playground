@@ -129,11 +129,15 @@ class UserKB:
     def remove(self, key, revision):
         self._write(None, revision, key)
 
-    def _append(self, entry: Entry, revision: str, replace=None):
-        self._write(entry, revision, replace)
+    def _append(self, entry: Entry, revision: str, replace=None, *, kitchen=None):
+        self._write(entry, revision, replace, kitchen)
 
-    def _write(self, entry, revision, replace):
+    def _write(self, entry, revision, replace, kitchen=None):
         with self._transaction() as db:
+            if kitchen is not None:
+                row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone()
+                if (Kitchen.model_validate_json(row[0]) if row else Kitchen()) != kitchen:
+                    raise ValueError("厨房已变化，请重新预览")
             if self._snapshot(db).revision != revision:
                 raise ValueError("个人库已变化，请重新预览")
             if replace:

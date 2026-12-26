@@ -111,7 +111,8 @@ class Library:
         draft = self.private.get(key)
         rec = P[key] if draft else R[key]
         ingredients = []
-        for u in g.objects(rec,R.hasIngredientUsage):
+        usages = g.objects(rec,R.hasIngredientUsage)
+        for u in sorted(usages, key=lambda x: (line(g,x,R.usageEvidence), len(str(x)), str(x))):
             node = g.value(u,R.refersToIngredient)
             tags = [tag for tag,cls in GROUPS.items() if (node,RDF.type,cls) in g]
             if any((node,RDF.type,cls) in g for cls in (T.Vegetable,T.Grain,T.Aromatic,T.Fruit)) and "植物" not in tags:
@@ -149,7 +150,16 @@ class Library:
         source = draft["source"] if draft else self.catalog.records[key]
         lines = source["text"].splitlines() if draft else self.catalog.sources[key]
         steps = sorted(g.objects(rec,R.hasStep),key=lambda s:int(g.value(s,R.stepIndex)))
-        return dict(**row, revision=self.snapshot.revision, draft=draft, source=source,
+        derivation = g.value(rec, P.derivation)
+        lineage = json.loads(str(derivation)) if derivation else None
+        if lineage:
+            from .catalog import digest, FULL_SHA
+            parent = lineage["base"]
+            version = FULL_SHA if parent in self.catalog.records else next(
+                (digest(e.payload + e.triples) for e in self.snapshot.entries if e.key == parent), None)
+            lineage["state"] = "底菜已删除或替换" if not version else (
+                "底菜版本一致" if version == lineage["version"] else "底菜版本已变化")
+        return dict(**row, revision=self.snapshot.revision, draft=draft, source=source, lineage=lineage,
                     lines=lines, steps=[dict(text=str(g.value(s,R.stepText)),line=line(g,s,R.stepEvidence))
                                         for s in steps], **assess(g,rec,kitchen))
 

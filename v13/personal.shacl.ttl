@@ -3,6 +3,12 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
+p:DerivationShape a sh:NodeShape ; sh:targetSubjectsOf p:derivedFrom ;
+    sh:class p:PersonalRecipe ;
+    sh:property [ sh:path p:derivedFrom ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path p:baseVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[a-f0-9]{64}$" ] ;
+    sh:property [ sh:path p:derivation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
 p:SourceShape a sh:NodeShape ; sh:targetClass p:PersonalRecipe ;
     sh:class rec:Recipe ;
     sh:property [ sh:path rec:realizesDish ; sh:minCount 1 ; sh:maxCount 1 ; sh:class rec:Dish ] ;

@@ -76,7 +76,8 @@ def summary(lib, slots, people, stock):
         ratio = Fraction(people, size) if size else None
         if size:
             basis += f" × {number(ratio)}"
-        src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis)
+        src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis,
+                   derived=bool(g.value(rec, P.derivedFrom)))
         usages = sorted(g.objects(rec, R.hasIngredientUsage), key=lambda u: (line(g, u, R.usageEvidence), str(u)))
         for usage in usages:
             item = g.value(usage, R.refersToIngredient)
@@ -113,6 +114,11 @@ def summary(lib, slots, people, stock):
     for day in days.values():
         if day["kcal"] is not None:
             day["kcal"] = [round(float(x), 1) for x in day["kcal"]]
+    compounds = {}
+    for row in [*groups.values(), *pending]:
+        compounds.setdefault(row["name"], set()).add(row["ingredient"])
+    for row in [*groups.values(), *pending]:
+        row["separate"] = len(compounds[row["name"]]) > 1
     for group in groups.values():
         group["amount"] = number(group["amount"])
     return dict(items=list(groups.values()), pending=pending, days=days)
