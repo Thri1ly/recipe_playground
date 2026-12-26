@@ -1,0 +1,98 @@
+"""SQLite is a local container. Only personal N-Triples and the source JSON are stored."""
+import json
+import sqlite3
+from contextlib import closing, contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from rdflib import Graph
+
+from .catalog import ROOT, digest
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=64,
+                                        pattern=r"^[^\x00-\x1f<>]+$")]
+Names = Annotated[list[Name], Field(max_length=300)]
+
+
+class Kitchen(Contract):
+    ingredients: Names = []
+    equipment: Names = []
+    avoid: Names = []
+
+
+@dataclass(frozen=True)
+class Entry:
+    key: str
+    source: str
+    fingerprint: str
+    payload: str
+    triples: str
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    entries: tuple[Entry, ...] = ()
+
+    @property
+    def revision(self):
+        return digest(json.dumps([vars(e) for e in self.entries], sort_keys=True))
+
+    def graph(self):
+        result = Graph()
+        for row in self.entries:
+            result.parse(data=row.triples, format="nt")
+        return result
+
+
+class UserKB:
+    def __init__(self, directory: Path = ROOT / "user_kb"):
+        self.file = Path(directory).resolve() / "notebook.sqlite3"
+
+    @contextmanager
+    def _transaction(self):
+        self.file.parent.mkdir(exist_ok=True, parents=True)
+        with closing(sqlite3.connect(self.file)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("""CREATE TABLE IF NOT EXISTS recipes(
+                key TEXT PRIMARY KEY, source TEXT UNIQUE, fingerprint TEXT UNIQUE,
+                payload TEXT NOT NULL, triples TEXT NOT NULL)""")
+            db.execute("CREATE TABLE IF NOT EXISTS kitchen(id INTEGER PRIMARY KEY, data TEXT NOT NULL)")
+            yield db
+
+    def save_kitchen(self, profile: Kitchen):
+        data = Kitchen.model_validate(profile.model_dump()).model_dump_json()
+        with self._transaction() as db:
+            db.execute("INSERT OR REPLACE INTO kitchen VALUES(1, ?)", (data,))
+
+    def kitchen(self):
+        if self.file.exists():
+            with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+                row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone()
+                if row:
+                    return Kitchen.model_validate_json(row[0])
+        return Kitchen()
+
+    @staticmethod
+    def _snapshot(db):
+        rows = db.execute("SELECT key,source,fingerprint,payload,triples FROM recipes ORDER BY key")
+        return Snapshot(tuple(Entry(*row) for row in rows))
+
+    def snapshot(self):
+        if not self.file.exists():
+            return Snapshot()
+        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+            return self._snapshot(db)
+
+    def _append(self, entry: Entry, revision: str):
+        with self._transaction() as db:
+            if self._snapshot(db).revision != revision:
+                raise ValueError("个人库已变化，请重新预览")
+            db.execute("INSERT INTO recipes VALUES(?,?,?,?,?)",
+                       (entry.key, entry.source, entry.fingerprint, entry.payload, entry.triples))

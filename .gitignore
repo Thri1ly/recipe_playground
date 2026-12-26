@@ -32,3 +32,7 @@ htmlcov/
 .orca/
 .DS_Store
 Thumbs.db
+
+# v1.3 local drafts, profiles, RDF and SQLite sidecars
+user_kb/
+*.sqlite3*

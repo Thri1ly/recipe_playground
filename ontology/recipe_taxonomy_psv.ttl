@@ -1,0 +1,50 @@
+@prefix rec: <http://example.org/ontology/recipe#> .
+@prefix t: <http://example.org/ontology/recipe/taxonomy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/ontology/recipe/taxonomy> a owl:Ontology ;
+    owl:imports <http://example.org/ontology/recipe> ;
+    owl:versionInfo "1.3-step1" .
+
+# 只对已解析的原料身份作全词匹配。原文证据仍在投料上，菜名不参与。
+t:term a owl:AnnotationProperty .
+t:Fish a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "鱼类"@zh ;
+    t:term "鱼", "鱼肉", "鱼片", "三文鱼", "鲫鱼", "鲤鱼", "草鱼", "鲈鱼", "鳕鱼", "昂刺鱼", "沙光鱼", "鲢鱼", "带鱼", "黑鱼", "鲅鱼", "鲷鱼", "黄鱼", "金枪鱼" .
+t:Beef a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "牛肉"@zh ;
+    t:term "牛肉", "牛腩", "牛排", "牛里脊", "牛肉片" .
+t:Pork a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "猪肉"@zh ;
+    t:term "猪肉", "猪里脊", "猪肉丝", "猪肉末", "猪排骨", "五花肉", "猪肋排" .
+t:Poultry a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "禽肉"@zh ;
+    t:term "鸡", "鸡肉", "鸡翅", "鸡腿", "鸡胸肉", "鸭肉", "鸭腿", "鹅肉" .
+t:Shrimp a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "虾类"@zh ;
+    t:term "虾", "虾仁", "虾皮", "罗氏虾", "基围虾", "对虾", "河虾" .
+t:Shellfish a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "贝类"@zh ;
+    t:term "扇贝", "蛤蜊", "花甲", "生蚝", "牡蛎", "鲍鱼", "青口贝" .
+t:Vegetable a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "蔬菜"@zh ;
+    t:term "白菜", "大白菜", "娃娃菜", "菜心", "生菜", "叶菜", "花菜", "菠菜", "菠菜叶", "香芹", "西红柿", "西葫芦", "南瓜", "冬瓜", "黄瓜", "洋葱", "胡萝卜", "土豆", "白萝卜" .
+t:Grain a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "谷物"@zh ;
+    t:term "大米", "小米", "糯米", "玉米", "燕麦", "燕麦片", "面粉" .
+t:Fruit a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "水果"@zh ;
+    t:term "苹果", "柠檬", "奇异果", "草莓", "桂圆", "红枣" .
+t:Aromatic a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "葱姜蒜"@zh ;
+    t:term "葱", "小葱", "香葱", "姜", "蒜" .
+
+t:SoupDish a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "汤羹"@zh .
+t:SoupNoodles a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "汤面"@zh .
+t:Congee a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "粥"@zh .
+t:RiceDish a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "米饭"@zh .
+t:Custard a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "蒸蛋羹"@zh .
+t:DryNoodles a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "拌面"@zh .
+t:Drink a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "饮品"@zh .
+t:StirFry a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "炒菜"@zh .
+t:ColdDish a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "凉拌"@zh .
+t:Pastry a owl:Class ; rdfs:subClassOf rec:Dish ; rdfs:label "糕点"@zh .
+[] a owl:AllDisjointClasses ; owl:members ( t:SoupDish t:SoupNoodles t:Congee t:RiceDish t:Custard t:DryNoodles t:Drink t:StirFry t:ColdDish t:Pastry ) .
+
+t:FishRecipe a owl:Class ; rdfs:subClassOf rec:Recipe ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty rec:usesIngredient ; owl:someValuesFrom t:Fish ] .
+t:SoupRecipe a owl:Class ; rdfs:subClassOf rec:Recipe ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty rec:realizesDish ; owl:someValuesFrom t:SoupDish ] .
+t:FishSoupRecipe a owl:Class ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( t:FishRecipe t:SoupRecipe ) ] .
