@@ -103,7 +103,7 @@ class Catalog:
             for event in self.base.objects(recipe, R.hasIngredientUsage):
                 item = self.base.value(event, R.refersToIngredient)
                 cls = self.terms.get(label(self.base, item))
-                if cls:
+                if cls and (item, RDF.type, R.CompoundIngredient) not in self.base:
                     self.overlay.add((item, RDF.type, cls))
         if set(self.base.subjects(RDF.type, R.Recipe)) != {R[k] for k in self.records} or len(self.records) != 54:
             raise ValueError("发布集不完整")

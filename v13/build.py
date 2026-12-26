@@ -88,7 +88,7 @@ class Builder:
             instance(g, node, cls, name)
             if cls == R.Ingredient:
                 category = self.catalog.terms.get(name)
-                if category:
+                if category and not compound:
                     g.add((node, RDF.type, category))
                 if compound:
                     g.add((node, RDF.type, R.CompoundIngredient))
@@ -105,12 +105,16 @@ class Builder:
         rec = instance(g, P[key], R.Recipe, draft.title.text)
         g.add((rec, RDF.type, P.PersonalRecipe))
         dish = self.resolve(R.Dish, draft.title.text, draft.title.line)
-        form = next((cls for cls in self.catalog.overlay.objects(dish, RDF.type)), None)
-        if not form:
-            form = form_for_title(draft.title.text)
-            if form:
-                g.add((dish, RDF.type, form))
-                put(g, dish, P.formEvidence, f"{key}:{draft.title.line}")
+        if (dish, RDF.type, R.Dish) in self.catalog.base:
+            # A match by title is a reference, never owl:sameAs.
+            aligned = dish
+            dish = instance(g, P[key + "_dish"], R.Dish, draft.title.text)
+            put(g, dish, P.alignedDish, aligned)
+        form = form_for_title(draft.title.text)
+        if form:
+            g.add((rec, P.personalForm, Literal(label(self.catalog.overlay, form))))
+            put(g, rec, P.formEvidence, f"{key}:{draft.title.line}")
+            g.add((dish, RDF.type, form))
         props(g, rec, realizesDish=dish, sourceId=key, ingredientListComplete=False,
               listBasis="本次选用的投料及可选标注，清单未核全", plansComplete=False,
               servingUnknown="未核实", difficultyUnknown="未核实", timeUnknown="未核实",
@@ -135,7 +139,8 @@ class Builder:
         for idx, event in enumerate(draft.ingredients, 1):
             name = event.choice or event.text
             item = self.resolve(R.Ingredient, name, event.line)
-            kind = self.catalog.terms.get(self.matches[-1]["name"])
+            kind = (None if (item, RDF.type, R.CompoundIngredient) in g
+                    else self.catalog.terms.get(self.matches[-1]["name"]))
             self.matches[-1]["category"] = label(self.catalog.overlay, kind) if kind else None
             usage = instance(g, P[f"{key}_u{idx}"], R.IngredientUsage)
             q = instance(g, P[f"{key}_q{idx}"], R.QuantitySpecification)

@@ -12,5 +12,7 @@ p:sourceUrl a owl:DatatypeProperty .
 p:fetchedAt a owl:DatatypeProperty .
 p:equipmentEvidence a owl:DatatypeProperty .
 p:fitStatus a owl:DatatypeProperty .
+p:personalForm a owl:DatatypeProperty .
+p:alignedDish a owl:ObjectProperty .
 p:originalTerm a owl:DatatypeProperty .
 p:selectedTerm a owl:DatatypeProperty .

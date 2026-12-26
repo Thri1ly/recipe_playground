@@ -10,7 +10,7 @@ from .catalog import Catalog, ROOT
 from .checks import check_extension, check
 from .contract import Draft, offline
 from .ingest import Pipeline
-from .store import UserKB
+from .store import UserKB, Kitchen
 
 
 def unique(pairs):
@@ -28,6 +28,7 @@ def main():
     audit = cmd.add_parser("audit")
     audit.add_argument("--validate", action="store_true")
     cmd.add_parser("list")
+    cmd.add_parser("kitchen").add_argument("--save", type=Path)
     for action in ("parse", "preview", "confirm"):
         task = cmd.add_parser(action)
         task.add_argument("file", type=Path)
@@ -39,6 +40,11 @@ def main():
             task.add_argument("--accept-new", action="store_true")
     args = parser.parse_args()
     store = UserKB(args.kb)
+    if args.action == "kitchen":
+        if args.save:
+            store.save_kitchen(Kitchen.model_validate(json.loads(
+                args.save.read_text("utf-8-sig"), object_pairs_hook=unique)))
+        return store.kitchen().model_dump()
     if args.action == "schema":
         return Draft.model_json_schema()
     if args.action == "list":

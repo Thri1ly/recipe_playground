@@ -20,7 +20,9 @@ t:Poultry a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "
 t:Shrimp a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "虾类"@zh ;
     t:term "虾", "虾仁", "虾皮", "罗氏虾", "基围虾", "对虾", "河虾" .
 t:Shellfish a owl:Class ; rdfs:subClassOf rec:AnimalFleshIngredient ; rdfs:label "贝类"@zh ;
+    rdfs:comment "限双壳及腹足类食用软体动物，不含虾蟹等甲壳动物。六类只描述单一动物原料，混合制品通过组分表达。"@zh ;
     t:term "扇贝", "蛤蜊", "花甲", "生蚝", "牡蛎", "鲍鱼", "青口贝" .
+[] a owl:AllDisjointClasses ; owl:members ( t:Fish t:Beef t:Pork t:Poultry t:Shrimp t:Shellfish ) .
 t:Vegetable a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "蔬菜"@zh ;
     t:term "白菜", "大白菜", "娃娃菜", "菜心", "生菜", "叶菜", "花菜", "菠菜", "菠菜叶", "香芹", "西红柿", "西葫芦", "南瓜", "冬瓜", "黄瓜", "洋葱", "胡萝卜", "土豆", "白萝卜" .
 t:Grain a owl:Class ; rdfs:subClassOf rec:PlantIngredient ; rdfs:label "谷物"@zh ;

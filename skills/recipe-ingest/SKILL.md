@@ -13,6 +13,8 @@ description: 将用户提供的食谱摘文或允许读取的公开 HTTPS 菜谱
 
 ## 宿主提取
 
+模型只能输出约定 JSON。不得直接生成 Turtle、RDF 或 SPARQL，不得读写 SQLite 文件或自行写图。仅通过下述 CLI 提交草稿和确认。
+
 由当前宿主模型逐行阅读原文并构造 JSON。不要把命令行解析标为模型调用。
 
 1. `extractor` 填 `host-llm`。将实际读到的原文或连续摘录完整保存在 `source.text`。公开来源再记录 `source.url` 和获取瞬间带时区的 `source.fetched_at`。粘贴没有可核验访问时间时省略这两个字段。行号以所存文本为准，从 1 起，空行计入。

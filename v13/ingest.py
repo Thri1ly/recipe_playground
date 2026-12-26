@@ -10,7 +10,7 @@ from . import checks
 from .build import ALIASES, Builder
 from .catalog import ROOT, Catalog, R, digest
 from .contract import Draft
-from .store import Entry, UserKB
+from .store import Entry, UserKB, Snapshot
 
 
 def normalized(text):
@@ -51,9 +51,14 @@ class Pipeline:
         self.store = store
         self.catalog = catalog or Catalog()
 
-    def _stage(self, data, token=None, *, accept_new=False, realize=False):
+    def _stage(self, data, token=None, *, accept_new=False, realize=False, replace=None, revision=None):
         draft = Draft.model_validate(data.model_dump() if isinstance(data, Draft) else data)
         snapshot = self.store.snapshot()
+        current = snapshot.revision
+        if replace:
+            if current != revision or not any(e.key == replace for e in snapshot.entries):
+                raise ValueError("个人食谱已变化，重新打开后修改")
+            snapshot = Snapshot(tuple(e for e in snapshot.entries if e.key != replace))
         signature = fingerprint(draft)
         conflict = duplicate(self.catalog, snapshot, draft, signature)
         if conflict:
@@ -69,7 +74,7 @@ class Pipeline:
             raise ValueError("个人图序列化不一致")
         entry = Entry(key, source, signature, draft.model_dump_json(), triples)
         pending = sorted({m["name"] for m in builder.matches if m["status"] == "待确认"})
-        preview = dict(key=key, hash=source, revision=snapshot.revision,
+        preview = dict(key=key, hash=source, revision=current, replace=replace,
                        draft=draft.model_dump(), form=form, matches=builder.matches, pending=pending)
         stamp = digest(json.dumps(preview, sort_keys=True) + triples)
         if token is not None:
@@ -82,12 +87,12 @@ class Pipeline:
         result = checks.check(staged, self.catalog.base, realize=realize)
         return dict(**preview, token=stamp, checks=result), entry
 
-    def preview(self, data, *, realize=False):
-        return self._stage(data, realize=realize)[0]
+    def preview(self, data, *, realize=False, replace=None, revision=None):
+        return self._stage(data, realize=realize, replace=replace, revision=revision)[0]
 
-    def confirm(self, data, token: str, *, confirmed: bool, accept_new=False):
+    def confirm(self, data, token: str, *, confirmed: bool, accept_new=False, replace=None, revision=None):
         if confirmed is not True or not isinstance(token, str) or not token:
             raise ValueError("需要预览摘要和显式确认")
-        preview, entry = self._stage(data, token, accept_new=accept_new)
-        self.store._append(entry, preview["revision"])
+        preview, entry = self._stage(data, token, accept_new=accept_new, replace=replace, revision=revision)
+        self.store._append(entry, preview["revision"], replace)
         return dict(saved=entry.key, checks=preview["checks"])

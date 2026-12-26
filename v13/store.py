@@ -22,9 +22,14 @@ Names = Annotated[list[Name], Field(max_length=300)]
 
 
 class Kitchen(Contract):
+    enabled: bool = True
     ingredients: Names = []
     equipment: Names = []
     avoid: Names = []
+    allergens: Names = []
+    # Manually checked label claims, keyed by the exact seasoning identity.
+    contains: dict[Name, Names] = Field(default_factory=dict, max_length=100)
+    absent: dict[Name, Names] = Field(default_factory=dict, max_length=100)
 
 
 @dataclass(frozen=True)
@@ -95,9 +100,20 @@ class UserKB:
         with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
             return self._snapshot(db)
 
-    def _append(self, entry: Entry, revision: str):
+    def remove(self, key, revision):
+        self._write(None, revision, key)
+
+    def _append(self, entry: Entry, revision: str, replace=None):
+        self._write(entry, revision, replace)
+
+    def _write(self, entry, revision, replace):
         with self._transaction() as db:
             if self._snapshot(db).revision != revision:
                 raise ValueError("个人库已变化，请重新预览")
+            if replace:
+                if db.execute("DELETE FROM recipes WHERE key=?", (replace,)).rowcount != 1:
+                    raise ValueError("个人食谱不存在")
+            if entry is None:
+                return
             db.execute("INSERT INTO recipes VALUES(?,?,?,?,?)",
                        (entry.key, entry.source, entry.fingerprint, entry.payload, entry.triples))
