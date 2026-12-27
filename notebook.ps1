@@ -36,9 +36,10 @@ if ($Action -in 'restart','stop') {
 if ($current) {"$base/ PID $($current.Id)"; return}
 if ($Action -eq 'status') {'Not running'; return}
 if (!(Test-Path -LiteralPath $py)) {throw 'Install .venv first (v13/README.md)'}
-if (!$env:ROBOT_JAR) {$env:ROBOT_JAR=Join-Path $Dependencies '.tools/robot.jar'}
+$portable=Test-Path -LiteralPath "$PSScriptRoot/.tools/java/bin/java.exe"
+if ($portable -or !$env:ROBOT_JAR) {$env:ROBOT_JAR=Join-Path $Dependencies '.tools/robot.jar'}
 if ((Get-FileHash $env:ROBOT_JAR).Hash -ne '53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26') {throw 'Wrong ROBOT jar'}
-Get-Command java -ErrorAction Stop | Out-Null
+if (!$portable) {Get-Command java -ErrorAction Stop | Out-Null}
 if (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue) {throw "Port $Port occupied"}
 $env:PYTHONUTF8='1'
 New-Item -ItemType Directory -Force -Path $folder | Out-Null

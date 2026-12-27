@@ -1,5 +1,4 @@
 """Compare sound blocking strategies on the same public snapshot. No private data."""
-import os
 from time import perf_counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,8 +12,7 @@ with TemporaryDirectory() as tmp:
     path=Path(tmp)/'full.nt'
     g.serialize(path,format='nt')
     assert checks.exact_roundtrip(path,g)
-    h=Path(checks.owlready2.__file__).parent/'hermit'
-    cp=os.pathsep.join(map(str,(h,h/'HermiT.jar')))
+    cp=checks.CLASSPATH
     original=(ROOT/'v13/Classify.java').read_text()
     src=Path(tmp)/'Classify.java'
     prior=None

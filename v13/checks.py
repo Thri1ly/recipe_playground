@@ -7,12 +7,11 @@ from contextvars import ContextVar
 import json
 import os
 import shutil
-from importlib.metadata import version
+from importlib.metadata import distribution, version
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import owlready2
 from pyshacl import validate
 from rdflib import BNode, Graph, RDF, OWL, SH
 from rdflib.compare import isomorphic
@@ -91,21 +90,27 @@ def rules_version():
 LOADED_RULES = rules_version()
 
 
+PORTABLE_JAVA = ROOT / ".tools/java/bin/java.exe"
+HERMIT = distribution("owlready2").locate_file("owlready2/hermit")
+CLASSPATH = os.pathsep.join(map(str, (HERMIT, HERMIT / "HermiT.jar")))
+
+
 def robot_jar():
-    path = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
+    path = ROOT / ".tools/robot.jar"
+    if not PORTABLE_JAVA.is_file():
+        path = Path(os.environ.get("ROBOT_JAR", path)).resolve()
     if not path.is_file() or file_hash(path) != ROBOT_SHA:
         raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
     return path
 
 
 def runtime_version():
-    exe = shutil.which("java")
+    exe = PORTABLE_JAVA if PORTABLE_JAVA.is_file() else shutil.which("java")
     if not exe:
         raise ValueError("找不到 Java，请检查校验工具")
     java = Path(exe).resolve()
     robot = robot_jar()
-    hermit = Path(owlready2.__file__).parent / "hermit"
-    tools = [java, hermit / "HermiT.jar", *sorted(hermit.rglob("*.class"))]
+    tools = [java, HERMIT / "HermiT.jar", *sorted(HERMIT.rglob("*.class"))]
     home = java.parent.parent
     tools.extend(p for p in (home / "release", home / "lib/modules", home / "bin/server/jvm.dll",
                              home / "lib/server/libjvm.so") if p.is_file())
@@ -175,7 +180,8 @@ def run(*args):
     # Small, short-lived tasks rarely amortize level-4 JIT compilation.
     options = ["-XX:TieredStopAtLevel=1"] if fast_enabled() and (
         args[0] == "-jar" or "--guarded-extension" in args) else []
-    result = subprocess.run(["java", "-Xmx2g", *options, *args], timeout=2400, capture_output=True)
+    exe = PORTABLE_JAVA if PORTABLE_JAVA.is_file() else "java"
+    result = subprocess.run([exe, "-Xmx2g", *options, *args], timeout=2400, capture_output=True)
     if result.returncode:
         raise ValueError("Java 校验失败 " + (result.stderr or result.stdout).decode("utf8", "replace")[:500])
     if b"org.semanticweb.owlapi/error#" in result.stderr + result.stdout:
@@ -195,7 +201,6 @@ def reason(graph, *, realize=False, constraints=None):
     if any(graph.triples((None, OWL.imports, None))):
         raise ValueError("只接受本地展开后的图")
     jar = robot_jar()
-    hermit = Path(owlready2.__file__).parent / "hermit"
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "staging.nt"
         split = isinstance(graph, StagingGraph) and graph.separate_classes and not realize
@@ -207,7 +212,6 @@ def reason(graph, *, realize=False, constraints=None):
             if not (exact_roundtrip(path, graph) if strict else isomorphic(Graph().parse(path, format="nt"), graph)):
                 raise ValueError("暂存图序列化不一致")
         report = path.with_suffix(".txt")
-        cp = os.pathsep.join(map(str, (hermit, hermit / "HermiT.jar")))
         def profile():
             run("-jar", str(jar), "validate-profile", "--profile", "DL", "--input", str(path),
                 "--output", str(report))
@@ -220,7 +224,7 @@ def reason(graph, *, realize=False, constraints=None):
             args = ["--guarded-extension"] if graph.guarded else []
             with ThreadPoolExecutor(max_workers=2) as pool:
                 dl = pool.submit(profile)
-                classified = pool.submit(run, "-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(), *args)
+                classified = pool.submit(run, "-cp", CLASSPATH, str(ROOT / "v13/Classify.java"), path.as_uri(), *args)
                 if constraints:
                     constraints()
                 # Retire cycles from temporary RDF graphs while the JVMs validate the sealed copy.
@@ -236,10 +240,10 @@ def reason(graph, *, realize=False, constraints=None):
         if realize and all((kind, RDF.type, OWL.Class) in graph for kind in kinds):
             lines = ["FALLBACK"]
             if fast_enabled():
-                lines = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(),
+                lines = run("-cp", CLASSPATH, str(ROOT / "v13/Classify.java"), path.as_uri(),
                             *map(str, kinds)).splitlines()
             if lines == ["FALLBACK"]:
-                lines = run("-cp", cp, str(ROOT / "v13/Realize.java"), path.as_uri(),
+                lines = run("-cp", CLASSPATH, str(ROOT / "v13/Realize.java"), path.as_uri(),
                             *map(str, kinds)).splitlines()
             if len(lines) != 4 or lines[-1] != "CONSISTENT CLASSIFIED REALIZED":
                 raise ValueError("HermiT 实例查询结果不完整")
@@ -259,7 +263,7 @@ def reason(graph, *, realize=False, constraints=None):
                 return results
             if status != "FALLBACK":
                 raise ValueError("HermiT 校验结果异常")
-        out = run("-cp", cp, "org.semanticweb.HermiT.cli.CommandLine", "-k", "-U", "-c",
+        out = run("-cp", CLASSPATH, "org.semanticweb.HermiT.cli.CommandLine", "-k", "-U", "-c",
                   *(["-I"] if realize else []), path.as_uri())
         lines = out.splitlines()
         if (len(lines) < 4 or not lines[0].endswith("#Thing is satisfiable.")
