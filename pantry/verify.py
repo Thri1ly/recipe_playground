@@ -15,7 +15,7 @@ def main():
         if path.read_bytes() != data:
             raise ValueError("目录需重建 " + path.name)
     start = time.perf_counter()
-    catalog = Catalog()
+    catalog = Catalog(extended=False)  # Validate the original directory + 54-recipe release.
     print("load", round(time.perf_counter()-start, 2), flush=True)
     g = graph()
     full = catalog.base + catalog.overlay + Graph().parse(ROOT / "v13/personal.ttl")

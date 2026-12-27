@@ -21,40 +21,53 @@ def exercise(url, store):
         page.set_default_timeout(300000)
         page.goto(url)
         page.locator(".card").first.wait_for()
-        assert page.locator(".card").count() == 54
+        if page.locator("#pageBar").count():
+            expect(page.locator("#count")).to_contain_text("168 篇")
+            expect(page.locator(".card")).to_have_count(12)
+        else:
+            assert page.locator(".card").count() == 54
         calls = []
         page.on("response", lambda r: calls.append((r.url[len(url):], r.status))
                 if r.url.endswith(("/preview", "/confirm")) else None)
+        def save(case, title=None):
+            lab = case == "lab"
+            check, accept, submit = ("#trialCheck", "#trialAccept", "#trialSave") if lab else ("#check", "#accept", "#save")
+            route = "/api/lab/" if lab else "/api/"
+            calls.clear()
+            stages.clear()
+            start = perf_counter()
+            page.locator(check).click()
+            page.locator(submit).wait_for()
+            ready = ms(start)
+            assert page.locator(submit).is_enabled()
+            if page.locator(accept).count():
+                page.locator(accept).check()
+            start = perf_counter()
+            with page.expect_response(url + route + "confirm") as response:
+                page.locator(submit).click()
+            key = response.value.json()["saved"]
+            snap = store.snapshot()
+            assert len(snap.entries) == (2 if lab else 1)
+            entry, = [e for e in snap.entries if e.key == key]
+            if title:
+                assert json.loads(entry.payload)["title"]["text"] == title
+            committed = ms(start)
+            target = page.locator("#sheet .notice").filter(has_text="改良自") if lab else page.locator("#change")
+            target.wait_for()
+            displayed = ms(start)
+            assert calls == [(route + action, 200) for action in ("preview", "confirm")]
+            print(json.dumps(dict(case=case, chrome=browser.version, calls=calls, ready_ms=ready,
+                                  committed_ms=committed, displayed_ms=displayed, persisted=snap.revision,
+                                  counts={tag: len(stages.get(tag, [])) for tag in
+                                          ("checks.validate", "robot_jvm", "classify_jvm", "hermit_jvm")})), flush=True)
+
         for case, button, title in (("create", "add", "鲜香番茄汤"), ("edit", "change", "鲜香番茄蛋汤")):
             page.locator("#" + button).click()
             page.locator("#plain").click()
             page.locator("#raw").fill(title + "\n食材：番茄 150克、鸡蛋 2个、盐 2克\n步骤：\n1. 切块。\n2. 加水煮熟。")
             page.locator("#parse").click()
             page.locator("#check").wait_for()
-            calls.clear()
-            stages.clear()
-            start = perf_counter()
-            page.locator("#check").click()
-            page.locator("#save").wait_for()
-            ready = ms(start)
-            assert page.locator("#save").is_enabled()
-            if page.locator("#accept").count():
-                page.locator("#accept").check()
-            start = perf_counter()
-            with page.expect_response(url + "/api/confirm") as response:
-                page.locator("#save").click()
-            key = response.value.json()["saved"]
-            snap = store.snapshot()
-            assert len(snap.entries) == 1 and snap.entries[0].key == key
-            assert json.loads(snap.entries[0].payload)["title"]["text"] == title
-            committed = ms(start)
-            page.locator("#change").wait_for()
-            displayed = ms(start)
-            assert calls == [("/api/preview", 200), ("/api/confirm", 200)]
-            print(json.dumps(dict(case=case, chrome=browser.version, calls=calls, ready_ms=ready,
-                                  committed_ms=committed, displayed_ms=displayed, persisted=snap.revision,
-                                  counts={tag: len(stages.get(tag, [])) for tag in
-                                          ("checks.validate", "robot_jvm", "classify_jvm", "hermit_jvm")})), flush=True)
+            save(case, title)
         page.locator("#close").click()
         page.locator("#bookLink").click()
         page.locator("#directory").click()
@@ -69,6 +82,8 @@ def exercise(url, store):
             page.locator("#filterChoice").fill(key)
             with page.expect_response(lambda r: "/api/weeks/" in r.url and r.request.method == "POST") as saved:
                 page.locator(f'[data-pick="{key}"]').click()
+                if page.locator("#addBatch").is_visible():
+                    page.locator("#addBatch").click()
             assert saved.value.ok
             expect(page.locator("#week")).to_have_attribute("aria-busy", "false")
         expect(meal.locator(".dish")).to_have_count(2)
@@ -79,28 +94,7 @@ def exercise(url, store):
         page.locator("#trialTitle").fill("家常试作")
         page.locator("#trialAmount").fill("8g")
         page.locator("#trialBefore").select_option("2")
-        calls.clear()
-        stages.clear()
-        start = perf_counter()
-        page.locator("#trialCheck").click()
-        page.locator("#trialSave").wait_for()
-        ready = ms(start)
-        if page.locator("#trialAccept").count():
-            page.locator("#trialAccept").check()
-        start = perf_counter()
-        with page.expect_response(url + "/api/lab/confirm") as response:
-            page.locator("#trialSave").click()
-        key = response.value.json()["saved"]
-        snap = store.snapshot()
-        assert len(snap.entries) == 2 and any(e.key == key for e in snap.entries)
-        committed = ms(start)
-        page.locator("#sheet .notice").filter(has_text="改良自").wait_for()
-        displayed = ms(start)
-        assert calls == [("/api/lab/preview", 200), ("/api/lab/confirm", 200)]
-        print(json.dumps(dict(case="lab", calls=calls, ready_ms=ready, committed_ms=committed,
-                              displayed_ms=displayed, persisted=snap.revision,
-                              counts={k: len(stages.get(k, [])) for k in
-                                      ("checks.validate", "robot_jvm", "classify_jvm", "hermit_jvm")})), flush=True)
+        save("lab")
         browser.close()
 
 
