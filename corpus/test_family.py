@@ -1,5 +1,7 @@
 """Regressions for this edition without changing previous acceptance thresholds."""
 import pytest
+from datetime import date
+from fractions import Fraction
 from rdflib import Graph, RDF, URIRef
 
 from v13 import checks
@@ -8,6 +10,8 @@ from v13.library import Library
 from v13.store import Kitchen, Snapshot
 from v14.prep.extract import actions
 from v14.prep.safety import review
+from v14.planner import Planner, Settings, Change
+from v14.shopping import converted, purchase
 
 from .verify_family import VOLUME, inspect
 
@@ -15,6 +19,38 @@ from .verify_family import VOLUME, inspect
 @pytest.fixture(scope="module")
 def library():
     return Library(Catalog(), Snapshot())
+
+
+def test_weighted_public_items_only(library):
+    titles = {v["title"]:k for k,v in library.rows.items()}
+    for title, name, mass in [("椒麻西葫芦片", "西葫芦", "453.59237"),
+                              ("中式咖喱鸡片", "鸡胸肉", "340.1942775")]:
+        u, = [u for u in library.batches[titles[title]][0] if u.name == name]
+        assert purchase(library.graph, u.usage, 1)[2:] == ("g", Fraction(mass))
+        assert purchase(library.graph, u.usage, None)[3] is None
+        assert converted(u.quantity, 1, True, weighed=True)[3] is None
+        assert converted(u.quantity, 1, False)[3] is None
+        assert purchase(Graph(), URIRef("urn:unreviewed"), 1, u.quantity)[3] is None
+
+
+def test_current_week_and_short_soups(library):
+    for options in [{}, {"meals":["早餐", "午餐", "晚餐"]}, {"minutes":10}]:
+        planner = Planner(library, Kitchen(), date(2026,12,28), {}, Settings(**options))
+        planner.change(Change(action="generate", revision="x"*64))
+        w = planner.render()
+        assert w["coverage"] == {"reliable":274, "total":400}
+        assert len(w["options"]) == 400 and w["soup_pool"]["total"] == 29
+        if "minutes" in options:
+            timed = [d for s in w["slots"][:10] for d in s["dishes"]]
+            assert timed and any(d["role"] == "汤" for d in timed)
+            assert all(0 < library.rows[d["key"]]["minutes"] <= 10 for d in timed)
+        else:
+            assert len(w["slots"]) == (21 if "meals" in options else 14)
+            assert not w["repeated_soups"]
+            for s in w["slots"]:
+                assert s["valid"] and s["complete"] and len(s["dishes"]) == 4
+                assert sum(d["role"] == "汤" for d in s["dishes"]) == 1
+    assert sum(bool(r["nutrition"]) for r in library.rows.values() if r["supplement"]) == 346
 
 
 def test_all_new_evidence(library):

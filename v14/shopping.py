@@ -3,6 +3,7 @@ from collections import Counter
 from fractions import Fraction
 import json
 import pantry
+from corpus import C
 
 from v13.catalog import R, digest
 from v13.library import quantity_info
@@ -11,6 +12,12 @@ from .balance import structure
 
 METRIC = {"g": ("g", 1), "克": ("g", 1), "kg": ("g", 1000), "千克": ("g", 1000),
           "ml": ("ml", 1), "毫升": ("ml", 1), "升": ("ml", 1000), "L": ("ml", 1000)}
+# Mass units verified against the public source cards. Do not interpret
+# unknown personal ounces, fluid ounces or container sizes as weights.
+# NIST Handbook 44, Appendix C: 1 lb = 453.59237 g = 16 avoirdupois oz.
+POUND = Fraction("453.59237")
+CARD_MASSES = {"磅": ("g", POUND), "盎司": ("g", POUND / 16)}
+WEIGHED = frozenset("甜椒 意大利面 玉米粒 平菇 芥蓝 西葫芦 虾仁 去皮鸡胸肉 胡萝卜 秋葵 牛腹肉 花菜 豌豆苗 鸡胸肉 干海带 港式鲜炒面 蘑菇".split())
 REASONS = {"Unknown": "缺用量", "Conditional": "条件用量", "Range": "区间", "Qualitative": "定性或约数"}
 
 
@@ -36,10 +43,12 @@ def portion(graph, rec):
 
 
 def purchase(g, usage, ratio, info=None):
-    return converted(info or quantity_info(g, usage), ratio, g.value(usage, R.isOptional))
+    info = info or quantity_info(g, usage)
+    weighed = info.unit in CARD_MASSES and str(g.value(usage, C.raw)) in WEIGHED
+    return converted(info, ratio, g.value(usage, R.isOptional), weighed=weighed)
 
 
-def converted(info, ratio, optional):
+def converted(info, ratio, optional, *, weighed=False):
     kind, name, amount, text, original = info
     raw = original if kind in ("Qualitative", "Conditional") else text
     reasons = []
@@ -51,11 +60,11 @@ def converted(info, ratio, optional):
         reasons.append(REASONS.get(kind, "用量待核"))
     elif not amount or Fraction(str(amount)) <= 0:
         reasons.append("无有效数值")
-    elif name not in METRIC:
+    elif name not in METRIC and not (weighed and name in CARD_MASSES):
         reasons.append("计件或单位未换算")
     if reasons:
         return raw, "、".join(reasons), None, None
-    base, factor = METRIC[name]
+    base, factor = METRIC[name] if name in METRIC else CARD_MASSES[name]
     return raw, None, base, Fraction(str(amount)) * factor * ratio
 
 
@@ -114,7 +123,10 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         for ln, usage, item, name, info, optional in sorted(usages):
             uid = usage.split("#")[-1]
             lines[uid], usage_ids[ln] = ln, uid
-            raw, reason, unit, value = converted(info, ratio, optional)
+            if info.unit in CARD_MASSES:
+                raw, reason, unit, value = purchase(lib.graph, usage, ratio, info)
+            else:
+                raw, reason, unit, value = converted(info, ratio, optional)
             ref = dict(**src, line=ln, usage=str(usage), raw=raw, original=info.original, unit=info.unit)
             key_name = canonical(name)
             common = dict(name=name, ingredient=str(item), stock=key_name in stock,
