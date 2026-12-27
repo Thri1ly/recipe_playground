@@ -42,7 +42,7 @@ v1.0.0 Windows 源码验证为 **22 项通过**，有 1 条 Starlette TestClient
 - 备菜产出 176 份档案、2,538 条三元组，`handling.ttl` 和 `cards.tsv` 与本版一致，DL 和 HermiT 检查通过。
 - 整图核对 400 篇、396 个菜品、153,540 条三元组。SHACL 和 DL 通过，HermiT 一致，无不可满足类。鱼、汤和鱼汤的直接实例分别为 23、40 和 5。校验脚本比对证据集合、两条 HermiT 路径及鱼汤推荐。
 
-使用 `& $py -B -m pytest -q -p no:cacheprovider v13 v14 corpus pantry` 运行完整套件。17 项对库规模敏感的测试分别加载 v1.0.0 与家常卷数据，均使用当前实现。上轮还运行了 274 项原测试和 20 项家常卷测试。首轮增补 8 项[内容复核测试](../../corpus/family/REVIEW.md)，后续又补了 6 项[来源计数与备菜排程测试](../../corpus/family/DEVICES.md)。用 `python -m scripts.family_devices` 回放 400 份单菜并重建逐步清单，用 `python -m scripts.device_drill` 验证桌面和手机视口的设备与灶位。[本版报告](../../corpus/family/REPORT.md)列出两版期望、逐批命令与[逐项结果](../../corpus/family/regression.csv)。可在同一环境执行 `python -m pytest -q corpus/test_family.py` 和 `python -m scripts.family_meals`，另用 `python -m scripts.bench_notebook --family`、`python -m scripts.family_drill` 实测启动、录菜与界面。
+使用 `& $py -B -m pytest -q -p no:cacheprovider v13 v14 corpus pantry` 运行完整套件。17 项对库规模敏感的测试分别加载 v1.0.0 与家常卷数据，均使用当前实现。上轮还运行了 274 项原测试和 20 项家常卷测试。首轮增补 8 项[内容复核测试](../../corpus/family/REVIEW.md)，后续又补了 6 项[来源计数与备菜排程测试](../../corpus/family/DEVICES.md)。本轮[共用锅具与计时复验](../../corpus/family/COOKWARE.md)列出 189 项回归和 1,180 次组合对照。运行 `python -m scripts.cookware_replay` 核对组合总序与时间，运行 `python -m scripts.cookware_drill` 验证双视口的锅具确认、进度与冲突。用 `python -m scripts.family_devices` 回放 400 份单菜并重建逐步清单，用 `python -m scripts.device_drill` 验证桌面和手机视口的设备与灶位。[本版报告](../../corpus/family/REPORT.md)列出两版期望、逐批命令与[逐项结果](../../corpus/family/regression.csv)。可在同一环境执行 `python -m pytest -q corpus/test_family.py` 和 `python -m scripts.family_meals`，另用 `python -m scripts.bench_notebook --family`、`python -m scripts.family_drill` 实测启动、录菜与界面。
 
 ## 排查不同年代的结果
 
