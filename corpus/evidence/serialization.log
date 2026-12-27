@@ -1,0 +1,3 @@
+Full validation input SHA256 5d1294ed46f41befdc8b4bed1866226c08c935516d51e23031712b2e98ebfa7a
+Final SHA256 45289adc7523a822152790b060112e756a5c9cf85ace091ceba7d75b3b49fc12
+Checked exact bytes: validation input == release + one terminating LF. No changed RDF statement.

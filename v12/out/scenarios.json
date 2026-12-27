@@ -1,0 +1,272 @@
+[
+  {
+    "id": "R07",
+    "cq": "cq1a",
+    "node": "I19_R07",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R07",
+    "cq": "cq1b",
+    "node": "I19_R07",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R11",
+    "cq": "cq1a",
+    "node": "I19_R11",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R11",
+    "cq": "cq1b",
+    "node": "I19_R11",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R27",
+    "cq": "cq1a",
+    "node": "I19_R27",
+    "assume": "B02",
+    "base": "U",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R27",
+    "cq": "cq1b",
+    "node": "I19_R27",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R50",
+    "cq": "cq1a",
+    "node": "I19_R50",
+    "assume": "B02",
+    "base": "U",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R50",
+    "cq": "cq1b",
+    "node": "I19_R50",
+    "assume": "B02",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R08",
+    "cq": "cq1a",
+    "node": "I27_R08",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R08",
+    "cq": "cq1b",
+    "node": "I27_R08",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R09",
+    "cq": "cq1a",
+    "node": "I27_R09",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R09",
+    "cq": "cq1b",
+    "node": "I27_R09",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R10",
+    "cq": "cq1a",
+    "node": "I27_R10",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R10",
+    "cq": "cq1b",
+    "node": "I27_R10",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R42",
+    "cq": "cq1a",
+    "node": "I27_R42",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R42",
+    "cq": "cq1b",
+    "node": "I27_R42",
+    "assume": "K07",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R49",
+    "cq": "cq1a",
+    "node": "I27_R49",
+    "assume": "K07",
+    "base": "U",
+    "status": "U",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R49",
+    "cq": "cq1b",
+    "node": "I27_R49",
+    "assume": "K07",
+    "base": "U",
+    "status": "U",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R11",
+    "cq": "cq1a",
+    "node": "I32_R11",
+    "assume": "B05",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R11",
+    "cq": "cq1b",
+    "node": "I32_R11",
+    "assume": "B05",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R22",
+    "cq": "cq1a",
+    "node": "I53_R22",
+    "assume": "B01",
+    "base": "U",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R22",
+    "cq": "cq1b",
+    "node": "I53_R22",
+    "assume": "B01",
+    "base": "U",
+    "status": "N",
+    "positiveAnimal": true
+  },
+  {
+    "id": "R23",
+    "cq": "cq1a",
+    "node": "I54_R23",
+    "assume": "K08",
+    "base": "U",
+    "status": "U",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R23",
+    "cq": "cq1b",
+    "node": "I54_R23",
+    "assume": "K08",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1a",
+    "node": "I59_R24",
+    "assume": "B04",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1b",
+    "node": "I59_R24",
+    "assume": "B04",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1a",
+    "node": "I62_R24",
+    "assume": "B03",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1b",
+    "node": "I62_R24",
+    "assume": "B03",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1a",
+    "node": "I64_R24",
+    "assume": "B06",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  },
+  {
+    "id": "R24",
+    "cq": "cq1b",
+    "node": "I64_R24",
+    "assume": "B06",
+    "base": "N",
+    "status": "N",
+    "positiveAnimal": false
+  }
+]

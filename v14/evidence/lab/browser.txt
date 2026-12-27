@@ -1,0 +1,9 @@
+{'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26296}
+{'saved': 'Uf3c9747da2ed27e36158', 'checks': {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26296}}
+Chrome 159.0.8154.113 before
+API draft / source / unsupported / restrictions / browser edit OK
+preview {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26475}
+confirm {'saved': 'Uae85cef4644a4546b0f0', 'checks': {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26475}}
+Profile change after preview / changed amount / replay all refused OK
+Chrome 159.0.8154.113 after
+Restart / unchanged parent / mobile search + plan + 8 pending / carrot 70g trace OK

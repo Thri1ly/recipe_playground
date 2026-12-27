@@ -1,0 +1,66 @@
+{
+  "phase": "B",
+  "sealed_at": "2026-12-26T01:49:40+08:00",
+  "baseline_commit": "8ce79fa",
+  "reviewer": "g (AI, owner-delegated independent reviewer)",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "independence_and_verification_note": "阶段 B 严格锚定基线提交 8ce79fa（经 git show 只读访问），未依赖当前工作树变动报告；全部 54 篇 CQ7 经独立脚本全量复算，核心标准/设备/USDA 关键条经在线检索核实，未直接抓取的网页与全量压缩包已如实注明局限；阶段 A 已封存 4 文件零修改且 SHA-256 复核 100% 一致。本审校不替代独立真人冻结签署。",
+  "phase_a_integrity_proof": {
+    "all_unchanged": true,
+    "files": [
+      {
+        "path": "review/g_v1.2/annotations.json",
+        "bytes": 12734,
+        "expected_sha256": "ce93f7b94b2d148f205e3b96da2b01608800eafa29c7b6222a036baabc18c0e5",
+        "verified_sha256": "ce93f7b94b2d148f205e3b96da2b01608800eafa29c7b6222a036baabc18c0e5",
+        "unchanged": true
+      },
+      {
+        "path": "review/g_v1.2/disputes.md",
+        "bytes": 24430,
+        "expected_sha256": "7872b24cca45ab32a31bec17e68eaaf52e6a5c8ac978969ba27be91e1f748ed9",
+        "verified_sha256": "7872b24cca45ab32a31bec17e68eaaf52e6a5c8ac978969ba27be91e1f748ed9",
+        "unchanged": true
+      },
+      {
+        "path": "review/g_v1.2/evidence_and_disputes.json",
+        "bytes": 177011,
+        "expected_sha256": "fe7c00fffcfeeecefb53c548de196690f8d873a4f398ee613d76d3b104496c13",
+        "verified_sha256": "fe7c00fffcfeeecefb53c548de196690f8d873a4f398ee613d76d3b104496c13",
+        "unchanged": true
+      },
+      {
+        "path": "review/g_v1.2/meta.json",
+        "bytes": 6682,
+        "expected_sha256": "eb0d69912330e97023ceca3345d9e6319a485caaa85997037eae1013e994cbde",
+        "verified_sha256": "eb0d69912330e97023ceca3345d9e6319a485caaa85997037eae1013e994cbde",
+        "unchanged": true
+      }
+    ]
+  },
+  "summary": {
+    "sources_audited": 23,
+    "evidence_review_tsv_blank_rows": "59/59",
+    "cq7_recomputation": "54 recipes, 94/293 events, 5 complete (R03/R04/R13/R33/R48), 0 arithmetic mismatches",
+    "four_quick_vegan_verdict": "0/4 enter strict QuickVeganRecipe main result (R25/R26/R49 fail vegan closure; R37 vegan-verified but estimated time; R49 also fails time)",
+    "multi_variant_dish_groups": "2 groups in new 30 (鸡蛋羹, 蛋挞) vs 3 groups in all 54 (+ 蒸米饭 R20/R21 in old 24); 0 missed 4th group",
+    "revision_counts": {
+      "P0": 4,
+      "P1": 6,
+      "P2": 5
+    }
+  },
+  "files": [
+    {
+      "path": "review/g_v1.2/phase_b_review.json",
+      "bytes": 44772,
+      "sha256": "3fb51e3ad83bfbb9f0af771c93f4d6b779166e73b4fb84e6492d5f1a54719065"
+    },
+    {
+      "path": "review/g_v1.2/phase_b_review.md",
+      "bytes": 16674,
+      "sha256": "0401f4fff0f419d15febc74399fff9618e5c4c51624425d242425e53158e46a4"
+    }
+  ]
+}

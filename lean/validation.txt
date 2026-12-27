@@ -1,0 +1,106 @@
+[legacy]
+121 passed in 49.67s
+
+[slow]
+======================== 6 passed in 318.42s (0:05:18) ========================
+
+[main]
+================= 122 passed, 1 warning in 351.74s (0:05:51) ==================
+
+[prep]
+======================= 122 passed, 1 warning in 35.85s =======================
+
+[tagchecks]
+79 passed, 1 warning in 124.89s (0:02:04)
+
+[snapshot-before]
+ValueError: Snapshot mismatch: .gitignore
+
+[snapshot-current]
+ValueError: Snapshot mismatch: .gitignore
+
+[pantry.verify]
+load 2.76
+directory SHACL True standalone {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 42686}
+combined graph 68620
+{'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 68620, 'SHACL': True} 90.14
+
+[full]
+{"DL": true, "consistent": true, "unsatisfiable": [], "triples": 97033, "FishRecipe": ["http://example.org/ontology/recipe#C4211c36ff61d", "http://example.org/ontology/recipe#C547705f2774c", "http://example.org/ontology/recipe#C575da7e2ff66", "http://example.org/ontology/recipe#C6f41690d80c8", "http://example.org/ontology/recipe#Cbd0928f82e92", "http://example.org/ontology/recipe#Cf8c41af7879a", "http://example.org/ontology/recipe#R19"], "SoupRecipe": ["http://example.org/ontology/recipe#C1afcd350dd6d", "http://example.org/ontology/recipe#C28a9b2f06a8d", "http://example.org/ontology/recipe#C2a19546cdca8", "http://example.org/ontology/recipe#C38f5fbfaae40", "http://example.org/ontology/recipe#C4c944fb35c21", "http://example.org/ontology/recipe#C502a2a1b61c0", "http://example.org/ontology/recipe#C558559ec84a0", "http://example.org/ontology/recipe#C949bd05cd61f", "http://example.org/ontology/recipe#Ca1461f502066", "http://example.org/ontology/recipe#Cb435c11c8067", "http://example.org/ontology/recipe#Ce1403c7d4ce7", "http://example.org/ontology/recipe#Ce412eb1903fc", "http://example.org/ontology/recipe#R14", "http://example.org/ontology/recipe#R16", "http://example.org/ontology/recipe#R17"], "FishSoupRecipe": ["http://example.org/ontology/recipe#C40592a1584ef", "http://example.org/ontology/recipe#Cd8458160fd68", "http://example.org/ontology/recipe#Ce511d3a4430a", "http://example.org/ontology/recipe#Cfd7f7c26bb57"], "SHACL": true}
+{"ms": 118668.882, "stages": {"Graph.parse_turtle": [1220.816, 1040.486], "Graph.parse_file": [9.013, 1857.281, 1.284, 7.897, 1.932, 16.384, 3.492], "pantry.index": [17.314], "pantry.graph": [1893.506], "Catalog.__init__": [4352.397], "Snapshot.graph": [0.026], "Library.__init__": [577.49], "Graph.__add__": [1534.436, 1371.614, 5.032, 10.108, 10.607], "checks.shapes": [58.313], "checks.validate": [43639.586], "checks.shacl": [43639.599], "Graph.serialize": [426.404], "Graph.parse_nt": [3659.836], "exact_roundtrip": [4730.978], "robot_jvm": [3632.96], "realize_jvm": [57947.14], "checks.reason": [66797.249], "checks.check": [110495.187]}}
+Identical classifications and checks to original full direct queries.
+
+[v14.prep.build]
+validate-profile --profile DL OK
+reason --reasoner HermiT OK
+1117 triples 80 profiles fcfaf2055170c12663d2829e0eae68d01214edd9f79ec6b0cb3ba5467b092774
+
+[dashboard]
+Chrome 159.0.8154.113
+desktop [1440, 1440]
+nutrition [1440, 1440]
+download desktop 465 50 388
+desktop-list [1440, 1440]
+phone-settings [390, 390]
+mobile [390, 390]
+evidence [390, 390]
+download mobile 465 50 388
+mobile-list [390, 390]
+locked [1440, 1440]
+sparse [1440, 1440]
+blocked [1440, 1440]
+personal [1440, 1440]
+lab [1440, 1440]
+allergy [390, 390]
+passed · restart, legacy, four pages, no HTTP/console errors
+
+[shopping]
+Chrome 159.0.8154.113
+week [1440, 1440]
+lunch [1440, 1440]
+phone [390, 390]
+download mobile 465 50 388
+mobile-list [390, 390]
+two tabs · outdated submission rejected (422), refreshed after swap
+recorded [390, 390]
+passed · desktop, phone, export, restart, disabled, risk
+
+[prepui]
+Chrome 159.0.8154.113
+已生成 2026-12-21 14 餐
+已生成 2026-12-28 14 餐
+desktop [1440, 1440]
+parallel [1440, 1440]
+12 月 28 日晚餐未设时间，鸡肉冷冻提示及撤回，焦点回到入口
+双灶 / 单灶机会 3 2 总窗与动手分开预警，回原菜、技巧和总序通过
+week [390, 390]
+phone [390, 390]
+opportunity [390, 390]
+safety [390, 390]
+merged [390, 390]
+同源第二标签页已自动复核进度
+跨周、撤回、风险分组、分装、换菜和采购返回通过，厨房 ['姜']
+重启保留一项，过敏变更拦截旧标签页 422，失效菜不再显示可执行任务
+blocked [390, 390]
+个人单菜直接拌食被阻断，空餐入口禁用。无非预期控制台和 HTTP 错误。
+
+[capture]
+仅临时回环 27995
+正式 preview / confirm 200 Udc9e278bfeffc56f761b
+正式 preview / confirm 200 U0b901bf1a7e292de8b59
+2027-01-04/午餐 修复前 L6 与黄瓜组均完成，组内份数 1
+2027-01-04/晚餐 修复前 L6 与黄瓜组均完成，组内份数 2
+已释放 27995
+
+[optional-check]
+仅临时回环 28220
+2027-01-04/午餐 旧版本、旧步骤、旧组均 422，保留对照份数 0
+2027-01-04/晚餐 旧版本、旧步骤、旧组均 422，保留对照份数 1
+排除分支后只保留一份已备，撤回和选用均阻断危险步骤
+Chrome 159.0.8154.113
+desktop-stop [1440, 1440]
+desktop-omit [1440, 1440]
+phone-stop [390, 390]
+phone-omit [390, 390]
+桌面与触屏模拟均无危险勾选，明确不选后只能勾 L5，撤回后旧任务拒写
+已释放 28220

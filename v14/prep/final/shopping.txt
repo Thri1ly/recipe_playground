@@ -1,0 +1,9 @@
+Chrome 159.0.8154.113
+week [1440, 1440]
+lunch [1440, 1440]
+phone [390, 390]
+download mobile 465 50 388
+mobile-list [390, 390]
+two tabs · outdated submission rejected (422), refreshed after swap
+recorded [390, 390]
+passed · desktop, phone, export, restart, disabled, risk

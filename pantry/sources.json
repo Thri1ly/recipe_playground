@@ -1,0 +1,377 @@
+{
+  "accessed": "2026-12-26",
+  "licenses": {
+    "facts": "只核对公开食材名称事实，原网页保留权利",
+    "on": "FoodOn CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "tw": "政府資料開放授權條款第1版 https://data.gov.tw/license/",
+    "uk": "Contains public sector information licensed under the Open Government Licence v3.0 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "us": "USDA ARS FoodData Central CC0 https://fdc.nal.usda.gov/",
+    "wiki": "Wikipedia contributors, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sources": {
+    "broth": {
+      "license": "wiki",
+      "sha256": "a06e9f88e0b47c462879e3e91dfe942e3f691bcd3ed7109d5a638608945f4a19",
+      "title": "Stock (food) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stock_(food)",
+      "version": "oldid=1390241688"
+    },
+    "cant": {
+      "license": "wiki",
+      "sha256": "9e8bbc5ec0d5ba5c3915b5f8fe6afb55f83f200fa4c11e9510046b4736ce6c56",
+      "title": "粤菜 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/粤菜",
+      "version": "oldid=95982039"
+    },
+    "che": {
+      "license": "wiki",
+      "sha256": "3f2d09c5f3976380e83718366e5b752366d3b64bcbecd6859def4fea9f04a038",
+      "title": "List of Italian cheeses - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Italian_cheeses",
+      "version": "oldid=1387574410"
+    },
+    "chili": {
+      "license": "wiki",
+      "sha256": "3b006a53414bfbe64a806d4a9bcba9bcc52845089aa2b83289a54c1770970bbc",
+      "title": "List of Capsicum cultivars - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Capsicum_cultivars",
+      "version": "oldid=1378186393"
+    },
+    "cn": {
+      "license": "wiki",
+      "sha256": "fccf164af7a1949d4c0e30de32ef5e5282cc529bffa3a73f67c61d7731a4fa72",
+      "title": "List of Chinese sauces - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Chinese_sauces",
+      "version": "oldid=1368487927"
+    },
+    "co": {
+      "license": "uk",
+      "records": 2887,
+      "sha256": "436e9445ef2adb2a75f3d7edd51302de3adad25385f9795fc94ba58bd030e97d",
+      "title": "Public Health England · CoFID",
+      "url": "https://assets.publishing.service.gov.uk/media/60538b91e90e07527df82ae4/McCance_Widdowsons_Composition_of_Foods_Integrated_Dataset_2021..xlsx",
+      "version": "2021 / 1.3 Proximates"
+    },
+    "dessert": {
+      "license": "wiki",
+      "sha256": "52c2b37469a96b8ea6f75b5d126ed40df2fb06b43e7cf432156a9bd72f3968fe",
+      "title": "List of syrups - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_syrups",
+      "version": "oldid=1388615941"
+    },
+    "dry": {
+      "license": "facts",
+      "sha256": "2d515c29588f11fc0be804ef8a00e651c45a52d0fd119161c34ac3c23b2f72c5",
+      "title": "Dried, Cured & Pickled Ingredients - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-dried-preserved-ingredients/",
+      "version": "2026-12-26"
+    },
+    "du": {
+      "license": "wiki",
+      "sha256": "2810bd249f11dee9fab4c2cc159e46dd2157163ffbe9107265cc22c878f11292",
+      "title": "Duqqa - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duqqa",
+      "version": "oldid=1378656106"
+    },
+    "en": {
+      "license": "wiki",
+      "sha256": "12aeb7cdfba64a302eec6c208e2f2a9d0020f93de98f50070ac7e122696f0d64",
+      "title": "List of condiments - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_condiments",
+      "version": "oldid=1382290052"
+    },
+    "fdj": {
+      "license": "us",
+      "records": 424,
+      "sha256": "dd414cc9f1a132626bad354ef6655972c78b44aff14f16114dc899708663c579",
+      "title": "USDA FoodData Central · Foundation Foods",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "version": "2026-10-29 JSON"
+    },
+    "foodon": {
+      "distinct_labels": 28916,
+      "license": "on",
+      "records": 28920,
+      "sha256": "1e11fc50283c6498697a7aca9606c9d914f1cda71cc5510e006d949c32df7db0",
+      "title": "FoodOn contributors · FoodOn",
+      "url": "https://raw.githubusercontent.com/FoodOntology/foodon/v2025-02-01/foodon.owl",
+      "version": "tag v2025-02-01 / versionIRI 2025-12-30"
+    },
+    "fr": {
+      "license": "wiki",
+      "sha256": "c8aadd3eebfdb3e6bbb7f97de5220929773d896ce71ec4fec84cfe7d561648bd",
+      "title": "List of French cheeses - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_French_cheeses",
+      "version": "oldid=1375676533"
+    },
+    "fsh": {
+      "license": "wiki",
+      "sha256": "5cb772ad205950b0e66c1696362c89b73a44d08aac243f83fcde2da57e0ae886",
+      "title": "四大家鱼 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/四大家鱼",
+      "version": "oldid=91449064"
+    },
+    "gs2": {
+      "license": "wiki",
+      "sha256": "c062adcdb536163975c9d77395a71ac8aa7f95aee03af8fd14ed6c9726c32310",
+      "title": "辣椒醬 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/辣椒酱",
+      "version": "oldid=92801922"
+    },
+    "gu": {
+      "license": "wiki",
+      "sha256": "4560c6ec2b30fd32288829d453c05903949d4f2e83688cdbea1c80affa4d1938",
+      "title": "黔菜 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/贵州菜",
+      "version": "oldid=95982037"
+    },
+    "herb": {
+      "license": "facts",
+      "sha256": "756974e0ca553de0eacbaaa6b42b0f8cd26f838634316bf807052714f0360e38",
+      "title": "Chinese Dry Spices and Seasonings - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-spices-condiments/",
+      "version": "2026-12-26"
+    },
+    "herbs": {
+      "license": "wiki",
+      "sha256": "025b694c8ec11d31b4d062f469c75fda1c80b97440ad98616e9556ac1bf6847c",
+      "title": "十三香 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/十三香",
+      "version": "oldid=94252762"
+    },
+    "hp": {
+      "license": "facts",
+      "sha256": "09ee8a13d02810890c35711de3eb344422e6bb2231fe66e1da1d97a5aef00357",
+      "title": "Hot Pot Soup Base: Buy Pre-made or Make it Yourself! - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-hot-pot-soup-base/",
+      "version": "2026-12-26"
+    },
+    "hps": {
+      "license": "facts",
+      "sha256": "22845259bb9906cac86807baef7fe45214bae756af9793162964699cbc8d7d0b",
+      "title": "Chinese Hot Pot: Do It At Home Like a Pro! - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-hot-pot-at-home/",
+      "version": "2026-12-26"
+    },
+    "hsy": {
+      "license": "wiki",
+      "sha256": "76eee03728b1fc3e8ae7b3801231f7a0f24290f310bd8693920771f16565829d",
+      "title": "豆豉 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/豆豉",
+      "version": "oldid=95997901"
+    },
+    "hun": {
+      "license": "wiki",
+      "sha256": "f0b4c29c1759be1f72e859452c02ef7d14dda38fce9e6199e5a5f731ff2674dd",
+      "title": "湘菜 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/湘菜",
+      "version": "oldid=95982069"
+    },
+    "jj": {
+      "license": "facts",
+      "sha256": "b36716f1afb824dfb1238835fd9465a38a10c852c7af3d2d30b7b680a7ae8c12",
+      "title": "江津特产 · 重庆市江津区人民政府",
+      "url": "https://www.jiangjin.gov.cn/jrjj/jjtc/202208/t20220809_10988942.html",
+      "version": "2026-12-26"
+    },
+    "jj2": {
+      "license": "wiki",
+      "sha256": "3e6d22ace2a37d291dae181b82388b924e4a108256898297670a871eb4a49723",
+      "title": "榨菜 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/榨菜",
+      "version": "oldid=96088486"
+    },
+    "jps": {
+      "license": "wiki",
+      "sha256": "9d69a1b735ef84e339cd55f1fe4c5fd5ea0cef978e8fc4a8093ab67463221c77",
+      "title": "Soy sauce - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Soy_sauce",
+      "version": "oldid=1388619669"
+    },
+    "jyc": {
+      "license": "wiki",
+      "sha256": "53e607e4a1659fb7aba65e7fff1002059c576a6ef7d0bdb833fec1bc23cd8e27",
+      "title": "宜宾芽菜 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/宜宾芽菜",
+      "version": "oldid=82856222"
+    },
+    "lc": {
+      "license": "wiki",
+      "sha256": "b20401bd03957ed0512c75fa6116836bbd825d8265d4bbb572470ea1b2b53808",
+      "title": "臘腸 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/腊肠",
+      "version": "oldid=95982717"
+    },
+    "mix": {
+      "license": "wiki",
+      "sha256": "d65e17259cd81764ff5875cb54c943fb9c62a36e0e0db5cb9d1cfbd82b67fd3d",
+      "title": "Spice mix - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Spice_mix",
+      "version": "oldid=1338611821"
+    },
+    "nood": {
+      "license": "wiki",
+      "sha256": "626618539e26b4377ccbec6ff21590089f4e7102b2c351b11f94b0454443051e",
+      "title": "Chinese noodles - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chinese_noodles",
+      "version": "oldid=1392835886"
+    },
+    "oil": {
+      "license": "wiki",
+      "sha256": "7fffdc866b6387730ac128d736b2f75a35d82e41f257ffadcca9d9888cf1d4d1",
+      "title": "List of vegetable oils - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_vegetable_oils",
+      "version": "oldid=1380693636"
+    },
+    "pasta": {
+      "license": "wiki",
+      "sha256": "7bcc6392a2ee27888fd62ae817970f2276b142ed05455e563d07369cf7495cbd",
+      "title": "List of pasta - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_pasta",
+      "version": "oldid=1382639734"
+    },
+    "pep3": {
+      "license": "wiki",
+      "sha256": "797bba95e9c88396c5bf2b4b137b45019bc35f039931ff3b7d4e447db9245ef6",
+      "title": "二荆条 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/二荆条",
+      "version": "oldid=93928731"
+    },
+    "pi": {
+      "license": "wiki",
+      "sha256": "f1582856be494aadbcc89fdd718811ae0530833cf3e8a1c9fc3919d4717ed3ea",
+      "title": "郫县豆瓣 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/郫县豆瓣",
+      "version": "oldid=95997953"
+    },
+    "pv": {
+      "license": "wiki",
+      "sha256": "9a0ec84b33edbef2031cab3e7e7d97af74f3a931592f9c12d0b51cff435e7657",
+      "title": "醋 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/醋",
+      "version": "oldid=96200712"
+    },
+    "sa": {
+      "license": "wiki",
+      "sha256": "0cc810edd406d11e051eb3575ce39cf13290ac89330c15eab41267b3125ed1bf",
+      "title": "List of sauces - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_sauces",
+      "version": "oldid=1392634110"
+    },
+    "salt": {
+      "license": "wiki",
+      "sha256": "abc7d5d96caac8cfbe550f679ccd9ea760a7eb7cea087c81f50db05bd0da4de6",
+      "title": "List of edible salts - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_edible_salts",
+      "version": "oldid=1384415341"
+    },
+    "shr": {
+      "license": "wiki",
+      "sha256": "c6f2e051138cca4133e46a3f48df791c5cd93b63f1fa6b60bd99fcf85af9b2a2",
+      "title": "雞精 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/鸡精",
+      "version": "oldid=95473042"
+    },
+    "soup": {
+      "license": "facts",
+      "sha256": "2659c3a3649cb1b8299c457bc51023d12f54a5940d5fcbdb9c494b6004c60e80",
+      "title": "The Ultimate Asian Vegetable Stock - The Woks of Life",
+      "url": "https://thewoksoflife.com/asian-vegetable-stock/",
+      "version": "2026-12-26"
+    },
+    "sp": {
+      "license": "wiki",
+      "sha256": "3c2b6908afc92db5605dca45ea5225e55bd16b683eb7e7ffa129cce9a69ec383",
+      "title": "List of culinary herbs and spices - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices",
+      "version": "oldid=1372608818"
+    },
+    "sr": {
+      "license": "us",
+      "records": 7793,
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "title": "USDA FoodData Central · SR Legacy",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "version": "2018-04"
+    },
+    "sugar": {
+      "license": "wiki",
+      "sha256": "9242596351b43950d1a663a9332f9d5f865e00e5dd9e6b41fe5948a90bc9f2b5",
+      "title": "List of sugars - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_sugars",
+      "version": "oldid=1352719058"
+    },
+    "sv": {
+      "license": "wiki",
+      "sha256": "79dc3d032302fb2bc8bca1dbb04368e231eb684ec152b87d09a643bb83cadd17",
+      "title": "山西老陳醋 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/山西老陈醋",
+      "version": "oldid=93732612"
+    },
+    "tc": {
+      "license": "facts",
+      "sha256": "668d1cf75ef75cade5d71f899d70b696d5bf6cc2de3890f45fa996d0d61811b7",
+      "title": "Chinese Noodles and Wrappers - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-noodles-wrappers/",
+      "version": "2026-12-26"
+    },
+    "tfda": {
+      "license": "tw",
+      "measurements": 230152,
+      "records": 2213,
+      "sha256": "9aeb0cdbefad3f82be9b4089f044c8d0bc087a6b7453ba96832d126ff6ea3aa1",
+      "title": "衛生福利部食品藥物管理署 · 食品營養成分資料集 8543",
+      "url": "https://data.fda.gov.tw/data/opendata/export/20/csv",
+      "version": "20_2.csv / 2026-10-05"
+    },
+    "tofu": {
+      "license": "facts",
+      "sha256": "5e22ea5454a5853285be6aa0cdda33e423372a5a7024f56faf691ac7bba1694e",
+      "title": "Tofu, Bean Curd & Seitan - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-tofu-bean-curd/",
+      "version": "2026-12-26"
+    },
+    "veg": {
+      "license": "facts",
+      "sha256": "33b7750ec28a3db06754434bd2eecdb2849af685986057526fc08ea987d01595",
+      "title": "Chinese Vegetables: Leafy Greens - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-vegetables-asian-leafy-greens/",
+      "version": "2026-12-26"
+    },
+    "vin": {
+      "license": "wiki",
+      "sha256": "0144506fb9d6417ecb4ebd98f1a3989109ab83085ac9d4b7a0908b4e508c0d48",
+      "title": "Vinegar - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vinegar",
+      "version": "oldid=1392863637"
+    },
+    "wheat": {
+      "license": "wiki",
+      "sha256": "1486f01d99e1bed3e00b01309da5a67f442a75c584b00e7469e29b019e82846b",
+      "title": "Flour - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flour",
+      "version": "oldid=1386865438"
+    },
+    "wikiwine": {
+      "license": "wiki",
+      "sha256": "1ab111a9be4061fb7557f1ce9bfcb84d111a94400c5f0e4ab9eeccfdf3402755",
+      "title": "Cooking with alcohol - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cooking_with_alcohol",
+      "version": "oldid=1383489917"
+    },
+    "wok": {
+      "license": "facts",
+      "sha256": "365e33629cb1c83190f92cd860cb9b9bf661527b5aa7b05b5bd13f17508596f7",
+      "title": "Chinese Sauces, Wines, Vinegars, and Oils - The Woks of Life",
+      "url": "https://thewoksoflife.com/chinese-ingredients-glossary/chinese-sauces-vinegars-oils/",
+      "version": "2026-12-26"
+    },
+    "zh": {
+      "license": "wiki",
+      "sha256": "45b47786d006870e3b1b0002363c8f65ddf2e4c399ea325ccc065f94984f7552",
+      "title": "调味料 - 维基百科，自由的百科全书",
+      "url": "https://zh.wikipedia.org/wiki/调味料",
+      "version": "oldid=91731567"
+    }
+  }
+}

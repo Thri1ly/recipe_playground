@@ -1,0 +1,30 @@
+{
+  "cq1a": [
+    "peanut",
+    "shrimp"
+  ],
+  "cq1b": [
+    "peanut",
+    "shrimp",
+    "onion",
+    "ginger",
+    "garlic"
+  ],
+  "cq2": [
+    20,
+    2
+  ],
+  "cq3": "Wok",
+  "cq4": [
+    "R06",
+    "R06_S08"
+  ],
+  "cq5": "I01",
+  "cq6": [
+    "QuickRecipe",
+    "VeganRecipe",
+    "VegetarianRecipe",
+    "MeatRecipe",
+    "QuickVeganRecipe"
+  ]
+}

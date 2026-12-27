@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+plugins: anyio-4.16.0
+collecting ... collected 33 items
+
+v13/test_catalog.py::test_classification PASSED
+v13/test_catalog.py::test_kitchen PASSED
+v13/test_ingest.py::test_offline_and_alias PASSED
+v13/test_ingest.py::test_no_title_fish[\u9c7c\u9999\u8089\u4e1d-\u732a\u8089 100\u514b\u3001\u59dc-False-None] PASSED
+v13/test_ingest.py::test_no_title_fish[\u9c7c\u9999\u8089\u4e1d\u6c64-\u732a\u8089\u4e1d 100\u514b-False-\u6c64\u7fb9] PASSED
+v13/test_ingest.py::test_no_title_fish[\u6d77\u9c9c\u6c64-\u867e\u4ec1\u3001\u9c8d\u9c7c-False-\u6c64\u7fb9] PASSED
+v13/test_ingest.py::test_no_title_fish[\u9cab\u9c7c\u6c64\u9762-\u9cab\u9c7c\u3001\u9762-True-\u6c64\u9762] PASSED
+v13/test_ingest.py::test_no_title_fish[\u9c7c\u7247\u7ca5-\u9c7c\u7247\u3001\u5927\u7c73-True-\u7ca5] PASSED
+v13/test_ingest.py::test_no_title_fish[\u6e05\u84b8\u9c88\u9c7c-\u9c88\u9c7c-True-None] PASSED
+v13/test_ingest.py::test_no_title_fish[\u9cab\u9c7c\u8c46\u8150\u6c64-\u9c7c\u9732\u3001\u8c46\u8150-False-\u6c64\u7fb9] PASSED
+v13/test_ingest.py::test_untrusted_metadata[file:///tmp/raw] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://localhost/recipe] PASSED
+v13/test_ingest.py::test_untrusted_metadata[http://example.org] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://127.0.0.1/] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://user:pw@example.org/] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://[::1]/] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://kitchen.internal/] PASSED
+v13/test_ingest.py::test_untrusted_metadata[https://example.org/?q=x] PASSED
+v13/test_ingest.py::test_untrusted_metadata[javascript:alert(1)] PASSED
+v13/test_ingest.py::test_contract PASSED
+v13/test_ingest.py::test_source_is_inert_and_cannot_supply_rdf PASSED
+v13/test_ingest.py::test_duplicate_baseline PASSED
+v13/test_ingest.py::test_transaction_boundaries PASSED
+v13/test_ingest.py::test_failed_recheck PASSED
+v13/test_ingest.py::test_real_invalid_graphs PASSED
+v13/test_negatives.py::test_disjoint_and_realized_negatives {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 1047}
+{'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26600, 'FishRecipe': ['http://example.org/ontology/recipe#R19', 'http://example.org/ontology/recipe/personal#U00000000000000000000', 'http://example.org/ontology/recipe/personal#U00000000000000000002', 'http://example.org/ontology/recipe/personal#U00000000000000000003', 'http://example.org/ontology/recipe/personal#U00000000000000000006', 'http://example.org/ontology/recipe/personal#U00000000000000000008'], 'SoupRecipe': ['http://example.org/ontology/recipe#R14', 'http://example.org/ontology/recipe#R16', 'http://example.org/ontology/recipe#R17', 'http://example.org/ontology/recipe/personal#U00000000000000000004', 'http://example.org/ontology/recipe/personal#U00000000000000000005', 'http://example.org/ontology/recipe/personal#U00000000000000000007'], 'FishSoupRecipe': []}
+PASSED
+v13/test_negatives.py::test_compound_identity PASSED
+v13/test_risk.py::test_profile_risk PASSED
+v13/test_roundtrip.py::test_roundtrip {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26343, 'FishRecipe': ['http://example.org/ontology/recipe#R19'], 'SoupRecipe': ['http://example.org/ontology/recipe#R14', 'http://example.org/ontology/recipe#R16', 'http://example.org/ontology/recipe#R17'], 'FishSoupRecipe': ['http://example.org/ontology/recipe/personal#U7110103995849df347fa']} ['料酒', '昂刺鱼', '昂刺鱼豆腐汤', '条', '豆腐']
+{'saved': 'U7110103995849df347fa', 'checks': {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 26343}}
+PASSED
+v13/test_web.py::test_loopback PASSED
+v13/test_web.py::test_library PASSED
+v13/test_web.py::test_kitchen_switch PASSED
+v13/test_web.py::test_food_form_conjunction PASSED
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 33 passed, 1 warning in 241.73s (0:04:01) ==================

@@ -1,0 +1,19 @@
+Chrome 159.0.8154.113
+desktop [1440, 1440]
+nutrition [1440, 1440]
+download desktop 465 50 388
+desktop-list [1440, 1440]
+phone-settings [390, 390]
+mobile [390, 390]
+evidence [390, 390]
+download mobile 465 50 388
+mobile-list [390, 390]
+locked [1440, 1440]
+sparse [1440, 1440]
+blocked [1440, 1440]
+/api/preview 32.45 200 {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58572, 'SHACL': True}
+/api/confirm 0.29 200 {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58572, 'SHACL': True}
+personal [1440, 1440]
+lab [1440, 1440]
+allergy [390, 390]
+passed · restart, legacy, four pages, no HTTP/console errors

@@ -1,0 +1,30 @@
+........................................................................ [ 71%]
+..........................F..                                            [100%]
+================================== FAILURES ===================================
+_________________ test_direct_equivalents_and_strict_subclass _________________
+corpus\test_realize.py:64: in test_direct_equivalents_and_strict_subclass
+    legacy=checks.reason(g,realize=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+v13\checks.py:229: in reason
+    raise ValueError("HermiT 实例查询输出异常")
+E   ValueError: HermiT 实例查询输出异常
+============================== warnings summary ===============================
+..\recipe-v1.4\.venv\Lib\site-packages\fastapi\testclient.py:1
+  [workspace]\recipe-v1.4\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 10 durations =============================
+107.17s call     pantry/test_directory.py::test_real_directory_pipeline
+37.43s call     v14/test_lab.py::test_profile_race_and_failed_validation
+20.97s call     v13/test_stage_equivalence.py::test_identical_staged_input_and_isolated_queries
+11.46s call     v13/test_stage2.py::test_web_replay_and_restart
+11.21s call     corpus/test_release.py::test_rebuild_and_fail_closed
+10.71s call     v13/test_receipts.py::test_full_recheck_when_disabled_or_cli
+10.71s call     v13/test_stage2.py::test_views_across_updates
+10.35s call     corpus/test_food.py::test_all_four
+10.28s call     v14/test_lab.py::test_changed_base_and_retained_evidence
+7.75s call     corpus/test_realize.py::test_full_instance_queries
+=========================== short test summary info ===========================
+FAILED corpus/test_realize.py::test_direct_equivalents_and_strict_subclass - ...
+1 failed, 100 passed, 1 warning in 372.58s (0:06:12)

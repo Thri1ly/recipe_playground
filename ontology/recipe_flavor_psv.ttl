@@ -1,0 +1,70 @@
+@prefix f: <http://example.org/ontology/recipe/flavor#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/ontology/recipe/flavor> a owl:Ontology .
+
+# A pairing is a documented cooking example, never a guarantee of taste or safety.
+f:Source a owl:Class .
+f:Ingredient a owl:Class .
+f:Flavor a owl:Class .
+f:Method a owl:Class .
+f:Pair a owl:Class .
+f:main a owl:ObjectProperty ; rdfs:domain f:Pair ; rdfs:range f:Ingredient .
+f:side a owl:ObjectProperty ; rdfs:domain f:Pair ; rdfs:range f:Ingredient .
+f:uses a owl:ObjectProperty ; rdfs:domain f:Pair ; rdfs:range f:Method .
+f:supports a owl:ObjectProperty ; rdfs:domain f:Pair ; rdfs:range f:Flavor .
+f:hasFlavor a owl:ObjectProperty ; rdfs:domain f:Ingredient ; rdfs:range f:Flavor .
+f:suitableFor a owl:ObjectProperty ; rdfs:domain f:Ingredient ; rdfs:range f:Method .
+f:cites a owl:ObjectProperty ; rdfs:domain f:Pair ; rdfs:range f:Source .
+f:url a owl:DatatypeProperty .
+f:term a owl:DatatypeProperty .
+f:goal a owl:DatatypeProperty .
+f:note a owl:DatatypeProperty .
+f:trial a owl:DatatypeProperty .
+f:action a owl:DatatypeProperty .
+
+f:S1 a owl:NamedIndividual, f:Source ; rdfs:label "ChefCoca · 美味牛肉汤食谱" ; f:url "https://chefcoca.com/zh/blogs/food-service-equipment-resources/delicious-beef-soup-recipes" .
+f:S2 a owl:NamedIndividual, f:Source ; rdfs:label "西班牙橄榄油 · 柠檬烤鸡翅" ; f:url "https://oliveoilspain.cn/shi-pu/ning-meng-kao-ji-chi/" .
+f:S3 a owl:NamedIndividual, f:Source ; rdfs:label "下厨房 · 烤箱鸡翅" ; f:url "https://m.xiachufang.com/recipe/106061851/" .
+f:S4 a owl:NamedIndividual, f:Source ; rdfs:label "韩国旅游发展局 · 清蒸蜂蜜南瓜" ; f:url "https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=182211" .
+f:S5 a owl:NamedIndividual, f:Source ; rdfs:label "百度经验 · 桂花蜂蜜蒸南瓜" ; f:url "https://jingyan.baidu.com/article/11c17a2c43e05eb547e39d2b.html" .
+
+f:Sweet a owl:NamedIndividual, f:Flavor ; f:goal "增甜" ; rdfs:label "甜香" .
+f:Fresh a owl:NamedIndividual, f:Flavor ; f:goal "解腻" ; rdfs:label "清新酸香" .
+f:Aroma a owl:NamedIndividual, f:Flavor ; f:goal "去腥" ; rdfs:label "芳香遮味" .
+f:Stew a owl:NamedIndividual, f:Method ; f:term "炖", "煲", "熬", "煮汤" ; rdfs:label "炖煮" .
+f:Bake a owl:NamedIndividual, f:Method ; f:term "烘烤", "烤制", "烤 ", "烤至", "烤熟", "烤鸡翅" ; rdfs:label "烤制" .
+f:Steam a owl:NamedIndividual, f:Method ; f:term "蒸 ", "蒸熟", "蒸至", "蒸制" ; rdfs:label "蒸制" .
+
+f:Beef a owl:NamedIndividual, f:Ingredient ; f:term "牛肉", "牛腩", "牛里脊", "牛肉片", "牛肋条" .
+f:Wing a owl:NamedIndividual, f:Ingredient ; f:term "鸡翅", "鸡翅中", "翅中" .
+f:Pumpkin a owl:NamedIndividual, f:Ingredient ; f:term "南瓜", "贝贝南瓜" .
+f:Carrot a owl:NamedIndividual, f:Ingredient ; rdfs:label "胡萝卜" ; f:hasFlavor f:Sweet ; f:suitableFor f:Stew .
+f:Radish a owl:NamedIndividual, f:Ingredient ; rdfs:label "白萝卜" ; f:hasFlavor f:Sweet ; f:suitableFor f:Stew .
+f:Wine a owl:NamedIndividual, f:Ingredient ; rdfs:label "料酒" ; f:hasFlavor f:Aroma ; f:suitableFor f:Stew .
+f:Ginger a owl:NamedIndividual, f:Ingredient ; rdfs:label "姜" ; f:hasFlavor f:Aroma ; f:suitableFor f:Bake .
+f:Honey a owl:NamedIndividual, f:Ingredient ; rdfs:label "蜂蜜" ; f:hasFlavor f:Sweet ; f:suitableFor f:Bake, f:Steam .
+f:Sugar a owl:NamedIndividual, f:Ingredient ; rdfs:label "白砂糖" ; f:hasFlavor f:Sweet ; f:suitableFor f:Bake, f:Steam .
+f:Lemon a owl:NamedIndividual, f:Ingredient ; rdfs:label "柠檬" ; f:hasFlavor f:Fresh, f:Aroma ; f:suitableFor f:Bake .
+
+# Trial amounts and insertion wording are local suggestions, separate from the evidence notes.
+f:P01 a owl:NamedIndividual, f:Pair ; f:main f:Beef ; f:side f:Carrot ; f:uses f:Stew ; f:supports f:Sweet ; f:cites f:S1 ;
+ f:note "汤例用胡萝卜，蔬菜的甜味可与肉汤相衬。" ; f:trial "80g" ; f:action "切块，随汤炖软" .
+f:P02 a owl:NamedIndividual, f:Pair ; f:main f:Beef ; f:side f:Radish ; f:uses f:Stew ; f:supports f:Sweet ; f:cites f:S1 ;
+ f:note "同一汤例也用白萝卜，可试较清淡的回甜。" ; f:trial "100g" ; f:action "去皮切块，入汤炖透" .
+f:P03 a owl:NamedIndividual, f:Pair ; f:main f:Beef ; f:side f:Wine ; f:uses f:Stew ; f:supports f:Aroma ; f:cites f:S1 ;
+ f:note "牛肉预处理示例以料酒减轻肉腥味。" ; f:trial "5ml" ; f:action "在预处理时加入" .
+f:P04 a owl:NamedIndividual, f:Pair ; f:main f:Wing ; f:side f:Honey ; f:uses f:Bake ; f:supports f:Sweet ; f:cites f:S2 ;
+ f:note "腌料里的蜂蜜带来甜香，烘烤时留意上色。" ; f:trial "5g" ; f:action "拌入腌料，薄薄裹匀" .
+f:P05 a owl:NamedIndividual, f:Pair ; f:main f:Wing ; f:side f:Sugar ; f:uses f:Bake ; f:supports f:Sweet ; f:cites f:S3 ;
+ f:note "烤翅用糖调味，先少量试甜度。" ; f:trial "3g" ; f:action "拌入腌料至化开" .
+f:P06 a owl:NamedIndividual, f:Pair ; f:main f:Wing ; f:side f:Lemon ; f:uses f:Bake ; f:supports f:Fresh ; f:cites f:S2 ;
+ f:note "柠檬片随翅烤出酸香，可平衡油润感。" ; f:trial "2片" ; f:action "切薄片，随鸡翅入炉" .
+f:P07 a owl:NamedIndividual, f:Pair ; f:main f:Wing ; f:side f:Ginger ; f:uses f:Bake ; f:supports f:Aroma ; f:cites f:S3 ;
+ f:note "原例用姜片参与腌制，借姜香缓和腥味。" ; f:trial "2片" ; f:action "切片，与鸡翅一起腌制" .
+f:P08 a owl:NamedIndividual, f:Pair ; f:main f:Wing ; f:side f:Lemon ; f:uses f:Bake ; f:supports f:Aroma ; f:cites f:S3 ;
+ f:note "柠檬也用于烤翅的去腥腌料，可试果香方向。" ; f:trial "1片" ; f:action "切片加入腌料" .
+f:P09 a owl:NamedIndividual, f:Pair ; f:main f:Pumpkin ; f:side f:Honey ; f:uses f:Steam ; f:supports f:Sweet ; f:cites f:S4 ;
+ f:note "蜂蜜与南瓜同蒸，甜香融入软糯瓜肉。" ; f:trial "5g" ; f:action "薄涂瓜肉表面，再上锅蒸" .
+f:P10 a owl:NamedIndividual, f:Pair ; f:main f:Pumpkin ; f:side f:Sugar ; f:uses f:Steam ; f:supports f:Sweet ; f:cites f:S5 ;
+ f:note "原例在瓜面撒糖再蒸，这里建议单试一种甜料。" ; f:trial "3g" ; f:action "撒在瓜面，再上锅蒸" .

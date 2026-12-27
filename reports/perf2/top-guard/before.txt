@@ -1,0 +1,28 @@
+topObjectProperty
+Classify CONSISTENT CLASSIFIED
+full http://www.w3.org/2002/07/owl#Thing is satisfiable.
+
+Classes equivalent to 'owl:Nothing':
+
+	owl:Nothing
+
+	<urn:example:C>
+
+EquivalentClasses( <http://www.w3.org/2002/07/owl#Nothing> <urn:example:C> )
+reason HermiT 不一致、存在不可满足类或输出异常
+topDataProperty
+Classify CONSISTENT CLASSIFIED
+full http://www.w3.org/2002/07/owl#Thing is satisfiable.
+
+Classes equivalent to 'owl:Nothing':
+
+	owl:Nothing
+reason {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 7}
+:p
+Classify CONSISTENT CLASSIFIED
+full http://www.w3.org/2002/07/owl#Thing is satisfiable.
+
+Classes equivalent to 'owl:Nothing':
+
+	owl:Nothing
+reason {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 9}

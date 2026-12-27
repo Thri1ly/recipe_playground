@@ -1,0 +1,684 @@
+{
+ "slot": "2026-12-28/午餐",
+ "results": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 10,
+     "text": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs1"
+    },
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 11,
+     "text": "净鱼擦干划刀，盐洗去黏液，内外抹盐腌至少10分钟，酒仅在清单列出。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2"
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "line": 14,
+     "text": "牛肉末用腌盐、酒和1茶匙淀粉抓腌，豆腐与白或褐蘑菇切丁。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鲈鱼",
+     10,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "蒜苔炒肉末",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "土豆",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "胡萝卜",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "西湖牛肉羹",
+     14,
+     "蘑菇",
+     "丁",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     39
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 10,
+     "text": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    },
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 11,
+     "text": "净鱼擦干划刀，盐洗去黏液，内外抹盐腌至少10分钟，酒仅在清单列出。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "line": 14,
+     "text": "牛肉末用腌盐、酒和1茶匙淀粉抓腌，豆腐与白或褐蘑菇切丁。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鲈鱼",
+     10,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "蒜苔炒肉末",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "土豆",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "胡萝卜",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "西湖牛肉羹",
+     14,
+     "蘑菇",
+     "丁",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     39
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "Cc76a2b7f954a",
+     "step": "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+     "title": "蒜苔炒肉末",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2",
+     "line": 11,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "8e330edf98d1edeaba40cd2fdee1dafce3eff020222dd429334d293794d935c0",
+     "kind": "初态",
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "name": "鲈鱼",
+     "usage": "http://example.org/ontology/recipe/corpus#C547705f2774cu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "52f4dea4ee2924d1b9a0a8d05e60065ffeeeb4e6e8733577448c7a9bd8be0b79",
+     "kind": "初态",
+     "key": "Cc76a2b7f954a",
+     "title": "蒜苔炒肉末",
+     "name": "五花肉",
+     "usage": "http://example.org/ontology/recipe/corpus#Cc76a2b7f954au2",
+     "line": 3,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "3005e15f46941df6a74a8feeef7eb51be2993c450f007186180125f4169a6399",
+     "kind": "初态",
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "name": "牛肉末",
+     "usage": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "binding": "8e330edf98d1edeaba40cd2fdee1dafce3eff020222dd429334d293794d935c0",
+     "line": 2,
+     "name": "鲈鱼",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean"
+     ],
+     "steps": []
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "binding": "3005e15f46941df6a74a8feeef7eb51be2993c450f007186180125f4169a6399",
+     "line": 2,
+     "name": "牛肉末",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C547705f2774c",
+    "Cc76a2b7f954a",
+    "Ce412eb1903fc"
+   ],
+   "holds": []
+  }
+ }
+}

@@ -1,0 +1,10 @@
+p0bench requests 18 response diffs []
+p0second requests 18 response diffs []
+first requests 18 response diffs []
+optbench requests 18 response diffs []
+tuned requests 18 response diffs []
+rev2 requests 18 response diffs []
+final-http requests 18 response diffs []
+FAST=0/1 edit, persistence, risk and references agree.
+matrix 16 rejected and unchanged 559.94 seconds in cases
+final-matrix 16 rejected and unchanged 412.425 seconds in cases

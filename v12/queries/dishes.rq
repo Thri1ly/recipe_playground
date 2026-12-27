@@ -1,0 +1,8 @@
+PREFIX x: <http://example.org/ontology/recipe/v12#>
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?dish ?a ?b WHERE {
+ ?a rec:realizesDish ?d . ?b rec:realizesDish ?d .
+ ?d <http://www.w3.org/2000/01/rdf-schema#label> ?dish .
+ FILTER (lang(?dish)="zh" && str(?a)<str(?b))
+}

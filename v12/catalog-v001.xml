@@ -1,0 +1,4 @@
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+ <uri name="http://example.org/ontology/recipe" uri="../ontology/recipe_core.ttl"/>
+ <uri name="http://example.org/ontology/recipe/nutrition" uri="../ontology/recipe_nutrition_psv.ttl"/>
+</catalog>

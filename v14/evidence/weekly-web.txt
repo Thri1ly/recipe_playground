@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+v14/test_week.py::test_determinism_and_family PASSED                     [  6%]
+v14/test_week.py::test_strict_tools_and_time PASSED                      [ 12%]
+v14/test_week.py::test_avoid_override_and_allergy PASSED                 [ 18%]
+v14/test_week.py::test_merge_pending_stock_and_coverage PASSED           [ 25%]
+v14/test_week.py::test_unknown_serving_and_no_conversion PASSED          [ 31%]
+v14/test_week.py::test_dimensions[kg-g-375] PASSED                       [ 37%]
+v14/test_week.py::test_dimensions[L-ml-375] PASSED                       [ 43%]
+v14/test_week.py::test_dimensions[\u52fa-None-None] PASSED               [ 50%]
+v14/test_week.py::test_app_lock_and_revision PASSED                      [ 56%]
+v14/test_week.py::test_recheck_conflicts_and_no_solution PASSED          [ 62%]
+v14/test_week.py::test_old_database_and_personal_replacement PASSED      [ 68%]
+v14/test_week.py::test_concurrent_change_rolls_back PASSED               [ 75%]
+v13/test_web.py::test_loopback PASSED                                    [ 81%]
+v13/test_web.py::test_library PASSED                                     [ 87%]
+v13/test_web.py::test_kitchen_switch PASSED                              [ 93%]
+v13/test_web.py::test_food_form_conjunction PASSED                       [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <repo>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 16 passed, 1 warning in 20.64s ========================

@@ -1,0 +1,6 @@
+PREFIX x: <http://example.org/ontology/recipe/v12#>
+PREFIX rec: <http://example.org/ontology/recipe#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?id ?config ?status ?why WHERE {
+ ?f a x:Fit ; x:recipe ?id ; x:config ?config ; x:result ?status ; x:reason ?why .
+}

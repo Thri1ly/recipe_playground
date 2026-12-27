@@ -1,0 +1,69 @@
+verify_snapshot.py OK
+v12/extract.py check OK
+-m pytest -p no:cacheprovider -v tests/test_ontology.py OK
+v12/run.py OK
+v12/summary.py OK
+v12/phase_a.py OK
+v12/phase_b.py OK
+-m pytest -p no:cacheprovider -v v12/test_release.py OK
+verify_snapshot.py OK
+v12/report.py OK
+{
+  "time": "2026-12-26T16:44:51.728857+08:00",
+  "hermit": "1.3.8.1099",
+  "hermitJar": "97e53f519720a0a2e328556e03b806aa239347c85e57637a935e6433ed2ad3a8",
+  "steps": [
+    {
+      "command": "python -B verify_snapshot.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/extract.py check",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -v tests/test_ontology.py",
+      "exit": 0,
+      "isolated": true,
+      "passed": 65
+    },
+    {
+      "command": "python -B v12/run.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/summary.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/phase_a.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/phase_b.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B -m pytest -p no:cacheprovider -v v12/test_release.py",
+      "exit": 0,
+      "isolated": false,
+      "passed": 56
+    },
+    {
+      "command": "python -B verify_snapshot.py",
+      "exit": 0,
+      "isolated": false
+    },
+    {
+      "command": "python -B v12/report.py",
+      "exit": 0,
+      "isolated": false
+    }
+  ]
+}

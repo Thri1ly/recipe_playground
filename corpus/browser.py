@@ -1,0 +1,100 @@
+"""Read only on 8745. Write drills require a separate owned disposable instance."""
+import sys
+from playwright.sync_api import expect
+from v14.browser_drill import choose, load, open_page, PATH, managed, submit, shot as capture
+from . import HERE
+
+PORT={'show':8745, 'before':18747, 'after':18747}
+BASE=''
+OUT=HERE/'evidence'
+
+
+def shot(p,name):
+    capture(p, name, OUT)
+
+
+def recommend(p, term):
+    p.fill("#wish",term)
+    with p.expect_response(lambda r:r.url.endswith("/api/recommend") and r.request.post_data_json["text"]==term) as wait:
+        p.locator("#wish").press("Enter")
+    result = wait.value.json()
+    expect(p.locator("#criteria")).to_contain_text(str(len(result["results"]))+" 道符合")
+    if term=="鱼汤":
+        assert len(result["results"])==4
+    if term=="对麻油过敏":
+        expect(p.locator("#criteria")).to_contain_text("请确认过敏原")
+        assert not result["results"]
+    return result
+
+
+def run(browser,api,phase):
+    data=api.get('/api/recipes').json()['rows']
+    ids={r['title']:r['key'] for r in data}
+    assert sum(r['supplement'] for r in data)==114
+    beef=ids['番茄牛肉蛋花汤']
+    green=ids['清炒菜心']
+    print('Chrome',browser.version,phase,len(data),flush=True)
+    if phase=='after':
+        w=api.get(PATH).json()
+        assert w['saved'] and len(w['slots'][0]['dishes'])==2 and len(data)==169
+        derived=api.get('/api/recipes/'+ids['胡萝卜·番茄牛肉蛋花汤']).json()
+        assert derived['lineage']['state']=='底菜版本一致'
+        assert '胡萝卜' not in str(api.get('/api/recipes/'+beef).json()['ingredients'])
+        print('persistent variant and multi-dish slot after restart')
+        for choices in ({'allergens':['花生']},{'avoid':['未知香料']}):
+            api.post('/api/kitchen',json=choices).raise_for_status()
+            blocked=api.get(PATH).json()
+            assert not blocked['items'] and not blocked['pending']
+            print(choices,blocked['slots'][0]['errors'])
+            assert not api.post('/api/recommend',json={'text':'鱼汤'}).json()['results']
+        return
+    assert len(data)==168 and not api.get(PATH).json()['saved']
+    for mobile in (False, True):
+        p = open_page(browser, BASE, mobile, timeout=20000)
+        expect(p.locator('#count')).to_contain_text('168')
+        p.get_by_role('button',name='新增食谱').click()
+        expect(p.locator('#count')).to_contain_text('114')
+        p.locator('#search').fill('牛肉汤')
+        expect(p.locator('#grid')).to_contain_text('番茄牛肉蛋花汤')
+        print('牛肉汤',p.locator('#grid h3').all_text_contents(),flush=True)
+        p.locator('#search').fill('鱼汤')
+        expect(p.locator('#grid .card')).to_have_count(4)
+        p.locator('#grid .card').filter(has_text='鲫鱼豆腐汤').click()
+        expect(p.locator('#sheet')).to_contain_text('香菇')
+        shot(p,'phone-detail' if mobile else 'detail')
+        p.locator('#close').click()
+        p.locator('#findLink').click()
+        recommend(p,'想吃鱼且要喝汤')
+        expect(p.locator('#criteria')).to_contain_text('4 道符合')
+        p.locator('#criteria').evaluate("e=>e.scrollIntoView()")
+        shot(p,'phone' if mobile else 'desktop')
+        print(tuple(p.viewport_size.values()),p.locator('#grid h3').all_text_contents(),flush=True)
+        p.close()
+    if phase=='show':
+        print('verified 168 total, 114 new, 4 fish soups in both viewports')
+        return
+    p=load(browser,BASE)
+    choose(p,0,green)
+    w=choose(p,0,beef)
+    print('week',w['coverage'],[(i['name'],i['amount'],i['unit']) for i in w['items']],len(w['pending']),flush=True)
+    assert any(i['name']=='菜心' and i['amount']=='225' for i in w['items'])
+    assert any(i['name']=='牛肉' and i['amount']=='300' for i in w['items'])
+    assert all(w['options'][k]['weekday']==[] for k in (green,beef))
+    shot(p,'week')
+    p.locator('#labLink').click()
+    p.locator('#base').select_option(beef)
+    p.get_by_role('button',name='试用胡萝卜').click()
+    expect(p.locator('#trialText')).to_contain_text('实验建议')
+    shot(p,'lab')
+    preview = submit(p,"preview",trial=True,timeout=600000)
+    print('trial',preview['checks'],flush=True)
+    result = submit(p,"confirm",trial=True,timeout=600000)
+    expect(p.locator('#caption')).to_have_text('胡萝卜·番茄牛肉蛋花汤')
+    shot(p,'derived')
+    print('saved',result['saved'])
+
+
+if __name__=='__main__':
+    mode=sys.argv[1]
+    with managed(PORT[mode], 90) as (browser, BASE, client):
+        run(browser, client, mode)

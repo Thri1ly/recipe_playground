@@ -1,0 +1,35 @@
+release 168 public recipes; supplemental 114; both icon paths OK
+159.0.8154.113
+desktop-pages [1440, 1440, 1801]
+desktop 蔬菜 31
+desktop 鱼虾海鲜 15
+desktop-fish [1440, 1440, 1132]
+desktop 鱼汤 4 incomplete 0
+desktop 花生过敏 想吃鱼 0 incomplete 10
+desktop-mixed [1440, 1440, 970]
+desktop 花生过敏 13 incomplete 124
+desktop 对麻油过敏 0 incomplete 0
+desktop 素菜 12 incomplete 0
+desktop 荤菜 66 incomplete 0
+desktop 快手 10 incomplete 0
+desktop 快手素菜 0 incomplete 0
+desktop-criteria [1440, 1440, 970]
+public lab 168 / 168 道 · 可试搭配 · 4 道　暂无依据 · 164 道
+desktop-bases [1440, 1440, 997]
+mobile-pages [390, 390, 2688]
+mobile 蔬菜 31
+mobile 鱼虾海鲜 15
+mobile-fish [390, 390, 1555]
+mobile 鱼汤 4 incomplete 0
+mobile 花生过敏 想吃鱼 0 incomplete 10
+mobile-mixed [390, 390, 1155]
+mobile 花生过敏 13 incomplete 124
+mobile 对麻油过敏 0 incomplete 0
+mobile 素菜 12 incomplete 0
+mobile 荤菜 66 incomplete 0
+mobile 快手 10 incomplete 0
+mobile 快手素菜 0 incomplete 0
+mobile-criteria [390, 390, 1082]
+public lab 168 / 168 道 · 可试搭配 · 4 道　暂无依据 · 164 道
+mobile-bases [390, 390, 1705]
+console, HTTP or page failures []

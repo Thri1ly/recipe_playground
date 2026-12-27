@@ -1,0 +1,151 @@
+{
+  "rows": [
+    "python rdflib rules_sha entries snapshot_revision sqlite_sha",
+    "schema triples personal_ttl_sha recipes count",
+    "CLI_graph_triples sha256",
+    "corpus_graph_triples sha256"
+  ],
+  "graph_profiles": {
+    "orig-work4": [
+      "3.12.13 7.6.0 38e8e007aa4e623b00d4f2ce414d300a35f294af97d3d438def7d8eba0d2b99c 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 94426e9d4e7d887b2c28981a0b99bdd912c4a634b0a200af00333214a268cfda",
+      "schema 17 048e8807cd65fa7962f6ca348ec1fcd99e30395c975d4f7c7769a28ebc882cfe recipes 168",
+      "97016 d7d4853961a2db65df7cca1d689f44c11e1ea948a784fa10994ce2e3552872c8",
+      "97033 01ab48ea9e448245cbab22ff6457feae2e5fed9b93d5c82f9bf5247b67b0b6e2"
+    ],
+    "orig-pkg4": [
+      "3.12.13 7.6.0 38e8e007aa4e623b00d4f2ce414d300a35f294af97d3d438def7d8eba0d2b99c 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 94426e9d4e7d887b2c28981a0b99bdd912c4a634b0a200af00333214a268cfda",
+      "schema 17 048e8807cd65fa7962f6ca348ec1fcd99e30395c975d4f7c7769a28ebc882cfe recipes 168",
+      "97016 d7d4853961a2db65df7cca1d689f44c11e1ea948a784fa10994ce2e3552872c8",
+      "97033 01ab48ea9e448245cbab22ff6457feae2e5fed9b93d5c82f9bf5247b67b0b6e2"
+    ],
+    "end-work4": [
+      "3.12.13 7.6.0 a2f631436ceba64180eddf12fb6e0c2fbb99410f7519bfc1967b6ed29b457f7e 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 94426e9d4e7d887b2c28981a0b99bdd912c4a634b0a200af00333214a268cfda",
+      "schema 17 048e8807cd65fa7962f6ca348ec1fcd99e30395c975d4f7c7769a28ebc882cfe recipes 168",
+      "97016 d7d4853961a2db65df7cca1d689f44c11e1ea948a784fa10994ce2e3552872c8",
+      "97033 01ab48ea9e448245cbab22ff6457feae2e5fed9b93d5c82f9bf5247b67b0b6e2"
+    ],
+    "end-pkg4": [
+      "3.12.13 7.6.0 a2f631436ceba64180eddf12fb6e0c2fbb99410f7519bfc1967b6ed29b457f7e 0 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945 94426e9d4e7d887b2c28981a0b99bdd912c4a634b0a200af00333214a268cfda",
+      "schema 17 048e8807cd65fa7962f6ca348ec1fcd99e30395c975d4f7c7769a28ebc882cfe recipes 168",
+      "97016 d7d4853961a2db65df7cca1d689f44c11e1ea948a784fa10994ce2e3552872c8",
+      "97033 01ab48ea9e448245cbab22ff6457feae2e5fed9b93d5c82f9bf5247b67b0b6e2"
+    ]
+  },
+  "previous_CLI": {
+    "DL": true,
+    "consistent": true,
+    "unsatisfiable": [],
+    "triples": 97016,
+    "FishRecipe": [
+      "http://example.org/ontology/recipe#C4211c36ff61d",
+      "http://example.org/ontology/recipe#C547705f2774c",
+      "http://example.org/ontology/recipe#C575da7e2ff66",
+      "http://example.org/ontology/recipe#C6f41690d80c8",
+      "http://example.org/ontology/recipe#Cbd0928f82e92",
+      "http://example.org/ontology/recipe#Cf8c41af7879a",
+      "http://example.org/ontology/recipe#R19"
+    ],
+    "SoupRecipe": [
+      "http://example.org/ontology/recipe#C1afcd350dd6d",
+      "http://example.org/ontology/recipe#C28a9b2f06a8d",
+      "http://example.org/ontology/recipe#C2a19546cdca8",
+      "http://example.org/ontology/recipe#C38f5fbfaae40",
+      "http://example.org/ontology/recipe#C4c944fb35c21",
+      "http://example.org/ontology/recipe#C502a2a1b61c0",
+      "http://example.org/ontology/recipe#C558559ec84a0",
+      "http://example.org/ontology/recipe#C949bd05cd61f",
+      "http://example.org/ontology/recipe#Ca1461f502066",
+      "http://example.org/ontology/recipe#Cb435c11c8067",
+      "http://example.org/ontology/recipe#Ce1403c7d4ce7",
+      "http://example.org/ontology/recipe#Ce412eb1903fc",
+      "http://example.org/ontology/recipe#R14",
+      "http://example.org/ontology/recipe#R16",
+      "http://example.org/ontology/recipe#R17"
+    ],
+    "FishSoupRecipe": [
+      "http://example.org/ontology/recipe#C40592a1584ef",
+      "http://example.org/ontology/recipe#Cd8458160fd68",
+      "http://example.org/ontology/recipe#Ce511d3a4430a",
+      "http://example.org/ontology/recipe#Cfd7f7c26bb57"
+    ],
+    "SHACL": true
+  },
+  "previous_corpus": {
+    "DL": true,
+    "consistent": true,
+    "unsatisfiable": [],
+    "triples": 97033,
+    "FishRecipe": [
+      "http://example.org/ontology/recipe#C4211c36ff61d",
+      "http://example.org/ontology/recipe#C547705f2774c",
+      "http://example.org/ontology/recipe#C575da7e2ff66",
+      "http://example.org/ontology/recipe#C6f41690d80c8",
+      "http://example.org/ontology/recipe#Cbd0928f82e92",
+      "http://example.org/ontology/recipe#Cf8c41af7879a",
+      "http://example.org/ontology/recipe#R19"
+    ],
+    "SoupRecipe": [
+      "http://example.org/ontology/recipe#C1afcd350dd6d",
+      "http://example.org/ontology/recipe#C28a9b2f06a8d",
+      "http://example.org/ontology/recipe#C2a19546cdca8",
+      "http://example.org/ontology/recipe#C38f5fbfaae40",
+      "http://example.org/ontology/recipe#C4c944fb35c21",
+      "http://example.org/ontology/recipe#C502a2a1b61c0",
+      "http://example.org/ontology/recipe#C558559ec84a0",
+      "http://example.org/ontology/recipe#C949bd05cd61f",
+      "http://example.org/ontology/recipe#Ca1461f502066",
+      "http://example.org/ontology/recipe#Cb435c11c8067",
+      "http://example.org/ontology/recipe#Ce1403c7d4ce7",
+      "http://example.org/ontology/recipe#Ce412eb1903fc",
+      "http://example.org/ontology/recipe#R14",
+      "http://example.org/ontology/recipe#R16",
+      "http://example.org/ontology/recipe#R17"
+    ],
+    "FishSoupRecipe": [
+      "http://example.org/ontology/recipe#C40592a1584ef",
+      "http://example.org/ontology/recipe#Cd8458160fd68",
+      "http://example.org/ontology/recipe#Ce511d3a4430a",
+      "http://example.org/ontology/recipe#Cfd7f7c26bb57"
+    ],
+    "SHACL": true
+  },
+  "updated_CLI": {
+    "DL": true,
+    "consistent": true,
+    "unsatisfiable": [],
+    "triples": 97016,
+    "FishRecipe": [
+      "http://example.org/ontology/recipe#C4211c36ff61d",
+      "http://example.org/ontology/recipe#C547705f2774c",
+      "http://example.org/ontology/recipe#C575da7e2ff66",
+      "http://example.org/ontology/recipe#C6f41690d80c8",
+      "http://example.org/ontology/recipe#Cbd0928f82e92",
+      "http://example.org/ontology/recipe#Cf8c41af7879a",
+      "http://example.org/ontology/recipe#R19"
+    ],
+    "SoupRecipe": [
+      "http://example.org/ontology/recipe#C1afcd350dd6d",
+      "http://example.org/ontology/recipe#C28a9b2f06a8d",
+      "http://example.org/ontology/recipe#C2a19546cdca8",
+      "http://example.org/ontology/recipe#C38f5fbfaae40",
+      "http://example.org/ontology/recipe#C4c944fb35c21",
+      "http://example.org/ontology/recipe#C502a2a1b61c0",
+      "http://example.org/ontology/recipe#C558559ec84a0",
+      "http://example.org/ontology/recipe#C949bd05cd61f",
+      "http://example.org/ontology/recipe#Ca1461f502066",
+      "http://example.org/ontology/recipe#Cb435c11c8067",
+      "http://example.org/ontology/recipe#Ce1403c7d4ce7",
+      "http://example.org/ontology/recipe#Ce412eb1903fc",
+      "http://example.org/ontology/recipe#R14",
+      "http://example.org/ontology/recipe#R16",
+      "http://example.org/ontology/recipe#R17"
+    ],
+    "FishSoupRecipe": [
+      "http://example.org/ontology/recipe#C40592a1584ef",
+      "http://example.org/ontology/recipe#Cd8458160fd68",
+      "http://example.org/ontology/recipe#Ce511d3a4430a",
+      "http://example.org/ontology/recipe#Cfd7f7c26bb57"
+    ],
+    "SHACL": true
+  }
+}

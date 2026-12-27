@@ -1,0 +1,669 @@
+{
+ "port": 23755,
+ "slot": "2026-12-29/晚餐",
+ "keys": [
+  "R42",
+  "C51a4793a1e08",
+  "C9d5b2964d96a",
+  "C949bd05cd61f"
+ ],
+ "1": {
+  "query": {
+   "slot": "2026-12-29/晚餐",
+   "arrival": "18:50",
+   "serve": "19:30",
+   "burners": 1
+  },
+  "time": {
+   "window_minutes": 40,
+   "hands_lower_seconds": 120.0,
+   "elapsed_lower_seconds": 2790.0,
+   "stove_load_seconds": 1290.0,
+   "device_load_seconds": {
+    "平底锅": 360.0,
+    "另锅待核": 0.0,
+    "锅": 930.0
+   },
+   "conflict": true,
+   "unknown": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe#R42_S02",
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe#R42_S05",
+    "http://example.org/ontology/recipe#R42_S06",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3"
+   ],
+   "note": "仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。",
+   "active_conflict": false
+  },
+  "windows": [
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S04",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+    "task": "http://example.org/ontology/recipe#R42_S01",
+    "evidence": [
+     [
+      13,
+      "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。"
+     ]
+    ],
+    "note": "仅在明确等待段穿插下一项，先清洁，需照看时顺延。",
+    "preview_only": true
+   }
+  ]
+ },
+ "2": {
+  "query": {
+   "slot": "2026-12-29/晚餐",
+   "arrival": "18:50",
+   "serve": "19:30",
+   "burners": 2
+  },
+  "time": {
+   "window_minutes": 40,
+   "hands_lower_seconds": 120.0,
+   "elapsed_lower_seconds": 2790.0,
+   "stove_load_seconds": 1290.0,
+   "device_load_seconds": {
+    "平底锅": 360.0,
+    "另锅待核": 0.0,
+    "锅": 930.0
+   },
+   "conflict": true,
+   "unknown": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe#R42_S02",
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe#R42_S05",
+    "http://example.org/ontology/recipe#R42_S06",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3"
+   ],
+   "note": "仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。",
+   "active_conflict": false
+  },
+  "windows": [
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S04",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S05",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "须另有干净的锅，未确认则顺延。原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+    "task": "http://example.org/ontology/recipe#R42_S01",
+    "evidence": [
+     [
+      13,
+      "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。"
+     ]
+    ],
+    "note": "仅在明确等待段穿插下一项，先清洁，需照看时顺延。",
+    "preview_only": true
+   }
+  ]
+ },
+ "stale": 422,
+ "attention": {
+  "today": "2026-12-28",
+  "slots": [
+   {
+    "slot": "2026-12-29/晚餐",
+    "issues": [],
+    "holds": [],
+    "reminders": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "binding": "55482908bc28278e9409777ac14f6a6c2b942d8d69934db95d633921bdb8de49",
+      "name": "干木耳",
+      "line": 2,
+      "message": "先洗净再少量现泡，冷水不超过2小时，温水不超过1小时，尽快熟制，不建议隔夜。",
+      "sources": [
+       "ear",
+       "earSoak"
+      ],
+      "steps": []
+     }
+    ],
+    "excluded": [],
+    "replace": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "message": "换成无需长时间等待且符合厨房限制的菜，或调整开饭时间。"
+     }
+    ],
+    "time_alert": true,
+    "questions": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "binding": "55482908bc28278e9409777ac14f6a6c2b942d8d69934db95d633921bdb8de49",
+      "name": "干木耳",
+      "id": "e6c75d083b1491f9ae376a4d0f278fbca03e1363dc7315af5a68b80b99612c94",
+      "kind": "熟透",
+      "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+      "line": 14,
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "sources": [
+       "ear"
+      ],
+      "options": [
+       "已核实本步木耳彻底熟透后才冷拌"
+      ],
+      "answer": null,
+      "prompt": "凉拌木耳 L14 仅有短时焯煮。须核实木耳内部彻底熟透后才可冷拌，不能仅按分钟判断。"
+     },
+     {
+      "id": "eb9d7d4ecf9771ffae0660bf74b301b7f51dc2b8cc9546e5578a577bcb5f3f66",
+      "kind": "初态",
+      "key": "C949bd05cd61f",
+      "title": "羊肉汤",
+      "name": "羊肉",
+      "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+      "line": 2,
+      "options": [
+       "鲜或已解冻",
+       "冷冻"
+      ],
+      "prompt": "是否需要预留冷藏解冻时间？",
+      "answer": null
+     }
+    ],
+    "waits": [
+     {
+      "title": "凉拌木耳",
+      "key": "C9d5b2964d96a",
+      "line": 13,
+      "seconds": 2700.0,
+      "conditional": false,
+      "conflict": true
+     }
+    ]
+   }
+  ]
+ },
+ "restart_port": 23765,
+ "question": {
+  "key": "C9d5b2964d96a",
+  "title": "凉拌木耳",
+  "binding": "55482908bc28278e9409777ac14f6a6c2b942d8d69934db95d633921bdb8de49",
+  "name": "干木耳",
+  "id": "e6c75d083b1491f9ae376a4d0f278fbca03e1363dc7315af5a68b80b99612c94",
+  "kind": "熟透",
+  "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+  "line": 14,
+  "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+  "sources": [
+   "ear"
+  ],
+  "options": [
+   "已核实本步木耳彻底熟透后才冷拌"
+  ],
+  "answer": null,
+  "prompt": "凉拌木耳 L14 仅有短时焯煮。须核实木耳内部彻底熟透后才可冷拌，不能仅按分钟判断。"
+ },
+ "revoked_merge_status": 422,
+ "transition": [
+  {
+   "state": "待核",
+   "pending": [
+    "C949bd05cd61f",
+    "C9d5b2964d96a"
+   ],
+   "group": {
+    "id": "70549721fe7ca8b1df34397fee49172f6e58275591265d3fa9bcc4415332ad65",
+    "done": false,
+    "portions": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491"
+    ],
+    "completed": [],
+    "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，单份处理",
+    "parts": [
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe#R42_S04",
+      "line": 48,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "白灼虾",
+       "key": "R42",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 33,
+       "usage": "http://example.org/ontology/recipe#R42_U33",
+       "raw": "5–8 瓣",
+       "original": "- 蒜 5-8 瓣",
+       "unit": "瓣",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "- 蒜 5-8 瓣",
+       "binding": "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+      },
+      "movable": true
+     }
+    ],
+    "excluded": [
+     {
+      "key": "C9d5b2964d96a",
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "title": "凉拌木耳",
+      "status": "待核"
+     }
+    ],
+    "executable": [
+     "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+    ],
+    "note": "凉拌木耳 待核，暂不处理",
+    "merge_opportunity": true,
+    "executable_merge": false,
+    "merged": false,
+    "phase": 1
+   }
+  },
+  {
+   "state": "确认",
+   "pending": [
+    "C949bd05cd61f"
+   ],
+   "group": {
+    "id": "c823b0bab7bbcbf22bca610c2bacd7bf7e4f128a6f383e8db49e8aace3145738",
+    "done": false,
+    "portions": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491",
+     "5a7114f19285e3d943ea9cdfd9eae0540878ac2d47b24fc00cdc9ee98f342ecb"
+    ],
+    "completed": [],
+    "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，按菜分装",
+    "parts": [
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe#R42_S04",
+      "line": 48,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "白灼虾",
+       "key": "R42",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 33,
+       "usage": "http://example.org/ontology/recipe#R42_U33",
+       "raw": "5–8 瓣",
+       "original": "- 蒜 5-8 瓣",
+       "unit": "瓣",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "- 蒜 5-8 瓣",
+       "binding": "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+      },
+      "movable": true
+     },
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "line": 14,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "凉拌木耳",
+       "key": "C9d5b2964d96a",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 4,
+       "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au3",
+       "raw": "2–3 个",
+       "original": "2-3个",
+       "unit": "个",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "蒜瓣 2-3个",
+       "binding": "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+      },
+      "movable": true
+     }
+    ],
+    "excluded": [],
+    "executable": [
+     "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692",
+     "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+    ],
+    "note": "",
+    "merge_opportunity": true,
+    "executable_merge": true,
+    "merged": true,
+    "phase": 1
+   }
+  },
+  {
+   "state": "勾选",
+   "pending": [
+    "C949bd05cd61f"
+   ],
+   "group": {
+    "id": "c823b0bab7bbcbf22bca610c2bacd7bf7e4f128a6f383e8db49e8aace3145738",
+    "done": true,
+    "portions": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491",
+     "5a7114f19285e3d943ea9cdfd9eae0540878ac2d47b24fc00cdc9ee98f342ecb"
+    ],
+    "completed": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491",
+     "5a7114f19285e3d943ea9cdfd9eae0540878ac2d47b24fc00cdc9ee98f342ecb"
+    ],
+    "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，按菜分装",
+    "parts": [
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe#R42_S04",
+      "line": 48,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "白灼虾",
+       "key": "R42",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 33,
+       "usage": "http://example.org/ontology/recipe#R42_U33",
+       "raw": "5–8 瓣",
+       "original": "- 蒜 5-8 瓣",
+       "unit": "瓣",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "- 蒜 5-8 瓣",
+       "binding": "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+      },
+      "movable": true
+     },
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "line": 14,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "凉拌木耳",
+       "key": "C9d5b2964d96a",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 4,
+       "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au3",
+       "raw": "2–3 个",
+       "original": "2-3个",
+       "unit": "个",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "蒜瓣 2-3个",
+       "binding": "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+      },
+      "movable": true
+     }
+    ],
+    "excluded": [],
+    "executable": [
+     "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692",
+     "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+    ],
+    "note": "",
+    "merge_opportunity": true,
+    "executable_merge": true,
+    "merged": true,
+    "phase": 1
+   }
+  },
+  {
+   "state": "撤回",
+   "pending": [
+    "C949bd05cd61f",
+    "C9d5b2964d96a"
+   ],
+   "group": {
+    "id": "70549721fe7ca8b1df34397fee49172f6e58275591265d3fa9bcc4415332ad65",
+    "done": true,
+    "portions": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491"
+    ],
+    "completed": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491"
+    ],
+    "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，单份处理",
+    "parts": [
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe#R42_S04",
+      "line": 48,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "白灼虾",
+       "key": "R42",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 33,
+       "usage": "http://example.org/ontology/recipe#R42_U33",
+       "raw": "5–8 瓣",
+       "original": "- 蒜 5-8 瓣",
+       "unit": "瓣",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "- 蒜 5-8 瓣",
+       "binding": "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+      },
+      "movable": true
+     }
+    ],
+    "excluded": [
+     {
+      "key": "C9d5b2964d96a",
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "title": "凉拌木耳",
+      "status": "待核"
+     }
+    ],
+    "executable": [
+     "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+    ],
+    "note": "凉拌木耳 待核，暂不处理",
+    "merge_opportunity": true,
+    "executable_merge": false,
+    "merged": false,
+    "phase": 1
+   }
+  },
+  {
+   "state": "重确认",
+   "pending": [
+    "C949bd05cd61f"
+   ],
+   "group": {
+    "id": "c823b0bab7bbcbf22bca610c2bacd7bf7e4f128a6f383e8db49e8aace3145738",
+    "done": false,
+    "portions": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491",
+     "5a7114f19285e3d943ea9cdfd9eae0540878ac2d47b24fc00cdc9ee98f342ecb"
+    ],
+    "completed": [
+     "4ff083355015ee50f5c34e9ef40ac5a04e793936b0839635bcedea0b6d585491"
+    ],
+    "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，按菜分装",
+    "parts": [
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe#R42_S04",
+      "line": 48,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "白灼虾",
+       "key": "R42",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 33,
+       "usage": "http://example.org/ontology/recipe#R42_U33",
+       "raw": "5–8 瓣",
+       "original": "- 蒜 5-8 瓣",
+       "unit": "瓣",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "- 蒜 5-8 瓣",
+       "binding": "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692"
+      },
+      "movable": true
+     },
+     {
+      "name": "蒜",
+      "cut": "碎",
+      "group": "即食",
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "line": 14,
+      "source": {
+       "name": "蒜",
+       "ingredient": "http://example.org/ontology/recipe#I06",
+       "stock": false,
+       "recorded": null,
+       "reason": "区间",
+       "separate": false,
+       "date": "2026-12-29",
+       "meal": "晚餐",
+       "title": "凉拌木耳",
+       "key": "C9d5b2964d96a",
+       "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+       "scale_factor": "1",
+       "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+       "derived": false,
+       "line": 4,
+       "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au3",
+       "raw": "2–3 个",
+       "original": "2-3个",
+       "unit": "个",
+       "optional": false,
+       "stock_note": "未计库存",
+       "evidence": "蒜瓣 2-3个",
+       "binding": "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+      },
+      "movable": true
+     }
+    ],
+    "excluded": [],
+    "executable": [
+     "fd62c45a9468fdf092236dd841344798b985e185b0efba1bfddd1e4659e3b692",
+     "d4539197ba9e30a44cbf4ba081882f5c488f6e28afd82157f59c725bceacdfc3"
+    ],
+    "note": "",
+    "merge_opportunity": true,
+    "executable_merge": true,
+    "merged": true,
+    "phase": 1
+   }
+  }
+ ],
+ "restart": true,
+ "undo": true
+}

@@ -1,0 +1,241 @@
+{
+  "phase": "A",
+  "sealed_at": "2026-12-26T01:40:23+08:00",
+  "reviewer": "g (AI, owner-delegated independent reviewer)",
+  "reviewer_kind": "ai",
+  "strict_human_blind": false,
+  "independence_boundary": "g 为用户委托的 AI 独立审校方，协调者曾参与 v1.1 复核与 v1.2 方案讨论；本阶段 A 由全新上下文独立审校子代理执行，在封存前仅读取 review/blank_v1.2/ 下的公开原文与通则，未接触任何实现代码、版本差异（git log/diff/show）、系统预测、评估报告、答案文件或外部证据表/复合调料库。本封存结果不自称真人审校或严格意义上的完全盲审，不替代独立真人冻结与签署。",
+  "blank_package_audit": {
+    "directory": "review/blank_v1.2/",
+    "total_files": 36,
+    "top_level_files": 6,
+    "source_markdown_files": 30,
+    "leak_detected": false,
+    "details": "全部 36 个文件核查完毕：annotations.json 全部 30 篇均为空模板（events/equipment/steps 均为 []）；parameters.json 仅含查询参数定义，无任何答案或预测；README.md 仅含通用标注与计分规则，无个案答案或争议结论；manifest.json 与 30 篇 source/R25.md–R54.md 的 SHA-256 及 lines.json 逐行索引 100% 一致，未发现系统答案、预测结果或争议结论泄漏。",
+    "top_level_hashes": [
+      {
+        "path": "LICENSE.HowToCook",
+        "bytes": 1211,
+        "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2407,
+        "sha256": "279a8119f420495d5ddc2133bf3f4a11d48e71239f8b7eb9710056c291ab60aa"
+      },
+      {
+        "path": "annotations.json",
+        "bytes": 2132,
+        "sha256": "8123741000fcc7ccc2c9d43d40dbbcabf24cc023816dbff422030c01e0134709"
+      },
+      {
+        "path": "lines.json",
+        "bytes": 66328,
+        "sha256": "8355ac5225103fd13f5ca7d6005caaf073d581a3d9d00a37e7dc552013296b9c"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 8944,
+        "sha256": "b5ff8ac8e36475712c05b2ba89ad103cfe8fcff450935937ca99d4161ecafa7f"
+      },
+      {
+        "path": "parameters.json",
+        "bytes": 353,
+        "sha256": "a124a3c5aa26ce12c28cfff3c75555afa9ce2bf2e42e053b1bb50a652acbac8d"
+      }
+    ],
+    "manifest_commit": "060a7433067336951686c23c9c9c0cf0bc87a32b"
+  },
+  "read_scope": [
+    "review/blank_v1.2/README.md",
+    "review/blank_v1.2/annotations.json",
+    "review/blank_v1.2/parameters.json",
+    "review/blank_v1.2/manifest.json",
+    "review/blank_v1.2/lines.json",
+    "review/blank_v1.2/LICENSE.HowToCook",
+    "review/blank_v1.2/source/R25.md .. review/blank_v1.2/source/R54.md"
+  ],
+  "write_scope": [
+    "review/g_v1.2/annotations.json",
+    "review/g_v1.2/evidence_and_disputes.json",
+    "review/g_v1.2/disputes.md",
+    "review/g_v1.2/meta.json"
+  ],
+  "summary": {
+    "total_recipes": 30,
+    "dev_count": 20,
+    "dev_ids": [
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R40",
+      "R41",
+      "R42",
+      "R43",
+      "R44"
+    ],
+    "hold_count": 10,
+    "hold_ids": [
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R54"
+    ],
+    "category_distribution": {
+      "vegetable_dish": 8,
+      "staple": 1,
+      "condiment": 4,
+      "breakfast": 10,
+      "drink": 2,
+      "aquatic": 1,
+      "dessert": 2,
+      "semi-finished": 2
+    },
+    "annotation_counts": {
+      "events": 159,
+      "equipment": 70,
+      "steps": 210
+    },
+    "dietary_distribution": {
+      "vegan": 8,
+      "non_vegetarian": 4,
+      "unknown": 8,
+      "vegetarian": 10
+    },
+    "quick_status_distribution": {
+      "yes": 17,
+      "conflict": 3,
+      "no": 8,
+      "vague": 2
+    },
+    "confirmed_quick_vegan_candidates": [
+      "R25",
+      "R26",
+      "R37",
+      "R49"
+    ],
+    "quick_vegan_borderline_candidates": {
+      "R33": "纯素，难度1★，但总耗时仅写“几分钟”无精确数值",
+      "R35": "纯素，难度2★，但宣称总耗时15分钟与沸后煮15-20分钟冲突"
+    },
+    "confirmed_vegan_non_quick": [
+      "R39",
+      "R44"
+    ],
+    "allergen_cq1a_confirmed": {
+      "peanut": [
+        "R44"
+      ],
+      "shrimp": [
+        "R31",
+        "R42"
+      ],
+      "unknown_commercial": [
+        "R51"
+      ]
+    },
+    "multi_variant_dish_groups": {
+      "鸡蛋羹": [
+        "R30",
+        "R31",
+        "R32"
+      ],
+      "蛋挞": [
+        "R45",
+        "R46"
+      ]
+    },
+    "typical_uncertainties": {
+      "unknown_compound_or_commercial_ingredients": [
+        "R28(李大厨炒菜料/肉香味)",
+        "R29(干面条)",
+        "R38(果蜜)",
+        "R41(冷冻花卷)",
+        "R43(面包片)",
+        "R45(蛋挞皮)",
+        "R46(蛋挞皮)",
+        "R51(速冻汤圆)",
+        "R54(吐司/果酱)"
+      ],
+      "generic_oil": [
+        "R27",
+        "R29",
+        "R32",
+        "R34",
+        "R36",
+        "R42",
+        "R53"
+      ],
+      "generic_pot_never_explicit_wok": [
+        "R26",
+        "R27",
+        "R29",
+        "R30",
+        "R34",
+        "R35",
+        "R41",
+        "R48",
+        "R49"
+      ],
+      "time_conflicts": [
+        "R29(宣称20m vs 串行19-29+m)",
+        "R34(宣称3m vs 微波4m+煎蛋)",
+        "R35(宣称15m vs 沸后煮15-20m)"
+      ],
+      "time_vague": [
+        "R33(几分钟)",
+        "R40(十几分钟)"
+      ],
+      "mutually_exclusive_branches_undecided": [
+        "R34(常规方法 vs 快速方法)"
+      ],
+      "optional_adopted_in_body": [
+        "R25(熟白芝麻)",
+        "R31(虾皮/葱/芝麻油)",
+        "R35(糖)",
+        "R44(五香粉/草寇/小葱)"
+      ],
+      "source_typos_or_contradictions": [
+        "R27(L27 盐、糖 5g vs L36 3g糖/L39 5g盐)",
+        "R28(L41 先道友加葱翻炒疑为倒油)",
+        "R42(L39 蚝油在操作段漏提)",
+        "R52(L30 重奶油 6 克异常值)"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "review/g_v1.2/annotations.json",
+      "bytes": 12734,
+      "sha256": "ce93f7b94b2d148f205e3b96da2b01608800eafa29c7b6222a036baabc18c0e5"
+    },
+    {
+      "path": "review/g_v1.2/disputes.md",
+      "bytes": 24430,
+      "sha256": "7872b24cca45ab32a31bec17e68eaaf52e6a5c8ac978969ba27be91e1f748ed9"
+    },
+    {
+      "path": "review/g_v1.2/evidence_and_disputes.json",
+      "bytes": 177011,
+      "sha256": "fe7c00fffcfeeecefb53c548de196690f8d873a4f398ee613d76d3b104496c13"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Chrome 159.0.8154.113 enter
+preview-wait [1440, 1440, 1801]
+preview 39.73 200 {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58572}
+confirm 0.27 200 {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58572}
+saved Uf3c9747da2ed27e36158
+entered [1440, 1440, 1132]
+goal 169 / 169 道 · 可试搭配 · 5 道　暂无依据 · 164 道
+去腥 169 / 169 道 · 可试搭配 · 3 道　暂无依据 · 166 道
+解腻 169 / 169 道 · 可试搭配 · 1 道　暂无依据 · 168 道
+增甜 169 / 169 道 · 可试搭配 · 5 道　暂无依据 · 164 道
+lab [1440, 1440, 997]
+lab-preview-wait [1440, 1440, 997]
+lab/preview 4.45 200 {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58751}
+lab/confirm 0.31 200 {'SHACL': True, 'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 58751}
+derived U6229ced9b8af41f67884
+derived [1440, 1440, 997]
+desktop-batch [1440, 1440, 1968]
+carrot [{'name': '胡萝卜', 'ingredient': 'http://example.org/ontology/recipe#Newdd1a68cb2c35fb', 'stock': False, 'reason': '份数不确定', 'source': {'date': '2027-01-04', 'meal': '午餐', 'title': '胡萝卜·清炖牛肉汤', 'key': 'U6229ced9b8af41f67884', 'basis': '原方份数未知，未折算', 'derived': True, 'line': 10, 'raw': '80 g', 'original': '80g', 'unit': 'g'}, 'separate': False}]
+desktop-meal [1440, 1440, 2081]
+desktop-shopping exact 1 pending 12 groups 11 dishes 2
+desktop-shopping [1440, 1440, 2081]
+phone-batch [390, 390, 3384]
+carrot [{'name': '胡萝卜', 'ingredient': 'http://example.org/ontology/recipe#Newdd1a68cb2c35fb', 'stock': False, 'reason': '份数不确定', 'source': {'date': '2027-01-11', 'meal': '午餐', 'title': '胡萝卜·清炖牛肉汤', 'key': 'U6229ced9b8af41f67884', 'basis': '原方份数未知，未折算', 'derived': True, 'line': 10, 'raw': '80 g', 'original': '80g', 'unit': 'g'}, 'separate': False}]
+phone-meal [390, 390, 3526]
+phone-shopping exact 1 pending 12 groups 11 dishes 2
+phone-shopping [390, 390, 1823]
+fourteen exact 47 pending 88 groups 50 dishes 14
+fourteen [1440, 1440, 2611]
+console, HTTP or page failures []

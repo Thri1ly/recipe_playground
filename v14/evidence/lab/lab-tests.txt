@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+rootdir: <repo>
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+v14/test_lab.py::test_module {'DL': True, 'consistent': True, 'unsatisfiable': [], 'triples': 242}
+PASSED
+v14/test_lab.py::test_matches[R09-\u589e\u751c-expected0] PASSED
+v14/test_lab.py::test_matches[R09-\u53bb\u8165-expected1] PASSED
+v14/test_lab.py::test_matches[R09-\u89e3\u817b-expected2] PASSED
+v14/test_lab.py::test_matches[R03-\u589e\u751c-expected3] PASSED
+v14/test_lab.py::test_matches[R04-\u53bb\u8165-expected4] PASSED
+v14/test_lab.py::test_no_title_guess_or_duplicate PASSED
+v14/test_lab.py::test_both_tracks_and_unknowns PASSED
+v14/test_lab.py::test_public_derived_and_duplicate PASSED
+v14/test_lab.py::test_profile_race_and_failed_validation PASSED
+v14/test_lab.py::test_deleted_base PASSED
+v14/test_lab.py::test_changed_base_and_retained_evidence PASSED
+v14/test_lab.py::test_draft_cannot_smuggle_edits PASSED
+
+============================= 13 passed in 52.17s =============================

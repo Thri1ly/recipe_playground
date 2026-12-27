@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix d: <http://example.org/ontology/recipe/pantry#> .
+@prefix r: <http://example.org/ontology/recipe#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+d:DirectoryShape a sh:NodeShape ;
+  sh:targetClass d:Entry ;
+  sh:nodeKind sh:IRI ;
+  sh:property [ sh:path d:identifier ; sh:pattern "^i[0-9a-f]{16}$" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 2 ; sh:uniqueLang true ] ;
+  sh:property [ sh:path d:source ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path (d:source d:checksum) ; sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ] ;
+  sh:property [ sh:path d:record ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:inGroup ; sh:class d:Group ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path (d:inGroup d:broader) ; sh:class d:Group ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:seasoning ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:material ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path d:formulation ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+d:AlignmentShape a sh:NodeShape ;
+  sh:targetSubjectsOf d:alignedIngredient ;
+  sh:property [ sh:path d:alignedIngredient ; sh:class d:Entry ; sh:minCount 1 ; sh:maxCount 1 ] .
