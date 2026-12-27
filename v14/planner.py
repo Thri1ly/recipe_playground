@@ -11,7 +11,7 @@ from v13.build import ALIASES
 from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
 from v13.store import Contract, Names
-from .balance import GUIDE, features, role_for, score_meal, structure, vacancies
+from .balance import GUIDE, ROLE_FIELDS, features, role_for, score_meal, structure, vacancies
 from .shopping import meal_list, portion, scale, summary
 
 MEALS = ("早餐", "午餐", "晚餐")
@@ -116,7 +116,7 @@ class Planner:
         self.stock = {canonical(i) for i in kitchen.ingredients} if kitchen.enabled else set()
         self.tools = {ALIASES[R.Equipment].get(i, i) for i in kitchen.equipment} if kitchen.enabled else set()
         # The legacy week digest uses the opposite byte order to lab lineage.
-        self.versions = {**lib.catalog.versions, **{e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries}}
+        self.versions = lib.catalog.versions | {e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries}
         if not hasattr(lib, "_meal_options"):
             lib._meal_options = {k: option(lib, k, row) for k, row in lib.rows.items()}
         self.foods = lib.foods
@@ -310,7 +310,7 @@ class Planner:
         return None
 
     def render(self):
-        slots, excluded = [], {}
+        slots, excluded, uses = [], {}, {}
         for period in ("weekday", "weekend"):
             counts = Counter(e for x in self.options.values() for e in x[period])
             excluded[period] = dict(available=sum(not x[period] for x in self.options.values()),
@@ -325,6 +325,8 @@ class Planner:
                 if not errors:
                     opt = self.options[pick["key"]]
                     valid.append(opt["features"])
+                    if opt["features"]["soup"]:
+                        uses.setdefault(opt["family"], []).append(pos)
                     dish.update(role=pick.get("role", role_for(opt["features"])),
                                 automatic=pick.get("automatic", False), family=opt["family"])
                 dishes.append(dict(**dish, valid=not errors, errors=errors))
@@ -339,8 +341,7 @@ class Planner:
                         missing.append(role)
             notes, open_roles = [], []
             for role in missing:
-                field = {"蛋白":"protein", "蔬菜":"vegetable", "汤":"soup", "互补":"side"}.get(role)
-                why = self.missing_reason(pos, field, dishes, errors)
+                why = self.missing_reason(pos, ROLE_FIELDS.get(role), dishes, errors)
                 if why is None:
                     open_roles.append(role)
                 else:
@@ -357,16 +358,11 @@ class Planner:
         pool = {period: len({x["family"] for x in soups if not x[period]})
                 for period in ("weekday", "weekend")}
         pool.update(total=len({x["family"] for x in soups}), recipes=len(soups))
-        uses = {}
-        for slot in slots:
-            for d in slot["dishes"]:
-                if d["valid"] and self.options[d["key"]]["features"]["soup"]:
-                    uses.setdefault(d["family"], []).append(slot["id"])
         reused = {name: locations for name, locations in uses.items() if len(locations) > 1}
+        by_id = {s["id"]: s for s in slots}
         for name, locations in reused.items():
-            for slot in slots:
-                if slot["id"] in locations[1:]:
-                    slot["notes"].append(f"本周复用汤 · {name} · 请核对间隔，手选不受自动排期限制")
+            for pos in dict.fromkeys(locations[1:]):
+                by_id[pos]["notes"].append(f"本周复用汤 · {name} · 请核对间隔，手选不受自动排期限制")
         return dict(guide=GUIDE, soup_pool=pool, repeated_soups=reused,
                     coverage=dict(reliable=sum(bool(x["servings"]) for x in public), total=len(public)),
                     start=self.monday.isoformat(), settings=self.settings.model_dump(), roll=self.roll,

@@ -144,16 +144,11 @@ def features(lib, key, row):
                 heat_lines=heat, fry_lines=fried, flags=flags, salt_sources=sorted(salty | (names & CURED)))
 
 
+ROLE_FIELDS = {"汤": "soup", "蛋白": "protein", "蔬菜": "vegetable", "互补": "side", "主食": "staple"}
+
+
 def role_for(f):
-    if f["soup"]:
-        return "汤"
-    if f["protein"]:
-        return "蛋白"
-    if f["vegetable"]:
-        return "蔬菜"
-    if f["side"]:
-        return "互补"
-    return "主食" if f["staple"] else "其他"
+    return next((role for role, field in ROLE_FIELDS.items() if f[field]), "其他")
 
 
 def structure(features):
@@ -180,11 +175,7 @@ def vacancies(current):
     """Existing side dishes consume their own role first, then complementary seats."""
     sides = [f for f in current if f["side"]]
     result = [] if any(f["soup"] for f in current) else ["汤"]
-    needed = []
-    if not any(f["protein"] for f in sides):
-        needed.append("蛋白")
-    if not any(f["vegetable"] for f in sides):
-        needed.append("蔬菜")
+    needed = [role for role in ("蛋白", "蔬菜") if not any(f[ROLE_FIELDS[role]] for f in sides)]
     return result + (needed + ["互补"] * 3)[:max(0, 3 - len(sides))]
 
 
@@ -262,9 +253,8 @@ def score_meal(planner, pos, current, roles, previous, replacing=None):
     beam = [(0, (), [], occupied, {m["rotation"] for f in initial for m in f["mains"]},
              {g for f in initial for g in f["groups"]},
              {r for f in initial for r in f["flags"] if r != "加糖提示"})]
-    fields = {"汤": "soup", "蛋白": "protein", "蔬菜": "vegetable", "互补": "side", "主食": "staple"}
     for role in roles:
-        field = fields.get(role)
+        field = ROLE_FIELDS.get(role)
         pool = [c for c in candidates if (planner.options[c[2]]["features"][field] if field else
                                          role == "单菜" or role_for(planner.options[c[2]]["features"]) == role)]
         if role == "汤" and any(c[3] not in days for c in pool):

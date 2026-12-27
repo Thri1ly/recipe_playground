@@ -121,6 +121,17 @@ def timing(ordered, burners, available):
 def interleave(ordered, burners):
     """One serial hands-on sequence. Windows are conditional, never a second active timeline."""
     opportunities, contention = [], []
+    def allocate(host, task, note):
+        shared = set(host["devices"]) & set(task["devices"])
+        stove = "通用灶" in shared
+        same = shared - {"通用灶", "冰箱"}
+        if same or stove and (burners == 1 or "锅" in host["devices"] + task["devices"]):
+            contention.append(dict(resource=sorted(same) or ["通用灶"], first=host["id"], next=task["id"], note=note))
+            return None
+        if stove:
+            task["burner"] = 2
+        return stove
+
     busy = {}
     for i, s in enumerate(ordered):
         if s["alternative"]:
@@ -147,19 +158,14 @@ def interleave(ordered, burners):
                 if n["key"] == s["key"] and n["after"] == [group[-1]["id"]]:
                     group.append(n)
             for n in group:
-                same = (set(host["devices"]) & set(n["devices"])) - {"通用灶", "冰箱"}
-                stove = "通用灶" in host["devices"] and "通用灶" in n["devices"]
-                if same or stove and (burners == 1 or "锅" in host["devices"] + n["devices"]):
-                    contention.append(dict(resource=sorted(same) or ["通用灶"], first=host["id"],
-                                           next=n["id"], note="共用器具或单灶，顺延至释放后"))
+                stove = allocate(host, n, "共用器具或单灶，顺延至释放后")
+                if stove is None:
                     break
                 opportunities.append(dict(host=host["id"], task=n["id"], evidence=s["parallel"],
                                           note=("须另有干净的锅，未确认则顺延。" if stove else "") +
                                           "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。"))
-                if stove:
-                    n["burner"] = 2
     booked = {o["task"] for o in opportunities} | {o["host"] for o in opportunities}
-    for i, s in enumerate(ordered):
+    for s, n in zip(ordered, ordered[1:]):
         if not any(d["kind"] in ("提前", "等待") and not d["conditional"] and d["low"] >= 60
                    for d in s["durations"]):
             continue
@@ -168,20 +174,10 @@ def interleave(ordered, burners):
         if s["id"] in booked or s["alternative"]:
             continue
         # Only use an independent, immediately following task, never leapfrog a prerequisite.
-        if i+1 == len(ordered):
-            continue
-        n = ordered[i+1]
         if n["key"] == s["key"] or n["id"] in booked or n["alternative"] or n["phase"] == 3:
             continue
-        if n["devices"]:
-            same = (set(s["devices"]) & set(n["devices"])) - {"通用灶","冰箱"}
-            stove = "通用灶" in s["devices"] and "通用灶" in n["devices"]
-            if same or stove and (burners == 1 or "锅" in s["devices"] + n["devices"]):
-                contention.append(dict(resource=sorted(same) or ["通用灶"], first=s["id"],
-                                       next=n["id"], note="共用设备，前项结束后再开始"))
-                continue
-            if stove:
-                n["burner"] = 2
+        if allocate(s, n, "共用设备，前项结束后再开始") is None:
+            continue
         booked.update((s["id"],n["id"]))
         opportunities.append(dict(host=s["id"], task=n["id"], evidence=[(s["line"], s["text"])],
                                   note="仅在明确等待段穿插下一项，先清洁，需照看时顺延。"))
