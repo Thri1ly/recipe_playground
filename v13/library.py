@@ -185,8 +185,7 @@ def quantity_info(g, node):
     return Quantity(kind, suffix, amount, text, str(raw or text))
 
 
-def quantity(g, node):
-    return quantity_info(g, node).text
+Use = namedtuple("Use", "line usage item name quantity optional")
 
 
 def line(g, node, field):
@@ -197,7 +196,7 @@ class Library:
     def __init__(self, catalog, snapshot):
         self.catalog, self.snapshot = catalog, snapshot
         personal = snapshot.graph()
-        self.nutrition = {}
+        self.batches = {}
         self.versions = {k: catalog.versions.get(k, FULL_SHA) for k in catalog.records}
         self.versions.update({e.key: digest(e.payload + e.triples) for e in snapshot.entries})
         self.private = {e.key: json.loads(e.payload) for e in snapshot.entries}
@@ -211,9 +210,9 @@ class Library:
         if not hasattr(catalog, "_public_rows"):
             self.graph = Union(catalog.base, catalog.overlay)
             public = json.dumps({i:self.project(i) for i in ids}, ensure_ascii=False)
-            catalog._public_rows = public, self.nutrition
-        public, nutrition = catalog._public_rows
-        self.nutrition.update(nutrition)
+            catalog._public_rows = public, self.batches.copy()
+        public, batches = catalog._public_rows
+        self.batches.update(batches)
         self.graph = Union(catalog.base, catalog.overlay, personal)
         self.rows = {i:self.project(i) for i in self.private}
         self.rows.update(json.loads(public))
@@ -222,21 +221,24 @@ class Library:
         c, g = self.catalog, self.graph
         draft = self.private.get(key)
         rec = P[key] if draft else R[key]
-        ingredients = []
-        usages = g.objects(rec,R.hasIngredientUsage)
-        for u in sorted(usages, key=lambda x: (line(g,x,R.usageEvidence), len(str(x)), str(x))):
+        # Public and personal rows use the same evidence. Only the ordering differs in shopping.
+        ingredients, uses = [], []
+        for u in g.objects(rec,R.hasIngredientUsage):
             node = g.value(u,R.refersToIngredient)
+            uses.append(Use(line(g,u,R.usageEvidence), u, node, label(g,node),
+                            quantity_info(g,u), bool(g.value(u,R.isOptional))))
+        uses.sort(key=lambda x:(x.line,len(x.usage),x.usage))
+        for ln, u, node, name, info, optional in uses:
             types = set(g.objects(node, RDF.type))
-            name = label(g,node)
             groups = families(name) | {tag for tag, cls in GROUPS.items() if cls in types}
             if types.intersection((T.Vegetable, T.Grain, T.Aromatic, T.Fruit)):
                 groups.add("植物")
             if groups & {"牛肉","猪肉","禽肉","羊肉"}:
                 groups.add("肉")
             entry = pantry.lookup(name)
-            ingredients.append(dict(name=name, amount=quantity(g,u), groups=sorted(groups),
+            ingredients.append(dict(name=name, amount=info.text, groups=sorted(groups),
                                     aliases=pantry.words(entry) if entry else [],
-                                    optional=bool(g.value(u,R.isOptional)), line=line(g,u,R.usageEvidence)))
+                                    optional=optional, line=ln))
         plans = []
         for plan in sorted(g.objects(rec,R.hasEquipmentPlan)):
             if not g.value(plan,R.compatible):
@@ -250,8 +252,7 @@ class Library:
         minutes = g.value(rec,R.totalTimeMinutes)
         approx = g.value(rec,R.estimatedTimeMinutes)
         nut = estimate(ingredients) if key in c.versions else NUTRI.get(key)
-        if nut:
-            self.nutrition[key] = nut
+        self.batches[key] = tuple(uses), nut or {}
         nutrition = nut and {k:nut[k] for k in ("covered","total","status","subtotal")}
         row = dict(key=key, title=label(g,rec), supplement=key in c.versions, private=bool(draft), form=form, form_lines=refs,
                     ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,

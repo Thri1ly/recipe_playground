@@ -73,18 +73,16 @@ def features(lib, key, row):
     rec = P[key] if row["private"] else R[key]
     steps = lib.steps(rec)
     texts = [(line(g, s, R.stepEvidence), str(g.value(s, R.stepText))) for s in steps]
-    usages = sorted(g.objects(rec, R.hasIngredientUsage),
-                    key=lambda u: (line(g, u, R.usageEvidence), len(str(u)), str(u)))
     title = row["title"]
     mains, names, liquids = [], set(), []
     animal = set()
     salt = 0
-    for u, item in zip(usages, row["ingredients"], strict=True):
-        if item["optional"]:
+    for use, item in zip(lib.batches[key][0], row["ingredients"], strict=True):
+        if use.optional:
             continue
-        name, amount = item["name"], item["amount"]
+        name, amount = use.name, use.quantity.text
         names.add(name)
-        role = str(g.value(u, R.role))
+        role = str(g.value(use.usage, R.role))
         mass = grams(amount)
         if name == "盐":
             salt += mass or 0
@@ -116,7 +114,7 @@ def features(lib, key, row):
         if role != "主料" and not (named or substantial or first):
             continue
         mains.append(dict(mass_lower_g=mass, approximate=amount.startswith("约"), name=name, rotation=rotation(name), group=group, amount=amount, role=role, line=item["line"],
-                          ingredient=str(g.value(u, R.refersToIngredient))))
+                          ingredient=str(use.item)))
     groups = {m["group"] for m in mains}
     heat = [n for n, t in texts if HEAT.search(t)]
     salty = names & SALTY

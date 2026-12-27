@@ -4,8 +4,8 @@ from fractions import Fraction
 import json
 import pantry
 
-from v13.catalog import P, R, digest, label
-from v13.library import line, quantity_info
+from v13.catalog import R, digest
+from v13.library import quantity_info
 from v13.risk import canonical
 from .balance import structure
 
@@ -36,12 +36,16 @@ def portion(graph, rec):
 
 
 def purchase(g, usage, ratio, info=None):
-    kind, name, amount, text, original = info or quantity_info(g, usage)
+    return converted(info or quantity_info(g, usage), ratio, g.value(usage, R.isOptional))
+
+
+def converted(info, ratio, optional):
+    kind, name, amount, text, original = info
     raw = original if kind in ("Qualitative", "Conditional") else text
     reasons = []
     if ratio is None:
         reasons.append("份数不确定")
-    if g.value(usage, R.isOptional):
+    if optional:
         reasons.append("可选")
     if kind != "Exact":
         reasons.append(REASONS.get(kind, "用量待核"))
@@ -92,7 +96,6 @@ def totals(dishes, day=None):
 
 
 def summary(lib, slots, people, stock, options, ingredients=()):
-    g = lib.graph
     groups, pending, days = {}, [], {}
     recorded = {canonical(i): i for i in ingredients}
 
@@ -100,22 +103,18 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         key = dish["key"]
         meal = slot["meal"]
         row = lib.rows[key]
-        rec = P[key] if row["private"] else R[key]
         factors = scale(slot, options[key], people, sides)
         dish.update(factors)
         ratio = Fraction(factors["scale_factor"]) if options[key]["servings"] else None
         basis = factors["scale_basis"]
         src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis, **factors,
                    derived=row["derived"])
-        usages = sorted(g.objects(rec, R.hasIngredientUsage), key=lambda u: (line(g, u, R.usageEvidence), str(u)))
+        usages, nut = lib.batches[key]
         lines, usage_ids = {}, {}
-        for usage in usages:
-            uid, ln = str(usage).split("#")[-1], line(g, usage, R.usageEvidence)
+        for ln, usage, item, name, info, optional in sorted(usages):
+            uid = usage.split("#")[-1]
             lines[uid], usage_ids[ln] = ln, uid
-            item = g.value(usage, R.refersToIngredient)
-            name = label(g, item)
-            info = quantity_info(g, usage)
-            raw, reason, unit, value = purchase(g, usage, ratio, info)
+            raw, reason, unit, value = converted(info, ratio, optional)
             ref = dict(**src, line=ln, usage=str(usage), raw=raw, original=info.original, unit=info.unit)
             key_name = canonical(name)
             common = dict(name=name, ingredient=str(item), stock=key_name in stock,
@@ -128,13 +127,11 @@ def summary(lib, slots, people, stock, options, ingredients=()):
             group["amount"] += value
             group["sources"].append(dict(**ref, amount=number(value)))
 
-        nut = lib.nutrition.get(key, {})
         sources = []
         for c in nut.get("contributions", ()):
             uid = c["usage"] if "usage" in c else usage_ids[c["line"]]
-            sources.append(dict(usage=uid, line=lines[uid], name=c["ingredient"], fdc=c.get("fdc"),
-                                missing=c.get("missing"), via=c.get("via"), proxy=c.get("proxy"),
-                                massG=c.get("massG"), food=c.get("food")))
+            sources.append(dict(usage=uid, line=lines[uid], name=c["ingredient"],
+                                **{k:c.get(k) for k in ("fdc","missing","via","proxy","massG","food")}))
         missing = dict(Counter(s["missing"] for s in sources if s["missing"])) if nut else {"暂无营养映射": len(usages)}
         dish["batch_nutrition"] = dict(covered=nut.get("covered", 0), total=len(usages),
                                        subtotal=nut.get("subtotal"), sources=sources,
@@ -153,7 +150,7 @@ def summary(lib, slots, people, stock, options, ingredients=()):
             sources=[dict(usage=s["usage"], line=s["line"], name=s["name"], fdc=s["fdc"],
                           missing=s["missing"]) for s in sources])
         day["batches"].append(f"{meal} {row['title']} · {basis}")
-        missing_names = [c["ingredient"] for c in nut["contributions"] if c.get("missing")]
+        missing_names = [s["name"] for s in sources if s["missing"]]
         if missing_names:
             day["gaps"].append(f"{meal} {row['title']} 缺 " + "、".join(missing_names))
         if not row["complete"]:
@@ -181,9 +178,10 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         day["structure"] = structure([options[d["key"]]["features"] for d in dishes])
     all_dishes = [dish for dishes in by_date.values() for dish in dishes]
     compounds = {}
-    for row in [*groups.values(), *pending]:
+    records = [*groups.values(), *pending]
+    for row in records:
         compounds.setdefault(row["name"], set()).add(row["ingredient"])
-    for row in [*groups.values(), *pending]:
+    for row in records:
         row["separate"] = len(compounds[row["name"]]) > 1
     for group in groups.values():
         group["amount"] = number(group["amount"])

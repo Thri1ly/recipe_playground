@@ -158,13 +158,13 @@ class Planner:
             errors.append("规则已更新，请重新选择")
         return errors
 
-    def choose(self, pos, key, explanation, target=None, role=None):
+    def choose(self, pos, key, explanation, target=None, role=None, *, batch=None):
         if key not in self.options:
             raise ValueError("找不到这道菜")
         errors = self.options[key][self.positions[pos]]
         if errors:
             raise ValueError("、".join(errors))
-        dishes = self.picks.setdefault(pos, dict(locked=False, dishes=[]))["dishes"]
+        dishes = batch if batch is not None else self.picks.setdefault(pos, dict(locked=False, dishes=[]))["dishes"]
         if any(d is not target and (d["key"] == key or self.options.get(d["key"], {}).get("family")
                                     == self.options[key]["family"]) for d in dishes):
             raise ValueError("本餐已有这道菜")
@@ -208,72 +208,68 @@ class Planner:
         for key, role, reason in choices:
             self.choose(pos, key, reason, target, role)
 
+    def change_meal(self, data):
+        action, pos, key = data.action, data.slot, data.key
+        if pos not in self.positions:
+            raise ValueError("无此餐位")
+        meal = self.picks.get(pos)
+        dishes = meal["dishes"] if meal else []
+        if action in ("lock", "unlock"):
+            if not meal or (action == "lock" and any(self.conflicts(pos, d) for d in dishes)):
+                raise ValueError("仅能锁定有效餐位")
+            meal["locked"] = action == "lock"
+            return
+        if action == "fill" or (action == "swap" and not dishes and not key):
+            return self.arrange(pos)
+        if meal and meal["locked"]:
+            raise ValueError("请先解锁该餐")
+        if action == "clear_meal":
+            if not data.confirm_drop:
+                raise ValueError("请确认清空整餐")
+            self.picks.pop(pos, None)
+            return
+        if action in ("batch", "pick", "add"):
+            if action == "batch" and any(self.conflicts(pos,d) for d in dishes):
+                raise ValueError("请先重核或移除本餐待处理的菜")
+            # Publish only after every choice, including within-batch conflicts, has passed.
+            proposed = list(dishes)
+            for candidate in data.keys or [key]:
+                self.choose(pos, candidate, "手动选菜", batch=proposed)
+            self.picks[pos] = dict(locked=False, dishes=proposed)
+            return
+        if not key and len(dishes) > 1:
+            raise ValueError("本餐有多道菜，请指定其中一道")
+        target = next((d for d in dishes if not key or d["key"] == key), None)
+        if key and not target:
+            raise ValueError("本餐没有这道菜")
+        if action == "swap":
+            self.arrange(pos, [target], target)
+        elif action == "recheck":
+            self.choose(pos, key, "重新选用当前版本", target)
+        elif target:  # remove, or legacy clear on a single dish
+            dishes.remove(target)
+            if not dishes:
+                del self.picks[pos]
+
     def change(self, data):
-        action, pos = data.action, data.slot
-        if action == "generate":
+        if data.action == "generate":
             old = self.picks
             self.picks = {}
             for p, meal in old.items():
-                dishes = meal["dishes"]
                 if meal["locked"]:
                     self.picks[p] = meal
-                else:
-                    # Pre-mode weeks have no automatic marker. Only the old single-pick
-                    # ranker used the score prefix. Preserve unrecognized and multi-picks.
-                    kept = [d for d in dishes if not d.get("automatic") and
-                            (len(dishes) > 1 or "分 · " not in d["reason"])]
-                    if kept:
-                        self.picks[p] = dict(locked=False, dishes=kept)
+                    continue
+                # Only the pre-mode single-pick ranker used the score prefix.
+                dishes = meal["dishes"]
+                kept = [d for d in dishes if not d.get("automatic") and
+                        (len(dishes)>1 or "分 · " not in d["reason"])]
+                if kept:
+                    self.picks[p] = dict(locked=False, dishes=kept)
             self.roll += 1
             for p in self.positions:
                 self.arrange(p, old.get(p, {}).get("dishes", []))
-        elif action != "apply":
-            if pos not in self.positions:
-                raise ValueError("无此餐位")
-            meal = self.picks.get(pos)
-            dishes = meal["dishes"] if meal else []
-            if action in ("lock", "unlock"):
-                if not meal or (action == "lock" and any(self.conflicts(pos, d) for d in dishes)):
-                    raise ValueError("仅能锁定有效餐位")
-                meal["locked"] = action == "lock"
-            elif action == "fill" or (action == "swap" and not dishes and not data.key):
-                self.arrange(pos)
-            elif meal and meal["locked"]:
-                raise ValueError("请先解锁该餐")
-            elif action == "clear_meal":
-                if not data.confirm_drop:
-                    raise ValueError("请确认清空整餐")
-                self.picks.pop(pos, None)
-            elif action == "batch":
-                # Work on a separate list, publish only after every normal check.
-                if any(self.conflicts(pos,d) for d in dishes):
-                    raise ValueError("请先重核或移除本餐待处理的菜")
-                self.picks[pos] = dict(locked=False,dishes=list(dishes))
-                try:
-                    for key in data.keys:
-                        self.choose(pos,key,"手动选菜")
-                except ValueError:
-                    if meal:
-                        self.picks[pos] = meal
-                    else:
-                        del self.picks[pos]
-                    raise
-            elif action in ("pick", "add"):
-                self.choose(pos, data.key, "手动选菜")
-            else:
-                if not data.key and len(dishes) > 1:
-                    raise ValueError("本餐有多道菜，请指定其中一道")
-                target = next((d for d in dishes if not data.key or d["key"] == data.key), None)
-                if data.key and not target:
-                    raise ValueError("本餐没有这道菜")
-                if action == "swap":
-                    self.arrange(pos, [target], target)
-                elif action == "recheck":
-                    self.choose(pos, data.key, "重新选用当前版本", target)
-                elif target:  # remove, or legacy clear on a single dish
-                    dishes.remove(target)
-                    if not dishes:
-                        del self.picks[pos]
+        elif data.action != "apply":
+            self.change_meal(data)
         # A changed portion starts a fresh preparation even if the old factor is later restored.
         for position, meal in self.picks.items():
             valid = [d for d in meal["dishes"] if not self.conflicts(position, d)]
