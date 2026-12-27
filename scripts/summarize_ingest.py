@@ -27,36 +27,48 @@ def outcome(row):
     return {k: v for k, v in row.items() if k not in {"ms", "stages", "verified_ms", "round"}}
 
 
+def validated(versions):
+    """Compare every observation and enforce each generation's inference path."""
+    base = versions["base"]
+    assert all(data.keys() == base.keys() for data in versions.values())
+    for key, rows in base.items():
+        case, api, status = key
+        main = status == 200 and api.endswith(("preview","confirm"))
+        expected = outcome(rows[0])
+        for label, data in versions.items():
+            full = main and (api.endswith("preview") or label in ("base","off"))
+            split = full and label == "fast"
+            counts = {"checks.check":full, "checks.validate":full, "robot_jvm":full, "hermit_jvm":full and not split}
+            if "fast" in versions:
+                counts["classify_jvm"] = split
+            assert len(data[key]) == len(rows)
+            for row in data[key]:
+                assert outcome(row) == expected, (key, label)
+                for tag, count in counts.items():
+                    assert len(row["stages"].get(tag, [])) == int(count), (key, label, tag)
+        print(*key, "n =", len(rows))
+        yield key, rows, main
+
+
 def stages(rows):
-    return {name: [sum(r["stages"].get(name, [])) for r in rows]
-            for name in sorted({name for r in rows for name in r["stages"]})}
+    for tag in sorted({t for r in rows for t in r["stages"]}):
+        values = [r["stages"].get(tag, []) for r in rows]
+        yield tag, list(map(len, values)), summary(list(map(sum, values)))
 
 
 def report(before, after):
-    assert before.keys() == after.keys()
     print("单位 ms，中位数 [最小值, 最大值]。分项含子项，不能相加。")
-    for key, left in before.items():
+    for key, left, main in validated(dict(base=before, interim=after)):
         right = after[key]
-        assert len(left) == len(right)
-        assert all(outcome(row) == outcome(left[0]) for row in left + right), key
-        case, api, status = key
-        main = api.endswith(("preview", "confirm")) and status == 200
-        for side, rows in enumerate([left, right]):
-            full = main and (not side or api.endswith("preview"))
-            for row in rows:
-                for tag in ("checks.check", "checks.validate", "robot_jvm", "hermit_jvm"):
-                    assert len(row["stages"].get(tag, [])) == int(full), (key, side, tag)
-        print(case, api, status, "n =", len(left))
         for field in ("ms", "verified_ms"):
             if field in left[0]:
                 a, b = ([r[field] for r in rows] for rows in (left, right))
                 if median(a):
                     print(" ", field, summary(a), "→", summary(b), f"{100*(1-median(b)/median(a)):+.1f}%")
-        if main or api == "ready":
+        if main or key[1] == "ready":
             for label, rows in (("before", left), ("after", right)):
-                for tag, values in stages(rows).items():
-                    counts = [len(row["stages"].get(tag, [])) for row in rows]
-                    print(" ", label, tag, counts, summary(values))
+                for line in stages(rows):
+                    print(" ", label, *line)
 
 
 if __name__ == "__main__":
