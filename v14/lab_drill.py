@@ -1,25 +1,23 @@
 """Run with a seeded, dedicated notebook.ps1 -Demo. Never use the default store."""
 import argparse
 import json
-from pathlib import Path
-import httpx
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect
 
-ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from .browser_drill import ROOT, managed, open_page, shot as capture
+else:
+    from browser_drill import ROOT, managed, open_page, shot as capture
+
 OUT = ROOT / ".tools/lab-evidence"
 WEEK = "/api/weeks/2027-01-04"
 
 
 def shot(p, name):
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    p.screenshot(path=OUT/(name+".png"), animations="disabled")
+    capture(p, name, OUT, idle=False)
 
 
 def page(browser, mobile=False):
-    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":980},
-                         has_touch=mobile, is_mobile=mobile)
-    p.on("pageerror",lambda e: print("PAGE ERROR",e,flush=True))
-    p.goto(base+"/#lab")
+    p = open_page(browser, base+"/#lab", mobile)
     expect(p.locator(".pairCard")).to_have_count(2, timeout=15000)
     return p
 
@@ -148,16 +146,7 @@ if __name__=="__main__":
     args=parser.parse_args()
     if not 8800<=args.port<=65535:
         raise ValueError("Use a dedicated test port")
-    marker=ROOT/f".tools/demo-{args.port}/server-{args.port}.json"
-    mark=json.loads(marker.read_text("utf-8-sig"))
     OUT.mkdir(exist_ok=True)
-    base=f"http://127.0.0.1:{args.port}"
-    with httpx.Client(base_url=base,trust_env=False,timeout=500) as client,sync_playwright() as pw:
-        session=client.get("/api/session").json()
-        if session["pid"]!=mark["pid"] or session["port"]!=args.port:
-            raise ValueError("Unmanaged instance")
-        client.headers["X-Notebook"]=session["token"]
-        browser=pw.chromium.launch(channel="chrome",headless=True)
-        print("Chrome",browser.version,args.phase,flush=True)
+    with managed(args.port, 500) as (browser, base, client):
+        print(args.phase, flush=True)
         (before if args.phase=="before" else after)(browser)
-        browser.close()

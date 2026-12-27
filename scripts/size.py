@@ -15,7 +15,7 @@ ontology/recipe_taxonomy_psv.ttl""".split())
 ONLINE = set("""notebook.ps1 pantry/__init__.py corpus/__init__.py v14/planner.py
 v14/lab.py v14/balance.py v14/estimate.py v14/shopping.py v14/prep/api.py
 v14/prep/ear.py v14/prep/knowledge.py v14/prep/extract.py v14/prep/safety.py
-v14/prep/schedule.py""".split())
+v14/prep/schedule.py v14/prep/optional.py""".split())
 
 
 def group(p):

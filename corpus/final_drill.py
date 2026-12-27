@@ -1,11 +1,9 @@
 """Chrome drill limited to the local 18751/18752 disposable notebook."""
-from pathlib import Path
-import json
 import os
 import sys
 import time
-import httpx
-from playwright.sync_api import sync_playwright,expect
+from playwright.sync_api import expect
+from v14.browser_drill import managed
 from v13.catalog import ROOT
 
 PORT=int(os.environ.get("P2_DRILL_PORT","18751"))
@@ -279,16 +277,10 @@ def run():
     phases={"enter":enter,"trial":trial,"meals":meals,"persistent":persistent,"recovery":recovery}
     if not sys.argv[1:] or not set(sys.argv[1:]) <= phases.keys():
         raise ValueError("Choose a drill phase from " + ", ".join(phases))
-    mark=json.loads((ROOT/f".tools/demo-{PORT}/server-{PORT}.json").read_bytes())
-    with sync_playwright() as pw,httpx.Client(base_url=BASE,trust_env=False,timeout=100) as client:
-        session=client.get("/api/session").json()
-        assert mark["pid"]==session["pid"] and session["port"]==PORT
-        client.headers["X-Notebook"]=session["token"]
-        b=pw.chromium.launch(channel="chrome",headless=True)
-        print("Chrome",b.version,sys.argv[1])
+    with managed(PORT, 100) as (b, _, client):
+        print(sys.argv[1])
         for phase in sys.argv[1:]:
             phases[phase](b,client)
-        b.close()
     print("console, HTTP or page failures",problems)
     assert not problems
 

@@ -1,6 +1,6 @@
 """Real HTTP + Chrome checks, only against a notebook.ps1 -Demo instance."""
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 import json
 from pathlib import Path
 import sqlite3
@@ -14,17 +14,43 @@ START = "2026-12-28"
 PATH = "/api/weeks/" + START
 
 
-def shot(page, name):
-    page.wait_for_load_state("networkidle")
+@contextmanager
+def managed(port, timeout):
+    """Restrict writable drills to the exact local demo process."""
+    base = f"http://127.0.0.1:{port}"
+    marker = ROOT / f".tools/demo-{port}/server-{port}.json"
+    mark = json.loads(marker.read_bytes())
+    with httpx.Client(base_url=base, trust_env=False, timeout=timeout) as client:
+        session = client.get("/api/session").json()
+        if session["pid"] != mark["pid"] or session["port"] != port:
+            raise ValueError("Unexpected server")
+        client.headers["X-Notebook"] = session["token"]
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel="chrome", headless=True)
+            print("Chrome", browser.version, flush=True)
+            try:
+                yield browser, base, client
+            finally:
+                browser.close()
+
+
+def shot(page, name, out=OUT, *, idle=True):
+    if idle:
+        page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    page.screenshot(path=OUT / (name + ".png"), animations="disabled")
+    page.screenshot(path=out / (name + ".png"), animations="disabled")
 
 
-def load(browser, base, mobile=False):
+def open_page(browser, url, mobile):
     p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":980},
                          is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
     p.on("pageerror", lambda error: print("PAGE ERROR", error, flush=True))
-    p.goto(base + "/#week")
+    p.goto(url)
+    return p
+
+
+def load(browser, base, mobile=False):
+    p = open_page(browser, base + "/#week", mobile)
     p.locator(".meal").first.wait_for()
     if p.locator("#monday").input_value() != START:
         with p.expect_response(lambda r: r.url.endswith(PATH)):
@@ -238,16 +264,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.port in (8731, 8741, 8742) or not 1024 <= args.port <= 65535:
         raise ValueError("Use a separate demo port")
-    base = f"http://127.0.0.1:{args.port}"
-    marker = ROOT / f".tools/demo-{args.port}/server-{args.port}.json"
-    mark = json.loads(marker.read_text("utf-8-sig"))
     OUT.mkdir(exist_ok=True)
-    with httpx.Client(base_url=base,trust_env=False,timeout=30) as client, sync_playwright() as playwright:
-        session = client.get("/api/session").json()
-        if mark["pid"] != session["pid"] or session["port"] != args.port:
-            raise ValueError("Unexpected server")
-        client.headers["X-Notebook"] = session["token"]
-        browser = playwright.chromium.launch(channel="chrome",headless=True)
-        print("Chrome", browser.version, args.phase, flush=True)
+    with managed(args.port, 30) as (browser, base, client):
+        print(args.phase, flush=True)
         {"before":before, "after":after, "personal":personal}[args.phase](browser, base, client)
-        browser.close()

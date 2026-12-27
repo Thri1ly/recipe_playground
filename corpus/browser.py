@@ -1,9 +1,7 @@
 """Read only on 8745. Write drills require a separate owned disposable instance."""
 import sys
-import json
-import httpx
-from playwright.sync_api import sync_playwright, expect
-from v14.browser_drill import choose, load, PATH, START
+from playwright.sync_api import expect
+from v14.browser_drill import choose, load, PATH, START, managed, shot as capture
 from . import HERE
 
 PORT={'show':8745, 'before':18747, 'after':18747}
@@ -12,9 +10,7 @@ OUT=HERE/'evidence'
 
 
 def shot(p,name):
-    p.wait_for_load_state("networkidle")
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    p.screenshot(path=OUT/(name+'.png'),animations="disabled")
+    capture(p, name, OUT)
 
 
 def run(browser,api,phase):
@@ -98,11 +94,5 @@ def run(browser,api,phase):
 
 if __name__=='__main__':
     mode=sys.argv[1]
-    port=PORT[mode]
-    BASE=f'http://127.0.0.1:{port}'
-    with httpx.Client(base_url=BASE,trust_env=False,timeout=90) as client,sync_playwright() as pw:
-        marker=json.loads((HERE.parent/f'.tools/demo-{port}/server-{port}.json').read_bytes())
-        session=client.get('/api/session').json()
-        assert marker['pid']==session['pid']
-        client.headers['X-Notebook']=session['token']
-        run(pw.chromium.launch(channel='chrome',headless=True),client,mode)
+    with managed(PORT[mode], 90) as (browser, BASE, client):
+        run(browser, client, mode)
