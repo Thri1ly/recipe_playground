@@ -9,7 +9,7 @@ from time import perf_counter
 import psutil
 
 
-def run(client, started):
+def run(client, started, *, family=False):
     metrics = {}
     outputs = {}
 
@@ -27,7 +27,12 @@ def run(client, started):
 
     log("startup", started, None)
     rows = request("book", "/api/recipes")["rows"]
-    assert len(rows) == 168 and all(r["photo"] for r in rows)
+    if family:
+        assert len(rows) == len({r["key"] for r in rows}) == 400
+        assert sum(r["photo"] for r in rows) == 168
+        assert all(r["photo"] or r["supplement"] for r in rows)
+    else:
+        assert len(rows) == 168 and all(r["photo"] for r in rows)
     for key, raw in (
         ("cold","鲜香番茄汤\n食材：番茄 150克、鸡蛋 2个、盐 2克\n步骤：\n1. 切块。\n2. 加水煮熟。"),
         ("fresh","家常土豆丝\n食材：土豆 200克、姜 3片、盐 1克\n步骤：\n1. 切丝。\n2. 翻炒至熟。"),
@@ -62,7 +67,11 @@ def run(client, started):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--family", action="store_true", help="检查当前 400 篇版")
+    args = parser.parse_args()
     start = perf_counter()
     from v14.prep.drill import server
     with tempfile.TemporaryDirectory() as tmp, server(Path(tmp)) as (client, port):
-        run(client, start)
+        run(client, start, family=args.family)
