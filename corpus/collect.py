@@ -22,6 +22,11 @@ def git(folder, *args):
     return subprocess.check_output(['git', '-C', CACHE / folder, *args])
 
 
+def read_csv(file):
+    with (HERE/file).open(encoding='utf-8-sig') as stream:
+        return list(csv.DictReader(stream))
+
+
 def export(file, rows):
     with (HERE / file).open('w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=rows[0], lineterminator='\n')
@@ -115,5 +120,5 @@ if __name__ == '__main__':
         export('candidates.csv',pool)
     else:
         assert data == json.loads((HERE/'sources.json').read_bytes())
-        assert pool == list(csv.DictReader((HERE/'candidates.csv').open(encoding='utf-8-sig')))
+        assert pool == read_csv('candidates.csv')
     print(len(pool),len(data))

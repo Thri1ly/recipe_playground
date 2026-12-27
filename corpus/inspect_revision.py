@@ -1,17 +1,14 @@
 """Produce a per-article audit using the real graph, and retain baseline observations."""
-from . import HERE
-from .collect import export
+from .collect import export, read_csv
 from v13.catalog import Catalog
 from v13.store import Kitchen,Snapshot
 from v13.library import Library,Request
 from v14.planner import category
-import csv
 from v13.food import families, GENERAL, PRODUCTS
 from v13.risk import RELATED
 
 def inspect():
-    c=Catalog()
-    lib=Library(c,Snapshot())
+    lib=Library(Catalog(),Snapshot())
     for q in ['花生过敏','对花生过敏','想吃鱼但花生过敏','不吃花生、牛奶','肉','禽肉','鱼','鱼汤']:
         x=lib.recommend(Request(text=q),Kitchen())
         print(q, x['intent'],len(x['results']))
@@ -29,12 +26,9 @@ def inspect():
                         首步=d['steps'][0]['text'],设备='、'.join(n for p in d['plans'] for n in p['names']),
                         来源=d['source'].get('url') or d['source']['source_path']))
     export('revision/articles.csv',out)
-    titles={row['菜名']:row for row in out if row['编号'] in c.versions}
-    def read(name):
-        with (HERE/name).open(encoding='utf-8-sig') as stream:
-            return list(csv.DictReader(stream))
+    titles={row['菜名']:row for row in out if row['编号'] in lib.catalog.versions}
     pending,protein=[],{}
-    for b,a in zip(read('bindings.csv'),read('anchors.csv'),strict=True):
+    for b,a in zip(read_csv('bindings.csv'),read_csv('anchors.csv'),strict=True):
         name=b['原词']
         assert b['食谱']==a['编号'] and name==a['原词'] and b['证据行']==a['摘要行']
         title=titles[b['菜名']]

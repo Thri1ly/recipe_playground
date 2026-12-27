@@ -1,12 +1,12 @@
 """Deterministic projection of reviewed facts. Never infer a closed ingredient list."""
-import json
+from v12.score import read, write
 import re
 from decimal import Decimal
 from collections import Counter
 from rdflib import Graph, URIRef, RDF, OWL, RDFS
 import pantry
 
-from v13.catalog import Catalog, R, T, digest, label, form_for_title
+from v13.catalog import Catalog, R, T, digest, form_for_title
 from v13.build import ALIASES, RecipeGraph, props, instance, put, quantity, unresolved
 from v13.food import families, PRODUCTS
 from . import C, FILES, HERE
@@ -51,13 +51,9 @@ def ingredient(base,g,k,name):
     return item,('配方隔离对齐' if target else '歧义待核' if ambiguous else '待核'),name
 
 
-def write(file,data):
-    (HERE/file).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
-
-
 def build():
     base = Catalog(extended=False)
-    sources = json.loads((HERE/'sources.json').read_bytes())
+    sources = read(HERE/'sources.json')
     g = Graph(bind_namespaces='none')
     for prefix,ns in [('c',C),('r',R),('t',T),('pantry',pantry.NS),('owl',OWL),('rdfs',RDFS),('rdf',RDF)]:
         g.bind(prefix,ns)
@@ -168,9 +164,9 @@ def build():
     assert len(records)==len(sources)
     export('index.csv',rows)
     export('bindings.csv',bindings)
-    write('records.json',records)
+    write(HERE/'records.json',records)
     (HERE/'recipes.ttl').write_bytes(g.serialize(format='turtle',encoding='utf8').rstrip()+b'\n')
-    write('lock.json',{p:digest((HERE/p).read_bytes()) for p in FILES})
+    write(HERE/'lock.json',{p:digest((HERE/p).read_bytes()) for p in FILES})
     print(len(records),len(g),Counter(r['对齐'] for r in bindings),Counter(r['类型'] for r in bindings))
 
 

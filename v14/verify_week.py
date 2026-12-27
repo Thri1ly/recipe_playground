@@ -2,7 +2,7 @@
 import argparse
 import csv
 from fractions import Fraction
-import json
+from v12.score import write
 from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
@@ -53,7 +53,7 @@ def record(path, w, times):
                    items=len(w["items"]), pending=len(w["pending"]),
                    distinct=len({d["family"] for s in w["slots"] for d in s["dishes"]}),
                    soups={k: o["title"] for k, o in w["options"].items() if o["features"]["soup"]})
-    (path / "summary.json").write_bytes((json.dumps(summary, indent=2, ensure_ascii=False) + "\n").encode())
+    write(path / "summary.json", summary)
 
 
 def measure():

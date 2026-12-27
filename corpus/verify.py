@@ -1,23 +1,23 @@
 """Structural replay, evidence coverage, reconciliation and full realization."""
 from collections import Counter
 from itertools import combinations
-import csv
 import json
 from rdflib import Graph, RDF
 from v13 import checks
-from v13.catalog import Catalog, R, ROOT, P, digest
+from v13.catalog import Catalog, R, ROOT
 from v13.library import Library, Request, line
 from v13.store import Kitchen, Snapshot
 from v13.risk import canonical
-from . import C,HERE
+from . import C
+from .collect import read_csv
 
 
 def validate(*, current=False):
     c=Catalog()
     lib=Library(c,Snapshot())
     graph=lib.graph
-    pool=list(csv.DictReader((HERE/'candidates.csv').open(encoding='utf-8-sig')))
-    items=list(csv.DictReader((HERE/'bindings.csv').open(encoding='utf-8-sig')))
+    pool=read_csv('candidates.csv')
+    items=read_csv('bindings.csv')
     print('pool',Counter((r['来源'],r['结论']) for r in pool))
     print('bindings',Counter(r['对齐'] for r in items),Counter(r['类型'] for r in items))
     print('alignment by spellings',len({r['原词'] for r in items}),len({r['原词'] for r in items if '待核' not in r['对齐']}))

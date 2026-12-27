@@ -1,9 +1,8 @@
 """Produce reproducible source pointers, without publishing source prose or photos."""
-import csv
 import json
 import re
 from collections import Counter
-from .collect import HERE, X, HOW, CARDS, git, export
+from .collect import HERE, X, HOW, CARDS, git, export, read_csv
 
 EQUIV = {
  '蒜':'蒜瓣 大蒜 蒜蓉 蒜头 蒜子 蒜末', '葱':'葱花 香葱 大葱 小葱 葱白',
@@ -39,7 +38,7 @@ def main():
         a,b = map(int,re.findall(r'\d+',src['locator'])[:2])
         raw[title] = {n:clean(lines[n-1]) for n in range(a,b+1) if not lines[n-1].startswith('!')}
     out=[]
-    for r in csv.DictReader((HERE/'bindings.csv').open(encoding='utf-8-sig')):
+    for r in read_csv('bindings.csv'):
         n,name,amount = r['菜名'],r['原词'],r['用量']
         if n in CARDS:
             tag='食谱卡序号'

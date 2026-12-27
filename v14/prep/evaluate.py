@@ -1,6 +1,6 @@
 """Reproduce A/B/C against a human line ledger, independently of menu generation."""
 from collections import Counter
-import csv
+from corpus.collect import read_csv
 from datetime import date
 import json
 import re
@@ -17,8 +17,7 @@ from .schedule import plan_meal, waits
 
 
 def menu():
-    with (ROOT/"v14/final/menu/week.csv").open(encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
+    return read_csv(ROOT/"v14/final/menu/week.csv")
 
 
 def fixed(lib):
