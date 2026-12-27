@@ -126,6 +126,12 @@ def actions(dish):
             if not found:
                 continue
             cut = "拍碎" if found[0].endswith("拍碎") else next(c for c in found.groups() if c)
+            # A second shape or a split portion may refer to a different use of
+            # the same ingredient. Keep the entire original step in that case.
+            shapes = {next(c for c in m.groups() if c)
+                      for s in dish["steps"] for p in patterns
+                      for m in p.finditer(re.sub(r"[\s*]", "", s["text"]))}
+            divided = re.search(r"切(?:成)?(?:薄|细|粗)?(?:片|丝|丁|段|块|末|圈)[和与、或再转](?:切)?(?:薄|细|粗)?(?:片|丝|丁|段|块|末|圈)|分[成作]?[两二三四]|余下|其余|另取|剩下|半份|一半", text)
             previous = "".join(s["text"] for s in dish["steps"][:step["index"]])
             cold = dish["form"] == "凉拌" or re.search("调汁|蘸料|蘸汁|生吃|即食|凉拌", text) or step["parallel"]
             hygiene = ("即食" if cold else "待加热") if k["group"] == "鲜蔬" else k["group"]
@@ -135,7 +141,7 @@ def actions(dish):
                 independent = not re.search(term, previous + text[:found.start()]) and not re.search(
                     r"熟|腌|焯|炸|出锅|煮后|之后|再切|冷却|泡发|蒸", text)
             # Negative evidence wins: no moving a cooked component or splitting a dependent transformation.
-            if (re.search("熟|冷却|晾凉|之后|煎|炸|蒸|炒|腌|过水|焯", text[:found.start()])
+            if (len(shapes) > 1 or divided or re.search("熟|冷却|晾凉|之后|煎|炸|蒸|炒|腌|过水|焯", text[:found.start()])
                     or re.search(term, previous) or re.search("分两|一部分|另一半|留一半|取一半", text)
                     or sum(v["name"] == name for v in dish["uses"]) != 1):
                 independent = False

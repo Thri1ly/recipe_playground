@@ -40,7 +40,7 @@ function hero(){
  for(const k of ['prev','next']){$(k).setAttribute('aria-label',k==='prev'?'上一道':'下一道');$(k).onclick=()=>{slide=(slide+(k==='prev'?2:1))%3;hero()}}
 }
 function dishImage(r,view){
- if(!r.photo)return art(r);
+ if(!r.photo)return art(r)+(r.supplement&&view!=='mini'?'<span class="aiNote" title="此菜暂无授权配图">插画占位</span>':'');
  const path='/static/photos/'+(r.ai_photo?'ai/':'')+encodeURIComponent(r.key)+'.webp';
  const label=view==='mini'?'AI':view==='detail'?'AI 生成示意 · 配料以原文为准':'AI 示意';
  const note=r.ai_photo?`<span class="aiNote" title="AI 生成示意，配料以食谱为准">${label}</span>`:'';
@@ -85,7 +85,7 @@ const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r
  '鱼虾海鲜':r=>r.seafood, '蔬菜':r=>r.vegetable,
  '汤羹':r=>r.form==='汤羹', '主食':r=>r.kind==='主食',
  '30 分钟内':r=>r.minutes&&r.minutes<=30};
-const bookRules={'鱼虾海鲜':'荤菜或汤中，前两项主要投料有鱼、虾或贝类。不计水、盐、常用油、虾皮、干贝和可选料。面皮包馅主食另列。',
+const bookRules={'鱼虾海鲜':'荤菜或汤中，前两项主要投料有鱼、虾、蟹、头足类或贝类。不计水、盐、常用油、虾皮、干贝和可选料。面皮包馅主食另列。',
  '蔬菜':'以蔬菜为主的菜，前两项主要投料有蔬菜。可能含蛋、动物油或复合调料。查蛋奶素请用智能推荐的「素菜」。',
  '30 分钟内':'仅计明确总时长，估时和未知时长不参与筛选。'};
 function indexRecipe(r){
@@ -205,14 +205,14 @@ function kcal(n){
 async function detail(key){
  const d=await api('recipes/'+key);
  const origin=d.private?(d.source.url||'本地摘文')+' '+(d.source.fetched_at||''):d.supplement?d.source.author+' · '+d.source.locator+' · '+d.source.license:'HowToCook · '+d.key+' · '+d.source.source_path;
- sheet(d.title,(d.photo?'<div class="detailPicture">'+dishImage(d,'detail')+'</div>':'')+
- meta(d)+(d.supplement?'<p class="notice">来源做法摘要 · '+(d.source.servings==='-'?'人数未明':esc(d.source.servings)+' 人份')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source.url)+'">查看原文 ↗</a><br>可选和替代项见步骤。计时以实际熟度为准，未注明时点的备料请查原文。</p>':'')+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
+ sheet(d.title,(d.photo||d.supplement?'<div class="detailPicture">'+dishImage(d,'detail')+'</div>':'')+
+ meta(d)+(d.supplement?'<p class="notice">来源做法摘要 · '+(d.source.servings==='-'?'人数未明':esc(d.source.servings)+' 人份')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source.url)+'">查看原文 ↗</a><br>'+(d.source.code?esc(d.source.author)+' · '+esc(d.source.license)+'<br>'+esc(d.source.note||'')+' 按原方规格选料，复合配方及过敏原请核标签。':'可选和替代项见步骤。')+'计时以实际熟度为准，未注明时点的备料请查原文。</p>':'')+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
  (d.private?'<div class="actions">'+(d.lineage?'':button('change','修改食谱'))+button('delete','删除','warn')+'</div>':'')+
  '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+(d.supplement?' · L 为摘要行号':d.lineage?' · L 为改良稿行号':' · L 为原文行号')+'</small>'+
  d.ingredients.map(i=>'<div class="row"><b>'+esc(i.name)+(i.optional?'（可选）':'')+'</b><span>'+esc(i.amount)+'　<small>L'+i.line+'</small></span></div>').join('')+
  '<h3>需要的厨具</h3>'+esc(d.plans.map(p=>p.names.join('、')+(p.complete?'':'（未核全）')).join(' 或 ')||'未知')+
  '<h3>厨房核查</h3>'+comparison(d)+'<small>仅核对已登记成分，不能证明成品安全。</small>'+
- (d.source.note?'<p>附注 · '+esc(d.source.note)+'</p>':'')+'<h3>'+(d.lineage?'改良稿步骤':'制作步骤')+'</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
+ (d.source.note&&!d.source.code?'<p>附注 · '+esc(d.source.note)+'</p>':'')+'<h3>'+(d.lineage?'改良稿步骤':'制作步骤')+'</h3><ol>'+d.steps.map(s=>'<li>'+esc(s.text)+' <small>L'+s.line+'</small></li>').join('')+
  '</ol><h3>'+(d.supplement?'来源与摘要':d.lineage?'改良稿记录':'来源与原文')+'</h3><small>'+esc(d.lineage?'实验室生成，非底菜原文':origin)+'</small><details><summary>'+(d.supplement?'核对摘要与定位':d.lineage?'逐行核对改良稿':'逐行核对原文')+'</summary><div class="evidence">'+esc(d.lines.map((l,n)=>(n+1)+'　'+l).join('\n'))+'</div></details>');
  if(d.private){
   if(!d.lineage)$('change').onclick=()=>edit(d);

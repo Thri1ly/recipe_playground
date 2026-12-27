@@ -77,6 +77,30 @@ p:food_三文鱼 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_上海青 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#id483edd5f00ef06d> ;
+    p:initial "未预洗" ;
+    p:name "上海青" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_中虾 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i6d626b016a98116dc85e5f92> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "中虾" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_五花肉 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -101,6 +125,80 @@ p:food_南瓜 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_卷心菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i6c1dd7ce62d50239> ;
+    p:initial "未预洗" ;
+    p:name "卷心菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_去头虾 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#idfc37ef2a654699e22e6aae7> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "去头虾" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_去皮鸡排 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i5533b145314e37db6a99552e> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "去皮鸡排" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_去皮鸡柳 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i0c295483cb91709a4052b113> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "去皮鸡柳" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_去皮鸡肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i8ec6fae738503a509987d270> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "去皮鸡肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_去皮鸡胸肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i71e10229bc372b2a3256310f>,
+        <http://example.org/ontology/recipe/corpus#i9de73d7f2afaaa688c37850d>,
+        <http://example.org/ontology/recipe/corpus#ic8995e286b90ab8e110fc26d> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "去皮鸡胸肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_土豆 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -112,6 +210,18 @@ p:food_土豆 a p:Handling ;
     p:name "土豆" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
+
+p:food_墨鱼片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ice6c205b1c9740ae34c7dfed> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "墨鱼片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
 
 p:food_大白菜 a p:Handling ;
     p:action p:流水洗 ;
@@ -137,6 +247,30 @@ p:food_大葱 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_大葱叶 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#if4b17b96fbc24e02a1f379e4> ;
+    p:initial "未预洗" ;
+    p:name "大葱叶" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_大鱼头 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1c63849a9783d95aa4caf3ea> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "大鱼头" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_姜 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -149,18 +283,63 @@ p:food_姜 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_姜末 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient p:term_姜末 ;
+    p:initial "未预洗" ;
+    p:name "姜末" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_嫩豆腐 a p:Handling ;
     p:action p:分器具 ;
     p:cites p:who ;
     p:condition "按包装核实即食或需加热" ;
     p:group "其他" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#ibeb244a3620789b0c7622fe2>,
+    p:ingredient <http://example.org/ontology/recipe/corpus#i254c9e17cd9ac760851381a8>,
+        <http://example.org/ontology/recipe/corpus#i28de841a3ccd9c98cb19a0d4>,
+        <http://example.org/ontology/recipe/corpus#i6209519d8b786ec2023094d6>,
+        <http://example.org/ontology/recipe/corpus#ib435f6864e7c0714d790c5da>,
+        <http://example.org/ontology/recipe/corpus#ibc10ab859adf7b3cd0d69e53>,
+        <http://example.org/ontology/recipe/corpus#ibd2314668f68b6e979a4d2e3>,
+        <http://example.org/ontology/recipe/corpus#ibeb244a3620789b0c7622fe2>,
         <http://example.org/ontology/recipe/corpus#iea8450e05c689b589156df0e>,
+        <http://example.org/ontology/recipe/corpus#iee348e78226693c16a559843>,
+        <http://example.org/ontology/recipe/corpus#if655aceaeaaeb9d79e189836>,
+        <http://example.org/ontology/recipe/corpus#ife51cd3b79980c8f698b70be>,
         <http://example.org/ontology/recipe/pantry#icbdc64bd38d3ffbf> ;
     p:initial "包装待核" ;
     p:name "嫩豆腐" ;
     p:risk "交叉污染" ;
     p:target "分装" .
+
+p:food_小松菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i610a8c31c633443e> ;
+    p:initial "未预洗" ;
+    p:name "小松菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_小白菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i64bf5631af186558> ;
+    p:initial "未预洗" ;
+    p:name "小白菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
 
 p:food_小米辣 a p:Handling ;
     p:action p:流水洗 ;
@@ -186,6 +365,18 @@ p:food_小葱 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_小虾仁 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i7618268e9859850dd2cf5fd4> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "小虾仁" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_山药 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -197,6 +388,30 @@ p:food_山药 a p:Handling ;
     p:name "山药" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
+
+p:food_带壳虾 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i195357cde618412fdee68cbd> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "带壳虾" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_带骨厚猪排 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i9c5b702027625e0dc714bbff> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "带骨厚猪排" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
 
 p:food_干木耳 a p:Handling ;
     p:action p:核实泡发 ;
@@ -228,11 +443,38 @@ p:food_干香菇 a p:Handling ;
     p:cites p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
-    p:ingredient p:term_干香菇 ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i4e8a5a44695632513bc63da9>,
+        <http://example.org/ontology/recipe/corpus#i51da63c0cfdffbf2d69b4db6>,
+        <http://example.org/ontology/recipe/corpus#i560a4cceeb4730c2cf2b8697> ;
     p:initial "干" ;
     p:name "干香菇" ;
     p:risk "久泡产毒" ;
     p:target "尽快熟制" .
+
+p:food_平菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i7f5f451d672a36fa> ;
+    p:initial "包装待核" ;
+    p:name "平菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_扇贝柱 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ia28f94bc8035ff1ad5694062>,
+        <http://example.org/ontology/recipe/corpus#ibdd9dfb82ffb91af8b4b0fae>,
+        <http://example.org/ontology/recipe/corpus#ifbbebeaf515d4201c3ff6857> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "扇贝柱" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
 
 p:food_排骨 a p:Handling ;
     p:action p:分板 ;
@@ -249,6 +491,18 @@ p:food_排骨 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_日本竹荚鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i97b697b260e4b1c8> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "日本竹荚鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
@@ -262,6 +516,41 @@ p:food_木耳 a p:Handling ;
     p:risk "久泡产毒" ;
     p:target "尽快熟制" .
 
+p:food_杏鲍菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#iab4e040ae1a0cf8d> ;
+    p:initial "包装待核" ;
+    p:name "杏鲍菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_樱桃番茄 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i3fdfb86487cc9bd2> ;
+    p:initial "未预洗" ;
+    p:name "樱桃番茄" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_比目鱼片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i401adbb71fdd6e6ed8e4988f> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "比目鱼片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_毛豆 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -271,6 +560,30 @@ p:food_毛豆 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe/pantry#i6ed0acd295e123cb> ;
     p:initial "未预洗" ;
     p:name "毛豆" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_水菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ia82869b9d8c832ad> ;
+    p:initial "未预洗" ;
+    p:name "水菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_油麦菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i2ea2922adf8e2e05> ;
+    p:initial "未预洗" ;
+    p:name "油麦菜" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -347,6 +660,58 @@ p:food_牛肉末 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_牛肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i45ee95a7fc664498a23c284e>,
+        <http://example.org/ontology/recipe/corpus#i77e7c84ce07462e77935f455>,
+        <http://example.org/ontology/recipe/corpus#icf6ac50e29d4229f955b1ec0> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "牛肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_牛肩肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i06170e12de9ba876b40bcb95>,
+        <http://example.org/ontology/recipe/corpus#ia5a108e753f058e9de0aba36>,
+        <http://example.org/ontology/recipe/corpus#ia8cb7d3432d5fd84671b75b7> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "牛肩肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_牛腹肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#iec7ff4f8c0a34c0683609575> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "牛腹肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_牛腿肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i9d28455f0a71a046909f5f2d> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "牛腿肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_牛里脊 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -359,6 +724,42 @@ p:food_牛里脊 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_猪后腿肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i002b77f1001df1a0> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪后腿肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪排骨 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i3e161eaf2f23da30> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪排骨" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪瘦肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient p:term_猪瘦肉 ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪瘦肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_猪肉 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -368,6 +769,90 @@ p:food_猪肉 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe#I21> ;
     p:initial "鲜冷藏或冷冻" ;
     p:name "猪肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪肉末 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i21eb00ef74456251> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪肉末" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i0592c548984268187cc135c4>,
+        <http://example.org/ontology/recipe/corpus#i395e2356142bc5ae46c9d265>,
+        <http://example.org/ontology/recipe/corpus#i4c81936fc2f1d5aedace7cbe>,
+        <http://example.org/ontology/recipe/corpus#i7a570e36b7d55f6dc9e6ed2b>,
+        <http://example.org/ontology/recipe/corpus#i95267ab560acd7eafb0dd5a0>,
+        <http://example.org/ontology/recipe/corpus#i96d855c021f70a4d15fa7626>,
+        <http://example.org/ontology/recipe/corpus#ia073f5656af9ae768be31961>,
+        <http://example.org/ontology/recipe/corpus#ia0d812bc533023b8bbea0244>,
+        <http://example.org/ontology/recipe/corpus#ia381c1fd2599a7cccdfc2f44>,
+        <http://example.org/ontology/recipe/corpus#icc3549edc144fb70c881f7f0> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪肋排 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i7e7fee024d9f257e> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪肋排" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪肩肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i4434b1a3b8035ddb4a41bdb6>,
+        <http://example.org/ontology/recipe/corpus#i9a51ffe66fa1a610a9909768> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪肩肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪里脊 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i1794a5c0133cf7ef> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪里脊" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_猪里脊片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i658d4475e7df15ddeaa42e77>,
+        <http://example.org/ontology/recipe/corpus#i7957de1d348cfed7ba0728fe>,
+        <http://example.org/ontology/recipe/corpus#ic105d6009e579dc0f9506e16> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪里脊片" ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
@@ -389,12 +874,67 @@ p:food_玉米粒 a p:Handling ;
         p:produce ;
     p:condition "未标注预洗即食且未清洗" ;
     p:group "鲜蔬" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i81d5c33f92785602f2220a20>,
-        <http://example.org/ontology/recipe/corpus#ibc854a1e9654d18e96561e28> ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1125847869a48c05ee0b3a65>,
+        <http://example.org/ontology/recipe/corpus#i4167607c90edb05970b59e2b>,
+        <http://example.org/ontology/recipe/corpus#i81d5c33f92785602f2220a20>,
+        <http://example.org/ontology/recipe/corpus#i8df88f63267ca6363ff5c984>,
+        <http://example.org/ontology/recipe/corpus#i8f1d7fed02e0e2763c7f67e6>,
+        <http://example.org/ontology/recipe/corpus#ibc854a1e9654d18e96561e28>,
+        <http://example.org/ontology/recipe/corpus#ifd4344f4baea65da385491fa> ;
     p:initial "未预洗" ;
     p:name "玉米粒" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
+
+p:food_甜豆 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i3df4a7f0dada1994d8c45a19>,
+        <http://example.org/ontology/recipe/corpus#i4947fb021df0287ac1e9fed1> ;
+    p:initial "未预洗" ;
+    p:name "甜豆" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_生菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe#I58> ;
+    p:initial "未预洗" ;
+    p:name "生菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_瘦牛肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i9cd6ac2f2a054653cbbe4d86> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "瘦牛肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_瘦牛腿肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i3f8727f3ac2256e63311f398>,
+        <http://example.org/ontology/recipe/corpus#i5d5f87925ef89579d9667043> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "瘦牛腿肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
 
 p:food_瘦肉 a p:Handling ;
     p:action p:分板 ;
@@ -411,17 +951,115 @@ p:food_瘦肉 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_瘦黑猪肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i6e92bcccd069033ddee35a83> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "瘦黑猪肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_白洋葱 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i6e5fbfaaba68c4d2> ;
+    p:initial "未预洗" ;
+    p:name "白洋葱" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_白灵菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1633536f39b123bf0633c2b3>,
+        <http://example.org/ontology/recipe/corpus#ib9fae6da29f1d973189eb539> ;
+    p:initial "包装待核" ;
+    p:name "白灵菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_白玉菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i3f7ae267e3ddcd95> ;
+    p:initial "包装待核" ;
+    p:name "白玉菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_白瓜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i270e85d272dca5126091e9dc> ;
+    p:initial "未预洗" ;
+    p:name "白瓜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_白肉鱼片 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
         p:sea ;
     p:condition "冷冻时冷藏解冻，按包装核实" ;
     p:group "生水产" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i9d9247ff8e8e742b86af4ac2> ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i5c5038c24fde23a2385204f3>,
+        <http://example.org/ontology/recipe/corpus#i9d9247ff8e8e742b86af4ac2> ;
     p:initial "鲜活或冷冻" ;
     p:name "白肉鱼片" ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
+
+p:food_白菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1ec8b5889e49e0ef773bca7f>,
+        <http://example.org/ontology/recipe/corpus#i2d594ee23e5a445815cb12e3>,
+        <http://example.org/ontology/recipe/corpus#i4df6eb66119e2660e7a6bac4>,
+        <http://example.org/ontology/recipe/corpus#i54b50fa4801dab805f18d6b6>,
+        <http://example.org/ontology/recipe/corpus#i55791ee8c77998e9fa7dca24>,
+        <http://example.org/ontology/recipe/corpus#i58fcda8f262b5493f325e705>,
+        <http://example.org/ontology/recipe/corpus#i66f50c0e7990cf287e6da8ee>,
+        <http://example.org/ontology/recipe/corpus#i75684dfb06ddc1d20a650b1c>,
+        <http://example.org/ontology/recipe/corpus#ia6132c2f6caced41e6edcba1>,
+        <http://example.org/ontology/recipe/corpus#icb68378d50a54bda5bcc704c>,
+        <http://example.org/ontology/recipe/corpus#ide816dd5f665aa0ae9402f84>,
+        <http://example.org/ontology/recipe/corpus#ie000648296e19021149db6d5>,
+        <http://example.org/ontology/recipe/corpus#iea5941f3eae74eabc044d560>,
+        <http://example.org/ontology/recipe/corpus#iedba29d9e264394cf97f8e93>,
+        <http://example.org/ontology/recipe/corpus#iffe31c22d7b8cb2eca2b3e3d> ;
+    p:initial "未预洗" ;
+    p:name "白菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_白萝卜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ic6db9ddf89b23c19> ;
+    p:initial "未预洗" ;
+    p:name "白萝卜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
 
 p:food_皮蛋 a p:Handling ;
     p:action p:分器具 ;
@@ -439,16 +1077,80 @@ p:food_皮蛋 a p:Handling ;
     p:risk "交叉污染" ;
     p:target "分装" .
 
+p:food_真姬菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1fad127525892873be7c861c>,
+        <http://example.org/ontology/recipe/corpus#i2200fc6ea8ca5158e72c12e2>,
+        <http://example.org/ontology/recipe/corpus#i23886dbb6852371a51d198d1>,
+        <http://example.org/ontology/recipe/corpus#i2ea0e7d58723f5c5e8242dea>,
+        <http://example.org/ontology/recipe/corpus#i38457afe74764a7518401670>,
+        <http://example.org/ontology/recipe/corpus#i4feaca08d190bcc17090bec6>,
+        <http://example.org/ontology/recipe/corpus#i5a5afd52c543422f42a7aa9c>,
+        <http://example.org/ontology/recipe/corpus#i625becc97be030a6830765e7>,
+        <http://example.org/ontology/recipe/corpus#i8041533d86dedf2f631d3f33>,
+        <http://example.org/ontology/recipe/corpus#i8a06ee3cc22b4b9a48da6cbd>,
+        <http://example.org/ontology/recipe/corpus#i8f9b8107295089c6aa69b4df>,
+        <http://example.org/ontology/recipe/corpus#i9cf8e2de689813d5022087c9>,
+        <http://example.org/ontology/recipe/corpus#icc8366103bc6b045e8e1c605>,
+        <http://example.org/ontology/recipe/corpus#ieab4ff203e0e1c448be3115e> ;
+    p:initial "包装待核" ;
+    p:name "真姬菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_秋葵 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i6629e4ee443cb3c2> ;
+    p:initial "未预洗" ;
+    p:name "秋葵" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_竹荚鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i97b697b260e4b1c8> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "竹荚鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_红椒 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
         p:produce ;
     p:condition "未标注预洗即食且未清洗" ;
     p:group "鲜蔬" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i6f31ae8453cd130d397edebf>,
-        <http://example.org/ontology/recipe/corpus#i91bd8b2a932125bacf06e2d2> ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i14b56e67fb5cc393a7f57301>,
+        <http://example.org/ontology/recipe/corpus#i6f31ae8453cd130d397edebf>,
+        <http://example.org/ontology/recipe/corpus#i91bd8b2a932125bacf06e2d2>,
+        <http://example.org/ontology/recipe/corpus#i93b60b38c97f6d0fe8f99816>,
+        <http://example.org/ontology/recipe/corpus#i9623e474cd4dd6c4e5cbf14c>,
+        <http://example.org/ontology/recipe/corpus#id6066b4b8c1b7eeefd68fc8b> ;
     p:initial "未预洗" ;
     p:name "红椒" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_红甜椒 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#iac76b3a72b004582> ;
+    p:initial "未预洗" ;
+    p:name "红甜椒" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -476,6 +1178,43 @@ p:food_羊肉 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_羊肉片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ia7ddae5b4b6c073b0a910cb4> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "羊肉片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_老豆腐 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i1b373d9fe9108c0adb16d650>,
+        <http://example.org/ontology/recipe/corpus#i270da32c490da35223a98a33>,
+        <http://example.org/ontology/recipe/corpus#i33dae0cba8f8b989f7bc052c>,
+        <http://example.org/ontology/recipe/corpus#i4753534ced0c6f5982f43149>,
+        <http://example.org/ontology/recipe/corpus#i60b9032eb11649cc959bb6bf>,
+        <http://example.org/ontology/recipe/corpus#i683275123b57f189a0a3d3bb>,
+        <http://example.org/ontology/recipe/corpus#i7751ba4eaa1d34b5101342b6>,
+        <http://example.org/ontology/recipe/corpus#i77c6830153dd80d6d7a6ffcb>,
+        <http://example.org/ontology/recipe/corpus#ia5de6cadbc79afaf03c9c8b8>,
+        <http://example.org/ontology/recipe/corpus#ib0cf6d740abc6312f3c3f101>,
+        <http://example.org/ontology/recipe/corpus#ic5869dfa339a2bd657f80393>,
+        <http://example.org/ontology/recipe/corpus#ic634cbc0804f3d565bd12446>,
+        <http://example.org/ontology/recipe/corpus#icec8d3a6c894dfff17b88e17>,
+        <http://example.org/ontology/recipe/corpus#id2f182779bf62804f6deeb1b>,
+        <http://example.org/ontology/recipe/pantry#i081200835fbeddb7> ;
+    p:initial "包装待核" ;
+    p:name "老豆腐" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
 p:food_肉 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -502,6 +1241,18 @@ p:food_肉末 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_肥牛片 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ifcc48c71e350cd7bff984fb0> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "肥牛片" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_胡萝卜 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -511,6 +1262,41 @@ p:food_胡萝卜 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe#Newdd1a68cb2c35fb> ;
     p:initial "未预洗" ;
     p:name "胡萝卜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_舞茸 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#icb4f7ba52c8ccce6> ;
+    p:initial "包装待核" ;
+    p:name "舞茸" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_芥蓝 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ice22084833c042ae> ;
+    p:initial "未预洗" ;
+    p:name "芥蓝" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_芦笋 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#icc6920b381207106> ;
+    p:initial "未预洗" ;
+    p:name "芦笋" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -537,6 +1323,18 @@ p:food_花菜 a p:Handling ;
     p:name "花菜" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
+
+p:food_花蛤 a p:Handling ;
+    p:action p:核实净化 ;
+    p:cites p:sea,
+        p:shell ;
+    p:condition "活双壳贝类" ;
+    p:group "贝类" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ia3505093ffc6f5db> ;
+    p:initial "净化情况待核" ;
+    p:name "花蛤" ;
+    p:risk "吐沙不能杀菌" ;
+    p:target "待熟制" .
 
 p:food_芹菜 a p:Handling ;
     p:action p:流水洗 ;
@@ -574,6 +1372,18 @@ p:food_茄子 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_茼蒿 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i57ccfe5ab6fe45ce> ;
+    p:initial "未预洗" ;
+    p:name "茼蒿" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_荷兰豆 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -595,6 +1405,18 @@ p:food_荸荠 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe/pantry#i121cd60d07f33027> ;
     p:initial "未预洗" ;
     p:name "荸荠" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_莲藕 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i992beda3c634d8b4> ;
+    p:initial "未预洗" ;
+    p:name "莲藕" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -658,6 +1480,18 @@ p:food_蒜 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_蒜末 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient p:term_蒜末 ;
+    p:initial "未预洗" ;
+    p:name "蒜末" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_蒜苔 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -670,13 +1504,26 @@ p:food_蒜苔 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_蒜蓉 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient p:term_蒜蓉 ;
+    p:initial "未预洗" ;
+    p:name "蒜蓉" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_蘑菇 a p:Handling ;
     p:action p:分器具 ;
     p:cites p:who ;
     p:condition "按包装核实即食或需加热" ;
     p:group "其他" ;
     p:ingredient <http://example.org/ontology/recipe/corpus#i044d42f93d1a81a6a8b85f54>,
-        <http://example.org/ontology/recipe/corpus#i7d838067af9787c86461c019> ;
+        <http://example.org/ontology/recipe/corpus#i7d838067af9787c86461c019>,
+        <http://example.org/ontology/recipe/corpus#i8e03db4f2bc81bef3d1bd9af> ;
     p:initial "包装待核" ;
     p:name "蘑菇" ;
     p:risk "交叉污染" ;
@@ -741,6 +1588,18 @@ p:food_蛤蜊 a p:Handling ;
     p:risk "吐沙不能杀菌" ;
     p:target "待熟制" .
 
+p:food_蟹肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ibf127a835dfc3986b7694bef> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "蟹肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_西兰花 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
@@ -750,6 +1609,18 @@ p:food_西兰花 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe/pantry#i4f57545fed995c3e> ;
     p:initial "未预洗" ;
     p:name "西兰花" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_西兰花梗 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i354cdb2f98eae3ffde385dd0> ;
+    p:initial "未预洗" ;
+    p:name "西兰花梗" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -765,12 +1636,25 @@ p:food_西红柿 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_西芹 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#if5a8be326b3b1ff2> ;
+    p:initial "未预洗" ;
+    p:name "西芹" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_豆腐 a p:Handling ;
     p:action p:分器具 ;
     p:cites p:who ;
     p:condition "按包装核实即食或需加热" ;
     p:group "其他" ;
     p:ingredient <http://example.org/ontology/recipe#New4fc10d8f397780_R26>,
+        <http://example.org/ontology/recipe/corpus#i8d2d967b9e141e3a87b3c7a7>,
         <http://example.org/ontology/recipe/corpus#i9a30f4368d75b3cd39a7ca44>,
         <http://example.org/ontology/recipe/corpus#id3b81a56d4794d0ff57c2088>,
         <http://example.org/ontology/recipe/corpus#ie62b0e7dc76aed97e316b358>,
@@ -779,6 +1663,45 @@ p:food_豆腐 a p:Handling ;
     p:name "豆腐" ;
     p:risk "交叉污染" ;
     p:target "分装" .
+
+p:food_豆芽 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i06405d6425d909b920bce0fd>,
+        <http://example.org/ontology/recipe/corpus#i1e7a818b208cc0473aa6aafc>,
+        <http://example.org/ontology/recipe/corpus#i2fb115e00685f69da14f149c>,
+        <http://example.org/ontology/recipe/corpus#i387f81de6f5ae120f11cf9be>,
+        <http://example.org/ontology/recipe/corpus#i3cc483c6a4b6080aa63ab2bb>,
+        <http://example.org/ontology/recipe/corpus#i4163654d05bfb8b67a2f22a1>,
+        <http://example.org/ontology/recipe/corpus#i6c4f3e202160c2cffde5dcee>,
+        <http://example.org/ontology/recipe/corpus#i7919a22b2415cefae03a3e4f>,
+        <http://example.org/ontology/recipe/corpus#ib117c7212bab3ae878c22d45>,
+        <http://example.org/ontology/recipe/corpus#ibabe7e7807d6b8fd590bf0c0>,
+        <http://example.org/ontology/recipe/corpus#id784308338dde75b664026fb>,
+        <http://example.org/ontology/recipe/corpus#ie48a2418786f957af4d00873>,
+        <http://example.org/ontology/recipe/corpus#ie5e3d3ec33feb3a74da5ec63>,
+        <http://example.org/ontology/recipe/corpus#ie9003d97ca6312d6dddbfbd1>,
+        <http://example.org/ontology/recipe/corpus#if08b6dea2c5f2222e83e4ed1>,
+        <http://example.org/ontology/recipe/corpus#iff37ab56b1bb60e13c439258> ;
+    p:initial "未预洗" ;
+    p:name "豆芽" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_豌豆苗 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ibfb4b5e4514945b5> ;
+    p:initial "未预洗" ;
+    p:name "豌豆苗" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
 
 p:food_里脊肉 a p:Handling ;
     p:action p:分板 ;
@@ -814,19 +1737,122 @@ p:food_银耳 a p:Handling ;
     p:risk "久泡产毒" ;
     p:target "尽快熟制" .
 
+p:food_银鲑 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i7735d0848add09b6b8cb2083> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "银鲑" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_长红椒 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ib2506033d4cc329e3e85288a> ;
+    p:initial "未预洗" ;
+    p:name "长红椒" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_长茄子 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#idfd22eace0119554> ;
+    p:initial "未预洗" ;
+    p:name "长茄子" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_长黄瓜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#ic97956a98345fb324c2ecee3> ;
+    p:initial "未预洗" ;
+    p:name "长黄瓜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
 p:food_青椒 a p:Handling ;
     p:action p:流水洗 ;
     p:cites p:clean,
         p:produce ;
     p:condition "未标注预洗即食且未清洗" ;
     p:group "鲜蔬" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i493b60864b1b394253527c16>,
+    p:ingredient <http://example.org/ontology/recipe/corpus#i10a3d16d84a778963d2f0f71>,
+        <http://example.org/ontology/recipe/corpus#i412bb36ec38f60a7e6a065e1>,
+        <http://example.org/ontology/recipe/corpus#i421704909d5a44af70fd3855>,
+        <http://example.org/ontology/recipe/corpus#i493b60864b1b394253527c16>,
+        <http://example.org/ontology/recipe/corpus#i635e5909806f28b62ce60e88>,
+        <http://example.org/ontology/recipe/corpus#i66200afd141937481cb20e0f>,
+        <http://example.org/ontology/recipe/corpus#i77b5fb23eeb907d0131609af>,
+        <http://example.org/ontology/recipe/corpus#i782f1d4e64b0078260194792>,
+        <http://example.org/ontology/recipe/corpus#i8233a16cf549f30786fca05d>,
+        <http://example.org/ontology/recipe/corpus#i87abf048e437a403dfc53d29>,
         <http://example.org/ontology/recipe/corpus#iaacaf7b3f6798bdee7f103c9>,
+        <http://example.org/ontology/recipe/corpus#iad2d0e698dc8e9d50dbf5c94>,
+        <http://example.org/ontology/recipe/corpus#ibfc3c4760e177cb9c6ffc942>,
+        <http://example.org/ontology/recipe/corpus#ibfcf30b77e308cb141f0dde8>,
+        <http://example.org/ontology/recipe/corpus#id270117eeb0a86bf5453d85c>,
+        <http://example.org/ontology/recipe/corpus#id7252c126797248bc79009ec>,
         <http://example.org/ontology/recipe/corpus#idb12ab7dcadd5b18c363cbda>,
         <http://example.org/ontology/recipe/corpus#idbd368fddeda543cf776a745>,
-        <http://example.org/ontology/recipe/corpus#ied1cef9d40551e7ed04a3438> ;
+        <http://example.org/ontology/recipe/corpus#idea4babcb4fcab60d9a1a47e>,
+        <http://example.org/ontology/recipe/corpus#ied1cef9d40551e7ed04a3438>,
+        <http://example.org/ontology/recipe/corpus#iedfe6bfc48b47f59d7e89275>,
+        <http://example.org/ontology/recipe/corpus#ief5170a62266aabe1b169044>,
+        <http://example.org/ontology/recipe/corpus#iefc1086cf66f5f94eba06389>,
+        <http://example.org/ontology/recipe/corpus#if5390c8b5e42ab1e823a2563> ;
     p:initial "未预洗" ;
     p:name "青椒" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_青江菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#id483edd5f00ef06d> ;
+    p:initial "未预洗" ;
+    p:name "青江菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_青甜椒 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i64e305f7388dd445> ;
+    p:initial "未预洗" ;
+    p:name "青甜椒" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_青紫苏叶 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i37fa13abc100ea3feeec1f7e> ;
+    p:initial "未预洗" ;
+    p:name "青紫苏叶" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -842,6 +1868,18 @@ p:food_青菜 a p:Handling ;
         <http://example.org/ontology/recipe/corpus#iaf28a980d2ad244a2bb28dfd> ;
     p:initial "未预洗" ;
     p:name "青菜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_韭菜 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i6858a2bc60a0c6b4> ;
+    p:initial "未预洗" ;
+    p:name "韭菜" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -893,6 +1931,54 @@ p:food_香葱 a p:Handling ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
+p:food_鰤鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i06debd82f39eb35131dce4f0> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鰤鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鱼肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i6c953c89e4acf78d> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鱼肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鱿鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i5b708eb438c53d31> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鱿鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鱿鱼筒 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i989bdeb4fbc3d8d428c9e9e8> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鱿鱼筒" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_鲈鱼 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -904,6 +1990,30 @@ p:food_鲈鱼 a p:Handling ;
     p:name "鲈鱼" ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
+
+p:food_鲍鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i7e32ee51859b6825> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鲍鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鲜山药 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i8419bd1c1d0f201c6a92412a> ;
+    p:initial "鲜湿" ;
+    p:name "鲜山药" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
 
 p:food_鲜木耳 a p:Handling ;
     p:action p:核实泡发 ;
@@ -917,6 +2027,51 @@ p:food_鲜木耳 a p:Handling ;
     p:name "鲜木耳" ;
     p:risk "久泡产毒" ;
     p:target "尽快熟制" .
+
+p:food_鲜杂菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i42c5eb4a61682e2f8afa5f13> ;
+    p:initial "鲜湿" ;
+    p:name "鲜杂菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
+
+p:food_鲜虾 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe#New86902fa0e945aa> ;
+    p:initial "鲜湿" ;
+    p:name "鲜虾" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鲜香菇 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:who ;
+    p:condition "按包装核实即食或需加热" ;
+    p:group "其他" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i69427358507a4cfda3b1051c>,
+        <http://example.org/ontology/recipe/corpus#i932e131d7e6b815a737bfed1>,
+        <http://example.org/ontology/recipe/corpus#i9ba32fd78a6fb459bcf46f22>,
+        <http://example.org/ontology/recipe/corpus#i9d8c5182adafd3b526f8f453>,
+        <http://example.org/ontology/recipe/corpus#ia642833fafb479f39fd85836>,
+        <http://example.org/ontology/recipe/corpus#ib6b06de67e6922209e2f6be5>,
+        <http://example.org/ontology/recipe/corpus#ib9dbac6bad7b0bbf0e9f2974>,
+        <http://example.org/ontology/recipe/corpus#ic137b3b3f888a942fe039c78>,
+        <http://example.org/ontology/recipe/corpus#icbb9ba1915b9c5fe4c23571e>,
+        <http://example.org/ontology/recipe/corpus#ide48459dca37cb321d188d7a>,
+        <http://example.org/ontology/recipe/corpus#if5470d1514ef626991a1de36>,
+        <http://example.org/ontology/recipe/corpus#ife849d8c97805cd6c57c98ec> ;
+    p:initial "鲜湿" ;
+    p:name "鲜香菇" ;
+    p:risk "交叉污染" ;
+    p:target "分装" .
 
 p:food_鲤鱼 a p:Handling ;
     p:action p:分板 ;
@@ -942,6 +2097,18 @@ p:food_鲫鱼 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_鳕鱼 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:sea ;
+    p:condition "冷冻时冷藏解冻，按包装核实" ;
+    p:group "生水产" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ida5925abdc515eb4> ;
+    p:initial "鲜活或冷冻" ;
+    p:name "鳕鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_鳜鱼 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -951,6 +2118,19 @@ p:food_鳜鱼 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe/pantry#ic6f81c730156ad92> ;
     p:initial "鲜活或冷冻" ;
     p:name "鳜鱼" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鸡柳 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i5db5d3cfade72c66c76779df>,
+        <http://example.org/ontology/recipe/corpus#if4006adec45b4b98b3b31d32> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "鸡柳" ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
@@ -966,6 +2146,18 @@ p:food_鸡翅 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_鸡翅根 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i9ff0ae1a2b555de4> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "鸡翅根" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_鸡肉 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -975,6 +2167,30 @@ p:food_鸡肉 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe#I14> ;
     p:initial "鲜冷藏或冷冻" ;
     p:name "鸡肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鸡肉丸 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i84ff54a6637c14744854ce0d> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "鸡肉丸" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
+p:food_鸡肉末 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ice7b80c96f1802f2> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "鸡肉末" ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
@@ -1002,6 +2218,32 @@ p:food_鸡腿 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_鸡腿肉 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，腌制时保持冷藏" ;
+    p:group "生禽" ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i09413311bc218ee9633b616b>,
+        <http://example.org/ontology/recipe/corpus#i0e272abf91707f9d5e033cdf>,
+        <http://example.org/ontology/recipe/corpus#i24ea31a67b39a3e30601e911>,
+        <http://example.org/ontology/recipe/corpus#i62eb742a47dca1a2c9e9b5ed>,
+        <http://example.org/ontology/recipe/corpus#i65d693c9c07510d0efe51bc9>,
+        <http://example.org/ontology/recipe/corpus#i6695fc358abf6a6a0247959e>,
+        <http://example.org/ontology/recipe/corpus#i8222ba18e3c47f05491c6176>,
+        <http://example.org/ontology/recipe/corpus#i841cffe7f246f1f1ab1c7560>,
+        <http://example.org/ontology/recipe/corpus#i86cb7395b7e6a4e80aa7c11f>,
+        <http://example.org/ontology/recipe/corpus#i9f9496b6a5abf7e775c7a8f0>,
+        <http://example.org/ontology/recipe/corpus#ib6daea296d40c100a669cf35>,
+        <http://example.org/ontology/recipe/corpus#ide7cb77c56390d00bb455f68>,
+        <http://example.org/ontology/recipe/corpus#ie3856698029681d9bb8ec59c>,
+        <http://example.org/ontology/recipe/corpus#if22cb9f8ced5bfb90e3e7e98>,
+        <http://example.org/ontology/recipe/corpus#ifd73d2bcda2303d3dfc460fb> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "鸡腿肉" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_鸡蛋 a p:Handling ;
     p:action p:分器具 ;
     p:cites p:clean ;
@@ -1010,6 +2252,17 @@ p:food_鸡蛋 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe#I13> ;
     p:initial "未熟" ;
     p:name "鸡蛋" ;
+    p:risk "交叉污染" ;
+    p:target "待熟制" .
+
+p:food_鸡蛋白 a p:Handling ;
+    p:action p:分器具 ;
+    p:cites p:clean ;
+    p:condition "接触生蛋后清洁" ;
+    p:group "生蛋" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#i386365c9c00e36c0> ;
+    p:initial "未熟" ;
+    p:name "鸡蛋白" ;
     p:risk "交叉污染" ;
     p:target "待熟制" .
 
@@ -1034,6 +2287,30 @@ p:food_黄瓜 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe#Newe1337e15ca73d2> ;
     p:initial "未预洗" ;
     p:name "黄瓜" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_黄甜椒 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#iba71580dfb510df7> ;
+    p:initial "未预洗" ;
+    p:name "黄甜椒" ;
+    p:risk "表面污染" ;
+    p:target "洁净待切" .
+
+p:food_黄豆芽 a p:Handling ;
+    p:action p:流水洗 ;
+    p:cites p:clean,
+        p:produce ;
+    p:condition "未标注预洗即食且未清洗" ;
+    p:group "鲜蔬" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ia63b9e93e36c4a4a> ;
+    p:initial "未预洗" ;
+    p:name "黄豆芽" ;
     p:risk "表面污染" ;
     p:target "洁净待切" .
 
@@ -1102,9 +2379,9 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe#I50> a p:Food .
 
-<http://example.org/ontology/recipe#New4fc10d8f397780_R26> a p:Food .
+<http://example.org/ontology/recipe#I58> a p:Food .
 
-<http://example.org/ontology/recipe#New86902fa0e945aa> a p:Food .
+<http://example.org/ontology/recipe#New4fc10d8f397780_R26> a p:Food .
 
 <http://example.org/ontology/recipe#Newa64a92c8653029> a p:Food .
 
@@ -1130,75 +2407,397 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#i0476dd7e0d80caab3615583d> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i0592c548984268187cc135c4> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i06170e12de9ba876b40bcb95> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i06405d6425d909b920bce0fd> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i06debd82f39eb35131dce4f0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i09413311bc218ee9633b616b> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i0c295483cb91709a4052b113> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i0e272abf91707f9d5e033cdf> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i10a3d16d84a778963d2f0f71> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1125847869a48c05ee0b3a65> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i13abd12f46b9a20f06fa35e2> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i14b56e67fb5cc393a7f57301> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1633536f39b123bf0633c2b3> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i18b1e73db29eddc3341b90e0> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i195357cde618412fdee68cbd> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1b373d9fe9108c0adb16d650> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1c63849a9783d95aa4caf3ea> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i1d90c3b577e97053fae46f7f> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i1e7a818b208cc0473aa6aafc> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1ec8b5889e49e0ef773bca7f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i1fad127525892873be7c861c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i2200fc6ea8ca5158e72c12e2> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i23886dbb6852371a51d198d1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i24ea31a67b39a3e30601e911> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i254c9e17cd9ac760851381a8> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i270da32c490da35223a98a33> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i270e85d272dca5126091e9dc> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i28de841a3ccd9c98cb19a0d4> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i2d594ee23e5a445815cb12e3> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i2ea0e7d58723f5c5e8242dea> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i2fb115e00685f69da14f149c> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i327163c4a54656cc89b8ecb6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i33dae0cba8f8b989f7bc052c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i354cdb2f98eae3ffde385dd0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i37fa13abc100ea3feeec1f7e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i38457afe74764a7518401670> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i387f81de6f5ae120f11cf9be> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i395e2356142bc5ae46c9d265> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i3aaf679a83b60b96594cdc11> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i3b4351d938938f0eb8c76166> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i3cc483c6a4b6080aa63ab2bb> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i3df4a7f0dada1994d8c45a19> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i3f8727f3ac2256e63311f398> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i401adbb71fdd6e6ed8e4988f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i412bb36ec38f60a7e6a065e1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4163654d05bfb8b67a2f22a1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4167607c90edb05970b59e2b> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i421704909d5a44af70fd3855> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i42c5eb4a61682e2f8afa5f13> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4434b1a3b8035ddb4a41bdb6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i45ee95a7fc664498a23c284e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4753534ced0c6f5982f43149> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i493b60864b1b394253527c16> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4947fb021df0287ac1e9fed1> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i4c284c0922fbf7e453a8430c> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i4c81936fc2f1d5aedace7cbe> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4df6eb66119e2660e7a6bac4> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i4e83c12f595f235fc8dd288f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i4e8a5a44695632513bc63da9> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i4eecfb195f9bb003aea65cad> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i4feaca08d190bcc17090bec6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i51da63c0cfdffbf2d69b4db6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i54b50fa4801dab805f18d6b6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i5533b145314e37db6a99552e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i55791ee8c77998e9fa7dca24> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i560a4cceeb4730c2cf2b8697> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i5724ae9a58daeb81824a3bab> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i58fcda8f262b5493f325e705> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i5a5afd52c543422f42a7aa9c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i5c5038c24fde23a2385204f3> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i5d5f87925ef89579d9667043> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i5db5d3cfade72c66c76779df> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i60b9032eb11649cc959bb6bf> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i6209519d8b786ec2023094d6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i625becc97be030a6830765e7> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i62eb742a47dca1a2c9e9b5ed> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i635e5909806f28b62ce60e88> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i658d4475e7df15ddeaa42e77> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i65d693c9c07510d0efe51bc9> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i65fb88ab956ad8e868c0fe77> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i66200afd141937481cb20e0f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i6695fc358abf6a6a0247959e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i66f50c0e7990cf287e6da8ee> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i683275123b57f189a0a3d3bb> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i68f4c027d3060156c9465442> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i69427358507a4cfda3b1051c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i6c4f3e202160c2cffde5dcee> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i6d626b016a98116dc85e5f92> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i6e92bcccd069033ddee35a83> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i6f31ae8453cd130d397edebf> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i71e10229bc372b2a3256310f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i75684dfb06ddc1d20a650b1c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i7618268e9859850dd2cf5fd4> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i7685b1cef48a0abecb42f422> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i7735d0848add09b6b8cb2083> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i7751ba4eaa1d34b5101342b6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i77b5fb23eeb907d0131609af> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i77c6830153dd80d6d7a6ffcb> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i77e7c84ce07462e77935f455> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i782f1d4e64b0078260194792> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i7919a22b2415cefae03a3e4f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i7957de1d348cfed7ba0728fe> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i7a4171414dbea0f2165899f3> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i7a570e36b7d55f6dc9e6ed2b> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i7bbacbf4af71a5cd044f6e1c> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i7d838067af9787c86461c019> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i8041533d86dedf2f631d3f33> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i81d5c33f92785602f2220a20> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i8208e9c00e80a28a356d07ac> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i8222ba18e3c47f05491c6176> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8233a16cf549f30786fca05d> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8419bd1c1d0f201c6a92412a> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i841cffe7f246f1f1ab1c7560> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i84ff54a6637c14744854ce0d> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i86cb7395b7e6a4e80aa7c11f> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i87abf048e437a403dfc53d29> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8a06ee3cc22b4b9a48da6cbd> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8d2d967b9e141e3a87b3c7a7> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8df88f63267ca6363ff5c984> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8e03db4f2bc81bef3d1bd9af> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8ec6fae738503a509987d270> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i8f1875996a57332e90ebdee2> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8f1d7fed02e0e2763c7f67e6> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i8f9b8107295089c6aa69b4df> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i8fcfb4e68b73faebf4eaa9c1> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i91bd8b2a932125bacf06e2d2> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i932e131d7e6b815a737bfed1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i93b60b38c97f6d0fe8f99816> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i95267ab560acd7eafb0dd5a0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9623e474cd4dd6c4e5cbf14c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i96d855c021f70a4d15fa7626> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i989bdeb4fbc3d8d428c9e9e8> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i9a30f4368d75b3cd39a7ca44> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9a51ffe66fa1a610a9909768> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i9afd17e2a4d9710bccc3e748> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#i9ba32fd78a6fb459bcf46f22> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9c5b702027625e0dc714bbff> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9cd6ac2f2a054653cbbe4d86> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9cf8e2de689813d5022087c9> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9d28455f0a71a046909f5f2d> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9d8c5182adafd3b526f8f453> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#i9d9247ff8e8e742b86af4ac2> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9de73d7f2afaaa688c37850d> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#i9f9496b6a5abf7e775c7a8f0> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ia014f40a60c9031d39460e64> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ia073f5656af9ae768be31961> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia0d812bc533023b8bbea0244> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia28f94bc8035ff1ad5694062> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia381c1fd2599a7cccdfc2f44> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia5a108e753f058e9de0aba36> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia5de6cadbc79afaf03c9c8b8> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia6132c2f6caced41e6edcba1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia642833fafb479f39fd85836> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia7ddae5b4b6c073b0a910cb4> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#ia8ca123544d3e5580b6e749c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ia8cb7d3432d5fd84671b75b7> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#iaacaf7b3f6798bdee7f103c9> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#iad2d0e698dc8e9d50dbf5c94> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#iaf28a980d2ad244a2bb28dfd> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib0cf6d740abc6312f3c3f101> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib117c7212bab3ae878c22d45> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib2506033d4cc329e3e85288a> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib435f6864e7c0714d790c5da> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib6b06de67e6922209e2f6be5> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib6daea296d40c100a669cf35> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib9dbac6bad7b0bbf0e9f2974> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ib9fae6da29f1d973189eb539> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ibabe7e7807d6b8fd590bf0c0> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ibb29bd7e24dff81d9a626ac7> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ibc10ab859adf7b3cd0d69e53> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#ibc854a1e9654d18e96561e28> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ibd2314668f68b6e979a4d2e3> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ibdd9dfb82ffb91af8b4b0fae> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ibeb244a3620789b0c7622fe2> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ibed1ccfb489cfdef5adf6e9b> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ibf127a835dfc3986b7694bef> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ibfc3c4760e177cb9c6ffc942> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ibfcf30b77e308cb141f0dde8> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic105d6009e579dc0f9506e16> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic137b3b3f888a942fe039c78> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic5869dfa339a2bd657f80393> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic634cbc0804f3d565bd12446> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic8995e286b90ab8e110fc26d> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ic97956a98345fb324c2ecee3> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icb68378d50a54bda5bcc704c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icbb9ba1915b9c5fe4c23571e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icc3549edc144fb70c881f7f0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icc8366103bc6b045e8e1c605> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ice6c205b1c9740ae34c7dfed> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icec8d3a6c894dfff17b88e17> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#icf6ac50e29d4229f955b1ec0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#id270117eeb0a86bf5453d85c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#id2f182779bf62804f6deeb1b> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#id3b81a56d4794d0ff57c2088> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#id6066b4b8c1b7eeefd68fc8b> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#id7252c126797248bc79009ec> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#id784308338dde75b664026fb> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#id9714da062cbad986bfb0c04> a p:Food .
 
@@ -1208,29 +2807,109 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#idc8a174be81476acb6c0ea8e> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ide48459dca37cb321d188d7a> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ide7cb77c56390d00bb455f68> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ide816dd5f665aa0ae9402f84> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#idea4babcb4fcab60d9a1a47e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#idfc37ef2a654699e22e6aae7> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ie000648296e19021149db6d5> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#ie0ee0aaeacc7eeec0334ac8e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ie3856698029681d9bb8ec59c> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ie48a2418786f957af4d00873> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ie5e3d3ec33feb3a74da5ec63> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ie62b0e7dc76aed97e316b358> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ie9003d97ca6312d6dddbfbd1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iea5941f3eae74eabc044d560> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#iea8450e05c689b589156df0e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ieab4ff203e0e1c448be3115e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iec7ff4f8c0a34c0683609575> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ied1cef9d40551e7ed04a3438> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#iedba29d9e264394cf97f8e93> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iedfe6bfc48b47f59d7e89275> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iee348e78226693c16a559843> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#iee8214ba61bb157a4bc1837e> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ief5170a62266aabe1b169044> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iefc1086cf66f5f94eba06389> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if08b6dea2c5f2222e83e4ed1> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if22cb9f8ced5bfb90e3e7e98> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#if2acea9b8763ace8f11b7fc2> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#if4006adec45b4b98b3b31d32> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if4b17b96fbc24e02a1f379e4> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#if532418d87666f248046855b> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if5390c8b5e42ab1e823a2563> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if5470d1514ef626991a1de36> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#if655aceaeaaeb9d79e189836> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ifbbebeaf515d4201c3ff6857> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ifcc48c71e350cd7bff984fb0> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ifd4344f4baea65da385491fa> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ifd73d2bcda2303d3dfc460fb> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ife51cd3b79980c8f698b70be> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#ife849d8c97805cd6c57c98ec> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iff37ab56b1bb60e13c439258> a p:Food .
+
+<http://example.org/ontology/recipe/corpus#iffe31c22d7b8cb2eca2b3e3d> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i002b77f1001df1a0> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i081200835fbeddb7> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i121cd60d07f33027> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i142005e35868b29d> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#i1794a5c0133cf7ef> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#i201ef732defdf752> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i21eb00ef74456251> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i24da55a596e9cbf0> a p:Food .
 
-<http://example.org/ontology/recipe/pantry#i386365c9c00e36c0> a p:Food .
+<http://example.org/ontology/recipe/pantry#i2ea2922adf8e2e05> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i3e161eaf2f23da30> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i3f7ae267e3ddcd95> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i3fdfb86487cc9bd2> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i483fc9d972fc9a20> a p:Food .
 
@@ -1240,9 +2919,29 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/pantry#i56196ea501c80aad> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#i57ccfe5ab6fe45ce> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i5b708eb438c53d31> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i610a8c31c633443e> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#i61caf43cf76a4261> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#i64bf5631af186558> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i64e305f7388dd445> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i6629e4ee443cb3c2> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i6858a2bc60a0c6b4> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i6c1dd7ce62d50239> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i6c953c89e4acf78d> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#i6db8ed4f7390bd80> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i6e5fbfaaba68c4d2> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i6ed0acd295e123cb> a p:Food .
 
@@ -1250,23 +2949,45 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/pantry#i771d14b9e2a51be2> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#i7e32ee51859b6825> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i7e7fee024d9f257e> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i7f5f451d672a36fa> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#i8bdd27144ffe9618> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i91274184e7864220> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#i95fa26f713d04765> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#i992beda3c634d8b4> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#i9be7b0adfbe4b2e5> a p:Food .
 
-<http://example.org/ontology/recipe/pantry#ia0fdac6065481a37> a p:Food .
+<http://example.org/ontology/recipe/pantry#i9ff0ae1a2b555de4> a p:Food .
 
-<http://example.org/ontology/recipe/pantry#ia3505093ffc6f5db> a p:Food .
+<http://example.org/ontology/recipe/pantry#ia0fdac6065481a37> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ia4339da0d42b251e> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ia56c776988edbc95> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#ia63b9e93e36c4a4a> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ia82869b9d8c832ad> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#iab4e040ae1a0cf8d> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#iac76b3a72b004582> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#iba71580dfb510df7> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#ibcdc727e4599acca> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ibfb4b5e4514945b5> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ic6db9ddf89b23c19> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ic6f81c730156ad92> a p:Food .
 
@@ -1274,19 +2995,49 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/pantry#ic9e242ad4a46ad36> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#icb4f7ba52c8ccce6> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#icbdc64bd38d3ffbf> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#icc6920b381207106> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#icdef72f39db2e974> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#ice22084833c042ae> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ice7b80c96f1802f2> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#id36948c36f251afe> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ida5925abdc515eb4> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#idfd22eace0119554> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ie8482f099c872cd6> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#if5a8be326b3b1ff2> a p:Food .
+
+p:term_姜末 a p:Food .
+
 p:term_干银耳 a p:Food .
 
-p:term_干香菇 a p:Food .
+p:term_猪瘦肉 a p:Food .
+
+p:term_蒜末 a p:Food .
+
+p:term_蒜蓉 a p:Food .
 
 p:term_鲜木耳 a p:Food .
+
+<http://example.org/ontology/recipe#New86902fa0e945aa> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i386365c9c00e36c0> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#i97b697b260e4b1c8> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#ia3505093ffc6f5db> a p:Food .
+
+<http://example.org/ontology/recipe/pantry#id483edd5f00ef06d> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ie3d90982823cf04e> a p:Food .
 
@@ -1307,15 +3058,8 @@ p:earSoak a p:Source ;
     p:summary "冷水最多2小时，温水最多1小时。隔夜须密封冷藏并控制在24小时内，黏滑或有异味丢弃。该条件不外推到银耳或普通常温隔夜。" ;
     p:url "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202602/t20260213_4514447.html" .
 
-p:who a p:Source ;
-    p:scope "所有家庭备餐" ;
-    p:summary "保持清洁，生熟分开，彻底煮熟，保持安全温度，用安全的水和原料。" ;
-    p:url "https://www.who.int/publications/i/item/9789241594639" .
-
 p:Action a owl:Class ;
     owl:disjointWith p:Food .
-
-p:分器具 a p:Action .
 
 p:soak a p:Source ;
     p:scope "干银耳、木耳和花菇等干菇" ;
@@ -1325,6 +3069,15 @@ p:soak a p:Source ;
 p:核实泡发 a p:Action .
 
 p:Source a owl:Class .
+
+p:who a p:Source ;
+    p:scope "所有家庭备餐" ;
+    p:summary "保持清洁，生熟分开，彻底煮熟，保持安全温度，用安全的水和原料。" ;
+    p:url "https://www.who.int/publications/i/item/9789241594639" .
+
+p:Cut a owl:Class .
+
+p:分器具 a p:Action .
 
 p:sea a p:Source ;
     p:scope "生鲜、冷冻水产" ;
@@ -1336,16 +3089,14 @@ p:marinate a p:Source ;
     p:summary "肉禽在冰箱内腌制，不留存用过的腌汁，不将接触生肉的腌汁直接作蘸料。" ;
     p:url "https://ask.fsis.usda.gov/article/How-long-can-meat-and-poultry-be-marinated" .
 
-p:Cut a owl:Class .
-
-p:分板 a p:Action .
-
 p:produce a p:Source ;
     p:scope "未预洗鲜果蔬" ;
     p:summary "处理前用流动水充分冲洗，不用肥皂或洗涤剂。已标注预洗即食的按包装说明。" ;
     p:url "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely" .
 
 p:流水洗 a p:Action .
+
+p:分板 a p:Action .
 
 p:clean a p:Source ;
     p:scope "肉禽蛋水产及接触面、解冻与腌制" ;
