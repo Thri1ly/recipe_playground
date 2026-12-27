@@ -135,6 +135,26 @@ def raw_mix(dish, usage, heat=()):
         subjects[step["id"]] = subject, raw, heated
 
 
+def unsafe_ear_step(dish):
+    """Exclude only a positively identified other food; unknown targets stay guarded."""
+    other = {u["name"] for u in dish["uses"] if not EAR.search(u["name"]) and u["name"] != "水"}
+    subjects = {}
+    for step in dish["steps"]:
+        parents = step.get("after", [])
+        unrelated = len(parents) == 1 and subjects.get(parents[0], False)
+        for clause in re.split("[，,；;。！？!?：:\n]", step["text"]):
+            if EAR.search(clause) or re.search("一起|一同|混合|加入|加上|全部|所有|两者|都可", clause):
+                unrelated = False
+            elif any(name in clause for name in other):
+                # A condiment or garnish mentioned inside a clause does not
+                # establish another subject. Require an explicit food or object.
+                subject = re.sub(r"^(?:\d+[.、])?(?:将|把|洗净|切好|直接|生吃|生食)*", "", clause)
+                unrelated = any(subject.startswith(name) for name in other)
+            if RAW.search(clause) and not unrelated:
+                return step
+        subjects[step["id"]] = unrelated
+
+
 def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
     traces = list(events(dish))
     common = dict(key=dish["key"], title=dish["title"], binding=u["binding"], name=u["name"])
@@ -179,7 +199,7 @@ def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
     if OVERNIGHT.search(text) and re.search("泡|浸",text) and (
             ROOM.search(text) or not any(e.get("mode") == "冷藏" for e in soaks)):
         flag(issues, "禁止常温或无冷藏依据的隔夜泡发，不能靠煮沸补救。", refs=("ear","earSoak"))
-    unsafe = next((s for s in dish["steps"] if RAW.search(s["text"])), None)
+    unsafe = unsafe_ear_step(dish)
     if unsafe:
         flag(issues, "原文出现生食或免煮，不可执行。", unsafe)
     if sum(bool(EAR.search(v["name"])) for v in dish["uses"]) > 1:

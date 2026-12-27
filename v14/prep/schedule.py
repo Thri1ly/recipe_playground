@@ -188,7 +188,7 @@ def plan_meal(dishes, answers, burners, available, done=()):
     analysis = {d["key"]: review(d, answers) for d in dishes}
     def selected(d):
         r = analysis[d["key"]]
-        return dict(d, steps=[s for s in d["steps"] if s["id"] not in r["skipped"]],
+        return dict(d, steps=[r["excerpts"].get(s["id"], s) for s in d["steps"] if s["id"] not in r["skipped"]],
                     uses=[u for u in d["uses"] if u["binding"] not in r["omitted"]])
     def gather(attr):
         return [v for r in analysis.values() for v in r[attr]]
@@ -200,6 +200,10 @@ def plan_meal(dishes, answers, burners, available, done=()):
     current = {d["key"]: token([u["binding"] for u in d["uses"]],
                                [(q["id"], q["answer"]) for q in analysis[d["key"]]["questions"]])
                for d in dishes}
+    # A previously truncated plan must not transfer its "complete" steps or portions.
+    for key, r in analysis.items():
+        if r["excerpts"]:
+            current[key] = token(current[key], {k:s["text"] for k,s in r["excerpts"].items()})
     dishes = [selected(d) for d in dishes]
     all_nodes = list(topology(prepare_nodes(dishes, answers)))
     candidates = [a for dish in dishes for a in actions(dish)]
@@ -253,6 +257,8 @@ def plan_meal(dishes, answers, burners, available, done=()):
         s["done"] = s["task"] in done
         s["instruction"] = ("阻断，换菜或复核原谱" if key in blocked else "待核，先查看本菜食材或熟制条件" if key in pending
                             else skip.get(s["id"], "按原步骤，已分装的食材勿重复处理"))
+        if "original_text" in s and s["task"] and s["id"] not in skip:
+            s["instruction"] = "已排除木耳，只执行本行保留的必做部分。"
         if s["alternative"]:
             s["instruction"] = "替代方案，仅作参考，不能与主方案叠加执行。"
         if s["id"] in skip and s["task"]:

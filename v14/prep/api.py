@@ -11,7 +11,7 @@ from v14.planner import load_plan
 
 Clock = Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
 Id = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
-RULES = "prep-3"  # Reject pre-upgrade writes without resetting unaffected task progress.
+RULES = "prep-4"  # Reject pre-upgrade writes without resetting unaffected task progress.
 
 
 class Settings(Contract):
@@ -95,6 +95,19 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
             (done.update if v else done.difference_update)(atoms[k])
             if "portions" in tasks[k]:
                 tasks[k]["completed"] = atoms[k] if v else []
+        # Validate the final checkbox state in dependency order. Undoing a parent
+        # clears downstream completion in dishes with a retained mandatory clause.
+        completed = set()
+        for step in result["order"]:
+            if not step["done"]:
+                continue
+            if result["knowledge"][step["key"]]["excerpts"] and not set(step["after"]) <= completed:
+                if update.checks.get(step["task"]):
+                    raise ValueError("请先完成本菜的前置步骤，再勾选后续步骤")
+                step["done"] = False
+                done.discard(step["task"])
+            else:
+                completed.add(step["id"])
         saved = json.dumps(dict(answers=answers, done=sorted(done), settings=cfg.model_dump(),
                                 nonce=secrets.token_hex(16)), sort_keys=True)
         store.save_prep(monday, pos, context, previous, saved)

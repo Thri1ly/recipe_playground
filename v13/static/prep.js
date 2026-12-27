@@ -75,7 +75,7 @@ function prepWarnings(v){
   const step=v.order.find(s=>s.id===q.step);
   return `<div class="prepCard ${q.answer?'':'ask'}" id="ask-${q.id}" tabindex="-1">
    <b>${q.answer?'已答':q.kind+'待核'} · ${esc(q.title)} L${q.line} · ${esc(q.name)}</b>
-   ${step?`<p>原步骤 · ${esc(step.text)}</p>`:''}<p>${esc(q.prompt)}</p>
+   ${step?`<p>原步骤 · ${esc(step.original_text||step.text)}</p>`:''}<p>${esc(q.prompt)}</p>
    <div class="prepChoices">${q.options.map((o,i)=>`<button data-answer="${q.id}" data-index="${i}" aria-pressed="${o===q.answer}">${esc(o)}</button>`).join('')}
    ${q.answer?`<button data-answer="${q.id}">撤回回答</button>`:''}</div>${prepRefs(v,q.sources)}
   </div>`
@@ -141,7 +141,8 @@ function prepSteps(v,phase){
    ${prepTask(s.task,s.done,'#'+s.seq+'　'+s.title+' · L'+s.line)}
    <small>${esc(v.phases[s.phase])} · ${esc(timing||'时长未知')} ${s.burner?' · 灶 '+s.burner:''} ${esc(s.devices.join('、'))}</small>
    ${substitution?'<p class="prepAlert">本计划不采用鲜木耳替代。仅按核实的干制品状态处理。</p>':''}
-   ${!s.task||override?`<p class="prepAlert">${esc(s.instruction)}</p><details><summary>原步骤 · 仅供核对</summary>${esc(s.text)}</details>`:
+   ${!s.task||override?`<p class="prepAlert">${esc(s.instruction)}</p><details><summary>原步骤 · 仅供核对</summary>${esc(s.original_text||s.text)}</details>`:
+   s.original_text?`<p><b>必做部分</b> · ${esc(s.text)}</p><small>${esc(s.instruction)}</small><details><summary>原步骤 · 仅供核对</summary>${esc(s.original_text)}</details>`:
    `<p>原步骤 · ${esc(s.text)}</p>${s.prep.length?'<small>已分装的部分勿重复处理</small>':''}`}
   </div>`
  }).join('')

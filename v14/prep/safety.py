@@ -1,10 +1,10 @@
 """Only produce advisory data or stop a branch. Never mutate verbatim evidence."""
 import re
 
-from .ear import check_ear, EAR, RAW, instructions, raw_mix
+from .ear import check_ear, EAR, instructions, raw_mix, unsafe_ear_step
 from .extract import durations
 from .knowledge import knowledge, lookup
-from .optional import resolve, USE
+from .optional import resolve, USE, OMIT
 
 ANIMAL = {"生肉", "生禽", "生水产"}
 CLEAN = "即食与待加热分板分盘。接触生肉禽蛋或水产后洗手，清洁刀、板、台面和容器再换组。"
@@ -26,6 +26,10 @@ def review(dish, answers):
     compact = re.sub(r"[\s*]", "", text)
     issues, reminders, profiles, cards = [], [], {}, []
     raw, holds, ear_evidence = [], [], {}
+    for q in questions:
+        if OMIT not in q["options"]:
+            holds.append(dict(key=dish["key"], title=dish["title"], name=q["name"], line=q["line"],
+                              message="无法核实木耳与其他动作的分界，请核对原谱或换菜。", sources=[], steps=[]))
     for u in dish["uses"]:
         k = lookup(u)
         if not k and EAR.search(u["name"]):
@@ -108,7 +112,7 @@ def review(dish, answers):
             stop("禁止隔夜或不受控长时间浸泡，勿靠复煮补救，建议换菜。", ["soak"], soaking)
     if not ear_evidence and not omitted and EAR.search(compact):
         direct = raw_mix(ear_dish, {"name":""})
-        if direct or RAW.search(directives):
+        if direct or unsafe_ear_step(ear_dish):
             stop("不能按生食方案执行，请更换熟制做法。", ["ear"], [direct] if direct else steps)
         else:
             stop("步骤中的木耳未与投料对齐，先核实食材和熟制条件。", ["ear"], steps, holds)
@@ -128,6 +132,7 @@ def review(dish, answers):
                                   sources=["clean"]))
     if issues or holds:
         questions = [q for q in questions if q["kind"] != "熟透"]
-    return dict(issues=issues, holds=holds, ear_evidence=ear_evidence, omitted=omitted, skipped=skipped,
+    excerpts = {s["id"]:s for s in steps if "original_text" in s}
+    return dict(issues=issues, holds=holds, ear_evidence=ear_evidence, omitted=omitted, skipped=skipped, excerpts=excerpts,
                 questions=questions, reminders=reminders, profiles=profiles,
                 cards=cards, overrides=overrides)
