@@ -211,16 +211,15 @@ class Library:
         usages = g.objects(rec,R.hasIngredientUsage)
         for u in sorted(usages, key=lambda x: (line(g,x,R.usageEvidence), len(str(x)), str(x))):
             node = g.value(u,R.refersToIngredient)
-            tags = [tag for tag,cls in GROUPS.items() if (node,RDF.type,cls) in g]
-            if any((node,RDF.type,cls) in g for cls in (T.Vegetable,T.Grain,T.Aromatic,T.Fruit)) and "植物" not in tags:
-                tags.append("植物")
+            types = set(g.objects(node, RDF.type))
             name = label(g,node)
-            groups = set(tags) | families(name)
+            groups = families(name) | {tag for tag, cls in GROUPS.items() if cls in types}
+            if types.intersection((T.Vegetable, T.Grain, T.Aromatic, T.Fruit)):
+                groups.add("植物")
             if groups & {"牛肉","猪肉","禽肉","羊肉"}:
                 groups.add("肉")
-            tags = sorted(groups)
             entry = pantry.lookup(name)
-            ingredients.append(dict(name=name, amount=quantity(g,u), groups=tags,
+            ingredients.append(dict(name=name, amount=quantity(g,u), groups=sorted(groups),
                                     aliases=pantry.words(entry) if entry else [],
                                     optional=bool(g.value(u,R.isOptional)), line=line(g,u,R.usageEvidence)))
         plans = []
