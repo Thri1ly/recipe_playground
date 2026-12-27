@@ -1,7 +1,7 @@
 """Read only on 8745. Write drills require a separate owned disposable instance."""
 import sys
 from playwright.sync_api import expect
-from v14.browser_drill import choose, load, open_page, PATH, managed, shot as capture
+from v14.browser_drill import choose, load, open_page, PATH, managed, submit, shot as capture
 from . import HERE
 
 PORT={'show':8745, 'before':18747, 'after':18747}
@@ -73,19 +73,12 @@ def run(browser,api,phase):
     p.get_by_role('button',name='试用胡萝卜').click()
     expect(p.locator('#trialText')).to_contain_text('实验建议')
     shot(p,'lab')
-    with p.expect_response(lambda r:r.url.endswith('/lab/preview'),timeout=600000) as wait:
-        p.locator('#trialCheck').click()
-    response=wait.value
-    assert response.ok,response.text()[:400]
-    print('trial',response.json()['checks'],flush=True)
-    if p.locator('#trialAccept').count():
-        p.locator('#trialAccept').check()
-    with p.expect_response(lambda r:r.url.endswith('/lab/confirm'),timeout=600000) as wait:
-        p.locator('#trialSave').click()
-    assert wait.value.ok,wait.value.text()[:400]
+    preview = submit(p,"preview",trial=True,timeout=600000)
+    print('trial',preview['checks'],flush=True)
+    result = submit(p,"confirm",trial=True,timeout=600000)
     expect(p.locator('#caption')).to_have_text('胡萝卜·番茄牛肉蛋花汤')
     shot(p,'derived')
-    print('saved',wait.value.json()['saved'])
+    print('saved',result['saved'])
 
 
 if __name__=='__main__':

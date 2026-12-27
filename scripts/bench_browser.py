@@ -6,6 +6,7 @@ from time import perf_counter
 
 from playwright.sync_api import expect, sync_playwright
 from v13.store import UserKB
+from v14.browser_drill import choose
 from .bench_ingest import server, instrument, stages, ms
 
 
@@ -77,16 +78,9 @@ def exercise(url, store):
         page.locator("#weekLink").click()
         meal = page.locator(".meal").first
         for key in ("R02", "R06"):
-            meal.locator(".addDish").click()
-            page.locator("#filterChoice").fill(key)
-            with page.expect_response(lambda r: "/api/weeks/" in r.url and r.request.method == "POST") as saved:
-                page.locator(f'[data-pick="{key}"]').click()
-                if page.locator("#addBatch").is_visible():
-                    page.locator("#addBatch").click()
-            assert saved.value.ok
-            expect(page.locator("#week")).to_have_attribute("aria-busy", "false")
+            saved = choose(page, 0, key, post=True)
         expect(meal.locator(".dish")).to_have_count(2)
-        assert len(saved.value.json()["slots"][0]["dishes"]) == 2
+        assert len(saved["slots"][0]["dishes"]) == 2
         print(json.dumps(dict(directory=1707, alias=True, dishes=2)), flush=True)
         page.locator("#labLink").click()
         page.locator('[data-pair="P04"]').click()

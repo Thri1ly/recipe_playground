@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from functools import partial
 from playwright.sync_api import expect
-from .browser_drill import chrome, open_page, go_week as go, act as week_action, shopping_text
-from v13.catalog import FULL_SHA, ROOT
+from .browser_drill import chrome, open_page, go_week as go, act as week_action, shopping_text, submit, beef_draft, kitchen, shot as capture
+from v13.catalog import FULL_SHA
 from v13.store import UserKB
 from scripts.bench_ingest import server
 from .verify_week import verify
@@ -23,18 +23,15 @@ def serve(directory):
 
 
 def shot(page, out, name):
-    page.wait_for_load_state("networkidle")
-    size = page.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,
-        ...[...document.querySelectorAll('.meal,.dish,.meals,#settings,#meals,#choices,.groceries,dialog[open]')]
-        .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+1).map(e=>e.id||e.className)]""")
-    print(name, size)
-    page.screenshot(path=out/(name+".png"), animations="disabled")
-    assert size[0] == size[1] and len(size) == 2
+    capture(page, name, out, check=".meal,.dish,.meals,#settings,#meals,#choices,.groceries,dialog[open]")
 
 
-def new_page(browser, base, errors, mobile=False):
+def new_page(browser, base, errors, mobile=False, start=None):
     p = open_page(browser, base+"/#week", mobile, errors=errors, height=1000)
-    p.wait_for_selector(".meal")
+    if start:
+        go(p,start)
+    else:
+        p.wait_for_selector(".meal")
     return p
 
 
@@ -55,8 +52,7 @@ def download(p, w, out, tag):
 
 
 def schedule(browser, base, out, errors):
-    p = new_page(browser,base,errors)
-    go(p, START)
+    p = new_page(browser,base,errors,start=START)
     w = act(p,"#generate")
     verify(w)
     expect(p.locator(".dish")).to_have_count(56)
@@ -67,8 +63,7 @@ def schedule(browser, base, out, errors):
     shot(p,out,"nutrition")
     download(p,w,out,"desktop")
     p.close()
-    p = new_page(browser,base,errors,True)
-    go(p,START)
+    p = new_page(browser,base,errors,True,START)
     expect(p.locator(".dish")).to_have_count(56)
     p.evaluate("window.scrollTo(0,0)")
     shot(p,out,"phone-settings")
@@ -87,8 +82,7 @@ def schedule(browser, base, out, errors):
     shot(p,out,"evidence")
     download(p,w,out,"mobile")
     p.close()
-    p = new_page(browser,base,errors)
-    go(p,START)
+    p = new_page(browser,base,errors,start=START)
     act(p,'[data-do="lock"]')
     assert not p.locator(".fixed [data-do=fill],.fixed [data-do=clear_meal]").count()
     locked = act(p,"#generate")
@@ -140,16 +134,9 @@ def schedule(browser, base, out, errors):
 def personal(browser, base, out, errors):
     p = new_page(browser,base,errors)
     p.click("#bookLink")
-    p.click("#add")
-    p.fill("#raw",(ROOT/"v14/beef.txt").read_text(encoding="utf8"))
-    p.click("#parse")
-    p.wait_for_selector("#check")
-    with p.expect_response(lambda r:r.url.endswith("/preview"),timeout=260000) as waiting:
-        p.click("#check")
-    assert waiting.value.ok, waiting.value.text()
-    if p.locator("#accept").count():
-        p.check("#accept")
-    p.click("#save")
+    beef_draft(p)
+    submit(p,"preview")
+    submit(p,"confirm")
     expect(p.locator("#caption")).to_have_text("清炖牛肉汤",timeout=90000)
     shot(p,out,"personal")
     p.click("#close")
@@ -174,17 +161,14 @@ def personal(browser, base, out, errors):
 
 
 def restart(browser,base,out,errors):
-    p = new_page(browser,base,errors,True)
-    go(p,LEGACY)
+    p = new_page(browser,base,errors,True,LEGACY)
     expect(p.locator(".fixed")).to_contain_text("糖拌西红柿")
     assert p.input_value('[aria-label=午餐模式]')=="single"
     go(p,START)
     expect(p.locator(".fixed .dish")).to_have_count(4)
     go(p,"2027-01-11")
     expect(p.locator(".fixed")).to_contain_text("清炖牛肉汤")
-    p.click("#kitchen")
-    p.fill("#kallergens","花生")
-    p.click("#saveKitchen")
+    kitchen(p,"#kallergens","花生")
     expect(p.locator("#weekCount")).to_contain_text("计入 0 道")
     expect(p.locator("#export")).to_be_disabled()
     expect(p.locator("#toast")).to_be_hidden()

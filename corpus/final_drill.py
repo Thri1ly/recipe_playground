@@ -1,10 +1,10 @@
 """Chrome drill limited to the local 18751/18752 disposable notebook."""
 import os
 import sys
-import time
 from playwright.sync_api import expect
-from v14.browser_drill import managed, open_page, act, go_week, shopping_text
+from v14.browser_drill import managed, open_page, act, go_week, shopping_text, submit, beef_draft, kitchen, shot as capture
 from v13.catalog import ROOT
+from functools import partial
 
 PORT=int(os.environ.get("P2_DRILL_PORT","18751"))
 if PORT not in (18751,18752):
@@ -17,13 +17,7 @@ PATH="/api/weeks/"+WEEK
 problems=[]
 
 
-def shot(p,name):
-    p.wait_for_load_state("networkidle")
-    size=p.evaluate("""() => [innerWidth,document.documentElement.scrollWidth,document.documentElement.scrollHeight,
-        ...[...document.querySelectorAll('dialog[open],#choices,.groceries,#labQuery,.pairCard,.meal')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.className)]""")
-    print(name,size)
-    assert size[0]==size[1] and len(size)==3
-    p.screenshot(path=OUT/(name+".png"),animations="disabled")
+shot = partial(capture, out=OUT, height=True, check="dialog[open],#choices,.groceries,#labQuery,.pairCard,.meal")
 
 
 def page(browser,route,mobile=False):
@@ -32,32 +26,16 @@ def page(browser,route,mobile=False):
     return p
 
 
-def timed(p,trigger,url):
-    start=time.perf_counter()
-    with p.expect_response(lambda r:r.url.endswith("/api/"+url),timeout=260000) as wait:
-        p.click(trigger)
-        if url.endswith("preview"):
-            expect(p.locator(trigger)).to_be_disabled()
-            expect(p.locator("#elapsed")).to_contain_text("已用 1 秒")
-            shot(p,("phone-" if p.viewport_size["width"]==390 else "")+url.replace("/","-")+"-wait")
-    response=wait.value
-    print(url,round(time.perf_counter()-start,2),response.status,response.json().get("checks"))
-    assert response.ok
-    return response.json()
+timed = partial(submit, waiting=shot)
 
 
 def enter(browser,client):
     assert len(client.get("/api/recipes").json()["rows"])==168
     p=page(browser,"book")
-    p.click("#add")
-    p.fill("#raw",(ROOT/"v14/beef.txt").read_text(encoding="utf8"))
-    p.click("#parse")
-    p.wait_for_selector("#check")
-    result=timed(p,"#check","preview")
+    beef_draft(p)
+    result=timed(p,"preview")
     assert len(result["draft"]["steps"])==3 and "来源说明" in result["draft"]["source"]["text"]
-    if p.locator("#accept").count():
-        p.check("#accept")
-    saved=timed(p,"#save","confirm")
+    saved=timed(p,"confirm")
     expect(p.locator("#caption")).to_have_text("清炖牛肉汤")
     print("saved",saved["saved"])
     shot(p,"entered")
@@ -82,10 +60,8 @@ def trial(browser,client):
     p.get_by_role("button",name="试用胡萝卜").click()
     p.wait_for_selector("#trialCheck")
     expect(p.locator("#trialText")).to_contain_text("实验建议")
-    timed(p,"#trialCheck","lab/preview")
-    if p.locator("#trialAccept").count():
-        p.check("#trialAccept")
-    saved=timed(p,"#trialSave","lab/confirm")
+    timed(p,"preview",trial=True)
+    saved=timed(p,"confirm",trial=True)
     expect(p.locator("#caption")).to_have_text("胡萝卜·清炖牛肉汤")
     expect(p.locator("#sheet")).to_contain_text("逐行核对改良稿")
     assert "逐行核对原文" not in p.inner_text("#sheet")
@@ -184,9 +160,7 @@ def persistent(browser,client):
     shot(p,"phone-draft")
     p.click("#close")
     p.click("#findLink")
-    p.click("#kitchen")
-    p.fill("#kallergens","花生")
-    p.click("#saveKitchen")
+    kitchen(p,"#kallergens","花生")
     try:
         expect(p.locator("#criteria")).to_contain_text("投料清单未核全")
         p.locator("#criteria").scroll_into_view_if_needed()
@@ -208,9 +182,7 @@ def persistent(browser,client):
 def recovery(browser,client):
     p=page(browser,"book",True)
     snap=client.get("/api/recipes").json()["revision"]
-    p.click("#add")
-    p.fill("#raw",(ROOT/"v14/beef.txt").read_text(encoding="utf8"))
-    p.click("#parse")
+    beef_draft(p)
     with p.expect_response(lambda r:r.url.endswith("/api/preview")) as pending:
         p.click("#check")
     assert pending.value.status==422
@@ -223,14 +195,14 @@ def recovery(browser,client):
     p.click("#return")
     p.fill("#raw","鲜香番茄汤\n食材：番茄 150克、鸡蛋 2个、盐 2克\n步骤：\n1. 切块。\n2. 加水煮熟。")
     p.click("#parse")
-    timed(p,"#check","preview")
+    timed(p,"preview")
     expect(p.locator("#save")).to_be_visible()
     p.click("#close")
     p.click("#labLink")
     p.fill("#baseTerm","清炖牛肉汤")
     expect(p.locator(".baseCard h2")).to_have_text("清炖牛肉汤")
     p.get_by_role("button",name="试用白萝卜").click()
-    timed(p,"#trialCheck","lab/preview")
+    timed(p,"preview",trial=True)
     expect(p.locator("#trialSave")).to_be_visible()
     p.click("#close")
     assert client.get("/api/recipes").json()["revision"]==snap

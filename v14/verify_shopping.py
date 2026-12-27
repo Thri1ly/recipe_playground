@@ -3,6 +3,7 @@
 from playwright.sync_api import expect
 
 from v13.store import Kitchen
+from .browser_drill import kitchen
 from .verify_dashboard import output_directory, rehearsal, START, act, download, go, new_page, serve, shot
 from .verify_week import verify
 
@@ -25,8 +26,7 @@ def save(p):
 
 
 def desktop(browser, base, db, errors, out):
-    p = new_page(browser, base, errors)
-    go(p, START)
+    p = new_page(browser, base, errors, start=START)
     open_list(p)
     expect(p.locator("#mealShopping")).to_contain_text("尚未安排")
     p.click("#close")
@@ -56,8 +56,7 @@ def desktop(browser, base, db, errors, out):
 
 
 def phone(browser, base, db, errors, out, w):
-    p = new_page(browser, base, errors, True)
-    go(p, START)
+    p = new_page(browser, base, errors, True, START)
     open_list(p)
     expect(p.locator(".purchaseMenu")).to_contain_text("锁餐")
     oil = p.locator(".purchaseRow label").filter(has_text="食用油").first
@@ -91,10 +90,8 @@ def phone(browser, base, db, errors, out, w):
 
 def concurrent_edit(browser, base, db, errors):
     stale_errors = []
-    stale = new_page(browser, base, stale_errors)
-    editor = new_page(browser, base, errors)
-    for p in (stale, editor):
-        go(p, START)
+    stale = new_page(browser, base, stale_errors, start=START)
+    editor = new_page(browser, base, errors, start=START)
     original = db.kitchen()
     open_list(stale, 1)
     stale.locator(".purchaseRow label").first.click()
@@ -121,8 +118,7 @@ def concurrent_edit(browser, base, db, errors):
 
 
 def restart(browser, base, db, errors, out, names):
-    p = new_page(browser, base, errors, True)
-    go(p, START)
+    p = new_page(browser, base, errors, True, START)
     assert db.kitchen().ingredients == names
     open_list(p)
     expect(p.locator("#mealShopping")).to_contain_text("已有待核")
@@ -137,9 +133,7 @@ def restart(browser, base, db, errors, out, names):
     p.locator(".purchaseRow label").filter(has_text="鲈鱼").first.tap()
     assert save(p)[0]["added"] == ["鲈鱼"]
     assert db.kitchen() == Kitchen(enabled=False, ingredients=names+["鲈鱼"])
-    p.click("#kitchen")
-    p.fill("#kallergens", "花生")
-    p.click("#saveKitchen")
+    kitchen(p, "#kallergens", "花生")
     expect(p.locator("#weekKitchen")).to_contain_text("花生")
     open_list(p)
     expect(p.locator("#mealShopping")).to_contain_text("未计入")

@@ -4,9 +4,9 @@ import json
 from playwright.sync_api import expect
 
 if __package__:
-    from .browser_drill import ROOT, managed, open_page, shot as capture
+    from .browser_drill import ROOT, managed, open_page, submit, kitchen, shot as capture
 else:
-    from browser_drill import ROOT, managed, open_page, shot as capture
+    from browser_drill import ROOT, managed, open_page, submit, kitchen, shot as capture
 
 OUT = ROOT / ".tools/lab-evidence"
 WEEK = "/api/weeks/2027-01-04"
@@ -47,18 +47,14 @@ def before(browser):
     expect(p.locator('[data-pair="P01"]')).to_be_visible()
     p.locator("#base").blur()
     shot(p,"beef")
-    p.locator("#kitchen").click()
-    p.locator("#kavoid").fill("胡萝卜")
-    p.locator("#saveKitchen").click()
+    kitchen(p,"#kavoid","胡萝卜")
     expect(p.locator("#labResults")).to_contain_text("已排除 · 胡萝卜")
     assert not p.locator("[data-pair]").count()
     assert client.post("/api/lab/draft",json=data).status_code==422
     p.locator("#labResults details").first.locator("summary").click()
     expect(p.locator("#toast")).to_be_hidden(timeout=7000)
     shot(p,"blocked")
-    p.locator("#kitchen").click()
-    p.locator("#kavoid").fill("")
-    p.locator("#saveKitchen").click()
+    kitchen(p,"#kavoid","")
     p.locator('[data-pair="P01"]').click()
     p.locator("#trialTitle").fill(data["title"])
     p.locator("#trialAmount").fill(data["amount"])
@@ -66,10 +62,7 @@ def before(browser):
     expect(p.locator("#trialText")).to_contain_text("用户编辑 · 胡萝卜 70g")
     shot(p,"edit")
     print("API draft / source / unsupported / restrictions / browser edit OK", flush=True)
-    with p.expect_response(lambda r:r.url.endswith("/lab/preview"),timeout=500000) as wait:
-        p.locator("#trialCheck").click()
-    preview=wait.value.json()
-    assert wait.value.ok, preview
+    preview=submit(p,"preview",trial=True,timeout=500000)
     print("preview",preview["checks"],flush=True)
     expect(p.locator("#trialSave")).to_be_visible()
     p.locator("#trialSave").scroll_into_view_if_needed()
@@ -80,12 +73,7 @@ def before(browser):
     assert len(client.get("/api/recipes").json()["rows"])==55
     assert client.post("/api/kitchen",json={}).is_success
     assert client.post("/api/lab/confirm",json={**bad,"amount":"8g"}).status_code==422
-    if p.locator("#trialAccept").count():
-        p.locator("#trialAccept").check()
-    with p.expect_response(lambda r:r.url.endswith("/lab/confirm"),timeout=500000) as wait:
-        p.locator("#trialSave").click()
-    result=wait.value.json()
-    assert wait.value.ok, result
+    result=submit(p,"confirm",trial=True,timeout=500000)
     print("confirm",result,flush=True)
     expect(p.locator("#caption")).to_have_text(data["title"])
     derived=client.get("/api/recipes/"+result["saved"]).json()

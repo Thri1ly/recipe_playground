@@ -3,6 +3,7 @@ import argparse
 from contextlib import closing, contextmanager
 import json
 from pathlib import Path
+from time import perf_counter
 import sqlite3
 
 import httpx
@@ -40,11 +41,51 @@ def managed(port, timeout):
             yield browser, base, client
 
 
-def shot(page, name, out=OUT, *, idle=True):
+def shot(page, name, out=OUT, *, idle=True, check="", height=False):
     if idle:
         page.wait_for_load_state("networkidle")
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    size = page.evaluate("""([selector,height]) => [innerWidth,document.documentElement.scrollWidth,
+        ...(height?[document.documentElement.scrollHeight]:[]),
+        ...[...(selector?document.querySelectorAll(selector):[])].filter(e=>e.clientWidth &&
+            e.scrollWidth>e.clientWidth+1).map(e=>e.id||e.className)]""", [check,height])
+    if check:
+        print(name,size)
+    assert size[0] == size[1] and len(size)==2+height
     page.screenshot(path=out / (name + ".png"), animations="disabled")
+
+
+def beef_draft(p):
+    p.click("#add")
+    p.fill("#raw",(ROOT/"v14/beef.txt").read_text(encoding="utf8"))
+    p.click("#parse")
+    p.wait_for_selector("#check")
+
+
+def submit(p, action, *, trial=False, waiting=None, timeout=260000):
+    """Use the real two-step dialog. Callers can test expiry or abandon the preview."""
+    check, accept, save = ("#trialCheck","#trialAccept","#trialSave") if trial else ("#check","#accept","#save")
+    preview = action=="preview"
+    if not preview and p.locator(accept).count():
+        p.check(accept)
+    url = ("/api/lab/" if trial else "/api/")+action
+    start = perf_counter()
+    with p.expect_response(lambda r:r.url.endswith(url), timeout=timeout) as wait:
+        p.click(check if preview else save)
+        if preview and waiting:
+            expect(p.locator(check)).to_be_disabled()
+            expect(p.locator("#elapsed")).to_contain_text("已用 1 秒")
+            waiting(p, ("phone-" if p.viewport_size["width"]==390 else "")+url[5:].replace("/","-")+"-wait")
+    response=wait.value
+    assert response.ok, response.text()[:400]
+    data=response.json()
+    print(url,round(perf_counter()-start,2),response.status,data.get("checks"),flush=True)
+    return data
+
+
+def kitchen(p, field, term):
+    p.click("#kitchen")
+    p.fill(field,term)
+    p.click("#saveKitchen")
 
 
 def open_page(browser, url, mobile, *, errors=None, height=980, timeout=30000, event=tuple):
@@ -90,13 +131,13 @@ def act(p, selector, path=None, *, post=False):
     return response.json()
 
 
-def choose(p, index, key):
+def choose(p, index, key, *, post=False):
     p.locator(".meal").nth(index).locator('[data-do="pick"]').click()
     p.locator("#filterChoice").fill(key)
     if p.locator("#addBatch").is_visible():
         p.locator(f'[data-pick="{key}"]').click()
-        return act(p,"#addBatch")
-    return act(p, f'[data-pick="{key}"]')
+        return act(p,"#addBatch",post=post)
+    return act(p, f'[data-pick="{key}"]',post=post)
 
 
 def export(p, name, out=OUT):
@@ -120,6 +161,13 @@ def shopping_text(p, w, out, name, mobile):
 
 def lunch(p, key, action="remove"):
     return act(p, f'.day:first-child .meal:first-child [data-key="{key}"] [data-do="{action}"]')
+
+
+def change_dinner(p, week, target):
+    if week["slots"][1]["key"] == target:
+        return week
+    act(p, '.day:first-child .meal:nth-child(2) [data-do="remove"]')
+    return choose(p, 1, target)
 
 
 def before(browser, base, client):
@@ -171,9 +219,7 @@ def before(browser, base, client):
     w = act(p, "#generate")
     assert w["slots"][0] == locked["slots"][0]
     assert w["slots"][1:] != swapped["slots"][1:]
-    if w["slots"][1]["key"] != "R22":
-        act(p, '.day:first-child .meal:nth-child(2) [data-do="remove"]')
-        w = choose(p, 1, "R22")
+    w = change_dinner(p, w, "R22")
     assert any(x["name"] == "水" and x["stock"] and len(x["sources"]) >= 3 for x in w["items"])
     assert w["days"][START]["gaps"] and w["pending"]
     p.locator(".nutrition summary").first.click()
@@ -217,12 +263,8 @@ def after(browser, base, client):
     p.locator("#showDays").click()
     mobile = act(p, '[data-do="swap"]')
     assert mobile["slots"][1]["key"] != "R22"
-    if mobile["slots"][1]["key"] != "R09":
-        act(p, '.day:first-child .meal:nth-child(2) [data-do="remove"]')
-        choose(p, 1, "R09")
-    p.locator("#kitchen").click()
-    p.locator("#kallergens").fill("未核清成分")
-    p.locator("#saveKitchen").click()
+    change_dinner(p, mobile, "R09")
+    kitchen(p,"#kallergens","未核清成分")
     expect(p.locator("#weekCount")).to_contain_text("有效 0/14")
     expect(p.locator(".meal.fixed.conflict")).to_have_count(1)
     assert not client.get(PATH).json()["items"]
@@ -242,9 +284,7 @@ def after(browser, base, client):
     assert client.post("/api/kitchen",json=w["kitchen"]).is_success
     p.reload()
     expect(p.locator("#weekCount")).to_contain_text("有效")
-    if p.locator("#monday").input_value() != START:
-        p.locator("#monday").fill(START)
-    expect(p.locator("#weekCount")).to_contain_text(START)
+    go_week(p, START)
     p.locator("#limit").fill("10")
     p.locator("#meals input").first.check()
     limited = act(p,"#generate")
@@ -257,7 +297,7 @@ def after(browser, base, client):
 
 def personal(browser, base, client):
     """Use only after seed_legacy.py. Check the stored rows before and after migration."""
-    db = marker.with_name("notebook.sqlite3")
+    db = ROOT / f".tools/demo-{client.base_url.port}/notebook.sqlite3"
     def records():
         with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as con:
             return (con.execute("SELECT * FROM recipes").fetchall(),
