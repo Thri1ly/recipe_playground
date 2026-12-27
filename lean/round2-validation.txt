@@ -1,0 +1,66 @@
+.tools/r2v12.log
+56 passed in 8.26s
+
+.tools/r2pcheck.log
+57 passed, 1 warning in 92.41s (0:01:32)
+
+.tools/r2prep.log
+163 passed, 1 warning in 31.07s
+
+.tools/r2fgraph.log
+70 passed, 1 warning in 146.34s (0:02:26)
+
+.tools/r2fweek.log
+207 passed, 1 warning in 103.45s (0:01:43)
+
+.tools/r2uidash.log
+personal [1440, 1440]
+lab [1440, 1440]
+allergy [390, 390]
+passed · restart, legacy, four pages, no HTTP/console errors
+
+.tools/r2uishop.log
+  File ".tools\r2uishop\scripts\bench_ingest.py", line 51, in server
+    assert not thread.is_alive()
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+.tools/r2shopsolo.log
+passed · desktop, phone, export, restart, disabled, risk
+
+.tools/r2uiprep.log
+跨周、撤回、风险分组、分装、换菜和采购返回通过，厨房 ['姜']
+重启保留一项，过敏变更拦截旧标签页 422，失效菜不再显示可执行任务
+blocked [390, 390]
+个人单菜直接拌食被阻断，空餐入口禁用。无非预期控制台和 HTTP 错误。
+
+.tools/r2finalold.log
+旧版 POST 后读回只剩 L5，完成 1/1，900 秒变 0
+旧版另一餐两份黄瓜已完成
+已释放 31212
+
+.tools/r2finalnew.log
+回环 31267
+升级 L5 未继承，L6 仍为 900 秒，先切片再加热，撤回切片清除后继
+另一餐保留原合并进度，改选后危险分支阻断，仅对照 200 g 保持已备
+Chrome 159.0.8154.113
+desktop-sliced [1440, 1440]
+desktop-complete [1440, 1440]
+已释放 31267
+重启读回 31298 两步完成，对照份仍在
+空库复录 31306
+preview / confirm 200 U0ce0e59d25d39a039123
+phone-choice [390, 390]
+phone-sliced [390, 390]
+phone-complete [390, 390]
+手机从未回答开始，切片后 1/2，另勾必做部分才为 2/2
+
+.tools/r2gc.log
+gc 0.272 218056 jsonable_encoder jsonable_encoder jsonable_encoder jsonable_encoder jsonable_encoder serialize_response app app wrapped_app app
+gc 0.307 284170 __contexts triples triples triples _subject triples objects <genexpr> label assess
+
+.tools\r2col.log
+412 tests collected in 2.44s
+
+.tools\r2post.log
+31 passed, 1 warning in 74.00s (0:01:13)
