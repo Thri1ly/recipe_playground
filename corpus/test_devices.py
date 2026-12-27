@@ -108,6 +108,9 @@ def test_all_steps_and_review_rows(library):
     assert by_step["R31", "6"]["排程器具"] == "微波炉"
     assert by_step["R32", "8"]["排程器具"] == "蒸箱"
     assert by_step["R47", "3"]["排程器具"] == "电锅"
+    for step in ("1", "2"):
+        cold = by_step["R42", step]
+        assert (cold["排程器具"], cold["阶段"], cold["单灶"]) == ("平底锅", "洗切分装", "")
     assert by_step["R42", "5"]["双灶"] == "2"
     assert by_step["C3a4b1f2e6d2d", "4"]["单灶"] == "1"
     for key in ("C44c3bb871eba", "Cf5276d1d6821"):

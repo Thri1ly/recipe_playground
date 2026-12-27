@@ -162,7 +162,9 @@ def prepare_nodes(dishes, answers):
                 s["durations"] = [d for d in s["durations"] if d["action"] != "泡"]
             s["order_in_meal"] = rank
             s["lead"] = max((d["low"] for d in s["durations"] if d["kind"] == "提前" and not d["conditional"]), default=0)
-            phase = (2 if s["devices"] and s["devices"] != ["冰箱"] else 1)
+            # Reserving a cold pan for staging is still preparation. Its first
+            # heat step will additionally claim a burner.
+            phase = 2 if any(d != "冰箱" and not POT.fullmatch(d) for d in s["devices"]) else 1
             if s["lead"] and not previous and phase == 1:
                 phase = 0
             if i == len(dish["steps"])-1 and not s["devices"]:
