@@ -586,7 +586,8 @@
     "cuisine": "日式中餐",
     "accessed": "2026-12-28",
     "tools": [
-      "煮锅"
+      "煮锅",
+      "冰箱"
     ],
     "references": [],
     "code": "a800948",
@@ -1431,7 +1432,8 @@
     "cuisine": "Chinese",
     "accessed": "2026-12-27",
     "tools": [
-      "不粘锅"
+      "不粘锅",
+      "冰箱"
     ],
     "references": [],
     "code": "o630"
@@ -2702,7 +2704,8 @@
     "cuisine": "Chinese",
     "accessed": "2026-12-27",
     "tools": [
-      "带盖平底锅"
+      "带盖平底锅",
+      "冰箱"
     ],
     "references": [],
     "code": "o645"
@@ -2719,7 +2722,8 @@
     "cuisine": "Chinese",
     "accessed": "2026-12-27",
     "tools": [
-      "平底锅"
+      "平底锅",
+      "冰箱"
     ],
     "references": [],
     "code": "o502"
@@ -3286,7 +3290,8 @@
     "cuisine": "日式中餐",
     "accessed": "2026-12-27",
     "tools": [
-      "食品袋"
+      "食品袋",
+      "冰箱"
     ],
     "references": [],
     "code": "a707850",
@@ -3433,7 +3438,8 @@
     "cuisine": "日式中餐",
     "accessed": "2026-12-27",
     "tools": [
-      "煮锅"
+      "煮锅",
+      "冰箱"
     ],
     "references": [],
     "code": "a305163",
@@ -3653,7 +3659,8 @@
     "cuisine": "日式中餐",
     "accessed": "2026-12-27",
     "tools": [
-      "平底锅"
+      "平底锅",
+      "冰箱"
     ],
     "references": [],
     "code": "a702851"
@@ -4143,7 +4150,8 @@
     "tools": [
       "烤箱",
       "烤架",
-      "烤盘"
+      "烤盘",
+      "冰箱"
     ],
     "references": [],
     "code": "o88"

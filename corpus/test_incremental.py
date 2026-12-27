@@ -28,7 +28,7 @@ def test_incremental_boundary(tmp_path,monkeypatch,edition):
     ok=pipe.preview(new)
     assert ok["checks"]["consistent"] and any("--guarded-extension" in a for a in calls)
     audit=pipe._audit
-    assert len(audit.public) == (58403 if edition.legacy else 117370)
+    assert len(audit.public) == (58403 if edition.legacy else 117381)
     with pytest.raises(TypeError):
         audit.rows[None]=b"tampered"
     rec=P[ok["key"]]

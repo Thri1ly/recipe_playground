@@ -42,7 +42,7 @@ def inspect(lib):
     assert len(sources) == len(records) == len(bindings) == 232
     assert set(records) == {i["编号"] for i in table("index.csv")} == set(bindings)
     volume = Graph().parse(VOLUME / "recipes.ttl")
-    assert len(volume) == 56625 and not list(volume.triples((None, OWL.sameAs, None)))
+    assert len(volume) == 56636 and not list(volume.triples((None, OWL.sameAs, None)))
     assert len(set(volume.subjects(RDF.type, R.IngredientUsage))) == 1978
     for key, entry in records.items():
         rec = R[key]
@@ -128,7 +128,7 @@ def verify():
         assert (item, RDF.type, R.Ingredient) in seed and seed.value(item, R.hasAssessment)
     del seed
     full = catalog.base + catalog.overlay + personal
-    assert len(full) == 153529
+    assert len(full) == 153540
     result = checks.check(full, catalog.base, realize=True)
     checks.require_complete(result, len(full), True)
     audits = list(catalog.audit())

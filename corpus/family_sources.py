@@ -143,7 +143,9 @@ def grouping(code, card, data, record):
         assert skipped <= optional, (code, "omitted required ingredient")
     selected = [i for i in range(1, len(fields) + 1) if i not in skipped]
     groups = {g: [selected.index(i) + 1 for i in positions] for g, positions in grouped.items()}
-    return labels, headings, groups, [i in optional for i in selected]
+    if code.startswith("o"):
+        assert [i for values in headings.values() for i in values] == list(range(1, len(fields) + 1))
+    return labels, headings, groups, [i in optional for i in selected], sorted(optional)
 
 
 def extract(cache, record, fetch):
@@ -161,6 +163,7 @@ def extract(cache, record, fetch):
         path.write_bytes(data)
     data = path.read_bytes()
     labels, headings, groups, optional = "", {}, {}, []
+    raw_options, split, step_water = [], 0, 0
     if kind == "h":
         html = BeautifulSoup(data, "html.parser").select_one(".recipePage")
         text = re.sub(r"\s+", "", html.get_text())
@@ -173,6 +176,7 @@ def extract(cache, record, fetch):
         fields = re.findall(r"\d+(?: \d+/\d+|/\d+|-\d+)?(?:茶匙|湯匙|安士|毫升|公升|[杯克兩両條只隻粒個棵片件塊盒碗朵])"
                             r"(?:\((?:約)?\d+(?:/\d+)?(?:毫升|量杯|[克兩両]|公升)\))?", normalize(material))
         entries = [(f"材料及调味料 {i}", field) for i, field in enumerate(fields, 1)]
+        original_count = len(fields)
         raw = data
     elif kind == "j":
         table, i = code[1:].split("-")
@@ -185,17 +189,22 @@ def extract(cache, record, fetch):
             if not rows[0][j].startswith("材料") or not row[j]:
                 break
             entries.append((f"材料・数量 {(j-start)//2+1}", row[j]+row[j+1]))
+        original_count = len(entries)
         if code == "j2-14":
-            entries.append(entries[-1])  # りんご・キウイフルーツ 各100g
-        method = "".join(row[start+len(entries)*2:])
+            assert "りんご・キウイフルーツ各100g" == entries[-1][1]
+            entries.append(entries[-1])
+            split = 1
+        method = "".join(row[start+original_count*2:])
         raw = json.dumps(row, ensure_ascii=False).encode()
     else:
         scripts = re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", data.decode(), re.S)
         card, = [v for script in scripts for doc in [json.loads(script)]
                  for v in doc.get("@graph", [doc]) if "recipeIngredient" in v]
-        labels, headings, groups, optional = grouping(code, card, data, record)
-        fields = "author name datePublished recipeIngredient recipeInstructions recipeYield totalTime recipeCuisine"
-        raw = json.dumps({p:card.get(p) for p in fields.split()}, ensure_ascii=False, sort_keys=True).encode()
+        labels, headings, groups, optional, raw_options = grouping(code, card, data, record)
+        original_count = len(card["recipeIngredient"])
+        digest_keys = ("author", "name", "datePublished", "recipeIngredient", "recipeInstructions",
+                       "recipeYield", "totalTime", "recipeCuisine")
+        raw = json.dumps({p:card.get(p) for p in digest_keys}, ensure_ascii=False, sort_keys=True).encode()
         y = card["recipeYield"]
         portions = "-".join(re.findall(r"\d+", y[-1] if isinstance(y, list) else y))
         assert record["author"] == card["author"]["name"]
@@ -203,21 +212,25 @@ def extract(cache, record, fetch):
                    if i not in SKIP.get(code, ())]
         method = json.dumps(card["recipeInstructions"], ensure_ascii=False)
         if code in STEP_WATER:
+            step_water = 1
             entries.append(("recipeInstructions（另列操作用水）", method))
     assert sha256(raw).hexdigest() == record["sha256"], (code, "source changed")
     assert portions == record["servings"] and method.strip(), code
-    assert len(entries) == record["count"], (code, len(entries), record["count"])
+    counts = dict(原材料条目=original_count, 原可选序号=",".join(map(str, raw_options)),
+                  省略数=len(SKIP.get(code, ())), 步骤另列水=step_water, 拆分增加=split, 归并减少=0)
+    selected_count = original_count - counts["省略数"] + step_water + split - counts["归并减少"]
+    assert len(entries) == selected_count == record["count"], (code, len(entries), record["count"])
     optional += [False] * (len(entries) - len(optional))
     assert record.get("optional_groups", {}) == groups, (code, "optional grouping")
     proof = ""
     if kind == "o":
         steps = sum(len(section.get("itemListElement", [section])) for section in card["recipeInstructions"])
-        proof = f"原页缓存，WPRM 可见材料{len(fields)}项、步骤{steps}项对照 JSON-LD，含分组标题"
+        proof = f"原页缓存，WPRM 可见材料{original_count}项、步骤{steps}项对照 JSON-LD，含分组标题"
         if code == "o125":
             proof += "。芹菜规格另见可见备注"
         if code == "o327":
             proof += "。另核导读装饰及蘸汁分组"
-    return entries, sha256(method.encode()).hexdigest(), labels, headings, optional, proof
+    return entries, sha256(method.encode()).hexdigest(), labels, headings, optional, proof, counts
 
 
 def run(cache, fetch):
@@ -230,7 +243,7 @@ def run(cache, fetch):
     for key, record in records.items():
         code = record["code"]
         items = lookup[key]
-        entries, steps, labels, headings, optional, proof = extract(cache, dict(record, count=len(items)), fetch)
+        entries, steps, labels, headings, optional, proof, counts = extract(cache, dict(record, count=len(items)), fetch)
         assert [i["可选或替代"] == "True" for i in items] == optional, (code, "optional mismatch")
         cuisine = ("中式风格" if labels == "中華風" else "中餐" if "Chinese" in labels.split(" / ")
                    else "其他标注" if labels else "未按地区推断")
@@ -240,6 +253,7 @@ def run(cache, fetch):
         positions = "；".join(f"{group} " + ",".join(map(str, ix)) for group, ix in headings.items())
         decisions.append(dict(编号=key, 来源码=code, 菜名=record["title"], 来源平台=PLATFORMS[code[0]],
                               上游菜系=labels, 中餐口径=cuisine, 链接=record["url"], 原卡分组及原序号=positions,
+                              **counts, 实际投料=len(entries), 可选投料数=sum(optional),
                               省略原序号=",".join(map(str, SKIP.get(code, ()))),
                               可选投料="、".join(i["原词"] for i, flag in zip(items, optional, strict=True) if flag),
                               选项说明=CHOICES.get(code, ""), 包装=record.get("package", ""),

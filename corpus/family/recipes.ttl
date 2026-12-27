@@ -11780,7 +11780,8 @@ c:C1ca02763ba72p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment c:e19c47a744dc27d8d1b49 .
+    r:requiresEquipment c:e19c47a744dc27d8d1b49,
+        c:e78323ab698d536a8d79b .
 
 c:C1ca02763ba72q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -13470,8 +13471,7 @@ c:C261972d18ff5s1 a r:CookingStep,
     r:stepEvidence "C261972d18ff5:19" ;
     r:stepIndex 1 ;
     r:stepText "取烧烤用牛腿肉片切1厘米宽条，抓匀首份酒、酱油和淀粉。" ;
-    r:usesMethod c:e968b7246844665912905,
-        c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C261972d18ff5u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -17281,7 +17281,8 @@ c:C3c06e62f558ap a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment r:Tool67962637e95512 .
+    r:requiresEquipment r:Tool67962637e95512,
+        c:e78323ab698d536a8d79b .
 
 c:C3c06e62f558aq1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -23455,7 +23456,8 @@ c:C6444da653926p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment c:e4fa8c58ada607d0cfcd3 .
+    r:requiresEquipment c:e4fa8c58ada607d0cfcd3,
+        c:e78323ab698d536a8d79b .
 
 c:C6444da653926q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -24868,7 +24870,8 @@ c:C6b43ef9b97b8p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment r:Tool67962637e95512 .
+    r:requiresEquipment r:Tool67962637e95512,
+        c:e78323ab698d536a8d79b .
 
 c:C6b43ef9b97b8q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -32373,7 +32376,8 @@ c:Ca1db4faa65e0p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment c:e6590fc5d1ac09d2e5846 .
+    r:requiresEquipment c:e6590fc5d1ac09d2e5846,
+        c:e78323ab698d536a8d79b .
 
 c:Ca1db4faa65e0q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -33534,7 +33538,8 @@ c:Caf0b70b1bab6p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment c:ec6e32153f5a134d5286b,
+    r:requiresEquipment c:e78323ab698d536a8d79b,
+        c:ec6e32153f5a134d5286b,
         c:ed4f04443f71bae632311,
         c:ef7629b3114541a3b3f2a .
 
@@ -42420,7 +42425,8 @@ c:Cf1b05a8582e6p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment r:PotBoil .
+    r:requiresEquipment r:PotBoil,
+        c:e78323ab698d536a8d79b .
 
 c:Cf1b05a8582e6q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -43572,7 +43578,8 @@ c:Cf5b983e76062p a r:EquipmentPlan,
     r:compatible true ;
     r:planComplete false ;
     r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment r:PotBoil .
+    r:requiresEquipment r:PotBoil,
+        c:e78323ab698d536a8d79b .
 
 c:Cf5b983e76062q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -45733,6 +45740,10 @@ c:e845bcec48456670a307d a r:Dish,
         t:ColdDish,
         owl:NamedIndividual ;
     rdfs:label "芹菜拌烤豆腐"@zh .
+
+c:e86fc3444dab6c9430f2a a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "汆"@zh .
 
 c:e87b51e7c490d79a3f9b2 a r:Dish,
         t:StirFry,
@@ -60676,6 +60687,7 @@ c:C5d8b57417180s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "白灵菇切条汆至熟透，沥出趁热拌盐、糖和芝麻油，放在韭菜花上，铺木鱼花。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e86fc3444dab6c9430f2a,
         c:e8957459ae3b2ccc639cf,
         c:ea0deb249a3edcdc4f33d .
 
@@ -63680,10 +63692,6 @@ c:e4fa8c58ada607d0cfcd3 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "带盖平底锅"@zh .
 
-c:e78323ab698d536a8d79b a r:Equipment,
-        owl:NamedIndividual ;
-    rdfs:label "冰箱"@zh .
-
 c:ed331f3770756f725b4ac a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "卷"@zh .
@@ -63794,15 +63802,19 @@ c:e1bb9a789582db2f44e81 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "勾芡"@zh .
 
+c:e968b7246844665912905 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "烤"@zh .
+
 c:e9a81422de8b4395d9a18 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "盎司"@zh .
 
 pantry:if968450d0ef36069 a t:Fish .
 
-c:e968b7246844665912905 a r:CookingMethod,
+c:e78323ab698d536a8d79b a r:Equipment,
         owl:NamedIndividual ;
-    rdfs:label "烤"@zh .
+    rdfs:label "冰箱"@zh .
 
 c:ed132f0a4b3cf610cdd14 a r:CookingMethod,
         owl:NamedIndividual ;

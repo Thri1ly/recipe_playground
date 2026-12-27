@@ -42,6 +42,8 @@ def cooking_methods(text, tools, methods):
     names = {m for m in (*methods, *EXTRA_METHODS) if m in actions}
     # Power is explicit on these cards even where the sentence calls the act 加热.
     # A wrap, a microwave-safe container or an oil ripple is not an operation.
+    if re.search("汆(?!水|烫)", actions):
+        names.add("汆")
     names.discard("微波")
     if microwave_action(text, tools):
         names.add("微波")

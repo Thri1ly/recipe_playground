@@ -8,46 +8,113 @@ from .knowledge import knowledge, lookup
 from .safety import CLEAN, review
 
 PHASES = ["前置提醒", "洗切分装", "设备与下锅", "临上桌"]
-SPECIAL = re.compile("电压力锅|高压锅|压力锅|烤箱|电蒸锅|微波炉|空气炸锅|电饭煲|电饭锅|电磁炉|料理机|破壁机|搅拌机|冰箱")
-POT = re.compile("不粘锅|平底锅|炒锅|蒸锅|砂锅|汤锅|煎锅|奶锅|铁锅|炖锅|锅型待定|锅")
+OVENS = {"小烤箱", "烤箱", "空气炸锅", "三明治机"}
+SPECIAL = re.compile("电压力锅|高压锅|压力锅|小烤箱|烤箱|三明治机|面包机|榨汁机|电饼铛|电锅|蒸柜|蒸箱|电蒸锅|微波炉|空气炸锅|电饭煲|电饭锅|电磁炉|料理机|破壁机|搅拌机|冰箱")
+POT = re.compile("带盖平底锅|带盖炒锅|带盖煮锅|不粘锅|平底锅|炒锅|蒸锅|砂锅|汤锅|煎锅|奶锅|铁锅|炖锅|酱汁锅|煮锅|小锅|锅型待定|锅")
+FRY = re.compile(r"爆香|煎|煸|炒|油锅|热锅|油烧热|(?<!耐)热(?:余下|首份|余|\d+汤匙)?"
+                 r"(?:花生|橄榄|植物|色拉|芥花籽|芝麻|沙拉)?油")
+BLANCH = re.compile("汆|焯|浸烫|烫透|沸水烫")
+ATTEND = re.compile("煎|炸|热油|需不断|不停|反复|看火|边煮边|守看|防糊|防焦|上火烤|转动或翻拌")
 
 
-def resources(dish, step):
-    text = step["text"]
-    devices = list(dict.fromkeys(SPECIAL.findall(text)))
+def pots(text, known, actions, previous=()):
+    """Resolve explicit cookware first. A second vessel cannot silently reuse the first."""
+    another = re.search("另锅|另起锅|另用热锅", text)
+    if another:
+        known = known - set(previous)
+    explicit = [p for p in POT.findall(text) if p != "锅"]
+    if len(explicit) > 1 and re.search("锅或", text):
+        explicit = explicit[:1]  # first of two alternative pans
+    if not explicit and re.search("油烧热|烧热油", text) and re.search("蘸料|蘸汁", text):
+        return ["另锅待核"]
+    selected = [next((k for k in sorted(known) if k.endswith(p)), p) for p in explicit]
+    if len(known) > 1:
+        def matching(*types):
+            choices = [p for t in types for p in sorted(known) if p.removeprefix("带盖") == t]
+            if choices:
+                selected.append(choices[0])
+
+        if BLANCH.search(actions):
+            matching("煮锅", "汤锅")
+        if "蒸" in actions:
+            matching("蒸锅")
+        if not explicit:
+            if FRY.search(actions):
+                matching("炒锅", "煎锅", "平底锅", "不粘锅", "小锅", "汤锅", "煮锅")
+            elif re.search("煮|沸|滚", actions) and (not selected or "蒸" in actions and "煮" in actions):
+                if "汤" in actions or "汤锅" in previous and "面" not in actions:
+                    matching("汤锅", "煮锅")
+                else:
+                    matching("煮锅", "汤锅")
+    if selected:
+        return selected
+    if another and (len(known) != 1 or known == {"锅"}):
+        return ["另锅待核"]
+    if not known and re.search("油烧热|烧热油|另起", text):
+        return ["另锅待核"]
+    if len(known) == 1:
+        return list(known)
+    if "锅" in known:
+        return ["锅"]
+    return list(previous) or ["锅"]
+
+
+def resources(dish, step, previous=()):
+    text = action_text(step["text"])
     listed = {n for p in dish["plans"] for n in p["names"]}
-    if microwave_action(text, listed) and "微波炉" not in devices:
+    devices = SPECIAL.findall(step["text"].replace("可使用微波炉加热的", ""))
+    known = {p for p in listed if POT.fullmatch(p)}
+    # A continuation can name only the action. Infer only from an unambiguous plan.
+    if microwave_action(text, listed) or ("微波炉" in listed and re.search("继续加热|再热|续热", text)):
         devices.append("微波炉")
-    if "空气炸锅" in listed and "烤" in text and "空气炸锅" not in devices:
-        devices.append("空气炸锅")
-    if re.search("冷藏|腌制", text) and "冰箱" not in devices:
+    if re.search("预热|烤", text) and len(OVENS & listed) == 1 and not OVENS.intersection(devices):
+        devices.extend(OVENS & listed)
+    if re.search("(?<!可)冷藏|腌制(?!好)", text):
         devices.append("冰箱")
-    if "烤箱" in listed and re.search("预热|烤盘|复烤|烤箱", text) and "烤箱" not in devices:
-        devices.append("烤箱")
-    if not HEAT.search(action_text(text).replace("出锅", "").replace("起锅", "")):
+    if "搅拌机" in listed and re.search("打泥|打成汤泥|打至冰粒|搅打", text):
+        devices.append("搅拌机")
+    if "烤盘" in listed and "烤盘" in step["text"] and not OVENS.intersection(devices):
+        devices.append("烤盘")
+    if "面包机" in listed and re.search("设置好档位|自动弹出", text):
+        devices.append("面包机")
+    if not known:
+        automatic = listed & {"电饭锅", "电饭煲", "电锅"}
+        steamers = listed & {"蒸柜", "蒸箱", "电蒸锅"}
+        if len(automatic) == 1 and re.search("锅内煮|煮粥|煮饭|功率加热|关火", text):
+            devices.extend(automatic)
+        if len(steamers) == 1 and re.search("蒸(?!出来的)", text):
+            devices.extend(steamers)
+    devices = list(dict.fromkeys(devices))
+    body = SPECIAL.sub(" ", text)
+    hot = re.sub("出锅|起锅|蒸出来的|入锅前|锅铲|冲入?沸水|沸水(?=浸泡|浸没)|锅盖备用", " ", body)
+    # Laying food in a cold pan reserves it but does not light a burner.
+    bare = POT.sub(" ", hot)
+    if not HEAT.search(hot) and not FRY.search(hot) and not re.search("调至?[大中小]+火", step["text"]):
         return devices
-    if re.search(r"铺在?|平铺", text) and not re.search("火|油|烧|炒|煎|加热", text):
+    loading = re.search("铺|竖排入锅|放入锅，加水", hot)
+    if loading and not HEAT.search(bare) and not FRY.search(bare) and not re.search("热锅|锅热|上锅", hot):
+        return devices + pots(body, known, bare, previous)
+    standalone = set(devices) - {"冰箱", "高压锅", "压力锅", "搅拌机", "破壁机", "料理机"}
+    separate_boiling = standalone & (OVENS | {"蒸柜", "电蒸锅"}) and re.search("煮|焖|沸水", bare)
+    if standalone and not (BLANCH.search(bare) or FRY.search(bare) or separate_boiling or
+                           re.search("另锅|灶|热锅|锅热|入锅|开火", hot)):
         return devices
-    standalone = set(devices) - {"冰箱", "高压锅", "压力锅"}
-    if standalone and not re.search("翻炒|煎|油锅|另锅|灶", text):
-        return devices
-    pot = POT.search(SPECIAL.sub("", text))
-    known = sorted(p for p in listed if POT.fullmatch(p))
-    name = pot.group() if pot and pot.group() != "锅" else (known[0] if len(known) == 1 else "锅")
-    if not pot and re.search("油烧热|烧热油|另起", text):
-        name = "另锅待核"
-    return devices + ["通用灶", name]
+    return list(dict.fromkeys(devices + ["通用灶", *pots(body, known, bare, previous)]))
 
 
 def waits(dish, normalized=True):
+    cooked = False
     for s in dish["steps"]:
         text = s["text"]
         if not normalized:
             for m in re.finditer(r"(泡|腌|静置|冷藏)(\d+)分钟", text):
                 yield dict(key=dish["key"], line=s["line"], text=text, seconds=int(m[2])*60)
             continue
-        # Resting after microwave heating cannot be done ahead of the meal.
-        early = re.sub("结束后按说明静置", "", action_text(text))
+        # Post-cooking rest belongs after heating, never in the advance checklist.
+        early = re.sub("结束后按说明静置|浸烫|浸拌|炒至解冻|浸汁稍凉", "", action_text(text))
+        if cooked:
+            early = early.replace("静置", "")
+        cooked |= bool(HEAT.search(early) or microwave_action(text, {"微波炉"}))
         if not re.search(r"浸|泡|腌|静置|冷藏|解冻|醒面|发酵|吐沙", early):
             continue
         events = [d for d in durations(text) if d["kind"] == "提前"]
@@ -76,17 +143,25 @@ def topology(nodes):
 
 def prepare_nodes(dishes, answers):
     for rank, dish in enumerate(dishes):
-        previous = []
+        previous, vessels = [], []
+        cooked = False
         for i, source in enumerate(dish["steps"]):
             s = dict(source)
-            s["devices"] = resources(dish, s)
+            s["devices"] = resources(dish, s, vessels)
+            if "通用灶" in s["devices"]:
+                vessels = [p for p in s["devices"] if POT.fullmatch(p)]
             s["alternative"] = bool(re.search(r"^(?:也可改用|另可用|或者改用|也可换成)", s["text"]))
             s["durations"] = list(durations(s["text"]))
+            if cooked:
+                for d in s["durations"]:
+                    if d["action"] == "静置":
+                        d["kind"] = "等待"
+            cooked |= bool(HEAT.search(action_text(s["text"])) or "微波炉" in s["devices"])
             if "干菇" in s["text"] and any(u["name"] == "香菇" and answers.get(u["binding"]) == "鲜湿"
                                          for u in dish["uses"]):
                 s["durations"] = [d for d in s["durations"] if d["action"] != "泡"]
             s["order_in_meal"] = rank
-            s["lead"] = max((d["low"] for d in s["durations"] if d["kind"] == "提前"), default=0)
+            s["lead"] = max((d["low"] for d in s["durations"] if d["kind"] == "提前" and not d["conditional"]), default=0)
             phase = (2 if s["devices"] and s["devices"] != ["冰箱"] else 1)
             if s["lead"] and not previous and phase == 1:
                 phase = 0
@@ -110,12 +185,27 @@ def timing(ordered, burners, available):
         duration = sum(d["low"] for d in amounts)
         paths[s["id"]] = max((paths[p] for p in s["after"]), default=0) + duration
         hands += sum(d["low"] for d in amounts if d["kind"] == "动手")
-        hot = sum(d["low"] for d in amounts if d["kind"] != "提前" and "关火" not in d["clause"])
-        if "通用灶" in s["devices"]:
-            occupied += hot
-        for dev in s["devices"]:
-            if dev not in ("通用灶", "冰箱"):
-                device_load[dev] += hot
+        # Account for each timed action once. A steam/boil/blend sentence
+        # must not charge the blender (or every pan) for both cooking times.
+        tools = set(s["devices"]) - {"通用灶", "冰箱"}
+        for dev in sorted(tools):
+            device_load[dev] += 0
+        for d in amounts:
+            if d["kind"] == "提前" or "关火" in d["clause"]:
+                continue
+            target = tools
+            stove = "通用灶" in s["devices"]
+            if len(tools) > 1:
+                local = resources({"plans": [{"names": sorted(tools)}]}, {"text": d["clause"]})
+                target = tools.intersection(local)
+                if target:
+                    stove = "通用灶" in local
+                elif not set(local) - {"通用灶", "锅"}:
+                    target = tools if "通用灶" not in s["devices"] else set()
+            if stove:
+                occupied += d["low"]
+            for dev in target:
+                device_load[dev] += d["low"]
     lower = max([hands, occupied / burners, *paths.values(), *device_load.values()])
     return dict(window_minutes=available, hands_lower_seconds=hands, elapsed_lower_seconds=lower,
                 stove_load_seconds=occupied, device_load_seconds=dict(device_load),
@@ -128,11 +218,17 @@ def timing(ordered, burners, available):
 def interleave(ordered, burners):
     """One serial hands-on sequence. Windows are conditional, never a second active timeline."""
     opportunities, contention = [], []
+    def canonical(step):
+        return {v.removeprefix("带盖") for v in step["devices"]}
+
     def allocate(host, task, note):
-        shared = set(host["devices"]) & set(task["devices"])
+        shared = canonical(host) & canonical(task)
         stove = "通用灶" in shared
         same = shared - {"通用灶", "冰箱"}
-        if same or stove and (burners == 1 or "锅" in host["devices"] + task["devices"]):
+        uncertain = {"锅", "锅型待定", "另锅待核"} & (canonical(host) | canonical(task))
+        # Only an explicit parallel instruction can request a distinct spare pot.
+        spare = uncertain == {"另锅待核"} and task["key"] == host["key"] and "另锅待核" in task["devices"]
+        if same or stove and (burners == 1 or uncertain and not spare):
             contention.append(dict(resource=sorted(same) or ["通用灶"], first=host["id"], next=task["id"], note=note))
             return None
         if stove:
@@ -149,6 +245,7 @@ def interleave(ordered, burners):
         for dev in devices:
             if dev in ("通用灶", "冰箱"):
                 continue
+            dev = dev.removeprefix("带盖")
             other = busy.get(dev)
             if other and other["key"] != s["key"]:
                 contention.append(dict(resource=dev, first=other["id"], next=s["id"],
@@ -157,7 +254,7 @@ def interleave(ordered, burners):
         explicit = s.get("alongside")
         if explicit:
             host = next((n for n in ordered[:i] if n["id"] == explicit), None)
-            if not host or not any(d["kind"] in ("等待", "提前") and not d["conditional"]
+            if not host or ATTEND.search(action_text(host["text"])) or not any(d["kind"] in ("等待", "提前") and not d["conditional"]
                                    for d in host["durations"]):
                 continue
             group = [s]
@@ -176,7 +273,7 @@ def interleave(ordered, burners):
         if not any(d["kind"] in ("提前", "等待") and not d["conditional"] and d["low"] >= 60
                    for d in s["durations"]):
             continue
-        if re.search("煎|炸|热油|需不断|不停|反复|看火|边煮边", s["text"]):
+        if ATTEND.search(action_text(s["text"])) or len(set(s["devices"]) - {"通用灶", "冰箱"}) > 1:
             continue
         if s["id"] in booked or s["alternative"]:
             continue
@@ -250,7 +347,8 @@ def plan_meal(dishes, answers, burners, available, done=()):
                     if not ("干菇" in w["text"] and any(u["name"] == "香菇" and
                             answers.get(u["binding"]) == "鲜湿" for u in d["uses"]))]
     for w in source_waits:
-        w["conflict"] = available is not None and bool(w["seconds"] and w["seconds"] > available*60)
+        w["conflict"] = (available is not None and "可冷藏" not in w["text"] and
+                         bool(w["seconds"] and w["seconds"] > available*60))
         w["blocked"] = w["key"] in blocked
         w["pending"] = w["key"] in pending
     clock = timing(all_nodes, burners, available)

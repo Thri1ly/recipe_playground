@@ -71,7 +71,7 @@ def dishes(planner, week, slot, revision):
 NUMBER = r"(?:\d{1,6}(?:\.\d+)?|半|一|两|二|三|四|五|六|七|八|九|十)"
 TIME = re.compile(rf"(?<![\d.一二三四五六七八九十])({NUMBER})(?:[-–~至到]({NUMBER}))?(个?小时|分钟|秒钟?|刻钟)")
 WAIT = re.compile(r"泡发?|浸泡?|静置|腌[制渍]?|解冻|冷藏|醒[面发]?|发酵|吐沙")
-HEAT = re.compile(r"锅|火|煎|炒|焖|炖|沸|烧|蒸|煮|炸|焯|烤|加热|热油|滚|烫|煸")
+HEAT = re.compile(r"锅|火|煎|炒|焖|炖|沸|烧|蒸|煮|炸|焯|烤|加热|热油|滚|烫|汆|煸|爆香|勾芡|收汁|熬|烙|热(?:橄榄|植物|花生|芝麻|芥花籽)油")
 CN = dict(zip("半一两二三四五六七八九十", [.5, 1, 2, *range(2, 11)]))
 
 
@@ -88,11 +88,11 @@ def durations(text):
         operation = action_text(clause)
         lead = WAIT.search(operation)
         kind = ("提前" if lead else "动手" if re.search("炒|搅打|翻拌|搅拌|揉|按压|转动烤", operation)
-                else "看火" if re.search("热油|下油|油温|煎|炸|焯|开大火后", operation)
+                else "看火" if re.search("热油|下油|油温|煎|炸|焯|汆|开大火后", operation)
                 or re.match("让油温|后下油", clean[match.end():])
                 else "等待" if re.search("炖|蒸|沸|预热|烤|关火|焖|小火|中火|大火|煮|滚|等待|加压|继续加热|微波|瓦(?:热|加热)", operation)
                 else "未分类")
-        uncertain = bool(alt or re.search("可选|约|通常|不超过|最多|或者|可加|末$|最后$", clause) or
+        uncertain = bool(alt or re.search("可选|约|通常|不超过|最多|或者|可加|可多|可再|可续|可冷藏|末$|最后$", clause) or
                          hi < lo or lo <= 0 or not clause or re.search(r"\d、$", clean[:match.start()]))
         yield dict(raw=match.group(), clause=clause, low=lo, high=hi, kind=kind,
                    action=lead.group() if lead else "", conditional=uncertain)
