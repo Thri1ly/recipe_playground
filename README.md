@@ -1,6 +1,6 @@
 # 三餐小记 · 食谱本体
 
-**v1.0.0**　[安装与排错](docs/wiki/Setup.md) · [跟做一顿晚餐](docs/wiki/Walkthrough.md) · [Wiki](docs/wiki/Home.md) · [七次迭代](CHANGELOG.md)
+**v1.0.0**　[安装与排错](docs/wiki/Setup.md) · [跟做一顿晚餐](docs/wiki/Walkthrough.md) · [Wiki](docs/wiki/Home.md) · [七次迭代](CHANGELOG.md) · [发行说明](docs/releases/v1.0.0.md)
 
 一个在自己电脑上运行的中文食谱手账。搜一道菜，试改一份配方，给一家人排好一周的三菜一汤。采购单能追到每道菜的原文，备菜时还能查出哪一步会耽误开饭。
 
