@@ -57,30 +57,49 @@ def verify(directory=A):
     return meta,evidence,labels,n
 
 def index(records,ids,field):
-    # One value per key. Rows with different values produce a false positive
-    # and a false negative, even when their event key is identical.
-    rows={}
+    result={}
+    table=field if field in ('equipment','steps') else 'events'
     for i in ids:
-        table=field if field in ('equipment','steps') else 'events'
         for row in records[i][table]:
             key=(i,*row[:2])
             value=tuple(row[k] for k in FIELDS[field])
             if field in ('quantity','unit') and not value[0]:
                 continue
-            assert key not in rows
-            rows[key]=value
-    return rows
+            assert key not in result
+            result[key]=value
+    return result
 
-def check_counts(pred,ref,ids,field,official):
-    left,right=[index(r,ids,field) for r in (pred,ref)]
-    tp=sum(k in right and v==right[k] for k,v in left.items())
-    p,r=len(left),len(right)
-    stats=dict(predicted=p,reference=r,tp=tp,fp=p-tp,fn=r-tp,
-               P=tp/p if p else None,R=tp/r if r else None,F1=2*tp/(p+r) if p+r else None)
-    assert all(official[k]==v for k,v in stats.items()),(field,stats)
-    for a,b,key in [(left,right,'extra'),(right,left,'missing')]:
-        assert sorted([*k,*v] for k,v in a.items() if b.get(k)!=v)==official[key]
-    return stats
+def tab(name,header,records,quoting=csv.QUOTE_ALL):
+    with (OUT/f'ai_{name}.tsv').open('w',encoding='utf8',newline='') as f:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n',quoting=quoting)
+        w.writerow(header.split())
+        w.writerows(records)
+
+def compare(raw,labels,group,scores):
+    # Compute each disagreement once. A changed value is both extra and missing.
+    lines=read(PACK/'lines.json')
+    metrics={k:[] for k in ('dev','hold','all30')}
+    errors=[]
+    for field in FIELDS:
+        left,right=[index(r,group,field) for r in (raw,labels)]
+        differences=sorted(k for k in left.keys()|right.keys() if left.get(k)!=right.get(k))
+        for i,*key in differences:
+            vals=[json.dumps(a.get((i,*key)),ensure_ascii=False) for a in (left,right)]
+            errors.append([group[i],i,field,json.dumps(key,ensure_ascii=False),*vals,lines[i][str(key[0])]])
+        for split,rows_out in metrics.items():
+            def applies(k):
+                return split in ('all30',group[k[0]])
+            p,r=[sum(map(applies,a)) for a in (left,right)]
+            extra,missing=[[[*k,*a[k]] for k in differences if k in a and applies(k)] for a in (left,right)]
+            tp=p-len(extra)
+            assert tp==r-len(missing)
+            stats=dict(predicted=p,reference=r,tp=tp,fp=p-tp,fn=r-tp,
+                       P=tp/p if p else None,R=tp/r if r else None,F1=2*tp/(p+r) if p+r else None)
+            assert scores[split][field]==dict(stats,extra=extra,missing=missing),(field,stats)
+            rows_out.append([split,field,*stats.values()])
+    tab('metrics','group field predicted reference tp fp fn P R F1',
+        (row for block in metrics.values() for row in block),csv.QUOTE_MINIMAL)
+    tab('errors','group id field key_after_id raw A line_text',errors)
 
 def changes_between(old,new):
     return dict(removed=[r for r in old if r not in new],added=[r for r in new if r not in old])
@@ -117,27 +136,7 @@ def run():
     group={r['id']:r['group'] for r in read(LOCK/'sample.json')['records'] if r['group']!='old'}
     assert set(group)==set(labels)==set(raw)==set(ledger)
     assert all(ledger[i]['before']==raw[i] for i in raw)
-    counts=[]
-    for split in ['dev','hold','all30']:
-        ids=[i for i in group if split in ('all30',group[i])]
-        for field in FIELDS:
-            m=check_counts(raw,labels,ids,field,official['scores'][split][field])
-            counts.append([split,field,*m.values()])
-    with (OUT/'ai_metrics.tsv').open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f,delimiter='\t',lineterminator='\n')
-        w.writerow(['group','field','predicted','reference','tp','fp','fn','P','R','F1'])
-        w.writerows(counts)
-    with (OUT/'ai_errors.tsv').open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f,delimiter='\t',lineterminator='\n',quoting=csv.QUOTE_ALL)
-        w.writerow(['group','id','field','key_after_id','raw','A','line_text'])
-        lines=read(PACK/'lines.json')
-        for field in FIELDS:
-            left,right=[index(r,group,field) for r in (raw,labels)]
-            for key in sorted(left.keys()|right.keys()):
-                if left.get(key)==right.get(key):continue
-                i=key[0]
-                vals=[json.dumps(a.get(key),ensure_ascii=False) for a in [left,right]]
-                w.writerow([group[i],i,field,json.dumps(key[1:],ensure_ascii=False),*vals,lines[i][str(key[1])]])
+    compare(raw,labels,group,official['scores'])
     classes=read(OUT/'checks.json')['full']['classes']
     compounds=read(OUT/'compounds.json')
     details={}
@@ -157,14 +156,12 @@ def run():
     write(OUT/'ai_recipes.json',details)
     # Keep the raw reference's yes/vague/conflict labels. These are descriptive
     # comparisons; no reinterpretation as a binary gold set for CQ2 or CQ6.
-    with (OUT/'ai_candidates.tsv').open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f,delimiter='\t',lineterminator='\n',quoting=csv.QUOTE_ALL)
-        w.writerow(['id','group','title','time_line','A_time','A_quick','A_diet','strict_minutes','estimate',
-                    'stars','closed_list','open_products','CQ1a','CQ1b','CQ2','OWL_classes','basis'])
-        for i,d in details.items():
-            w.writerow([i,d['group'],ev[i]['title'],d['timeLine'],d['timeA'],d['quickA'],d['dietA'],
-                        d['strictMinutes'],d['estimate'],d['stars'],d['listComplete'],','.join(d['openProducts']),
-                        d['cq1']['cq1a'][0],d['cq1']['cq1b'][0],d['cq2'],','.join(d['classes']),ledger[i]['basis']])
+    tab('candidates','id group title time_line A_time A_quick A_diet strict_minutes estimate '
+        'stars closed_list open_products CQ1a CQ1b CQ2 OWL_classes basis',
+        ([i,d['group'],ev[i]['title'],d['timeLine'],d['timeA'],d['quickA'],d['dietA'],
+          d['strictMinutes'],d['estimate'],d['stars'],d['listComplete'],','.join(d['openProducts']),
+          d['cq1']['cq1a'][0],d['cq1']['cq1b'][0],d['cq2'],','.join(d['classes']),ledger[i]['basis']]
+         for i,d in details.items()))
 
     official.update(phase='A',reviewer=meta['reviewer'],strict_human_blind=False,seal=SEAL,
                     sealed=meta['sealed_at'],verifiedExcerptCount=n,independentRecount=True,
