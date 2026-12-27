@@ -11,13 +11,18 @@ FILES = ('recipes.txt', 'sources.json', 'recipes.ttl', 'records.json')
 
 
 def attach(catalog):
-    lock = json.loads((HERE/'lock.json').read_bytes())
-    data = {p:(HERE/p).read_bytes() for p in FILES}
+    for directory, size in ((HERE, 114), (HERE / "family", 232)):
+        attach_volume(catalog, directory, size)
+
+
+def attach_volume(catalog, directory, size):
+    lock = json.loads((directory/'lock.json').read_bytes())
+    data = {p:(directory/p).read_bytes() for p in FILES}
     if lock != {p:digest(raw) for p,raw in data.items()}:
         raise ValueError("增补食谱或来源摘要不符")
     g = Graph().parse(data=data['recipes.ttl'], format='turtle')
     records = json.loads(data['records.json'])
-    if (list(g.subject_objects(OWL.imports)) or set(g.subjects(RDF.type,R.Recipe)) != {R[k] for k in records}
+    if (len(records) != size or list(g.subject_objects(OWL.imports)) or set(g.subjects(RDF.type,R.Recipe)) != {R[k] for k in records}
             or set(records) & set(catalog.records)):
         raise ValueError("增补图边界或清单不符")
     for k,row in records.items():
@@ -32,4 +37,9 @@ def attach(catalog):
         catalog.sources[k] = row.pop('lines')
         catalog.records[k] = row
         catalog.versions[k] = lock['recipes.ttl']
-    catalog.corpus = g
+    # Keep the larger parsed store. Only copy the smaller volume into it.
+    if len(g) > len(catalog.corpus):
+        g += catalog.corpus
+        catalog.corpus = g
+    else:
+        catalog.corpus += g

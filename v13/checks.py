@@ -17,12 +17,15 @@ from rdflib import BNode, Graph, RDF, OWL, SH
 from rdflib.compare import isomorphic
 from rdflib.plugins.sparql import prepareQuery
 
+from corpus import C
 from . import incremental
 from .catalog import ROOT, R, T, P, digest, extension, fast_enabled
 
 ROBOT_SHA = "53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26"
 
 RULES = tuple(ROOT / path for path in (
+    "corpus/family/recipes.txt", "corpus/family/recipes.ttl", "corpus/family/records.json",
+    "corpus/family/sources.json", "corpus/family/lock.json", "corpus/family/SOURCES.md",
     "corpus/__init__.py", "corpus/shapes.ttl", "corpus/recipes.ttl", "corpus/records.json",
     "corpus/recipes.txt", "corpus/sources.json", "corpus/lock.json", "v13/Classify.java", "v13/Realize.java",
     "v12/out/full.ttl", "v12/out/extended.json", "v12/lock/sample.json", "ontology/recipe_taxonomy_psv.ttl",
@@ -263,6 +266,13 @@ def reason(graph, *, realize=False, constraints=None):
                 return results
             if status != "FALLBACK":
                 raise ValueError("HermiT 校验结果异常")
+        # Guard misses and the opt-out path still classify the full ABox.
+        # Use the same search order for this edition even without realization.
+        if not realize and any(graph.triples((None, C.code, None))):
+            status = run("-cp", CLASSPATH, str(ROOT / "v13/Realize.java"), path.as_uri()).strip()
+            if status != "CONSISTENT CLASSIFIED REALIZED":
+                raise ValueError("HermiT 全图校验结果异常")
+            return results
         out = run("-cp", CLASSPATH, "org.semanticweb.HermiT.cli.CommandLine", "-k", "-U", "-c",
                   *(["-I"] if realize else []), path.as_uri())
         lines = out.splitlines()

@@ -1,11 +1,39 @@
 import java.util.*;
 import org.semanticweb.HermiT.Reasoner;
+import org.semanticweb.HermiT.Configuration;
+import org.semanticweb.HermiT.model.AtomicDataRange;
+import org.semanticweb.HermiT.model.AtomicNegationDataRange;
+import org.semanticweb.HermiT.model.ConstantEnumeration;
+import org.semanticweb.HermiT.monitor.TableauMonitorAdapter;
+import org.semanticweb.HermiT.tableau.GroundDisjunction;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.*;
 
 // Full consistency except for the explicitly certified conservative extension
 // in corpus/revision/PROOF.md. Realization always uses the whole ABox.
 class Classify {
+    // Source-file mode compiles each entry point in isolation. Keep this small
+    // search heuristic identical in both. Never add/assert a fact, prune a
+    // branch, or choose a class on behalf of the reasoner. For A or x != true
+    // try the literal branch first. HermiT still tests it and can backtrack.
+    static Configuration searchOrder() {
+        Configuration config = new Configuration();
+        config.useDisjunctionLearning = true;
+        config.monitor = new TableauMonitorAdapter() {
+            public void groundDisjunctionDerived(GroundDisjunction g) {
+                if (g.getNumberOfDisjuncts() != 2 ||
+                    !(g.getDLPredicate(1) instanceof AtomicNegationDataRange)) return;
+                AtomicDataRange data = ((AtomicNegationDataRange) g.getDLPredicate(1)).getNegatedDataRange();
+                if (!(data instanceof ConstantEnumeration)) return;
+                ConstantEnumeration literal = (ConstantEnumeration) data;
+                if (literal.getNumberOfConstants() == 1 &&
+                        Boolean.TRUE.equals(literal.getConstant(0).getDataValue()))
+                    g.getGroundDisjunctionHeader().increaseNumberOfBacktrackings(0);
+            }
+        };
+        return config;
+    }
+
     static boolean local(OWLLogicalAxiom ax) {
         if (!(ax instanceof OWLSubClassOfAxiom || ax instanceof OWLEquivalentClassesAxiom ||
               ax instanceof OWLDisjointClassesAxiom || ax instanceof OWLObjectPropertyDomainAxiom ||
@@ -69,7 +97,7 @@ class Classify {
             }
             check = manager.createOntology(local);
         }
-        Reasoner all = new Reasoner(check);
+        Reasoner all = new Reasoner(searchOrder(), check);
         try {
             if (!all.isConsistent()) throw new IllegalStateException("Inconsistent full ontology");
             classes.classifyClasses();

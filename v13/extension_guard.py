@@ -1,4 +1,4 @@
-"""Sufficient conditions for conservative extensions of ONE reviewed snapshot.
+"""Sufficient conditions for conservative extensions of pinned public snapshots.
 See corpus/revision/PROOF.md. A miss requests normal whole-ontology consistency.
 """
 from rdflib import Graph, RDF, RDFS, OWL, Literal, URIRef
@@ -10,6 +10,10 @@ import pantry
 from .catalog import P,R,T,digest
 
 PIN = '5a5b5fe34f2bdba3d2ad1c4c6c4708617fa05afa0ba5446e25ed04547d9507f7'
+STATIC_PINS = {
+    58403: PIN,  # v1.0.0
+    117525: '3c216f315afddf6f43e96558150c60e57bff0fc3a742b72d491efbb3c40d7ec1',
+}
 # Each individual has precisely one structural sort. Facets are optional and exclusive.
 FACETS = {
     R.Recipe: {P.PersonalRecipe},
@@ -107,12 +111,12 @@ def partition(g,previous):
     private = {t for s in fresh for t in g.triples((s,None,None))}
     public = frozenset(g)-private
     if previous is None:
-        static=public if len(public)==58403 else g.static_seed()
-        if len(static)!=58403:
+        static=public if len(public) in STATIC_PINS else g.static_seed()
+        if len(static) not in STATIC_PINS:
             return None,False
         check=Graph()
         check+=static
-        if digest(''.join(sorted(_nt_row(t) for t in to_canonical_graph(check))))!=PIN:
+        if digest(''.join(sorted(_nt_row(t) for t in to_canonical_graph(check))))!=STATIC_PINS[len(static)]:
             return None,False
     else:
         static=previous

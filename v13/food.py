@@ -32,11 +32,59 @@ GENERAL = set('肉 里脊肉 肋排 排骨 瘦肉 肉丁 肉末 熟肉 卤肉 �
 ALLERGY_TERMS = set('鱼 虾 贝类 花生 牛奶 鸡蛋 芝麻 大豆 小麦 葱 蒜 姜 牛肉 猪肉 羊肉 鸡肉 鸭肉 禽肉 肉'.split())
 
 
+def legacy_families(word):
+    """Frozen signal table for rebuilding the first 114 publications."""
+    return SIGNALS.get(word, set())
+
+
+ADDITIONAL = {
+    '鱼': '鱼肉肠 白肉鱼片 鱼肉 大鱼头 三文鱼 鰤鱼 鳕鱼 鲑鱼 银鲑 鲭鱼 鲷鱼 竹荚鱼 日本竹荚鱼 比目鱼片 油浸金枪鱼 蒲烧鳗鱼 金枪鱼 鳗鱼',
+    '虾': '干樱花虾 去头虾 中虾 鲜虾 带壳虾 熟虾 小虾仁 虾',
+    '贝类': '水煮扇贝柱罐头 熟扇贝柱 扇贝柱 花蛤',
+    '头足类': '鱿鱼 鱿鱼筒 墨鱼片 熟章鱼',
+    '蟹': '蟹肉',
+    '鸡肉': '鸡肉丸 鸡柳 鸡腿肉 去皮鸡排 去皮鸡胸肉 去皮鸡肉 去皮鸡柳 鸡翅根 鸡肉末',
+    '猪肉': '猪后腿肉 猪肩肉片 猪瘦肉 瘦黑猪肉 带骨厚猪排 猪肉片 猪里脊片',
+    '牛肉': '牛肩肉片 牛腿肉 瘦牛腿肉 瘦牛肉片 牛肉片 牛腹肉 肥牛片',
+    '羊肉': '羊肉片',
+    '肉': '里脊火腿 即食里脊火腿 低钠午餐肉 培根',
+    '蔬菜': ('黄瓜 长黄瓜 胡萝卜 卷心菜 南瓜 芦笋 上海青 冬瓜 菜心 红甜椒 黄甜椒 西芹 甜椒 '
+           '甜豆 青椒 红椒 秋葵 菠菜 菜苗 水耕菜 红叶生菜 生菜 小白菜 韭菜花 西洋菜 茼蒿 熟竹笋 '
+           '芥蓝 西葫芦 水菜 小松菜 西兰花梗 豆芽 黄豆芽 豌豆苗 青江菜 白瓜 萝卜叶 白萝卜 白萝卜皮 三叶芹'),
+    '芝麻': '黑芝麻粉 白芝麻酱 芝麻粉 白芝麻粉 熟芝麻油',
+    '花生': '生花生 盐焗花生 带皮生花生 无糖花生酱',
+    '大豆': '熟毛豆仁 调制熟豆浆 即食嫩豆腐 即食老豆腐 豆腐皮 油豆腐 烤豆腐 厚炸豆腐 熟豆浆 无糖熟豆浆 黄豆芽 鲜腐竹 鲜豆皮',
+    '牛奶': '低脂奶酪粉 低脂奶酪 低脂牛奶 奶油奶酪 原味酸奶 无盐黄油',
+    '鸡蛋': '鸡蛋白 熟鸡蛋',
+    '小麦': '低筋面粉',
+    '腰果': '烤腰果碎 原味烤腰果',
+    '杏仁': '无糖杏仁奶',
+    '松子': '松子仁',
+    '姜': '姜丝 姜蓉 姜汁',
+    '葱': '葱末 葱丝 大葱叶',
+    '蒜': '蒜泥 蒜粉',
+}
+EXTRA = {}
+for group, words in ADDITIONAL.items():
+    for word in words.split():
+        tags = EXTRA.setdefault(word, set())
+        tags.add(group)
+        if group == "鸡肉":
+            tags.add("禽肉")
+        if group in ("牛肉", "羊肉", "鸡肉", "猪肉"):
+            tags.add("肉")
+ALLERGY_TERMS.update(ADDITIONAL)
+
+
 def families(word):
-    return SIGNALS.get(word,set())
+    return legacy_families(word) | EXTRA.get(word, set())
 
 
 def category(row):
+    if row.get("preparation") == "主食":
+        return "主食"
+    if row.get("preparation") == "点":
+        return "点心饮品或调料"
     if row["form"] == "汤羹":
         return "汤"
     if row.get("wrapped") or row["form"] in ("粥", "拌面", "汤面", "米饭") or row["key"] in {"R34", "R40", "R41", "R43", "R54"}:
@@ -44,7 +92,7 @@ def category(row):
     if row["form"] in ("饮品", "糕点") or row["key"] in {"R33", "R44", "R49", "R52", "R53"}:
         return "点心饮品或调料"
     tags = {tag for i in row["ingredients"] if not i["optional"] for tag in i["groups"]}
-    if tags & {"鱼", "虾", "肉", "牛肉", "猪肉", "禽肉", "贝类"}:
+    if tags & {"鱼", "虾", "蟹", "头足类", "肉", "牛肉", "猪肉", "禽肉", "贝类"}:
         return "荤菜"
     if "蔬菜" in tags:
         return "蔬菜"
@@ -58,7 +106,7 @@ def browse_tags(row):
             i["name"] not in {"油","水","食用油","盐","清水","虾皮","干贝"}]
     kind = category(row)
     first = main[:2]
-    sea = any(set(i["groups"]) & {"鱼","虾","贝类"} for i in first)
+    sea = any(set(i["groups"]) & {"鱼","虾","贝类","蟹","头足类"} for i in first)
     veg = any("蔬菜" in i["groups"] for i in first)
     return dict(kind=kind, seafood=sea and kind in ("汤","荤菜"),
                 vegetable=veg and kind=="蔬菜")

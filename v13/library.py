@@ -12,6 +12,7 @@ from pydantic import Field
 
 from .catalog import ROOT, FULL_SHA, P, R, T, Union, label, fast_enabled, digest
 from .build import ALIASES
+from corpus import C
 from .food import ALLERGY_TERMS, families, browse_tags
 from .risk import GROUPS, assess, canonical
 from .store import Contract, Names
@@ -225,12 +226,19 @@ class Library:
         ingredients, uses = [], []
         for u in g.objects(rec,R.hasIngredientUsage):
             node = g.value(u,R.refersToIngredient)
-            uses.append(Use(line(g,u,R.usageEvidence), u, node, label(g,node),
+            name = label(g, node)
+            if not draft and c.records[key].get("code"):
+                # Keep a prepared spoon measure attached to the cut ingredient.
+                raw = str(g.value(u, C.raw))
+                if raw in ("姜末", "蒜末", "蒜蓉"):
+                    name = raw
+            uses.append(Use(line(g,u,R.usageEvidence), u, node, name,
                             quantity_info(g,u), bool(g.value(u,R.isOptional))))
         uses.sort(key=lambda x:(x.line,len(x.usage),x.usage))
         for ln, u, node, name, info, optional in uses:
             types = set(g.objects(node, RDF.type))
-            groups = families(name) | {tag for tag, cls in GROUPS.items() if cls in types}
+            raw = g.value(u, C.raw if not draft else P.originalTerm)
+            groups = families(name) | families(str(raw)) | {tag for tag, cls in GROUPS.items() if cls in types}
             if types.intersection((T.Vegetable, T.Grain, T.Aromatic, T.Fruit)):
                 groups.add("植物")
             if groups & {"牛肉","猪肉","禽肉","羊肉"}:
@@ -265,6 +273,8 @@ class Library:
         if any(i["name"]=="面粉" and not i["optional"] for i in ingredients):
             steps = "".join(str(g.value(step,R.stepText)) for step in g.objects(rec,R.hasStep))
             row["wrapped"] = "擀" in steps and "包入" in steps
+        if not draft and c.records[key].get("code"):
+            row["preparation"] = c.records[key]["category"]
         return dict(**row, **browse_tags(row))
 
     @cached_property

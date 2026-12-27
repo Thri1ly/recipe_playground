@@ -17,6 +17,13 @@ RELATED = {"肉":{"鸡汤","猪油","猪油渣"},"禽肉":{"鸡汤"},"鸡肉":{"
            "花生": {"花生油", "花生酱"}, "虾": {"虾皮", "虾仁", "罗氏虾"}}
 
 
+for group in ("鸡肉", "禽肉", "肉"):
+    RELATED[group].update({"鸡汤粉", "减盐鸡汤粉", "鸡白汤调味料", "清鸡汤", "鸡粉", "低钠鸡汤"})
+RELATED["鱼"].update({"鲣鱼高汤粉", "木鱼花"})
+RELATED["贝类"].update({"干贝汤粉", "蚝油", "减盐蚝油", "蚝油酱油炒酱"})
+RELATED["鸡蛋"].update({"蛋黄酱", "即食蛋花汤料"})
+
+
 ALIASES_BY_NAME = {"禽":"禽肉","肉类":"肉","奶制品":"牛奶","奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
             "虾类": "虾", **ALIASES[R.Ingredient]}
 
@@ -35,12 +42,14 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
     if not restrictions:
         return {name: dict(status="未设置", hits=[], unknown=[], notes=[])
                 for name in ("public_conservative", "personal_override")}
-    evidence = {}
+    evidence, originals = {}, {}
     for u in g.objects(recipe,R.hasIngredientUsage):
         node = g.value(u,R.refersToIngredient)
         ref = str(g.value(u,R.usageEvidence) or "").split(":")[-1]
         role = "可选或替代" if g.value(u,R.isOptional) else "必选"
         raw = g.value(u,Namespace(f"{CORE}/corpus#").raw) or g.value(u,Namespace(f"{CORE}/personal#").originalTerm)
+        if raw:
+            originals.setdefault(node, set()).add(str(raw))
         alias = f"{raw} " if raw and str(raw)!=label(g,node) else ""
         evidence.setdefault(node,[]).append(f"{alias}{role} L{ref}")
     roots = set(evidence)
@@ -52,7 +61,7 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
             unresolved.append(unknown[-1])
         for root in sorted(roots):
             name = label(g, root)
-            reasons = []
+            reasons = [term for term in sorted(originals.get(root, ())) if matches(term, target)]
             for node in g.transitive_objects(root, R.hasComponent):
                 term = label(g, node)
                 if matches(term, target) or (target in GROUPS and (node, RDF.type, GROUPS[target]) in g):

@@ -200,7 +200,7 @@ class Catalog:
         graph += self.corpus
         directory = self.directory
         nodes = {node for source in (personal, self.corpus)
-                 for field in (R.refersToIngredient, pantry.NS.alignedIngredient)
+                 for field in (R.refersToIngredient, R.hasComponent, R.usesIngredient, pantry.NS.alignedIngredient)
                  for node in source.objects(None, field)}
         for node in list(nodes):
             nodes.update(directory.objects(node, R.hasAssessment))
