@@ -21,6 +21,7 @@ from .library import Library, Request as Query
 from .store import Contract, Kitchen, UserKB
 from v14.planner import Change, Selection, shopping, weekly
 from v14 import lab
+from v14.prep import api as prep
 
 STATIC = ROOT / "v13/static"
 
@@ -145,6 +146,19 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.post("/api/weeks/{start}/shopping")
     def add_to_kitchen(start: str, data: Selection):
         return shopping(store, library, start, data.slot, data.revision, data.ids)
+
+    @app.get("/api/prep")
+    def preparation(slot: str, burners: int | None = None, arrival: str | None = None, serve: str | None = None):
+        params = dict(burners=burners, arrival=arrival, serve=serve)
+        return prep.meal(store, library, slot, override={k:v for k,v in params.items() if v is not None})
+
+    @app.post("/api/prep")
+    def update_preparation(data: prep.Update):
+        return prep.meal(store, library, data.slot, data)
+
+    @app.get("/api/prep/attention")
+    def attention(today: str | None = None):
+        return prep.upcoming(store, library, today)
 
     @app.post("/api/parse")
     def parse(data: Paste):

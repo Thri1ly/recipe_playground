@@ -13,7 +13,7 @@ from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
 from v13.store import Contract, Names
 from .balance import GUIDE, features, role_for, score_meal, structure, vacancies
-from .shopping import meal_list, portion, summary
+from .shopping import meal_list, portion, scale, summary
 
 MEALS = ("早餐", "午餐", "晚餐")
 RULES = "1.4.1"
@@ -176,6 +176,8 @@ class Planner:
             raise ValueError("本餐已有这道菜")
         dish = dict(key=key, title=self.options[key]["title"],
                     version=self.versions.get(key, FULL_SHA), rules=RULES, reason=explanation)
+        # Local to the saved pick. Removing and re-adding identical food starts new preparation.
+        dish["instance"] = secrets.token_hex(16)
         if role:
             dish.update(automatic=True, role=role)
         if target is None:
@@ -278,6 +280,16 @@ class Planner:
                     dishes.remove(target)
                     if not dishes:
                         del self.picks[pos]
+        # A changed portion starts a fresh preparation even if the old factor is later restored.
+        for position, meal in self.picks.items():
+            valid = [d for d in meal["dishes"] if not self.conflicts(position, d)]
+            sides = sum(not self.options[d["key"]]["features"]["soup"] for d in valid)
+            for d in valid:
+                factor = scale({"mode":self.mode(position)}, self.options[d["key"]],
+                               self.settings.people, sides)["scale_factor"]
+                if d.get("prep_scale", factor) != factor:
+                    d["instance"] = secrets.token_hex(16)
+                d["prep_scale"] = factor
         # A remove followed by a re-add must invalidate an open shopping list too.
         return json.dumps(dict(settings=self.settings.model_dump(), picks=self.picks, roll=self.roll,
                                edit=secrets.token_hex(16)),

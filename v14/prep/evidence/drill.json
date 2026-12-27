@@ -1,0 +1,206 @@
+{
+ "port": 20771,
+ "slot": "2026-12-29/晚餐",
+ "keys": [
+  "R42",
+  "C51a4793a1e08",
+  "C9d5b2964d96a",
+  "C949bd05cd61f"
+ ],
+ "1": {
+  "query": {
+   "slot": "2026-12-29/晚餐",
+   "arrival": "18:50",
+   "serve": "19:30",
+   "burners": 1
+  },
+  "time": {
+   "window_minutes": 40,
+   "hands_lower_seconds": 120.0,
+   "elapsed_lower_seconds": 2790.0,
+   "stove_load_seconds": 1290.0,
+   "device_load_seconds": {
+    "平底锅": 360.0,
+    "另锅待核": 0.0,
+    "锅": 930.0
+   },
+   "conflict": true,
+   "unknown": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe#R42_S02",
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe#R42_S05",
+    "http://example.org/ontology/recipe#R42_S06",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3"
+   ],
+   "note": "仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。"
+  },
+  "windows": [
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S04",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+    "task": "http://example.org/ontology/recipe#R42_S01",
+    "evidence": [
+     [
+      13,
+      "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。"
+     ]
+    ],
+    "note": "仅在明确等待段穿插下一项，先清洁，需照看时顺延。",
+    "preview_only": true
+   }
+  ]
+ },
+ "2": {
+  "query": {
+   "slot": "2026-12-29/晚餐",
+   "arrival": "18:50",
+   "serve": "19:30",
+   "burners": 2
+  },
+  "time": {
+   "window_minutes": 40,
+   "hands_lower_seconds": 120.0,
+   "elapsed_lower_seconds": 2790.0,
+   "stove_load_seconds": 1290.0,
+   "device_load_seconds": {
+    "平底锅": 360.0,
+    "另锅待核": 0.0,
+    "锅": 930.0
+   },
+   "conflict": true,
+   "unknown": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe#R42_S02",
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe#R42_S05",
+    "http://example.org/ontology/recipe#R42_S06",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3"
+   ],
+   "note": "仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。"
+  },
+  "windows": [
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S04",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe#R42_S03",
+    "task": "http://example.org/ontology/recipe#R42_S05",
+    "evidence": [
+     [
+      46,
+      "4. 和上一步并行操作，制作蘸料："
+     ]
+    ],
+    "note": "须另有干净的锅，未确认则顺延。原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+    "preview_only": false
+   },
+   {
+    "host": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+    "task": "http://example.org/ontology/recipe#R42_S01",
+    "evidence": [
+     [
+      13,
+      "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。"
+     ]
+    ],
+    "note": "仅在明确等待段穿插下一项，先清洁，需照看时顺延。",
+    "preview_only": true
+   }
+  ]
+ },
+ "stale": 422,
+ "attention": {
+  "today": "2026-12-28",
+  "slots": [
+   {
+    "slot": "2026-12-29/晚餐",
+    "issues": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "binding": "b4a84d6cd5decabbd6be2875c0fccda05eab1328b78d496d9b979cd050ee28b0",
+      "line": 2,
+      "name": "干木耳",
+      "message": "未能确认木耳焯水并彻底煮熟。按北京指引焯1–3分钟，炒煮不少于10分钟。阻断原方案，请换菜或复核熟制步骤；不自动改用鲜木耳。",
+      "sources": [
+       "ear"
+      ],
+      "steps": [
+       14
+      ]
+     }
+    ],
+    "reminders": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "binding": "b4a84d6cd5decabbd6be2875c0fccda05eab1328b78d496d9b979cd050ee28b0",
+      "line": 2,
+      "name": "干木耳",
+      "message": "按包装核实泡发条件，少量现泡尽快烹煮，不隔夜。变质直接丢弃。",
+      "sources": [
+       "ear",
+       "soak"
+      ],
+      "steps": []
+     }
+    ],
+    "excluded": [],
+    "replace": [
+     {
+      "key": "C9d5b2964d96a",
+      "title": "凉拌木耳",
+      "message": "存在安全冲突，请换菜或复核原谱。"
+     }
+    ],
+    "questions": [
+     {
+      "id": "554e009bbf519ca2ca472586a067fdfa62da1f6508fc9accd73a418529bb105b",
+      "key": "C949bd05cd61f",
+      "title": "羊肉汤",
+      "name": "羊肉",
+      "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+      "line": 2,
+      "options": [
+       "鲜或已解冻",
+       "冷冻"
+      ],
+      "prompt": "是否需要预留冷藏解冻时间？",
+      "answer": null
+     }
+    ],
+    "waits": []
+   }
+  ]
+ },
+ "restart_port": 20779,
+ "restart": true,
+ "undo": true
+}

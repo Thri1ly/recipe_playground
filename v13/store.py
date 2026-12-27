@@ -145,6 +145,32 @@ class UserKB:
             db.execute("CREATE TABLE IF NOT EXISTS weeks(monday TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("INSERT OR REPLACE INTO weeks VALUES (?,?)", (monday, data))
 
+    @staticmethod
+    def _prep(db, slot):
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='meal_prep'").fetchone():
+            row = db.execute("SELECT data FROM meal_prep WHERE slot=?", (slot,)).fetchone()
+            if row:
+                return row[0]
+        return None
+
+    def prep(self, monday, slot, expected):
+        if not self.file.exists():
+            if expected[2] is not None:
+                raise ValueError("周计划已变化，请刷新")
+            return None
+        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute("BEGIN")
+            if self._week_context(db, monday) != expected:
+                raise ValueError("档案或周计划已变化，请刷新")
+            return self._prep(db, slot)
+
+    def save_prep(self, monday, slot, expected, previous, data):
+        with self._transaction() as db:
+            if self._week_context(db, monday) != expected or self._prep(db, slot) != previous:
+                raise ValueError("备菜、档案或周计划已变化，请刷新")
+            db.execute("CREATE TABLE IF NOT EXISTS meal_prep(slot TEXT PRIMARY KEY, data TEXT NOT NULL)")
+            db.execute("INSERT OR REPLACE INTO meal_prep VALUES (?,?)", (slot, data))
+
     def add_ingredients(self, monday, expected, names):
         from .risk import canonical
 

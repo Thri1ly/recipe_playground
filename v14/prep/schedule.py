@@ -1,0 +1,258 @@
+"""Resource-aware topological order. No fabricated absolute start or end times."""
+from collections import defaultdict
+import re
+
+from .extract import HEAT, actions, batches, durations, token
+from .knowledge import knowledge, lookup
+from .safety import CLEAN, review
+
+PHASES = ["前置提醒", "洗切分装", "设备与下锅", "临上桌"]
+SPECIAL = re.compile("电压力锅|高压锅|压力锅|烤箱|电蒸锅|微波炉|空气炸锅|电饭煲|电饭锅|电磁炉|料理机|破壁机|搅拌机|冰箱")
+POT = re.compile("不粘锅|平底锅|炒锅|蒸锅|砂锅|汤锅|煎锅|奶锅|铁锅|炖锅|锅型待定|锅")
+
+
+def resources(dish, step):
+    text = step["text"]
+    devices = list(dict.fromkeys(SPECIAL.findall(text)))
+    listed = {n for p in dish["plans"] for n in p["names"]}
+    if re.search("冷藏|腌制", text) and "冰箱" not in devices:
+        devices.append("冰箱")
+    if "烤箱" in listed and re.search("预热|烤盘|复烤|烤箱", text) and "烤箱" not in devices:
+        devices.append("烤箱")
+    if not HEAT.search(text.replace("出锅", "").replace("起锅", "")):
+        return devices
+    if re.search(r"铺在?|平铺", text) and not re.search("火|油|烧|炒|煎|加热", text):
+        return devices
+    standalone = set(devices) - {"冰箱", "高压锅", "压力锅"}
+    if standalone and not re.search("翻炒|煎|油锅|另锅|灶", text):
+        return devices
+    pot = POT.search(SPECIAL.sub("", text))
+    known = sorted(p for p in listed if POT.fullmatch(p))
+    name = pot.group() if pot and pot.group() != "锅" else (known[0] if len(known) == 1 else "锅")
+    if not pot and re.search("油烧热|烧热油|另起", text):
+        name = "另锅待核"
+    return devices + ["通用灶", name]
+
+
+def waits(dish, normalized=True):
+    for s in dish["steps"]:
+        text = s["text"]
+        if not normalized:
+            for m in re.finditer(r"(泡|腌|静置|冷藏)(\d+)分钟", text):
+                yield dict(key=dish["key"], line=s["line"], text=text, seconds=int(m[2])*60)
+            continue
+        if not re.search(r"浸|泡|腌|静置|冷藏|解冻|醒面|发酵|吐沙", text):
+            continue
+        events = [d for d in durations(text) if d["kind"] == "提前"]
+        if not events and re.search("腌制好的|泡好的|已泡发|泡沫|起泡|气泡|泡椒", text):
+            continue
+        for event in events or [None]:
+            yield dict(key=dish["key"], title=dish["title"], line=s["line"], text=text,
+                       seconds=event and event["low"], conditional=event and event["conditional"],
+                       step=s["id"])
+
+
+def topology(nodes):
+    """Choose only from a ready set, even on branched graphs with independent roots."""
+    pending = {s["id"]: s for s in nodes}
+    seen = set()
+    while pending:
+        ready = [s for s in pending.values() if set(s["after"]) <= seen]
+        if not ready:
+            raise ValueError("步骤依赖不完整或存在循环，已停止排程")
+        node = min(ready, key=lambda s: (min(s["phase"], 2), -s["lead"] if s["phase"] < 2 else 0,
+                                        s["order_in_meal"], s["index"], s["id"]))
+        seen.add(node["id"])
+        del pending[node["id"]]
+        yield node
+
+
+def prepare_nodes(dishes, answers):
+    for rank, dish in enumerate(dishes):
+        previous = []
+        for i, source in enumerate(dish["steps"]):
+            s = dict(source)
+            s["devices"] = resources(dish, s)
+            s["alternative"] = bool(re.search(r"^(?:也可改用|另可用|或者改用|也可换成)", s["text"]))
+            s["durations"] = list(durations(s["text"]))
+            if "干菇" in s["text"] and any(u["name"] == "香菇" and answers.get(u["binding"]) == "鲜湿"
+                                         for u in dish["uses"]):
+                s["durations"] = [d for d in s["durations"] if d["action"] != "泡"]
+            s["order_in_meal"] = rank
+            s["lead"] = max((d["low"] for d in s["durations"] if d["kind"] == "提前"), default=0)
+            phase = (2 if s["devices"] and s["devices"] != ["冰箱"] else 1)
+            if s["lead"] and not previous and phase == 1:
+                phase = 0
+            if i == len(dish["steps"])-1 and not s["devices"]:
+                phase = 3
+            s["phase"] = max([phase, *[p["phase"] for p in previous if p["id"] in s["after"]]])
+            if s["parallel"] and previous:
+                s["alongside"] = previous[-1]["id"]
+                s["phase"] = previous[-1]["phase"]
+            previous.append(s)
+            yield s
+
+
+def timing(ordered, burners, available):
+    paths, hands, occupied, device_load = {}, 0, 0, defaultdict(float)
+    for s in ordered:
+        amounts = [d for d in s["durations"] if not d["conditional"] and not s["alternative"]]
+        # Composite steps may contain overlapping sub-actions. Count only one in that case.
+        if re.search("期间|同时|并行|另用|另锅|或者|也可", s["text"]):
+            amounts = sorted(amounts, key=lambda d: -d["low"])[:1]
+        duration = sum(d["low"] for d in amounts)
+        paths[s["id"]] = max((paths[p] for p in s["after"]), default=0) + duration
+        hands += sum(d["low"] for d in amounts if d["kind"] == "动手")
+        hot = sum(d["low"] for d in amounts if d["kind"] != "提前" and "关火" not in d["clause"])
+        if "通用灶" in s["devices"]:
+            occupied += hot
+        for dev in s["devices"]:
+            if dev not in ("通用灶", "冰箱"):
+                device_load[dev] += hot
+    lower = max([hands, occupied / burners, *paths.values(), *device_load.values()])
+    return dict(window_minutes=available, hands_lower_seconds=hands, elapsed_lower_seconds=lower,
+                stove_load_seconds=occupied, device_load_seconds=dict(device_load),
+                conflict=available is not None and lower > available*60,
+                unknown=[s["id"] for s in ordered if not s["durations"] or
+                         any(d["conditional"] for d in s["durations"])],
+                note="仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。")
+
+
+def interleave(ordered, burners):
+    """One serial hands-on sequence. Windows are conditional, never a second active timeline."""
+    opportunities, contention = [], []
+    busy = {}
+    for i, s in enumerate(ordered):
+        if s["alternative"]:
+            continue
+        devices = s["devices"]
+        if "通用灶" in devices:
+            s.setdefault("burner", 1)
+        for dev in devices:
+            if dev in ("通用灶", "冰箱"):
+                continue
+            other = busy.get(dev)
+            if other and other["key"] != s["key"]:
+                contention.append(dict(resource=dev, first=other["id"], next=s["id"],
+                                       note="共用器具，等前菜释放并清洁后再用"))
+            busy[dev] = s
+        explicit = s.get("alongside")
+        if explicit:
+            host = next((n for n in ordered[:i] if n["id"] == explicit), None)
+            if not host or not any(d["kind"] in ("等待", "提前") and not d["conditional"]
+                                   for d in host["durations"]):
+                continue
+            group = [s]
+            for n in ordered[i+1:]:
+                if n["key"] == s["key"] and n["after"] == [group[-1]["id"]]:
+                    group.append(n)
+            for n in group:
+                same = (set(host["devices"]) & set(n["devices"])) - {"通用灶", "冰箱"}
+                stove = "通用灶" in host["devices"] and "通用灶" in n["devices"]
+                if same or stove and (burners == 1 or "锅" in host["devices"] + n["devices"]):
+                    contention.append(dict(resource=sorted(same) or ["通用灶"], first=host["id"],
+                                           next=n["id"], note="共用器具或单灶，顺延至释放后"))
+                    break
+                opportunities.append(dict(host=host["id"], task=n["id"], evidence=s["parallel"],
+                                          note=("须另有干净的锅，未确认则顺延。" if stove else "") +
+                                          "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。"))
+                if stove:
+                    n["burner"] = 2
+    booked = {o["task"] for o in opportunities} | {o["host"] for o in opportunities}
+    for i, s in enumerate(ordered):
+        if not any(d["kind"] in ("提前", "等待") and not d["conditional"] and d["low"] >= 60
+                   for d in s["durations"]):
+            continue
+        if re.search("煎|炸|热油|需不断|不停|反复|看火|边煮边", s["text"]):
+            continue
+        if s["id"] in booked or s["alternative"]:
+            continue
+        # Only use an independent, immediately following task, never leapfrog a prerequisite.
+        if i+1 == len(ordered):
+            continue
+        n = ordered[i+1]
+        if n["key"] == s["key"] or n["id"] in booked or n["alternative"] or n["phase"] == 3:
+            continue
+        if n["devices"]:
+            same = (set(s["devices"]) & set(n["devices"])) - {"通用灶","冰箱"}
+            stove = "通用灶" in s["devices"] and "通用灶" in n["devices"]
+            if same or stove and (burners == 1 or "锅" in s["devices"] + n["devices"]):
+                contention.append(dict(resource=sorted(same) or ["通用灶"], first=s["id"],
+                                       next=n["id"], note="共用设备，前项结束后再开始"))
+                continue
+            if stove:
+                n["burner"] = 2
+        booked.update((s["id"],n["id"]))
+        opportunities.append(dict(host=s["id"], task=n["id"], evidence=[(s["line"], s["text"])],
+                                  note="仅在明确等待段穿插下一项，先清洁，需照看时顺延。"))
+    return opportunities, contention
+
+
+def plan_meal(dishes, answers, burners, available, done=()):
+    all_nodes = list(topology(prepare_nodes(dishes, answers)))
+    analysis = {d["key"]: review(d, answers) for d in dishes}
+    def gather(attr):
+        return [v for r in analysis.values() for v in r[attr]]
+    warnings = gather("issues")
+    blocked = {w["key"] for w in warnings}
+    pending = {q["key"] for q in gather("questions") if not q["answer"]}
+    current = {d["key"]: token([u["binding"] for u in d["uses"]],
+                               [(q["id"], q["answer"]) for q in analysis[d["key"]]["questions"]])
+               for d in dishes}
+    candidates = [a for dish in dishes for a in actions(dish)]
+    groups, refused = batches(candidates)
+    prep, by_step = [], defaultdict(list)
+    for group in groups:
+        parts = group["parts"]
+        _, name, cut, hygiene = group["match"]
+        active = [a for a in parts if a["source"]["key"] not in blocked]
+        portions = [token("cut", cut, hygiene, a["source"]["binding"]) for a in active]
+        task_id = token("batch", sorted(portions))
+        for a in active:
+            by_step[a["step"]].append(task_id)
+        profile = lookup(parts[0]["source"])
+        wash = "未预洗时先用流水洗净，" if profile["action"].endswith("#流水洗") else ""
+        prep.append(dict(id=task_id if active else None, done=bool(active) and all(x in done for x in portions),
+                         portions=portions, completed=[x for x in portions if x in done],
+                         label=f"{name} · {cut} · {hygiene}，{wash}按菜分装", parts=parts,
+                         executable=[a["source"]["binding"] for a in active],
+                         note="仅处理可执行份，阻断菜的分量不备" if len(active) < len(parts) else "",
+                         merged=len(parts)>1, phase=1))
+    source_waits = [w for d in dishes for w in waits(d)
+                    if not ("干菇" in w["text"] and any(u["name"] == "香菇" and
+                            answers.get(u["binding"]) == "鲜湿" for u in d["uses"]))]
+    for w in source_waits:
+        w["conflict"] = available is not None and bool(w["seconds"] and w["seconds"] > available*60)
+        w["blocked"] = w["key"] in blocked
+    clock = timing(all_nodes, burners, available)
+    windows, conflicts = interleave(all_nodes, burners)
+    skip = {w["step"]: w["message"] for w in gather("overrides")}
+    for n, s in enumerate(all_nodes):
+        key = s["key"]
+        s["seq"] = n + 1
+        s["prep"] = by_step[s["id"]]
+        s["task"] = None if key in blocked | pending or s["alternative"] else token(current[key], s["id"], s["text"])
+        s["done"] = s["task"] in done
+        s["instruction"] = ("阻断，换菜或复核原谱" if key in blocked else "先确认食材状态" if key in pending
+                            else skip.get(s["id"], "按原步骤，已分装的食材勿重复处理"))
+        if s["alternative"]:
+            s["instruction"] = "替代方案，仅作参考，不能与主方案叠加执行。"
+        if s["id"] in skip and s["task"]:
+            s["instruction"] += " 仅完成其余安全操作。"
+    for o in windows:
+        o["preview_only"] = any(s["key"] in blocked | pending and s["id"] in (o["host"], o["task"])
+                                for s in all_nodes)
+    notes = gather("reminders")
+    replace = sorted(blocked | {w["key"] for w in source_waits if w["conflict"] and not w["conditional"]})
+    if clock["conflict"] and not replace:
+        cost = {d["key"]: sum(a["low"] for s in all_nodes if s["key"] == d["key"]
+                              for a in s["durations"] if not a["conditional"]) for d in dishes}
+        replace.append(max(cost, key=cost.get))
+    return dict(phases=PHASES, preparation=prep, order=all_nodes, cuts=candidates, refused=refused,
+                opportunities=windows, resources=conflicts, time=clock, waits=source_waits,
+                questions=gather("questions"), reminders=notes, issues=warnings, overrides=gather("overrides"),
+                blocked=sorted(blocked), pending=sorted(pending), cleaning=CLEAN, knowledge=analysis,
+                sources=knowledge()[4], replace=[dict(key=d["key"], title=d["title"],
+                message="换成无需长时间等待且符合厨房限制的菜，或调整开饭时间。"
+                if d["key"] not in blocked else "存在安全冲突，请换菜或复核原谱。")
+                for d in dishes if d["key"] in replace])
