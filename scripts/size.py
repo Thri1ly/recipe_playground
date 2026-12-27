@@ -56,4 +56,6 @@ with subprocess.Popen(["git","archive",sys.argv[1]], stdout=subprocess.PIPE) as 
                 kind = group(path)
                 counts = ("","","") if kind == "other" else measure(path, files.extractfile(f).read().decode("utf-8-sig"))
                 out.writerow([path,kind,f.size,*counts])
-    assert proc.wait() == 0
+    # Drain tar padding before waiting. A Windows pipe can fill after the last member.
+    proc.communicate()
+    assert proc.returncode == 0
