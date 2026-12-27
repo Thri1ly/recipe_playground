@@ -44,7 +44,7 @@ class Settings(Contract):
 class Change(Contract):
     revision: str = Field(min_length=64, max_length=64)
     action: Literal["generate", "apply", "fill", "pick", "add", "batch", "remove", "swap",
-                    "recheck", "lock", "unlock", "clear"]
+                    "recheck", "lock", "unlock", "clear", "clear_meal"]
     settings: Settings | None = None
     slot: str | None = Field(None, max_length=20)
     key: str | None = Field(None, min_length=1, max_length=64)
@@ -237,6 +237,10 @@ class Planner:
                 self.arrange(pos)
             elif meal and meal["locked"]:
                 raise ValueError("请先解锁该餐")
+            elif action == "clear_meal":
+                if not data.confirm_drop:
+                    raise ValueError("请确认清空整餐")
+                self.picks.pop(pos, None)
             elif action == "batch":
                 # Work on a separate list, publish only after every normal check.
                 if any(self.conflicts(pos,d) for d in dishes):
@@ -290,7 +294,7 @@ class Planner:
                         eligible.discard(self.options[d["key"]]["family"])
         if not eligible:
             return "同汤须间隔至少2天，保留空位" if field == "soup" else "同餐或相邻餐已有，保留空位"
-        return "尚有可选菜，可尝试补齐"
+        return None
 
     def render(self):
         slots, excluded = [], {}
@@ -323,12 +327,16 @@ class Planner:
                 for field, role in (("protein", "蛋白"), ("vegetable", "蔬菜")):
                     if role not in missing and not any(f[field] for f in valid):
                         missing.append(role)
-            notes = []
+            notes, open_roles = [], []
             for role in missing:
                 field = {"蛋白":"protein", "蔬菜":"vegetable", "汤":"soup", "互补":"side"}.get(role)
                 why = self.missing_reason(pos, field, dishes, errors)
-                notes.append(f"缺{role} · {why}")
-            slots.append(dict(id=pos, mode=mode, missing=missing, notes=notes, structure=structure(valid),
+                if why is None:
+                    open_roles.append(role)
+                else:
+                    notes.append(f"缺{role} · {why}")
+            slots.append(dict(id=pos, mode=mode, missing=missing, open_roles=open_roles,
+                              notes=notes, structure=structure(valid),
                               date=day, meal=meal, period=period, dishes=dishes,
                               locked=selection.get("locked", False), errors=errors,
                               complete=not missing and not errors, valid=bool(dishes) and not errors,

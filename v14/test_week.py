@@ -379,6 +379,7 @@ def test_scarce_soup_and_restrictions(lib):
     assert "复用" in "".join(w["slots"][4]["notes"])
     assert "间隔" in "".join(w["slots"][1]["notes"])
     assert len(w["slots"][1]["dishes"]) == 3 and w["slots"][1]["missing"] == ["汤"]
+    assert w["slots"][1]["open_roles"] == []
     blocked = generate(plan(lib, tools_ready=True))
     assert not any(s["dishes"] for s in blocked["slots"])
     assert blocked["nutrition"]["subtotal"] is None and blocked["nutrition"]["coverage"] is None
@@ -423,6 +424,7 @@ def test_fill_locked_replace_and_restart(api):
 def test_meal_modes_and_manual_fill(lib):
     p = plan(lib, modes={"晚餐": "single"})
     p.choose(SLOT, "R02", "手动选菜")
+    assert set(p.render()["slots"][0]["open_roles"]) == {"蛋白", "汤", "互补"}
     p.change(planner.Change(action="fill", slot=SLOT, revision="x"*64))
     assert p.picks[SLOT]["dishes"][0]["key"] == "R02" and len(p.picks[SLOT]["dishes"]) == 4
     w = generate(p)
@@ -454,7 +456,8 @@ def test_shared_scale_and_export_sources(lib):
             assert [Fraction(x) for x in d["nutrition"]["subtotal"][metric]] == [
                 Fraction(x) * Fraction(d["scale_factor"]) for x in pair]
         assert all(s["line"] for s in d["nutrition"]["sources"])
-    assert w["nutrition"]["known_dishes"] == 2
+    assert {k for k,d in dishes.items() if d["nutrition"]["subtotal"]} == {"R02","R06","C28a9b2f06a8d"}
+    assert w["nutrition"]["known_dishes"] == 3
     assert next(x for x in w["items"] if x["name"] == "牛肉")["amount"] == "900"
 
 
@@ -483,3 +486,64 @@ def test_private_meal_evidence(lib):
     w = generate(p)
     assert entries[0].key in [d["key"] for d in w["slots"][0]["dishes"]]
     assert plan(private, Kitchen(allergens=["大豆"])).options[entries[0].key]["weekday"]
+
+
+def test_role_boundaries(lib):
+    from .balance import grams
+    p = plan(lib)
+    by_title = {x["title"]: x["features"] for x in p.options.values()}
+    fish = by_title["豆豉鲮鱼油麦菜"]
+    assert fish["protein"] and not fish["vegetable"] and "鲮鱼罐头" in fish["animal"]
+    assert "水产" in fish["groups"]
+    assert plan(lib, Kitchen(allergens=["鱼"])).options["C6f41690d80c8"]["public"] == "冲突"
+    assert "蛋类" in by_title["蛏抱蛋"]["groups"]
+    assert by_title["蒜苔炒肉末"]["animal"] == ["五花肉"] and by_title["蒜苔炒肉末"]["vegetable"]
+    assert "菌藻" not in by_title["鱼香肉丝"]["groups"]
+    assert "菌藻" in by_title["凉拌木耳"]["groups"]
+    assert "菌藻" in by_title["西湖牛肉羹"]["groups"]
+    assert grams("半磅") == pytest.approx(226.796185)
+    assert grams("4 盎司") == pytest.approx(113.3980925)
+    assert grams("约200g") == 200 and grams("20ml") is None and grams("1 fl oz") is None
+
+
+def test_extended_nutrition_and_separation(lib):
+    from .estimate import contribution
+    def row(name, amount):
+        return contribution(dict(name=name, amount=amount, optional=False))
+    assert float(row("食用油", "15 ml")["massG"][0]) == 13.6
+    assert float(row("生抽", "15 ml")["massG"][0]) == 16
+    assert float(row("荸荠", "1.5 杯")["massG"][0]) == 186
+    assert row("鸡蛋", "2 个")["massG"] == ["76", "126"]
+    assert "missing" in row("鸡肉", "100 ml") and "missing" in row("姜", "少许")
+    assert "约数" in row("西兰花", "约200g")["via"]
+    assert sum(bool(r["nutrition"]) for r in lib.rows.values() if r["supplement"]) == 114
+    p = plan(lib, people=8)
+    p.choose(SLOT, "C28a9b2f06a8d", "手动选菜")
+    p.choose(SLOT, "C6f41690d80c8", "手动选菜")
+    w = p.render()
+    soup, fish = w["slots"][0]["dishes"]
+    assert fish["batch_nutrition"]["covered"] and fish["nutrition"]["subtotal"] is None
+    assert soup["scale_factor"] == "4"
+    # USDA 174030, 170457, 171287, 173468 and 170933, per 100 g.
+    from .estimate import FOODS
+    weights = [("牛肉",150), ("西红柿",91), ("鸡蛋",38), ("盐",2), ("胡椒粉",0.5)]
+    kcal = sum(float(FOODS[k]["kcal"])*v/100 for k,v in weights)
+    assert float(soup["batch_nutrition"]["subtotal"]["kcal"][0]) == pytest.approx(kcal)
+    for level in [w, w["days"][START], w["slots"][0]]:
+        n = level["nutrition"]
+        assert n["subtotal"]["kcal"][0] == round(kcal*4, 2)
+        assert sum(n["missing"].values()) + n["covered"] == n["total"]
+        assert n["known_dishes"] == 1 and n["covered"] == 5
+
+
+def test_clear_meal_contract(api):
+    c, _ = api
+    w = post(c, c.get(URL).json(), "fill", slot=SLOT)
+    post(c, w, "clear_meal", slot=SLOT, expected=422)
+    w = post(c, w, "lock", slot=SLOT)
+    post(c, w, "clear_meal", slot=SLOT, confirm_drop=True, expected=422)
+    assert c.get(URL).json() == w
+    w = post(c, w, "unlock", slot=SLOT)
+    w = post(c, w, "clear_meal", slot=SLOT, confirm_drop=True)
+    assert not w["slots"][0]["dishes"] and not w["pending"] and not w["items"]
+    assert w["nutrition"]["subtotal"] is None

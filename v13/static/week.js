@@ -3,6 +3,32 @@ paths.calendar='M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2M8 17h2';
 paths.lock='M6 10h12v10H6Zm2 0V7a4 4 0 0 1 8 0v3M12 14v2';
 $('weekLink').insertAdjacentHTML('afterbegin',icon('calendar'));
 const mealBoxes=[...$('meals').querySelectorAll('input')];
+const modeMenus=mealBoxes.map(b=>{
+ b.closest('label').insertAdjacentHTML('afterend','<select aria-label="'+b.value+'模式"><option value="balanced">三菜一汤</option><option value="single">单菜</option></select>');
+ const menu=b.closest('label').nextElementSibling;
+ b.onchange=()=>menu.disabled=!b.checked;
+ return menu
+});
+$('weekKitchen').insertAdjacentHTML('beforebegin','<button id="copySettings" type="button">沿用上周设置</button>');
+function setControls(settings){
+ $('people').value=settings.people;
+ $('limit').value=settings.minutes??'';
+ $('requireTools').checked=settings.tools_ready;
+ mealBoxes.forEach((b,i)=>{
+  b.checked=settings.meals.includes(b.value);
+  modeMenus[i].disabled=!b.checked;
+  modeMenus[i].value=settings.modes?.[b.value]||'balanced'
+ })
+}
+$('copySettings').onclick=async()=>{
+ if(weekBusy||!weekData)return;
+ setWeekBusy(true);
+ try{
+  const previous=await api('weeks/'+monday(weekData.start,-7));
+  if(!previous.saved)return notify('上周尚未保存设置');
+  setControls(previous.settings);$('settings').oninput();notify('已填入上周设置，保存后生效')
+ }finally{setWeekBusy(false)}
+};
 let weekData, weekBusy=false, dirty=false;
 
 function monday(value='',offset=0){
@@ -17,6 +43,9 @@ function setWeekBusy(flag){
 }
 async function loadWeek(start=weekData?.start||monday()){
  if(weekBusy)return;
+ if(dirty&&weekData&&start!==weekData.start&&!confirm('切换周次将放弃未保存的设置，继续吗？')){
+  $('monday').value=weekData.start;return
+ }
  setWeekBusy(true);
  try{showWeek(await api('weeks/'+start))}
  catch(e){$('monday').value=weekData?.start||'';fail(e)}
@@ -47,6 +76,7 @@ $('settings').onsubmit=e=>{
  e.preventDefault();
  const settings={people:+$('people').value,meals:mealBoxes.filter(b=>b.checked).map(b=>b.value),
                  minutes:+$('limit').value||null,tools_ready:$('requireTools').checked};
+ if(weekData.soup_pool)settings.modes=Object.fromEntries(mealBoxes.map((b,i)=>[b.value,modeMenus[i].value]));
  if(!settings.meals.length)return notify('请至少选择一个餐次');
  const generate=e.submitter?.id==='generate';
  const dropped=weekData.slots.filter(s=>!settings.meals.includes(s.meal)&&s.dishes.length);
@@ -70,68 +100,133 @@ function showWeek(w){
  weekData=w;kitchen=w.kitchen;dirty=false;
  $('apply').textContent='保存设置';
  $('monday').value=w.start;
- $('people').value=w.settings.people;
- $('limit').value=w.settings.minutes??'';
- $('requireTools').checked=w.settings.tools_ready;
- mealBoxes.forEach(b=>b.checked=w.settings.meals.includes(b.value));
+ setControls(w.settings);
+ modeMenus.forEach(m=>m.hidden=!w.soup_pool);
+ $('copySettings').hidden=!w.soup_pool;
  $('generate').textContent=w.saved&&w.slots.some(s=>s.dishes.length)?'保锁重排':'安排一周';
  const valid=w.slots.filter(s=>s.valid).length, locked=w.slots.filter(s=>s.locked).length;
  const dishes=w.slots.flatMap(s=>s.dishes), count=dishes.filter(d=>d.valid).length;
  const conflicts=dishes.length-count;
  $('weekCount').textContent=`${w.start} 至 ${w.slots.at(-1).date.slice(5)} · 有效 ${valid}/${w.slots.length} 餐 · 计入 ${count} 道 · 锁定 ${locked}${w.saved?'　已保存':''}`;
- $('weekKitchen').textContent=`${kitchen.enabled?'启用自家声明与库存':'仅用公开证据，库存及厨具停用'}　·　忌口 ${kitchen.avoid.join('、')||'未设'}　·　过敏原 ${kitchen.allergens.join('、')||'未设'}`;
+ $('weekKitchen').textContent=`${kitchen.enabled?'自家声明已启用':'仅用公开证据，库存及厨具停用'} · 忌口 ${kitchen.avoid.join('、')||'未设'} · 过敏原 ${kitchen.allergens.join('、')||'未设'}`;
  const breakdown=Object.entries(w.excluded).map(([period,x])=>`<p class="${!x.available?'warn':''}"><b>${period==='weekday'?'工作日':'周末'}可选 ${x.available} 道</b>　${x.reasons.map(r=>esc(r.name+' '+r.count+' 道，'+r.hint)).join('。')}</p>`).join('');
- $('planInfo').innerHTML=(conflicts?`<div class="notice warn">${conflicts} 道菜待处理，仅排除这些菜，其余有效菜仍计入采购与营养。锁餐请先解锁。</div>`:'')+
-  `<p>${legacyWeek?'当前服务是旧版，追加菜品请使用新版服务。':'可随时加菜。保锁重排保留锁餐和多菜餐，只重排未锁的单菜餐和空餐。'}</p>
-  <details ${!w.excluded.weekday.available?'open':''}><summary>工作日 ${w.excluded.weekday.available} 道可选，周末 ${w.excluded.weekend.available} 道</summary>
-  ${breakdown}<p>工作日时长上限按每道菜核查。启用的限制缺证据时留空，一道菜可能有多项排除原因。仅核对登记成分，不能证明成品安全。</p>
-  <p>先保留锁餐，逐餐按分数选菜。荤、蔬、汤、主食优先，每种库存加 3 分、共用加 2 分（各限 3 种）。同菜不同做法按同一菜品扣分。平分按餐位、轮次和编号确定。当前第 ${w.roll} 轮。</p></details>`;
- $('days').innerHTML=Object.entries(w.days).map(([date,day],i)=>`
+ $('planInfo').innerHTML=planSummary(w,conflicts,breakdown);
+ $('days').innerHTML='<div class="dayJump" aria-label="跳到指定日期">'+[...'一二三四五六日'].map((d,i)=>'<button data-day="'+i+'">周'+d+'</button>').join('')+'</div>'+Object.entries(w.days).map(([date,day],i)=>`
   <article class="day"><div class="dateTag"><b>周${'一二三四五六日'[i]}</b>${date.slice(5).replace('-',' / ')}</div>
   <div class="meals">${w.slots.filter(s=>s.date===date).map(slotCard).join('')}</div>
-  <details class="nutrition"><summary>${day.kcal?'已知小计约 '+[...new Set(day.kcal)].join('–')+' 千卡':'热量未知'} · 投料覆盖 ${day.covered}/${day.total} · ${w.settings.people} 人合计</summary>
-  仅含份数明确且有营养依据的投料，不代表整日摄入，未计烹调损耗。${[...day.batches,...day.gaps].map(t=>'<p>'+esc(t)+'</p>').join('')}</details></article>`).join('');
+  <div class="nutrition">${overview(day,'全天已知小计')}</div></article>`).join('');
  renderList(w,valid,count)
 }
 
+function spanRange(values){
+ if(!values)return '未知';
+ return [...new Set(values.map(v=>{
+  const [a,b=1]=String(v).split('/');
+  return Number((a/b).toFixed(2))
+ }))].join('–')
+}
+function known(n){
+ return (n.subtotal?'约 '+spanRange(n.subtotal.kcal)+' 千卡':'能量未知')+' · 投料 '+n.covered+'/'+n.total
+}
+function nutrients(n){
+ const v=n.subtotal;
+ const missing=Object.entries(n.missing||{}).map(([k,num])=>esc(k)+' '+num+' 项').join('，');
+ return (v?'<p>蛋白质 '+spanRange(v.proteinG)+' g · 脂肪 '+spanRange(v.fatG)+' g · 碳水 '+spanRange(v.carbG)+' g</p>':'')+
+  (missing?'<p>未计入 · '+missing+'</p>':'')
+}
+function overview(data,label){
+ const n=data.nutrition, f=data.structure;
+ if(!n||!f)return '';
+ const tags=Object.entries(f.groups).map(([k,num])=>'<span>'+esc(k)+' '+num+'</span>').join('');
+ return `<details class="totals"><summary>${label} · 已核 ${n.known_dishes}/${n.valid_dishes} 道 · ${known(n)}</summary>
+  ${nutrients(n)}<div class="foodGroups">${tags}</div>
+  <p>${esc(f.staple)} · 另核 ${esc(f.missing.filter(x=>x!=='主食').join('、')||'实际份量')}</p>
+  <p>按主料统计道次，含汤。整桌仅计份数可靠的已核投料，未计烹调损耗，不能判断个人摄入。</p>
+  ${f.reasons.filter(t=>t.includes(' · ')).map(t=>'<p>'+esc(t)+'</p>').join('')}
+  </details>`
+}
+function dishEvidence(d,opt){
+ const f=opt?.features, n=d.nutrition, batch=d.batch_nutrition;
+ if(!n||!batch||!f)return '';
+ const sources=batch.sources.map(x=>`<p>L${x.line} ${esc(x.name)} · ${x.missing?esc(x.missing):
+  esc((x.proxy||x.food)+' · '+x.via+' · 约 '+spanRange(x.massG)+' g')+' · <a target="_blank" rel="noopener noreferrer" href="https://fdc.nal.usda.gov/food-details/'+esc(x.fdc)+'/nutrients">FDC '+esc(x.fdc)+' ↗</a>'}</p>`).join('');
+ return `<p>${esc(f.mains.map(m=>m.name+' '+m.amount+' L'+m.line).join('、'))}</p>
+  ${f.soup?'<p>汤液 L'+f.liquids.map(x=>x.line).join('、')+' · 加热 L'+f.heat_lines.join('、')+'</p>':''}
+  ${f.flags.length?'<p class="warn">'+esc(f.flags.join('、'))+'</p>':''}
+  <p>${esc(d.scale_basis)}</p><b>整桌计入 · ${known(n)}</b>${nutrients(n)}
+  <details><summary>原谱参考 · ${known(batch)}</summary>
+  <p>单菜原量，未乘系数，不另行累计。USDA 可食部估算，代理食品、规格与实际配方可有差异。</p>
+  ${nutrients(batch)}${sources}</details>`
+}
+function planSummary(w,conflicts,breakdown){
+ const p=w.soup_pool, completed=w.slots.filter(s=>s.complete).length;
+ const warning=conflicts?`<div class="notice warn">${conflicts} 道菜待处理，已从采购与营养中排除。锁餐请先解锁。</div>`:'';
+ if(!p)return warning+breakdown;
+ return warning+`<div class="balanceHead"><div><b>已配齐 ${completed}/${w.slots.length} 餐</b>
+  · 汤池 ${p.total} 种 · 工作日 ${p.weekday} / 周末 ${p.weekend}
+  ${Object.keys(w.repeated_soups).length?' · 复用 '+esc(Object.keys(w.repeated_soups).join('、')):''}</div>
+  <details ${!w.excluded.weekday.available?'open':''}><summary>搭配依据与排除项</summary>
+  <p>保留手选和锁定菜，补齐部分锁餐。三菜含蛋白来源和蔬菜主菜，第三道优先补足食物组，汤一起评估。蔬菜位可含肉，不能据此判断素食或过敏风险。</p>
+  <p>优先轮换主料，兼顾库存与共用，避免叠加重盐、油炸。自动选菜避开相邻餐同菜，同汤至少隔两天。第 ${w.roll} 轮。</p>
+  <p>参考<a target="_blank" rel="noopener noreferrer" href="${esc(w.guide)}">平衡膳食八准则 ↗</a>，菜数和评分是应用规则。按每道菜核查工作日时间，硬限制缺证据留空，排除项可重叠。</p>
+  ${breakdown}</details></div>
+  <p class="guidance">${esc(w.structure.staple)} · 另核 ${esc(w.structure.missing.filter(x=>x!=='主食').join('、')||'实际份量')}。合餐至少一份原谱，份数未知单列待核。已知小计不代表摄入。</p>
+  ${overview(w,'全周已知小计')}`
+}
 function slotCard(s){
  const {dishes,locked}=s;
  const act=(name,text,cls='')=>`<button class="${cls}" data-do="${name}">${text}</button>`;
  const noChoice=!weekData.excluded[s.period].available;
  function dishCard(d){
-  const opt=weekData.options[d.key],r=getRow(d.key);
+  const opt=weekData.options[d.key],r=getRow(d.key), f=opt?.features;
   const picture=r?dishImage(r,'mini'):'';
   const headline=opt?act('detail',`<span class="mini">${picture}</span>${esc(d.title)}`,'recipeTitle'):esc(d.title);
   const recheck=!legacyWeek&&d.errors.length&&opt&&!opt[s.period].length;
+  const animal=f?.animal?.length&&f.vegetable?' · 含'+esc(f.animal.join('、')):'';
+  const amount=d.scale_basis?.includes('偏大')?' · 份量偏大':d.valid&&!opt?.servings?' · 原谱待核':'';
   return `<div class="dish" data-key="${esc(d.key)}">
    <div class="dishName">${headline}</div>
-   ${d.errors.length?'<p class="warn">'+esc(d.errors.join('、'))+' · 未计入</p>':''}
-   <details><summary>${opt?esc(opt.kind)+' · 公开 '+opt.public+' / 自家 '+opt.personal:'查看原安排'}</summary>
-   ${opt?esc(opt.basis+' · '+(opt.minutes?opt.minutes+' 分钟':'总时长未知')):''}
-   <p>选入时 · ${esc(d.reason)}</p>${opt?.evidence.map(t=>'<p>'+esc(t)+'</p>').join('')||''}</details>
-   ${locked?'':`<div class="mealActions">
-    ${recheck?act('recheck','选用新版'):''}
+   ${locked?'':`<div class="mealActions">${recheck?act('recheck','选用新版'):''}
     ${noChoice?'':act('swap','换一道')}
     <button class="removeDish" data-do="remove" aria-label="从${s.meal}移除${esc(d.title)}" title="只从本餐移除，保留食谱">移除</button>
-   </div>`}</div>`
+   </div>`}
+   ${d.errors.length?'<p class="warn">'+esc(d.errors.join('、'))+' · 未计入</p>':''}
+   <details class="dishFacts"><summary><b>${esc(d.role||opt?.kind||'原安排')}</b>${animal}${amount} · 依据</summary>
+   ${opt?'<p>'+esc(opt.kind)+' · 公开 '+opt.public+' / 自家 '+opt.personal+' · '+(opt.minutes?opt.minutes+' 分钟':'总时长未知')+'</p>':''}
+   <p>${esc(d.reason)}</p>${opt?.evidence.map(t=>'<p>'+esc(t)+'</p>').join('')||''}
+   ${dishEvidence(d,opt)}</details></div>`
  }
+ const canFill=s.mode==='balanced'&&dishes.length>0&&s.open_roles?.length;
  return `<div class="meal ${locked?'fixed':''} ${s.errors.length?'conflict':''}" data-slot="${s.id}">
-  <div class="mealTop"><b>${s.meal}</b> ${dishes.length?dishes.length+' 道':''}
+  <div class="mealTop"><b>${s.meal}</b> ${s.mode==='single'?'单菜':'三菜一汤'} · ${dishes.length} 道
   ${s.valid||locked?act(locked?'unlock':'lock',icon('lock')+(locked?'解锁':'锁餐'),'lock'):''}</div>
   ${dishes.map(dishCard).join('')||'<div class="dishName">尚未安排</div>'}
   ${noChoice?'<p class="warn">无合规菜，请核对上方排除项</p>':''}
-  ${!locked&&!noChoice?`<div class="mealActions">
-   ${dishes.length?'':act('swap','自动选')}
-   ${act('pick',dishes.length?(legacyWeek?'手选替换':'＋ 添加菜品'):'手动选菜','addDish')}
-  </div>`:''}</div>`
+  ${(s.notes||[]).map(t=>'<p class="warn">'+esc(t)+'</p>').join('')}
+  ${dishes.length?overview(s,'本餐'):''}
+  <div class="mealActions">
+   ${!noChoice&&canFill?act('fill','补齐本餐'):''}
+   ${!locked&&!noChoice?(dishes.length?'':act('swap','自动选'))+act('pick',dishes.length?'＋ 加菜':'手动选菜','addDish'):''}
+   ${s.mode&&!locked&&dishes.length?act('clear_meal','清空整餐','clearMeal'):''}
+  </div></div>`
 }
 
+
 $('days').onclick=e=>{
+ const day=e.target.closest('[data-day]');
+ if(day){
+  $('days').querySelectorAll('.day')[Number(day.dataset.day)].scrollIntoView({block:'start'});
+  return
+ }
  const btn=e.target.closest('[data-do]');if(!btn)return;
  const slot=btn.closest('[data-slot]').dataset.slot, s=weekData.slots.find(x=>x.id===slot);
  const action=btn.dataset.do, key=btn.closest('[data-key]')?.dataset.key;
  if(action==='detail')return detail(key);
  if(dirty)return notify('请先保存设置或重新安排');
+ if(action==='clear_meal'){
+  if(confirm('清空 '+s.date+' '+s.meal+' 的 '+s.dishes.length+' 道菜？采购与营养将同步更新。'))return changeWeek(action,{slot,confirm_drop:true});
+  return
+ }
  if(action==='pick')return picker(s);
  if(legacyWeek)return changeWeek(action==='remove'?'clear':action,{slot});
  changeWeek(action,{slot,key})
@@ -153,13 +248,15 @@ function picker(s){
  }
  function filter(){
   const text=$('filterChoice').value.trim(), kind=$('choiceKind').value;
+  const occupied=new Set([...existing,...chosen].map(k=>weekData.options[k]?.family).filter(Boolean));
+  const blocked=x=>existing.has(x.key)||(!chosen.has(x.key)&&occupied.has(x.family));
   const found=all.filter(x=>(kind==='全部'||kind===x.kind)&&
    (x.title.includes(text)||x.key.includes(text)||getRow(x.key)&&contains(getRow(x.key),text)));
   found.sort((a,b)=>Number(b.title===text)-Number(a.title===text));
   $('pickInfo').textContent=found.length+' 道符合 · 本餐已有 '+existing.size+' 道'+(supportsBatch?' · 可跨类别多选':'');
   $('choices').innerHTML=found.map(x=>`<div class="row">
    <div><b>${esc(x.title)}</b> · ${esc(x.kind)}<br><small>${esc(x.basis)} · 公开 ${x.public} / 自家 ${x.personal}</small></div>
-   <button data-pick="${esc(x.key)}" ${existing.has(x.key)?'disabled':''} aria-pressed="${chosen.has(x.key)}">${existing.has(x.key)?'本餐已有':chosen.has(x.key)?'✓ 已选':'选用'}</button></div>`).join('')||'<p>没有符合的菜，请换关键词或类别。</p>';
+   <button data-pick="${esc(x.key)}" ${blocked(x)?'disabled':''} aria-pressed="${chosen.has(x.key)}">${blocked(x)?'同菜已选':chosen.has(x.key)?'✓ 已选':'选用'}</button></div>`).join('')||'<p>没有符合的菜，请换关键词或类别。</p>';
   $('choices').scrollTop=0;update()
  }
  $('filterChoice').oninput=filter;$('choiceKind').onchange=filter;
@@ -168,8 +265,9 @@ function picker(s){
   const key=btn.dataset.pick;
   if(!supportsBatch)return changeWeek(legacyWeek?'pick':'add',{slot:s.id,key});
   if(chosen.has(key))chosen.delete(key);else chosen.add(key);
-  btn.setAttribute('aria-pressed',String(chosen.has(key)));
-  btn.textContent=chosen.has(key)?'✓ 已选':'选用';update()
+  const offset=$('choices').scrollTop;
+  filter();$('choices').scrollTop=offset;
+  $('choices').querySelector('[data-pick="'+key+'"]').focus({preventScroll:true})
  };
  $('selectedDishes').onclick=e=>{if(chosen.delete(e.target.dataset.drop))filter()};
  $('cancelPick').onclick=()=>$('sheet').close();
@@ -208,7 +306,7 @@ const refText=(s,unit)=>`${s.date} ${s.meal} · ${s.title} ${s.key} ${s.derived?
 function renderList(w,valid,count){
  $('showList').textContent='采购单 · 合计 '+w.items.length+' / 待核 '+w.pending.length;
  $('list').innerHTML=`<div class="heading"><h2>采购单</h2><button id="export" ${count?'':'disabled'}>导出清单 ↓</button></div>
- <p>计入 ${count} 道菜 · ${w.settings.people} 人份计划　库存仅核名称，未扣量</p><p>公开食谱 ${w.coverage.reliable}/${w.coverage.total} 有确定份数。份数未知或为区间，按原方单列待核。</p>
+ <p>计入 ${count} 道菜 · ${w.settings.people} 人份计划　库存仅核名称，未扣量</p><p>合餐分摊人数，至少一份原谱。汤有配菜时按半量需求。单菜按人数折算。</p><p>公开食谱 ${w.coverage.reliable}/${w.coverage.total} 有确定份数。份数未知或为区间，按原方单列待核。</p>
  <div class="groceries">
  <h3>可合计 · ${w.items.length}</h3>
  ${w.items.map(x=>`<details><summary>${esc(x.name+stockText(x))}<strong>${x.amount} ${x.unit}</strong></summary>${x.sources.map(s=>'<p>'+esc(refText(s,x.unit))+'</p>').join('')}</details>`).join('')||'<p>暂无可精确折算的投料</p>'}
@@ -218,7 +316,10 @@ function renderList(w,valid,count){
   const current=await api('weeks/'+w.start);
   if(current.revision!==w.revision){showWeek(current);return notify('本周已变化，请核对后再导出')}
   const lines=[`三餐小记 · ${w.start} · ${w.settings.people} 人 · 有效 ${valid}/${w.slots.length} 餐 · 计入 ${count} 道菜`,
-    '库存只核名称，未扣量。空位与冲突未计入。','', '可合计'];
+     '库存只核名称，未扣量。空位与冲突未计入。',
+    '合餐按非汤菜数分摊人数，汤有配菜时按半量需求，至少一份原谱。单菜按人数折算。份数未知按原谱 × 1 待核。',
+    ...w.slots.flatMap(s=>s.dishes.filter(d=>d.valid&&d.scale_basis).map(d=>s.id+' '+d.title+' '+d.key+' · '+d.scale_basis)),
+    '', '可合计' ];
   for(const x of w.items)lines.push(`□ ${x.name}  ${x.amount} ${x.unit}${stockText(x)}`,...x.sources.map(s=>'  '+refText(s,x.unit)));
   lines.push('','逐项待核 · 原方用量，未计入合计');
   for(const x of w.pending)lines.push(`□ ${x.name} ${x.reason}${stockText(x)}`,'  '+refText(x.source)+(x.separate?' · 配方标识 '+x.ingredient:''));

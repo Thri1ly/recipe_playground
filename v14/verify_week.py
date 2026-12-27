@@ -1,6 +1,7 @@
 """Reproducible localhost rehearsal with an ephemeral socket and an isolated empty notebook."""
 import argparse
 import csv
+from fractions import Fraction
 import json
 from pathlib import Path
 import socket
@@ -37,16 +38,23 @@ def record(path, w, times):
     with (path / "week.csv").open("w", encoding="utf-8-sig", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(["餐位", "角色", "食谱", "菜名", "主料及原文行", "汤液行", "加热行",
-                         "评分", "提示", "系数", "份量口径", "已核投料", "投料数"])
+                         "评分", "提示", "系数", "份量口径", "已核投料", "投料数", "原谱可估投料", "肉类及水产等", "整桌能量下限", "整桌能量上限"])
         for slot in w["slots"]:
             for d in slot["dishes"]:
                 f = w["options"][d["key"]]["features"]
                 mains = "、".join(f"{m['name']} {m['amount']} ({m['role']} L{m['line']})" for m in f["mains"])
+                subtotal = d["nutrition"]["subtotal"]
+                energy = [round(float(Fraction(v)), 2) for v in subtotal["kcal"]] if subtotal else ["", ""]
                 writer.writerow([slot["id"], d["role"], d["key"], d["title"], mains,
                                  [r["line"] for r in f["liquids"]], f["heat_lines"], d["reason"],
                                  "、".join(f["flags"]), d["scale_factor"], d["scale_basis"],
-                                 d["nutrition"]["covered"], d["nutrition"]["total"]])
-    summary = dict(times_ms=times, soup_pool=w["soup_pool"], structure=w["structure"], nutrition=w["nutrition"],
+                                 d["nutrition"]["covered"], d["nutrition"]["total"], d["batch_nutrition"]["covered"],
+                                 "、".join(f["animal"]), *energy])
+    batches = [d["batch_nutrition"] for slot in w["slots"] for d in slot["dishes"]]
+    references = dict(known_dishes=sum(bool(b["covered"]) for b in batches),
+                      covered=sum(b["covered"] for b in batches), total=sum(b["total"] for b in batches))
+    summary = dict(batch_reference_counts=references, times_ms=times, soup_pool=w["soup_pool"],
+                   structure=w["structure"], nutrition=w["nutrition"],
                    items=len(w["items"]), pending=len(w["pending"]),
                    distinct=len({d["family"] for s in w["slots"] for d in s["dishes"]}),
                    soups={k: o["title"] for k, o in w["options"].items() if o["features"]["soup"]})

@@ -1,0 +1,73 @@
+﻿fdc,规范名,依据,USDA可食部及状态,kcal,proteinG,fatG,carbG,份量单位,份量ID,克重,份量说明,来源
+174158,水,瓶装饮用水代理,"Water, bottled, generic",0,0,0,0,ml,93847,1,1 ml=1g,https://fdc.nal.usda.gov/food-details/174158/nutrients
+173468,盐,食盐,"Salt, table",0,0,0,0,tsp,92594,6,1 tsp=6g,https://fdc.nal.usda.gov/food-details/173468/nutrients
+171411,食用油/油/植物油,未说明油种用大豆油代理,"Oil, soybean, salad or cooking",884,0,100,0,tbsp,88661,13.6,1 tbsp=13.6g,https://fdc.nal.usda.gov/food-details/171411/nutrients
+171410,花生油,花生烹调油,"Oil, peanut, salad or cooking",884,0,100,0,tbsp,88658,13.5,1 tbsp=13.5g,https://fdc.nal.usda.gov/food-details/171410/nutrients
+171029,玉米油,玉米烹调油,"Oil, corn, industrial and retail, all purpose salad or cooking",900,0,100,0,tbsp,87809,13.6,1 tbsp=13.6g,https://fdc.nal.usda.gov/food-details/171029/nutrients
+172336,菜籽油,低芥酸菜籽油代理,"Oil, canola",884,0,100,0,tbsp,90374,14,1 tbsp=14g,https://fdc.nal.usda.gov/food-details/172336/nutrients
+171016,香油/麻油/芝麻油,芝麻油代理,"Oil, sesame, salad or cooking",884,0,100,0,tbsp,87777,13.6,1 tablespoon=13.6g,https://fdc.nal.usda.gov/food-details/171016/nutrients
+171401,猪油,炼制猪油,Lard,902,0,100,0,,,,,https://fdc.nal.usda.gov/food-details/171401/nutrients
+174277,酱油/生抽/老抽,普通小麦大豆酱油代理不分浓度,Soy sauce made from soy and wheat (shoyu),53,8.14,0.57,4.93,tbsp,94068,16,1 tbsp=16g,https://fdc.nal.usda.gov/food-details/174277/nutrients
+174529,蚝油,即用蚝油代理,"Sauce, oyster, ready-to-serve",51,1.35,0.25,10.92,tbsp,94524,18,1 tbsp=18g,https://fdc.nal.usda.gov/food-details/174529/nutrients
+172237,醋/白醋/陈醋/香醋,蒸馏醋代理不含额外糖,"Vinegar, distilled",18,0,0,0.04,tbsp,90136,14.9,1 tbsp=14.9g,https://fdc.nal.usda.gov/food-details/172237/nutrients
+174536,鸡汤,即用鸡汤代理,"Soup, chicken broth, ready-to-serve",6,0.64,0.21,0.44,cup,94531,249,1 cup=249g,https://fdc.nal.usda.gov/food-details/174536/nutrients
+169655,糖/白糖/白砂糖/细砂糖/冰糖,白砂糖代理,"Sugars, granulated",387,0,0,99.98,,,,,https://fdc.nal.usda.gov/food-details/169655/nutrients
+169698,玉米淀粉/淀粉/生粉,未注明品种用玉米淀粉代理,Cornstarch,381,0.26,0.05,91.27,cup,85370,128,1 cup=128g,https://fdc.nal.usda.gov/food-details/169698/nutrients
+169761,面粉,普通小麦粉代理,"Wheat flour, white, all-purpose, unenriched",364,10.33,0.98,76.31,,,,,https://fdc.nal.usda.gov/food-details/169761/nutrients
+169756,大米,未强化长粒生米代理,"Rice, white, long-grain, regular, raw, unenriched",365,7.13,0.66,79.95,,,,,https://fdc.nal.usda.gov/food-details/169756/nutrients
+169757,米饭/冷饭,无盐熟白饭代理,"Rice, white, long-grain, regular, unenriched, cooked without salt",130,2.69,0.28,28.17,,,,,https://fdc.nal.usda.gov/food-details/169757/nutrients
+170931,黑胡椒,黑胡椒粉,"Spices, pepper, black",251,10.39,3.26,63.95,,,,,https://fdc.nal.usda.gov/food-details/170931/nutrients
+170933,白胡椒粉/胡椒粉,白胡椒粉代理,"Spices, pepper, white",296,10.4,2.12,68.61,,,,,https://fdc.nal.usda.gov/food-details/170933/nutrients
+169230,蒜,生蒜瓣,"Garlic, raw",149,6.36,0.5,33.06,瓣,84480,3,1 clove=3g,https://fdc.nal.usda.gov/food-details/169230/nutrients
+169231,姜/老姜,鲜姜,"Ginger root, raw",80,1.82,0.75,17.77,,,,,https://fdc.nal.usda.gov/food-details/169231/nutrients
+170005,小葱/香葱/葱/大葱,鲜葱连叶代理,"Onions, spring or scallions (includes tops and bulb), raw",32,1.83,0.19,7.34,根,"85882,85880","5,25","1 small (3"" long)=5g / 1 large=25g",https://fdc.nal.usda.gov/food-details/170005/nutrients
+170000,洋葱,鲜洋葱,"Onions, raw",40,1.1,0.1,9.34,个,"85862,85858","70,150",1 small=70g / 1 large=150g,https://fdc.nal.usda.gov/food-details/170000/nutrients
+169997,香菜,鲜芫荽叶,"Coriander (cilantro) leaves, raw",23,2.13,0.52,3.67,,,,,https://fdc.nal.usda.gov/food-details/169997/nutrients
+169994,韭菜,鲜细香葱代理,"Chives, raw",30,3.27,0.73,4.35,,,,,https://fdc.nal.usda.gov/food-details/169994/nutrients
+169988,芹菜/香芹,生芹菜代理,"Celery, raw",14,0.69,0.17,2.97,,,,,https://fdc.nal.usda.gov/food-details/169988/nutrients
+169979,大白菜/娃娃菜/白菜,生大白菜代理,"Cabbage, chinese (pe-tsai), raw",16,1.2,0.2,3.23,,,,,https://fdc.nal.usda.gov/food-details/169979/nutrients
+169975,卷心菜,鲜甘蓝,"Cabbage, raw",25,1.28,0.1,5.8,,,,,https://fdc.nal.usda.gov/food-details/169975/nutrients
+170390,青菜,鲜小白菜代理,"Cabbage, chinese (pak-choi), raw",13,1.5,0.2,2.18,,,,,https://fdc.nal.usda.gov/food-details/170390/nutrients
+169249,生菜/油麦菜,鲜绿叶莴苣代理,"Lettuce, green leaf, raw",15,1.36,0.15,2.87,,,,,https://fdc.nal.usda.gov/food-details/169249/nutrients
+168462,菠菜,生菠菜,"Spinach, raw",23,2.86,0.39,3.63,,,,,https://fdc.nal.usda.gov/food-details/168462/nutrients
+170379,西兰花,生西兰花,"Broccoli, raw",34,2.82,0.37,6.64,,,,,https://fdc.nal.usda.gov/food-details/170379/nutrients
+170427,青椒,生青甜椒代理,"Peppers, sweet, green, raw",20,0.86,0.17,4.64,个,"86629,86626","74,164","1 small=74g / 1 large (2-1/4 per lb, approx 3-3/4"" long, 3"" dia)=164g",https://fdc.nal.usda.gov/food-details/170427/nutrients
+170108,红椒,生红甜椒代理,"Peppers, sweet, red, raw",26,0.99,0.3,6.03,个,"86067,86065","74,164","1 small=74g / 1 large (2-1/4 per pound, approx 3-3/4"" long, 3"" dia.)=164g",https://fdc.nal.usda.gov/food-details/170108/nutrients
+170497,尖椒/青辣椒,生青辣椒代理,"Peppers, hot chili, green, raw",40,2,0.2,9.46,个,86763,45,1 pepper=45g,https://fdc.nal.usda.gov/food-details/170497/nutrients
+170106,小米辣/辣椒,生红辣椒代理,"Peppers, hot chili, red, raw",40,1.87,0.44,8.81,,,,,https://fdc.nal.usda.gov/food-details/170106/nutrients
+169228,茄子,鲜茄子,"Eggplant, raw",25,0.98,0.18,5.88,,,,,https://fdc.nal.usda.gov/food-details/169228/nutrients
+168409,黄瓜,生带皮黄瓜代理,"Cucumber, with peel, raw",15,0.65,0.11,3.63,根,83050,301,"1 cucumber (8-1/4"")=301g",https://fdc.nal.usda.gov/food-details/168409/nutrients
+170457,西红柿,鲜红番茄,"Tomatoes, red, ripe, raw, year round average",18,0.88,0.2,3.89,个,"86689,86685","91,182","1 small whole (2-2/5"" dia)=91g / 1 large whole (3"" dia)=182g",https://fdc.nal.usda.gov/food-details/170457/nutrients
+168451,白萝卜/萝卜,生东方萝卜代理,"Radishes, oriental, raw",18,0.6,0.1,4.1,,,,,https://fdc.nal.usda.gov/food-details/168451/nutrients
+170393,胡萝卜,生胡萝卜,"Carrots, raw",41,0.93,0.24,9.58,根,"86560,86558","50,72","1 small (5-1/2"" long)=50g / 1 large (7-1/4"" to 8-/1/2"" long)=72g",https://fdc.nal.usda.gov/food-details/170393/nutrients
+170026,土豆,生土豆,"Potatoes, flesh and skin, raw",77,2.05,0.09,17.49,个,"85920,85918","170,369","1 Potato small (1-3/4"" to 2-1/2"" dia)=170g / 1 Potato large (3"" to 4-1/4"" dia)=369g",https://fdc.nal.usda.gov/food-details/170026/nutrients
+170071,山药,生薯蓣代理,"Yam, raw",118,1.53,0.17,27.88,,,,,https://fdc.nal.usda.gov/food-details/170071/nutrients
+169250,莲藕,鲜莲藕,"Lotus root, raw",74,2.6,0.1,17.23,,,,,https://fdc.nal.usda.gov/food-details/169250/nutrients
+169210,竹笋/冬笋,鲜笋代理,"Bamboo shoots, raw",27,2.6,0.3,5.2,,,,,https://fdc.nal.usda.gov/food-details/169210/nutrients
+168448,南瓜/小南瓜,生南瓜代理,"Pumpkin, raw",26,1,0.1,6.5,,,,,https://fdc.nal.usda.gov/food-details/168448/nutrients
+170069,冬瓜,生冬瓜,"Waxgourd, (chinese preserving melon), raw",13,0.4,0.2,3,,,,,https://fdc.nal.usda.gov/food-details/170069/nutrients
+168393,苦瓜,生苦瓜,"Balsam-pear (bitter gourd), pods, raw",17,1,0.17,3.7,,,,,https://fdc.nal.usda.gov/food-details/168393/nutrients
+169961,四季豆/豆角,鲜绿菜豆代理,"Beans, snap, green, raw",31,1.83,0.22,6.97,,,,,https://fdc.nal.usda.gov/food-details/169961/nutrients
+170010,荷兰豆,鲜食荚豌豆,"Peas, edible-podded, raw",42,2.8,0.2,7.55,cup,"85891,85890","63,98","1 cup, whole=63g / 1 cup, chopped=98g",https://fdc.nal.usda.gov/food-details/170010/nutrients
+169998,玉米粒/玉米,生甜玉米粒代理,"Corn, sweet, yellow, raw",86,3.27,1.35,18.7,根,"85849,85847","73,143","1 ear, small (5-1/2"" to 6-1/2"" long)=73g / 1 ear, large (7-3/4"" to 9"" long) yields=143g",https://fdc.nal.usda.gov/food-details/169998/nutrients
+170066,荸荠,鲜荸荠,"Waterchestnuts, chinese, (matai), raw",97,1.4,0.1,23.94,cup,85987,124,0.5 cup slices=62g,https://fdc.nal.usda.gov/food-details/170066/nutrients
+169242,鲜香菇,鲜香菇,"Mushrooms, shiitake, raw",34,2.24,0.49,6.79,朵,84500,19,1 piece whole=19g,https://fdc.nal.usda.gov/food-details/169242/nutrients
+169251,蘑菇,鲜白蘑菇代理,"Mushrooms, white, raw",22,3.09,0.34,3.26,,,,,https://fdc.nal.usda.gov/food-details/169251/nutrients
+169382,金针菇,鲜金针菇,"Mushrooms, enoki, raw",37,2.66,0.29,7.81,,,,,https://fdc.nal.usda.gov/food-details/169382/nutrients
+168581,干木耳,干云耳代理,"Fungi, Cloud ears, dried",284,9.25,0.73,73.01,,,,,https://fdc.nal.usda.gov/food-details/168581/nutrients
+172476,豆腐/白豆腐,普通生豆腐代理,"Tofu, raw, regular, prepared with calcium sulfate",76,8.08,4.78,1.87,,,,,https://fdc.nal.usda.gov/food-details/172476/nutrients
+172475,老豆腐/硬豆腐,硬质生豆腐代理,"Tofu, raw, firm, prepared with calcium sulfate",144,17.27,8.72,2.78,,,,,https://fdc.nal.usda.gov/food-details/172475/nutrients
+172449,嫩豆腐/内酯豆腐,软豆腐代理,"Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)",61,7.17,3.69,1.18,,,,,https://fdc.nal.usda.gov/food-details/172449/nutrients
+171287,鸡蛋,生全蛋去壳,"Egg, whole, raw, fresh",143,12.56,9.51,0.72,个,"88379,88376","38,63",1 small=38g / 1 jumbo=63g,https://fdc.nal.usda.gov/food-details/171287/nutrients
+172183,蛋清,生蛋白大号代理,"Egg, white, raw, fresh",52,10.9,0.17,0.73,个,90043,33,1 large=33g,https://fdc.nal.usda.gov/food-details/172183/nutrients
+172184,蛋黄,生蛋黄大号代理,"Egg, yolk, raw, fresh",322,15.86,26.54,3.59,个,90045,17,1 large=17g,https://fdc.nal.usda.gov/food-details/172184/nutrients
+167812,五花肉/带皮五花肉,生猪腹肉代理,"Pork, fresh, belly, raw",518,9.34,53.01,0,,,,,https://fdc.nal.usda.gov/food-details/167812/nutrients
+168249,瘦肉/里脊肉/猪肉,生猪里脊瘦肉代理,"Pork, fresh, loin, tenderloin, separable lean only, raw",109,20.95,2.17,0,,,,,https://fdc.nal.usda.gov/food-details/168249/nutrients
+171077,鸡胸肉,去骨去皮生鸡胸,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",120,22.5,2.62,0,,,,,https://fdc.nal.usda.gov/food-details/171077/nutrients
+171052,鸡肉,生鸡净肉代理,"Chicken, broilers or fryers, meat only, raw",119,21.39,3.08,0,,,,,https://fdc.nal.usda.gov/food-details/171052/nutrients
+174030,牛肉/牛肉末/牛里脊,生牛绞肉九瘦一脂代理,"Beef, ground, 90% lean meat / 10% fat, raw",176,20,10,0,,,,,https://fdc.nal.usda.gov/food-details/174030/nutrients
+172410,鸭肉,去皮生鸭净肉代理,"Duck, domesticated, meat only, raw",135,18.28,5.95,0.94,,,,,https://fdc.nal.usda.gov/food-details/172410/nutrients
+174370,羊肉,生羊绞肉代理,"Lamb, ground, raw",282,16.56,23.41,0,,,,,https://fdc.nal.usda.gov/food-details/174370/nutrients
+175179,虾仁,生虾净肉,"Crustaceans, shrimp, raw",85,20.1,0.51,0,,,,,https://fdc.nal.usda.gov/food-details/175179/nutrients
+170150,芝麻粒/白芝麻/黑芝麻,干全芝麻代理,"Seeds, sesame seeds, whole, dried",573,17.73,49.67,23.45,,,,,https://fdc.nal.usda.gov/food-details/170150/nutrients
+170591,熟松子仁,干松仁代理,"Nuts, pine nuts, dried",673,13.69,68.37,13.08,,,,,https://fdc.nal.usda.gov/food-details/170591/nutrients

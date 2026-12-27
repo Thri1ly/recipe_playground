@@ -8,6 +8,7 @@ from rdflib import RDF
 from rdflib.graph import ReadOnlyGraphAggregate
 from rdflib.paths import Path as RDFPath
 import pantry
+from v14.estimate import estimate
 from pydantic import Field
 
 from .catalog import ROOT, P, R, T, label, fast_enabled, digest
@@ -256,7 +257,7 @@ class Library:
             refs = [draft["title"]["line"]]
         minutes = g.value(rec,R.totalTimeMinutes)
         approx = g.value(rec,R.estimatedTimeMinutes)
-        nut = NUTRI.get(key)
+        nut = estimate(ingredients) if key in c.versions else NUTRI.get(key)
         nutrition = None
         if nut:
             nutrition = {k:nut[k] for k in ("covered","total","status","subtotal")}

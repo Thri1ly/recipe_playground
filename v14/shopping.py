@@ -1,5 +1,7 @@
 """Rebuild shopping and daily estimates exclusively from currently valid dishes."""
+from collections import Counter
 from fractions import Fraction
+from .estimate import estimate
 
 from v13.catalog import P, R, label
 from v13.library import NUTRI, line, quantity
@@ -71,6 +73,8 @@ def scale(slot, option, people, sides):
         ratio = max(Fraction(1), Fraction(people, size * divisor))
         role = "汤" if soup else "非汤"
         rule = f"合餐 {people} 人，{role}需求 ÷ {divisor}，至少一份原谱"
+        if size > people and ratio == 1:
+            rule += "，原谱超过用餐人数，份量偏大"
     return dict(scale_factor=number(ratio), scale_basis=f"{rule} · {basis} × {number(ratio)}")
 
 
@@ -83,7 +87,10 @@ def totals(dishes):
     if known:
         subtotal = {name: [round(float(sum(Fraction(r["subtotal"][name][i]) for r in known)), 2)
                            for i in (0, 1)] for name in known[0]["subtotal"]}
-    return dict(known_dishes=len(known), valid_dishes=len(rows), covered=covered, total=total,
+    missing = Counter()
+    for r in rows:
+        missing.update(r["missing"])
+    return dict(missing=dict(missing), known_dishes=len(known), valid_dishes=len(rows), covered=covered, total=total,
                 coverage=round(covered / total, 4) if total else None, subtotal=subtotal)
 
 
@@ -104,9 +111,10 @@ def summary(lib, slots, people, stock, options):
         src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis, **factors,
                    derived=bool(g.value(rec, P.derivedFrom)))
         usages = sorted(g.objects(rec, R.hasIngredientUsage), key=lambda u: (line(g, u, R.usageEvidence), str(u)))
-        lines = {}
+        lines, usage_ids = {}, {}
         for usage in usages:
             lines[str(usage).split("#")[-1]] = line(g, usage, R.usageEvidence)
+            usage_ids[lines[str(usage).split("#")[-1]]] = str(usage).split("#")[-1]
             item = g.value(usage, R.refersToIngredient)
             name = label(g, item)
             raw, reason, unit, value = purchase(g, usage, ratio)
@@ -124,8 +132,22 @@ def summary(lib, slots, people, stock, options):
             group["amount"] += value
             group["sources"].append(dict(**ref, amount=number(value)))
 
-        nut = NUTRI.get(key)
-        dish["nutrition"] = dict(**factors, covered=0, total=len(usages), subtotal=None, sources=[])
+        nut = estimate(row["ingredients"]) if row["supplement"] else NUTRI.get(key)
+        sources = []
+        for c in nut["contributions"] if nut else []:
+            uid = c["usage"] if "usage" in c else usage_ids[c["line"]]
+            sources.append(dict(usage=uid, line=lines[uid], name=c["ingredient"], fdc=c.get("fdc"),
+                                missing=c.get("missing"), via=c.get("via"), proxy=c.get("proxy"),
+                                massG=c.get("massG"), food=c.get("food")))
+        missing = Counter(s["missing"] for s in sources if s["missing"])
+        if not nut:
+            missing["暂无营养映射"] = len(usages)
+        dish["batch_nutrition"] = dict(covered=nut["covered"] if nut else 0, total=len(usages),
+                                       subtotal=nut["subtotal"] if nut else None, sources=sources,
+                                       missing=dict(missing), basis="单菜原谱参考 · 未乘系数，不另行累计")
+        gaps = dict(missing) if size else {"原谱份数不确定": len(usages)}
+        dish["nutrition"] = dict(**factors, covered=0, total=len(usages), subtotal=None,
+                                 missing=gaps, sources=[])
         day["total"] += len(usages)
         if not nut or not size or not nut["covered"]:
             why = "份数不确定" if not size else "无已覆盖投料"
@@ -135,18 +157,17 @@ def summary(lib, slots, people, stock, options):
             covered=nut["covered"],
             subtotal={name: [number(Fraction(x) * ratio) for x in values]
                       for name, values in nut["subtotal"].items()},
-            sources=[dict(usage=c["usage"], line=lines[c["usage"]], name=c["ingredient"],
-                          fdc=c.get("fdc"), missing=c.get("missing"))
-                     for c in nut["contributions"]])
+            sources=[dict(usage=s["usage"], line=s["line"], name=s["name"], fdc=s["fdc"],
+                          missing=s["missing"]) for s in sources])
         day["covered"] += nut["covered"]
         day["batches"].append(f"{meal} {row['title']} · {basis}")
         if day["kcal"] is None:
             day["kcal"] = [Fraction(), Fraction()]
         for idx, kcal in enumerate(nut["subtotal"]["kcal"]):
             day["kcal"][idx] += Fraction(kcal) * ratio
-        missing = [c["ingredient"] for c in nut["contributions"] if c.get("missing")]
-        if missing:
-            day["gaps"].append(f"{meal} {row['title']} 缺 " + "、".join(missing))
+        missing_names = [c["ingredient"] for c in nut["contributions"] if c.get("missing")]
+        if missing_names:
+            day["gaps"].append(f"{meal} {row['title']} 缺 " + "、".join(missing_names))
         if not row["complete"]:
             day["gaps"].append(f"{meal} {row['title']} 投料清单未核全")
 

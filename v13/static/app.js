@@ -184,9 +184,9 @@ async function refresh(){
 }
 window.onhashchange=()=>{route();window.scrollTo(0,0)};
 function kcal(n){
- if(!n||!n.covered)return '营养未知';
- const range=[...new Set(n.subtotal.kcal.map(v=>Number(Number(v).toFixed(1))))].join('–');
- return '每批已知投料约 '+range+' 千卡 · 覆盖 '+n.covered+'/'+n.total+' 项'+(n.covered<n.total?'，仅为已知小计':'')+'。未计烹调损耗。'
+ if(!n||!n.covered)return '营养未知'+(n?' · 覆盖 0/'+n.total+' 项':'');
+ const range=[...new Set(n.subtotal.kcal.map(v=>Number(Number(v).toFixed(2))))].join('–');
+ return '单菜原谱参考 · 已知投料约 '+range+' 千卡 · 覆盖 '+n.covered+'/'+n.total+' 项'+(n.covered<n.total?'，仅为已知小计':'')+'。采用 USDA 食品与份量代理，未计烹调损耗。'
 }
 async function detail(key){
  const d=await api('recipes/'+key);

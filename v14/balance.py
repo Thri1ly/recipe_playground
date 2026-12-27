@@ -5,6 +5,7 @@ import re
 
 from v13.catalog import P, R, digest
 from v13.library import line
+from .estimate import MASS, quantity
 
 GUIDE = "https://dg.cnsoc.org/article/04/J4-AsD_DR3OLQMnHG0-jZA.html"
 PROTEIN = {"水产", "禽肉", "畜肉", "蛋类", "大豆制品"}
@@ -21,7 +22,7 @@ def food_group(item):
     name, tags = item["name"], set(item["groups"])
     if name in SOY:
         return "大豆制品"
-    if name in {"鸡蛋", "鸭蛋", "皮蛋", "鹌鹑蛋", "鸡蛋液"}:
+    if name in {"鸡蛋", "鸭蛋", "皮蛋", "鹌鹑蛋", "鸡蛋液", "鸡蛋清", "鸡蛋黄", "蛋清", "蛋黄"}:
         return "蛋类"
     if name in {"虾皮", "干贝", "虾米", "鸡汤", "大葱", "葱", "蒜", "姜", "葱花", "蒜末", "香菜"}:
         return
@@ -35,7 +36,7 @@ def food_group(item):
         return "谷薯"
     if name in {"金针菇", "鲜香菇", "香菇", "干木耳", "木耳", "黑木耳", "白玉菇", "鸿喜菇", "紫菜", "蘑菇", "海带", "杏鲍菇"}:
         return "菌藻"
-    if "蔬菜" in tags or name in {"青椒", "甜椒", "白菜", "黄瓜", "番茄", "油菜", "小白菜", "上海青", "生菜", "娃娃菜", "西兰花"}:
+    if "蔬菜" in tags or name in {"尖椒", "红椒", "萝卜", "红萝卜", "青辣椒", "菜椒", "青椒", "甜椒", "白菜", "黄瓜", "番茄", "油菜", "小白菜", "上海青", "生菜", "娃娃菜", "西兰花"}:
         return "蔬菜"
     if name in {"牛奶", "全脂牛奶", "酸奶", "奶酪"}:
         return "奶类"
@@ -44,9 +45,9 @@ def food_group(item):
 
 
 def grams(amount):
-    match = re.fullmatch(r"(\d+(?:\.\d+)?)(?:–[\d.]+)? (kg|千克|g|克)", amount)
-    if match:
-        return float(match[1]) * (1000 if match[2] in ("kg", "千克") else 1)
+    parsed = quantity(amount)
+    if parsed and parsed[2] in MASS:
+        return float(parsed[0] * MASS[parsed[2]])
 
 
 def rotation(name):
@@ -76,6 +77,7 @@ def features(lib, key, row):
                     key=lambda u: (line(g, u, R.usageEvidence), len(str(u)), str(u)))
     title = row["title"]
     mains, names, liquids = [], set(), []
+    animal = set()
     salt = 0
     for u, item in zip(usages, row["ingredients"], strict=True):
         if item["optional"]:
@@ -89,19 +91,31 @@ def features(lib, key, row):
         if name in {"水", "清水", "热水", "开水", "高汤", "鸡汤", "骨汤", "肉汤"}:
             liquids.append(dict(name=name, line=item["line"], amount=amount))
         group = food_group(item)
+        if group in {"水产", "禽肉", "畜肉"} or name in {"猪油", "鸡汤", "猪油渣", "虾皮", "干贝", "虾米"}:
+            animal.add(name)
         if not group or role in ("辅料", "调料"):
             continue
         # 主方案 means mandatory, not necessarily a main ingredient.
-        if mass is not None and mass < (5 if group == "菌藻" else 30):
+        # Keep raw, dried and rehydrated weights distinct. Thresholds are role heuristics.
+        threshold = 30
+        if group == "菌藻":
+            threshold = 10 if name in {"干木耳", "紫菜", "干香菇"} else 20
+        if mass is not None and mass < threshold:
             continue
-        named = (name in title or (name == "鸡蛋" and ("炒蛋" in title or "蛋花" in title))
+        if amount in {"少许", "少量", "点缀"}:
+            continue
+        named = (name in title or (name == "鸡蛋" and any(t in title for t in ("炒蛋", "蛋花", "抱蛋")))
                  or (name.endswith("豆腐") and "豆腐" in title)
+                 or (name.endswith("罐头") and name[:-2] in title and amount.endswith("罐"))
+                 or (name == "鲜香菇" and "菇" in title)
                  or (name == "小南瓜" and "南瓜" in title))
-        substantial = (mass or 0) >= 50 or (name in SOY and "块" in amount)
+        substantial = ((mass or 0) >= (20 if group == "菌藻" else 50)
+                       or (name in SOY and "块" in amount)
+                       or (name in {"蛋清", "蛋黄"} and re.fullmatch(r"[3-9] 个", amount)))
         first = not mains and amount not in ("少许", "适量", "用量未知")
         if role != "主料" and not (named or substantial or first):
             continue
-        mains.append(dict(name=name, rotation=rotation(name), group=group, amount=amount, role=role, line=item["line"],
+        mains.append(dict(mass_lower_g=mass, approximate=amount.startswith("约"), name=name, rotation=rotation(name), group=group, amount=amount, role=role, line=item["line"],
                           ingredient=str(g.value(u, R.refersToIngredient))))
     groups = {m["group"] for m in mains}
     heat = [n for n, t in texts if HEAT.search(t)]
@@ -124,7 +138,7 @@ def features(lib, key, row):
     side = not (staple or dessert or row["form"] == "汤羹") and bool(groups & (VEG | PROTEIN | {"谷薯"}))
     protein = side and bool(groups & PROTEIN)
     vegetable = side and mains[0]["group"] == "蔬菜" and not protein
-    return dict(soup=soup, side=side, protein=protein, vegetable=vegetable,
+    return dict(animal=sorted(animal), soup=soup, side=side, protein=protein, vegetable=vegetable,
                 staple=bool(staple and not dessert), groups=sorted(groups), mains=mains,
                 form=row["form"], form_lines=row["form_lines"], liquids=liquids,
                 heat_lines=heat, fry_lines=fried, flags=flags, salt_sources=sorted(salty | (names & CURED)))
@@ -240,6 +254,10 @@ def score_meal(planner, pos, current, roles, previous, replacing=None):
             })
         tie = digest(f"{pos}|{planner.roll}|{key}")
         candidates.append((sum(scores.values()), tie, key, family, names, groups, risks, scores))
+    unused_veg = {c[3] for c in candidates if c[3] not in days and not c[6]
+                  and planner.options[c[2]]["features"]["vegetable"]}
+    remaining = sum(planner.mode(p) == "balanced" and p not in planner.picks for p in index[here+1:])
+    reserve = 45 if len(unused_veg) <= remaining + 2 else 9
     initial = [x["features"] for x in current]
     beam = [(0, (), [], occupied, {m["rotation"] for f in initial for m in f["mains"]},
              {g for f in initial for g in f["groups"]},
@@ -266,7 +284,7 @@ def score_meal(planner, pos, current, roles, previous, replacing=None):
                         "叠加盐炸": -180 if warnings and risks else 0,
                         "互补菌藻谷薯": 14 if role == "互补" and groups & {"菌藻", "谷薯"} else 0,
                         "互补蔬菜": 2 if role == "互补" and groups & VEG and not groups & PROTEIN else 0,
-                        "留作蔬菜位": -9 if role == "互补" and planner.options[key]["features"]["vegetable"] else 0,
+                        "留作蔬菜位": -reserve if role == "互补" and planner.options[key]["features"]["vegetable"] else 0,
                         "避免荤菜叠加": -12 if role == "互补" and groups & PROTEIN else 0,
                     }
                     score = base + sum(joint.values())
