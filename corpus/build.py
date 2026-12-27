@@ -7,7 +7,7 @@ from rdflib import Graph, URIRef, RDF, OWL, RDFS
 import pantry
 
 from v13.catalog import Catalog, R, T, digest, label, form_for_title
-from v13.build import ALIASES, props, instance, put, quantity
+from v13.build import ALIASES, RecipeGraph, props, instance, put, quantity, unresolved
 from v13.food import families, PRODUCTS
 from . import C, FILES, HERE
 from .collect import export
@@ -45,18 +45,9 @@ def ingredient(base,g,k,name):
             g.add((target,RDF.type,CLASSES[name]))
         return target,'复用',normal
     item = instance(g,C['i'+digest(k+name)[:24]],R.Ingredient,name)
-    status = instance(g,URIRef(str(item)+'a'),R.Assessment)
-    props(g,item,originStatus='unknown',hasAssessment=status)
-    props(g,status,target='composition',status='unknown',basis='原料及加工成分未核全')
-    if compound:
-        g.add((item,RDF.type,R.CompoundIngredient))
-        props(g,item,componentListComplete=False,componentBasis='依制品而异，配方未核')
-        if target:
-            put(g,item,pantry.NS.alignedIngredient,target)
-    elif not ambiguous:
-        cls = CLASSES.get(name) or base.terms.get(normal)
-        if cls:
-            g.add((item,RDF.type,cls))
+    unresolved(g, item, URIRef(str(item)+'a'), target=target, basis='原料及加工成分未核全',
+               compound='依制品而异，配方未核' if compound else None,
+               category=None if ambiguous else CLASSES.get(name) or base.terms.get(normal))
     return item,('配方隔离对齐' if target else '歧义待核' if ambiguous else '待核'),name
 
 
@@ -92,6 +83,7 @@ def build():
         if 'total' in src:
             assert src['total']==(None if time=='-' else 'PT'+time+'M')
         rec = instance(g,R[k],R.Recipe,title)
+        recipe = RecipeGraph(g,k,rec,C[k])
         g.add((rec,RDF.type,C.Publication))
         dish = entity(R.Dish,title)
         kind = form(title)
@@ -120,9 +112,9 @@ def build():
                 props(g,rec,timeRange=RANGES[title])
             if time.startswith('~'):
                 props(g,rec,estimatedTimeMinutes=Decimal(time[1:]))
-        plan = instance(g,C[k+'p'],R.EquipmentPlan)
+        plan = instance(g,C[k+'p'],R.EquipmentPlan,compatible=bool(src['tools']),
+                        planComplete=False,prerequisite='文中提到的设备，含可能替代工具')
         props(g,rec,hasEquipmentPlan=plan)
-        props(g,plan,compatible=bool(src['tools']),planComplete=False,prerequisite='文中提到的设备，含可能替代工具')
         for tool in src['tools']:
             props(g,plan,requiresEquipment=entity(R.Equipment,tool))
         lines = [title+' · '+src['locator']]
@@ -134,14 +126,6 @@ def build():
             item,state,normal = ingredient(base,g,k,name)
             hits += state in ('复用','配方隔离对齐')
             lines.append(('可选或替代 · ' if opt else '')+name+' '+(amount or '未列独立量'))
-            u = instance(g,C[f'{k}u{i}'],R.IngredientUsage)
-            q = instance(g,C[f'{k}q{i}'],R.QuantitySpecification)
-            props(g,rec,hasIngredientUsage=u)
-            props(g,u,refersToIngredient=item,hasQuantity=q,isOptional=opt,
-                  usageEvidence=f'{k}:{len(lines)}',role='可选或替代' if opt else '主方案')
-            put(g,u,C.raw,name)
-            for family in sorted(families(name)|families(normal)):
-                put(g,u,C.signal,family)
             if name=='鲮鱼罐头':
                 # The source explicitly removes large bones and cuts the fish.
                 # An atomic fish cannot also be the compound can in this ontology.
@@ -153,29 +137,28 @@ def build():
             m = re.fullmatch(r'(\d+(?:\.\d+)?)(只|头|把|袋|盒|朵|粒|瓶|棵|株|圈|段|枚|节|叶|扎|包|罐|汤匙|茶匙|杯|盎司|小块|小根|小碗)',amount)
             if m:
                 values,unit = dict(quantityKind='Exact',amount=Decimal(m[1]),rawQuantityText=amount),m[2]
-            props(g,q,**values)
             if unit:
-                props(g,q,hasUnit=entity(R.Unit,ALIASES[R.Unit].get(unit,unit)))
+                values['hasUnit'] = entity(R.Unit,ALIASES[R.Unit].get(unit,unit))
+            u = recipe.usage(i,item,len(lines),opt,'可选或替代' if opt else '主方案',values)
+            put(g,u,C.raw,name)
+            for family in sorted(families(name)|families(normal)):
+                put(g,u,C.signal,family)
             bindings.append(dict(食谱=k,菜名=title,证据行=len(lines),原词=name,用量=amount,单位=unit or '',
                                  类型=values['quantityKind'],可选或替代=opt,规范名=normal,对齐=state,实体=str(item)))
-        previous = None
         steps = summary.rstrip('。').split('。')
         for j,text in enumerate(steps,1):
             assert len(text)>3 and 'http' not in text,(title,text)
             lines.append(text+'。')
-            node = instance(g,C[f'{k}s{j}'],R.CookingStep)
-            props(g,rec,hasStep=node)
-            props(g,node,stepIndex=j,stepEvidence=f'{k}:{len(lines)}',stepText=lines[-1])
+            node = recipe.step(j,lines[-1],len(lines))
             actions = re.sub('蒸鱼豉油|蒸肉粉|蒸篦子|蒸锅|炒锅|饭锅|烧烤酱|芝麻酱|烤箱|炖锅|煎锅|炸酱','',text)
             for method in METHODS:
                 if method in actions:
                     props(g,node,usesMethod=entity(R.CookingMethod,method))
-            parents = [j-1] if previous else []
+            parents = [j-1] if j>1 else []
             if title=='排骨苦瓜汤':
                 parents = {1:[],2:[1],3:[1],4:[2,3]}[j]
             for idx in parents:
                 props(g,C[f'{k}s{idx}'],directlyPrecedes=node,edgeEvidence=f'{node}|摘要顺序{idx}→{j}')
-            previous=node
         records[k]=dict(**src,title=title,dish=title,id=k,group='corpus',lines=lines,servings=serv,
                         form=str(kind).split('#')[-1] if kind else '')
         rows.append(dict(编号=k,名称=title,归类='中餐',来源=src['author'],分类=src['category'],形态=records[k]['form'],

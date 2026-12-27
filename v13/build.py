@@ -24,17 +24,31 @@ def put(graph, node, prop, value):
     graph.add((node, prop, value if isinstance(value, URIRef) else Literal(value)))
 
 
-def props(g, node, **pairs):
+def props(g, node, ns=R, **pairs):
     for name, value in pairs.items():
-        put(g, node, R[name], value)
+        put(g, node, ns[name], value)
 
 
-def instance(graph, node, kind, name=None):
+def instance(graph, node, kind, name=None, **values):
     graph.add((node, RDF.type, OWL.NamedIndividual))
     graph.add((node, RDF.type, kind))
     if name:
         graph.add((node, RDFS.label, Literal(name, lang="zh")))
+    props(graph, node, **values)
     return node
+
+
+def unresolved(g, item, status, *, category, compound, target, basis, origin="unknown"):
+    """An unverified formulation owns its evidence even when aligned to a known food."""
+    props(g, item, originStatus=origin, hasAssessment=instance(
+        g, status, R.Assessment, target="composition", status="unknown", basis=basis))
+    if compound:
+        g.add((item, RDF.type, R.CompoundIngredient))
+        props(g, item, componentListComplete=False, componentBasis=compound)
+        if target:
+            put(g, item, pantry.NS.alignedIngredient, target)
+    elif category:
+        g.add((item, RDF.type, category))
 
 
 def quantity(raw):
@@ -55,11 +69,31 @@ def quantity(raw):
     return dict(**values, rawQuantityText=raw), m[3]
 
 
-class Builder:
+class RecipeGraph:
+    """Write usage, quantity and instruction nodes under one evidence key."""
+    def __init__(self, graph, key, recipe, prefix):
+        self.graph, self.key = graph, key
+        self.rec, self.prefix = recipe, prefix
+
+    def usage(self, i, food, line, optional, role, values):
+        q = instance(self.graph, URIRef(f"{self.prefix}q{i}"), R.QuantitySpecification, **values)
+        usage = instance(self.graph, URIRef(f"{self.prefix}u{i}"), R.IngredientUsage,
+                         refersToIngredient=food, usageEvidence=f"{self.key}:{line}",
+                         role=role, isOptional=optional, hasQuantity=q)
+        props(self.graph, self.rec, hasIngredientUsage=usage)
+        return usage
+
+    def step(self, i, text, line):
+        node = instance(self.graph, URIRef(f"{self.prefix}s{i}"), R.CookingStep,
+                        stepIndex=i, stepText=text, stepEvidence=f"{self.key}:{line}")
+        props(self.graph, self.rec, hasStep=node)
+        return node
+
+
+class Builder(RecipeGraph):
     def __init__(self, catalog, key, existing):
         self.catalog = catalog
-        self.key = key
-        self.graph = Graph()
+        super().__init__(Graph(), key, P[key], P[key+"_"])
         self.matches = []
         self.index = catalog.entity_index if fast_enabled() else catalog.build_index()
         self.existing = existing
@@ -69,28 +103,24 @@ class Builder:
         name = ALIASES.get(cls, {}).get(spelling, spelling)
         entry = pantry.lookup(spelling) if cls == R.Ingredient else None
         review = pantry.ambiguous().get(pantry.norm(spelling)) if cls == R.Ingredient else None
-        if entry:
-            name = entry["简中名"]
+        name = entry["简中名"] if entry else name
         candidates = self.index.get((cls, name), ())
-        # A branded or unresolved compound is scoped to its evidence in v1.2.
-        # Never inherit a different recipe's formulation or negative assessments.
-        compound = cls == R.Ingredient and any(
-            (v, RDF.type, R.CompoundIngredient) in self.catalog.base for v in candidates)
+        # A directory entry takes precedence over similarly named legacy entities.
         if entry:
-            compound = entry["按制品核配方"] == "是"
             candidates = [URIRef(entry["IRI"])]
-        if cls==R.Ingredient and name in PRODUCTS:
-            compound=True
+            compound = entry["按制品核配方"] == "是"
+        else:
+            compound = any((v, RDF.type, R.CompoundIngredient) in self.catalog.base for v in candidates)
+        compound = cls == R.Ingredient and (compound or name in PRODUCTS)
+        category = self.catalog.terms.get(name) if cls == R.Ingredient and not review else None
         if review:
             candidates = []
         if candidates and not compound:
             node = candidates[0]
             decision = "复用" if spelling == name else "别名"
             # Preserve personal evidence types without redefining release entities.
-            if entry and entry["复用旧IRI"] == "否":
-                category = self.catalog.terms.get(name)
-                if category:
-                    g.add((node, RDF.type, category))
+            if entry and entry["复用旧IRI"] == "否" and category:
+                g.add((node, RDF.type, category))
         else:
             scope = self.key if compound or review else ""
             node = P[cls.split("#")[-1] + digest(scope + name)[:24]]
@@ -100,20 +130,16 @@ class Builder:
             # of another recipe cannot leave an orphan.
             instance(g, node, cls, name)
             if cls == R.Ingredient:
-                category = None if review else self.catalog.terms.get(name)
-                if category and not compound:
-                    g.add((node, RDF.type, category))
-                if compound:
-                    g.add((node, RDF.type, R.CompoundIngredient))
-                    props(g, node, componentListComplete=False, componentBasis="未核对当前制品的配方")
-                    if entry:
-                        put(g, node, pantry.NS.alignedIngredient, candidates[0])
-                assessment = instance(g, P[node.split("#")[-1] + "_status"], R.Assessment)
-                props(g, node, originStatus="lexical" if category and not compound else "unknown",
-                      hasAssessment=assessment)
-                props(g, assessment, target="composition", status="unknown", basis="个人原文未核全，不排除忌口成分")
+                unresolved(g, node, URIRef(str(node)+"_status"), category=category,
+                           compound="未核对当前制品的配方" if compound else None,
+                           target=candidates[0] if entry and candidates else None,
+                           origin="lexical" if category and not compound else "unknown",
+                           basis="个人原文未核全，不排除忌口成分")
         self.matches.append(dict(kind=TYPES[cls], line=line, raw=spelling, name=name, iri=str(node),
                                  status=decision, alternatives=[str(v) for v in candidates if v != node]))
+        if cls == R.Ingredient:
+            self.matches[-1]["category"] = (label(self.catalog.overlay, category) if category and not compound
+                                            else entry["分类"] if entry else None)
         if entry:
             self.matches[-1].update(directory=entry["IRI"], group=entry["分类"])
         if review:
@@ -122,7 +148,7 @@ class Builder:
 
     def build(self, draft):
         g, key = self.graph, self.key
-        rec = instance(g, P[key], R.Recipe, draft.title.text)
+        rec = instance(g, self.rec, R.Recipe, draft.title.text)
         g.add((rec, RDF.type, P.PersonalRecipe))
         dish = self.resolve(R.Dish, draft.title.text, draft.title.line)
         if (dish, RDF.type, R.Dish) in self.catalog.base:
@@ -140,17 +166,13 @@ class Builder:
               servingUnknown="未核实", difficultyUnknown="未核实", timeUnknown="未核实",
               timeSource="不将步骤时长或估算作为确定总时间")
         src = draft.source
-        put(g, rec, P.sourceText, src.text)
-        put(g, rec, P.sourceHash, digest(src.text))
-        put(g, rec, P.extractor, draft.extractor)
-        put(g, rec, P.titleLine, draft.title.line)
+        props(g, rec, P, sourceText=src.text, sourceHash=digest(src.text),
+              extractor=draft.extractor, titleLine=draft.title.line)
         if src.url:
-            put(g, rec, P.sourceUrl, src.url)
-            put(g, rec, P.fetchedAt, datetime.fromisoformat(src.fetched_at))
-        plan = instance(g, P[key + "_plan"], R.EquipmentPlan)
+            props(g, rec, P, sourceUrl=src.url, fetchedAt=datetime.fromisoformat(src.fetched_at))
+        plan = instance(g, P[key + "_plan"], R.EquipmentPlan, planComplete=False,
+                        compatible=bool(draft.equipment), prerequisite="仅列原文明示工具，设备适配性未核全")
         props(g, rec, hasEquipmentPlan=plan)
-        props(g, plan, planComplete=False, compatible=bool(draft.equipment),
-              prerequisite="仅列原文明示工具，设备适配性未核全")
         put(g, plan, P.fitStatus, "unknown")
         for tool in draft.equipment:
             target = self.resolve(R.Equipment, tool.text, tool.line)
@@ -159,23 +181,11 @@ class Builder:
         for idx, event in enumerate(draft.ingredients, 1):
             name = event.choice or event.text
             item = self.resolve(R.Ingredient, name, event.line)
-            kind = (None if (item, RDF.type, R.CompoundIngredient) in g or self.matches[-1].get("review")
-                    else self.catalog.terms.get(self.matches[-1]["name"]))
-            self.matches[-1]["category"] = (label(self.catalog.overlay, kind) if kind
-                                            else self.matches[-1].get("group"))
-            usage = instance(g, P[f"{key}_u{idx}"], R.IngredientUsage)
-            q = instance(g, P[f"{key}_q{idx}"], R.QuantitySpecification)
-            props(g, rec, hasIngredientUsage=usage)
-            props(g, usage, refersToIngredient=item, usageEvidence=f"{key}:{event.line}",
-                  role="未区分", isOptional=event.optional, hasQuantity=q)
-            put(g, usage, P.originalTerm, event.text)
-            put(g, usage, P.selectedTerm, name)
-            amounts, unit = quantity(event.amount)
-            props(g, q, **amounts)
+            values, unit = quantity(event.amount)
             if unit:
-                props(g, q, hasUnit=self.resolve(R.Unit, unit, event.line))
+                values["hasUnit"] = self.resolve(R.Unit, unit, event.line)
+            usage = self.usage(idx, item, event.line, event.optional, "未区分", values)
+            props(g, usage, P, originalTerm=event.text, selectedTerm=name)
         for idx, step in enumerate(draft.steps, 1):
-            node = instance(g, P[f"{key}_s{idx}"], R.CookingStep)
-            props(g, rec, hasStep=node)
-            props(g, node, stepIndex=idx, stepText=step.text, stepEvidence=f"{key}:{step.line}")
+            self.step(idx, step.text, step.line)
         return label(self.catalog.overlay, form) if form else None
