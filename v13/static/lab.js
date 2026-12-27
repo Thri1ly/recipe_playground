@@ -20,7 +20,7 @@ async function rankBases(previous){
  $('labResults').replaceChildren();
  const {base,...criteria}=labQuery();
  try{
-  const index=supportsBatch?await api('lab/availability',criteria):{};
+  const index=await api('lab/availability',criteria);
   if(req!==indexVersion)return;
   labIndex=index;
   return filterBases(previous||base,true)
@@ -33,8 +33,8 @@ function filterBases(previous,preferAvailable=false){
  const matches=rows.filter(r=>contains(r,term)).sort((a,b)=>Number(b.title===term)-Number(a.title===term)||a.title.localeCompare(b.title,'zh'));
  select.replaceChildren();
  const counts=[];
- for(const group of (supportsBatch?labGroups:['全部'])){
-  const items=matches.filter(r=>!supportsBatch||labIndex[r.key]===group);
+ for(const group of labGroups){
+  const items=matches.filter(r=>labIndex[r.key]===group);
   if(!items.length)continue;
   const section=document.createElement('optgroup');
   section.label=group+' · '+items.length+' 道';counts.push(section.label);
@@ -44,7 +44,7 @@ function filterBases(previous,preferAvailable=false){
  select.disabled=!select.options.length;
  $('baseCount').textContent=matches.length+' / '+rows.length+' 道 · '+(counts.join('　')||'无匹配，请更换关键词');
  if(select.disabled){++serial;$('labResults').replaceChildren();return}
- if(matches.some(r=>r.key===previous)&&(!preferAvailable||!supportsBatch||labIndex[previous]==='可试搭配'))select.value=previous;
+ if(matches.some(r=>r.key===previous)&&(!preferAvailable||labIndex[previous]==='可试搭配'))select.value=previous;
  return labSearch()
 }
 $('baseTerm').oninput=()=>{if(!$('base').disabled||$('baseCount').textContent.includes(' / '))filterBases('')};

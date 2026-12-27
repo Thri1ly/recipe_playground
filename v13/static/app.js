@@ -5,13 +5,14 @@ const paths={book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',star:'M11 
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 for(const [id,name] of Object.entries({bookLink:'book',findLink:'star',kitchen:'pot',add:'add',mag:'search'}))$(id).insertAdjacentHTML('afterbegin',icon(name));
 const sprig='<svg class="sprig" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 145Q63 104 83 26M53 96Q18 78 22 52Q55 68 53 96ZM63 80Q94 44 111 54Q99 84 63 80ZM39 113Q77 88 94 100Q70 125 39 113ZM71 61Q45 46 50 20Q73 35 71 61ZM81 36Q77 12 95 4Q106 21 81 36ZM30 122Q7 114 5 90Q25 92 30 122Z"/><path d="M53 96 31 66M71 61 54 32M64 80 98 61M42 113 81 105"/></svg>';
-let supportsBatch=false, page=1, token, rows=[], kitchen={}, kitchenRevision, tab='全部', slide=0, busy=false, timer, serial=0;
+let page=1, token, rows=[], kitchen={}, kitchenRevision, tab='全部', slide=0, busy=false, timer, serial=0;
 const featured=[['R11','蒜香裹着芥末的辛鲜，趁热剥一只。'],['R46','酥皮层层绽开，留一点时间给下午茶。'],['R27','菜心焯得青翠，淋上酱汁就能上桌。']];
 const splits=s=>s.split(/[,，、;；\n]/).map(x=>x.trim()).filter(Boolean);
 const fmt=t=>t.minutes?t.minutes+' 分钟':t.estimate?'约 '+t.estimate+' 分钟':'耗时未知';
 const meta=r=>'<div class="meta"><span>'+icon('clock')+fmt(r)+'</span><span>'+icon('leaf')+r.ingredients.length+' 项投料</span></div>';
 const button=(id,text,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'">'+text+'</button>';
-const getRow=k=>rows.find(r=>r.key===k);
+const byKey=new Map();
+const getRow=k=>byKey.get(k);
 async function api(path,data,headers={}){
  const res=await fetch('/api/'+path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Notebook':token,...headers},body:JSON.stringify(data)});
  const v=await res.json();
@@ -84,14 +85,17 @@ function cards(data,find=false){
  grid.querySelectorAll('button').forEach(el=>el.onclick=()=>detail(el.dataset.key))
 }
 const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r.private,
- '鱼虾海鲜':r=>r.seafood??r.ingredients.some(i=>!i.optional&&i.groups.some(g=>['鱼','虾','贝类'].includes(g))),
- '蔬菜':r=>r.vegetable??r.ingredients.some(i=>!i.optional&&i.groups.includes('蔬菜')),
- '汤羹':r=>r.form==='汤羹','主食':r=>r.kind==='主食'||['粥','拌面','汤面','米饭'].includes(r.form),
+ '鱼虾海鲜':r=>r.seafood, '蔬菜':r=>r.vegetable,
+ '汤羹':r=>r.form==='汤羹', '主食':r=>r.kind==='主食',
  '30 分钟内':r=>r.minutes&&r.minutes<=30};
 const bookRules={'鱼虾海鲜':'荤菜或汤中，前两项主要投料有鱼、虾或贝类。不计水、盐、常用油、虾皮、干贝和可选料。面皮包馅主食另列。',
  '蔬菜':'以蔬菜为主的菜，前两项主要投料有蔬菜。可能含蛋、动物油或复合调料。查蛋奶素请用智能推荐的「素菜」。',
  '30 分钟内':'仅计明确总时长，估时和未知时长不参与筛选。'};
-const contains=(r,q)=>[r.key,r.title,...r.ingredients.flatMap(i=>[i.name,...i.groups,...(i.aliases||[])])].some(t=>t.toLowerCase().includes(q.toLowerCase()));
+function contains(r,q){
+ if(!q)return true;
+ const term=q.toLowerCase(), hit=t=>t.toLowerCase().includes(term);
+ return hit(r.key)||hit(r.title)||r.ingredients.some(i=>hit(i.name)||i.groups.some(hit)||i.aliases.some(hit))
+}
 function browse(reset=false){
  if(reset)page=1;
  const q=$('search').value.trim();
@@ -180,7 +184,10 @@ function route(){
  if(find)return recommend();browse()
 }
 async function refresh(){
- const d=await api('recipes');rows=d.rows;supportsBatch=!!d.batch;kitchen=d.kitchen;kitchenRevision=d.kitchen_revision;hero();await route()
+ const d=await api('recipes');rows=d.rows;
+ byKey.clear();
+ for(const row of rows)byKey.set(row.key,row);
+ kitchen=d.kitchen;kitchenRevision=d.kitchen_revision;hero();await route()
 }
 window.onhashchange=()=>{route();window.scrollTo(0,0)};
 function kcal(n){

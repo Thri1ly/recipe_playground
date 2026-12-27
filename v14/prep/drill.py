@@ -1,42 +1,11 @@
 """Real loopback smoke test. No persistent server, external KB or notebook token in evidence."""
-from contextlib import contextmanager
 import csv
 from pathlib import Path
-import socket
 import sys
 import tempfile
-from threading import Thread
-from time import monotonic, sleep
-
-import httpx
-import uvicorn
-
+from scripts.bench_ingest import server
 from v13.catalog import ROOT
-from v13.web import create_app
 from .evaluate import write
-
-
-@contextmanager
-def server(directory, timeout=120):
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1",0))
-        port = sock.getsockname()[1]
-        app = create_app(directory, port)
-        uv = uvicorn.Server(uvicorn.Config(app, access_log=False, log_level="error", proxy_headers=False))
-        thread = Thread(target=uv.run, kwargs=dict(sockets=[sock]), daemon=True)
-        thread.start()
-        try:
-            deadline = monotonic()+90
-            while not uv.started:
-                assert thread.is_alive() and monotonic() < deadline
-                sleep(.01)
-            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=timeout) as c:
-                c.headers["X-Notebook"] = c.get("/api/session").raise_for_status().json()["token"]
-                yield c, port
-        finally:
-            uv.should_exit = True
-            thread.join(10)
-            assert not thread.is_alive()
 
 
 def drill(out):

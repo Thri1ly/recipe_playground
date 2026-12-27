@@ -6,9 +6,8 @@ import tempfile
 from time import perf_counter
 
 from playwright.sync_api import expect, sync_playwright
-from v14.prep.drill import server
 from v13.store import UserKB
-from .bench_ingest import instrument, stages, ms
+from .bench_ingest import server, instrument, stages, ms
 
 
 def exercise(url, store):

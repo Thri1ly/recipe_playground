@@ -8,7 +8,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from .prep.drill import server
+from scripts.bench_ingest import server
 
 WEEK = "/api/weeks/2026-12-28"
 

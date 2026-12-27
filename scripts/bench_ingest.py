@@ -1,6 +1,11 @@
 """One fresh process per round. Run from the checkout with -B -m scripts.bench_ingest."""
-from time import perf_counter
+from time import perf_counter, sleep
 START = perf_counter()
+from contextlib import contextmanager
+from threading import Thread
+import socket
+import httpx
+import uvicorn
 import functools
 import hashlib
 import json
@@ -20,9 +25,31 @@ from v13 import web, checks, ingest
 from v13.catalog import Catalog, digest, ROOT
 from v13.store import UserKB, Kitchen, Snapshot
 from v14 import lab
-from v14.prep.drill import server
 
 stages, size = {}, {}
+
+
+@contextmanager
+def server(directory, timeout=120):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1",0))
+        port = sock.getsockname()[1]
+        app = web.create_app(directory, port)
+        uv = uvicorn.Server(uvicorn.Config(app, access_log=False, log_level="error", proxy_headers=False))
+        thread = Thread(target=uv.run, kwargs=dict(sockets=[sock]), daemon=True)
+        thread.start()
+        try:
+            deadline = perf_counter()+180
+            while not uv.started:
+                assert thread.is_alive() and perf_counter() < deadline
+                sleep(.01)
+            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=timeout) as c:
+                c.headers["X-Notebook"] = c.get("/api/session").raise_for_status().json()["token"]
+                yield c, port
+        finally:
+            uv.should_exit = True
+            thread.join(10)
+            assert not thread.is_alive()
 
 
 def ms(start):

@@ -81,13 +81,13 @@ $('settings').onsubmit=e=>{
  e.preventDefault();
  const settings={people:+$('people').value,meals:mealBoxes.filter(b=>b.checked).map(b=>b.value),
                  minutes:+$('limit').value||null,tools_ready:$('requireTools').checked};
- if(weekData.soup_pool)settings.modes=Object.fromEntries(mealBoxes.map((b,i)=>[b.value,modeMenus[i].value]));
+ settings.modes=Object.fromEntries(mealBoxes.map((b,i)=>[b.value,modeMenus[i].value]));
  if(!settings.meals.length)return notify('请至少选择一个餐次');
  const generate=e.submitter?.id==='generate';
  const dropped=weekData.slots.filter(s=>!settings.meals.includes(s.meal)&&s.dishes.length);
  if(dropped.some(s=>s.locked))return notify('取消该餐次前，请先解锁其中的锁餐');
  if(dropped.length&&!confirm(`取消餐次会移除 ${dropped.length} 餐共 ${dropped.reduce((n,s)=>n+s.dishes.length,0)} 道菜，继续吗？`))return;
- changeWeek(generate?'generate':'apply',{settings,...(dropped.length&&!legacyWeek?{confirm_drop:true}:{})})
+ changeWeek(generate?'generate':'apply',{settings,...(dropped.length?{confirm_drop:true}:{})})
 };
 function showList(on){
  $('week').classList.toggle('shopping',on);
@@ -98,16 +98,11 @@ $('showDays').onclick=()=>showList(false);
 $('showList').onclick=()=>showList(true);
 
 // A running pre-upgrade server may still serve these static files from disk.
-let legacyWeek=false;
 function showWeek(w){
- legacyWeek=!w.slots[0].dishes;
- if(legacyWeek)for(const s of w.slots)s.dishes=s.key?[{key:s.key,title:s.title,reason:s.reason,errors:s.errors,valid:s.valid}]:[];
  weekData=w;kitchen=w.kitchen;kitchenRevision=w.kitchen_revision;dirty=false;
  $('apply').textContent='保存设置';
  $('monday').value=w.start;
  setControls(w.settings);
- modeMenus.forEach(m=>m.hidden=!w.soup_pool);
- $('copySettings').hidden=!w.soup_pool;
  $('generate').textContent=w.saved&&w.slots.some(s=>s.dishes.length)?'保锁重排':'安排一周';
  const valid=w.slots.filter(s=>s.valid).length, locked=w.slots.filter(s=>s.locked).length;
  const dishes=w.slots.flatMap(s=>s.dishes), count=dishes.filter(d=>d.valid).length;
@@ -167,7 +162,6 @@ function dishEvidence(d,opt){
 function planSummary(w,conflicts,breakdown){
  const p=w.soup_pool, completed=w.slots.filter(s=>s.complete).length;
  const warning=conflicts?`<div class="notice warn">${conflicts} 道菜待处理，已从采购与营养中排除。锁餐请先解锁。</div>`:'';
- if(!p)return warning+breakdown;
  return warning+`<div class="balanceHead"><div><b>已配齐 ${completed}/${w.slots.length} 餐</b>
   · 汤池 ${p.total} 种 · 工作日 ${p.weekday} / 周末 ${p.weekend}
   ${Object.keys(w.repeated_soups).length?' · 复用 '+esc(Object.keys(w.repeated_soups).join('、')):''}</div>
@@ -187,7 +181,7 @@ function slotCard(s){
   const opt=weekData.options[d.key],r=getRow(d.key), f=opt?.features;
   const picture=r?dishImage(r,'mini'):'';
   const headline=opt?act('detail',`<span class="mini">${picture}</span>${esc(d.title)}`,'recipeTitle'):esc(d.title);
-  const recheck=!legacyWeek&&d.errors.length&&opt&&!opt[s.period].length;
+  const recheck=d.errors.length&&opt&&!opt[s.period].length;
   const animal=f?.animal?.length&&f.vegetable?' · 含'+esc(f.animal.join('、')):'';
   const amount=d.scale_basis?.includes('偏大')?' · 份量偏大':d.valid&&!opt?.servings?' · 原谱待核':'';
   return `<div class="dish" data-key="${esc(d.key)}">
@@ -238,7 +232,7 @@ $('days').onclick=e=>{
   return
  }
  if(action==='pick')return picker(s);
- if(legacyWeek)return changeWeek(action==='remove'?'clear':action,{slot});
+
  changeWeek(action,{slot,key})
 };
 function picker(s){
@@ -249,7 +243,7 @@ function picker(s){
   <div class="pickFilters"><label>菜名、食材或编号<input id="filterChoice" type="search" placeholder="例如，豆腐"></label>
   <label>类别<select id="choiceKind">${kinds.map(k=>'<option>'+esc(k)+'</option>').join('')}</select></label></div>
   <div id="pickInfo" role="status"></div><div id="choices"></div>
-  <div id="basket" ${supportsBatch?'':'hidden'}><div id="selectedDishes"></div>
+  <div id="basket"><div id="selectedDishes"></div>
   <div class="heading">${button('cancelPick','取消')}${button('addBatch','加入本餐','primary')}</div></div></div>`);
  function update(){
   $('addBatch').disabled=!chosen.size;
@@ -263,7 +257,7 @@ function picker(s){
   const found=all.filter(x=>(kind==='全部'||kind===x.kind)&&
    (x.title.includes(text)||x.key.includes(text)||getRow(x.key)&&contains(getRow(x.key),text)));
   found.sort((a,b)=>Number(b.title===text)-Number(a.title===text));
-  $('pickInfo').textContent=found.length+' 道符合 · 本餐已有 '+existing.size+' 道'+(supportsBatch?' · 可跨类别多选':'');
+  $('pickInfo').textContent=found.length+' 道符合 · 本餐已有 '+existing.size+' 道'+' · 可跨类别多选';
   $('choices').innerHTML=found.map(x=>`<div class="row">
    <div><b>${esc(x.title)}</b> · ${esc(x.kind)}<br><small>${esc(x.basis)} · 公开 ${x.public} / 自家 ${x.personal}</small></div>
    <button data-pick="${esc(x.key)}" ${blocked(x)?'disabled':''} aria-pressed="${chosen.has(x.key)}">${blocked(x)?'同菜已选':chosen.has(x.key)?'✓ 已选':'选用'}</button></div>`).join('')||'<p>没有符合的菜，请换关键词或类别。</p>';
@@ -273,7 +267,7 @@ function picker(s){
  $('choices').onclick=e=>{
   const btn=e.target.closest('[data-pick]');if(!btn||btn.disabled)return;
   const key=btn.dataset.pick;
-  if(!supportsBatch)return changeWeek(legacyWeek?'pick':'add',{slot:s.id,key});
+
   if(chosen.has(key))chosen.delete(key);else chosen.add(key);
   const offset=$('choices').scrollTop;
   filter();$('choices').scrollTop=offset;
@@ -380,13 +374,10 @@ window.addEventListener('hashchange',()=>{
 });
 
 function pendingList(w){
- const folds=new Map();
- for(const [name,variants] of Object.entries(w.pending_groups||{})){
-  folds.set(name,Object.values(variants).map(ids=>ids.map(i=>w.pending[i])))
- }
- if(!folds.size)w.pending.forEach((x,i)=>folds.set(x.name+' '+(i+1),[[x]]));
- return `<h3 id="pendingTitle">逐项待核 · ${folds.size} 组 / ${w.pending.length} 条</h3>
- <p>按规范名折叠，保留每份原量，不计入合计。</p>`+[...folds].map(([name,variants])=>{
+ const folds=Object.entries(w.pending_groups);
+ return `<h3 id="pendingTitle">逐项待核 · ${folds.length} 组 / ${w.pending.length} 条</h3>
+ <p>按规范名折叠，保留每份原量，不计入合计。</p>`+folds.map(([name,groups])=>{
+  const variants=Object.values(groups).map(ids=>ids.map(i=>w.pending[i]));
   const lines=variants.flat(),separate=variants.length>1||lines.some(x=>x.separate);
   return `<details class="pendingGroup"><summary>${esc(name)}${lines.some(x=>x.stock)?' · 已有待核':lines.some(x=>x.recorded)?' · 已记录（停用）':''}<strong>${lines.length} 条</strong>
    <small>${separate?'同名配方分列 · ':''}${esc([...new Set(lines.map(x=>x.reason))].join(' / '))}</small></summary>

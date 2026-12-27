@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright, expect
 from v13.catalog import FULL_SHA, ROOT
 from v13.store import UserKB
-from .prep.drill import server
+from scripts.bench_ingest import server
 from .verify_week import verify
 
 START = "2026-12-28"
