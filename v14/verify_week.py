@@ -4,16 +4,11 @@ import csv
 from fractions import Fraction
 import json
 from pathlib import Path
-import socket
 from statistics import median
 from tempfile import TemporaryDirectory
-from threading import Thread
-from time import perf_counter, sleep
+from time import perf_counter
 
-import httpx
-import uvicorn
-
-from v13.web import create_app
+from .prep.drill import server
 
 WEEK = "/api/weeks/2026-12-28"
 
@@ -63,45 +58,27 @@ def record(path, w, times):
 
 def measure():
     times = {}
-    with TemporaryDirectory(prefix="balanced-") as directory, socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
+    start = perf_counter()
+    with TemporaryDirectory(prefix="balanced-") as directory, server(Path(directory)) as (c, _):
+        times["startup"] = round((perf_counter() - start) * 1000, 1)
         start = perf_counter()
-        config = uvicorn.Config(create_app(Path(directory), port), log_level="warning", proxy_headers=False)
-        server = uvicorn.Server(config)
-        thread = Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
-        thread.start()
-        try:
-            while not server.started:
-                if not thread.is_alive() or perf_counter() - start > 120:
-                    raise RuntimeError("临时服务未正常启动")
-                sleep(0.01)
-            times["startup"] = round((perf_counter() - start) * 1000, 1)
-            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=60) as c:
-                c.headers["X-Notebook"] = c.get("/api/session").raise_for_status().json()["token"]
-                start = perf_counter()
-                w = c.get(WEEK).raise_for_status().json()
-                times["cold_get"] = round((perf_counter() - start) * 1000, 1)
-                assert not w["saved"]
-                warm = []
-                for i in range(8):
-                    start = perf_counter()
-                    w = c.post(WEEK, json={"revision": w["revision"], "action": "generate"}).raise_for_status().json()
-                    ms = round((perf_counter() - start) * 1000, 1)
-                    verify(w)
-                    if i == 0:
-                        first = w
-                        times["first_generate"] = ms
-                    else:
-                        warm.append(ms)
-                times.update(warm_generate=warm, median=median(warm), maximum=max(warm))
-                assert c.get(WEEK).raise_for_status().json() == w
-                return first, times
-        finally:
-            server.should_exit = True
-            thread.join(10)
-            if thread.is_alive():
-                raise RuntimeError("临时服务未关闭")
+        w = c.get(WEEK).raise_for_status().json()
+        times["cold_get"] = round((perf_counter() - start) * 1000, 1)
+        assert not w["saved"]
+        warm = []
+        for i in range(8):
+            start = perf_counter()
+            w = c.post(WEEK, json={"revision": w["revision"], "action": "generate"}).raise_for_status().json()
+            ms = round((perf_counter() - start) * 1000, 1)
+            verify(w)
+            if i == 0:
+                first = w
+                times["first_generate"] = ms
+            else:
+                warm.append(ms)
+        times.update(warm_generate=warm, median=median(warm), maximum=max(warm))
+        assert c.get(WEEK).raise_for_status().json() == w
+        return first, times
 
 
 if __name__ == "__main__":

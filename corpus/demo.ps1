@@ -1,6 +1,6 @@
 param(
     [ValidateSet('start','status','stop','restart')][string]$Action='status',
-    [ValidateSet(8745,8746,8747,18745,18746,18747,18748,18749,18750,18751,18752)][int]$Port=8747,
+    [ValidateSet(8744,8745,8746,8747,18745,18746,18747,18748,18749,18750,18751,18752)][int]$Port=8747,
     [string]$Dependencies
 )
 $ErrorActionPreference='Stop'

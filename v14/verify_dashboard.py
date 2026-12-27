@@ -3,17 +3,11 @@ import argparse
 from contextlib import contextmanager
 import json
 from pathlib import Path
-import socket
 from tempfile import TemporaryDirectory
-from threading import Thread
-from time import perf_counter, sleep
-
 from playwright.sync_api import sync_playwright, expect
-import uvicorn
-
 from v13.catalog import FULL_SHA, ROOT
 from v13.store import UserKB
-from v13.web import create_app
+from .prep.drill import server
 from .verify_week import verify
 
 START = "2026-12-28"
@@ -22,24 +16,8 @@ LEGACY = "2026-12-21"
 
 @contextmanager
 def serve(directory):
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-        config = uvicorn.Config(create_app(directory, port), log_level="warning", proxy_headers=False)
-        server = uvicorn.Server(config)
-        thread = Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
-        thread.start()
-        try:
-            deadline = perf_counter()+60
-            while not server.started:
-                if not thread.is_alive() or perf_counter() > deadline:
-                    raise RuntimeError("服务启动失败")
-                sleep(.02)
-            yield f"http://127.0.0.1:{port}"
-        finally:
-            server.should_exit = True
-            thread.join(10)
-            assert not thread.is_alive()
+    with server(directory) as (client, _):
+        yield str(client.base_url)
 
 
 def shot(page, out, name):

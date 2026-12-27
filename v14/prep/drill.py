@@ -17,7 +17,7 @@ from .evaluate import write
 
 
 @contextmanager
-def server(directory):
+def server(directory, timeout=120):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1",0))
         port = sock.getsockname()[1]
@@ -30,7 +30,7 @@ def server(directory):
             while not uv.started:
                 assert thread.is_alive() and monotonic() < deadline
                 sleep(.01)
-            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=120) as c:
+            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=timeout) as c:
                 c.headers["X-Notebook"] = c.get("/api/session").raise_for_status().json()["token"]
                 yield c, port
         finally:

@@ -16,7 +16,7 @@ if __name__ == "__main__":
         start = perf_counter()
         result = main()
         assert not Path(kb, "notebook.sqlite3").exists()
-        assert len(result["records"]) == 54 and result["baseline"]["SHACL"]
+        assert len(result["records"]) == 168 and result["baseline"]["SHACL"]
         assert result["baseline"]["consistent"] and result["baseline"]["DL"]
         assert not result["baseline"]["unsatisfiable"]
         print(json.dumps(dict(ms=ms(start), records=len(result["records"]), stages=stages,

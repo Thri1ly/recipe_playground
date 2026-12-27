@@ -2,14 +2,11 @@
 import json
 import os
 from pathlib import Path
-import socket
 import tempfile
-import threading
-from time import perf_counter, sleep
+from time import perf_counter
 
-import uvicorn
 from playwright.sync_api import expect, sync_playwright
-from v13.web import create_app
+from v14.prep.drill import server
 from v13.store import UserKB
 from .bench_ingest import instrument, stages, ms
 
@@ -110,19 +107,6 @@ def exercise(url, store):
 
 if __name__ == "__main__":
     instrument()
-    with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
+    with tempfile.TemporaryDirectory() as tmp, server(Path(tmp)) as (client, port):
         assert port > 10000
-        app = create_app(Path(tmp), port)
-        server = uvicorn.Server(uvicorn.Config(app, access_log=False, log_level="error", proxy_headers=False))
-        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
-        thread.start()
-        try:
-            while not server.started:
-                assert thread.is_alive()
-                sleep(.005)
-            exercise(f"http://127.0.0.1:{port}", UserKB(Path(tmp)))
-        finally:
-            server.should_exit = True
-            thread.join(timeout=10)
+        exercise(str(client.base_url), UserKB(Path(tmp)))

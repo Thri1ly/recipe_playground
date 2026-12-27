@@ -1,22 +1,18 @@
 """One fresh process per round. Run from the checkout with -B -m scripts.bench_ingest."""
-from time import perf_counter, sleep
+from time import perf_counter
 START = perf_counter()
 import functools
 import hashlib
 import json
 import os
 import platform
-import socket
 import sqlite3
 import subprocess
 import sys
 import tempfile
-import threading
 from importlib.metadata import version
 from pathlib import Path
 
-import httpx
-import uvicorn
 import owlready2
 import pantry
 from rdflib import Graph, RDF
@@ -24,6 +20,7 @@ from v13 import web, checks, ingest
 from v13.catalog import Catalog, digest, ROOT
 from v13.store import UserKB, Kitchen, Snapshot
 from v14 import lab
+from v14.prep.drill import server
 
 stages, size = {}, {}
 
@@ -144,26 +141,13 @@ def requests(client, kb):
 def main():
     assert ROOT == Path.cwd()
     instrument()
-    with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
+    with tempfile.TemporaryDirectory() as tmp:
         kb = UserKB(Path(tmp))
         kb.save_kitchen(Kitchen())
-        sock.bind(("127.0.0.1", 0))
-        port = sock.getsockname()[1]
-        assert port > 10000
-        app = web.create_app(Path(tmp), port)
-        server = uvicorn.Server(uvicorn.Config(app, access_log=False, log_level="error", proxy_headers=False))
-        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
-        thread.start()
-        try:
-            while not server.started:
-                assert thread.is_alive() and perf_counter() - START < 180
-                sleep(.005)
+        with server(Path(tmp), timeout=1200) as (client, port):
+            assert port > 10000
             log("startup", "ready", ms(START), graph=size)
-            with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=1200) as client:
-                requests(client, kb)
-        finally:
-            server.should_exit = True
-            thread.join(timeout=10)
+            requests(client, kb)
         stages.clear()
         log("environment", "versions", 0, platform=platform.platform(), cpu=platform.processor(),
             logical=os.cpu_count(), python=platform.python_version(), sqlite=sqlite3.sqlite_version,
