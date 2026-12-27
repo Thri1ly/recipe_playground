@@ -148,8 +148,9 @@ def create_app(directory=ROOT / "user_kb", port=8731):
         return shopping(store, library, start, data.slot, data.revision, data.ids)
 
     @app.get("/api/prep")
-    def preparation(slot: str, burners: int | None = None, arrival: str | None = None, serve: str | None = None):
-        params = dict(burners=burners, arrival=arrival, serve=serve)
+    def preparation(slot: str, burners: int | None = None, arrival: str | None = None,
+                    serve: str | None = None, active_minutes: int | None = None):
+        params = dict(burners=burners, arrival=arrival, serve=serve, active_minutes=active_minutes)
         return prep.meal(store, library, slot, override={k:v for k,v in params.items() if v is not None})
 
     @app.post("/api/prep")
@@ -232,6 +233,10 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/static/week.js")
     def week_javascript():
         return FileResponse(STATIC / "week.js", media_type="text/javascript")
+
+    @app.get("/static/prep.js")
+    def prep_javascript():
+        return FileResponse(STATIC / "prep.js", media_type="text/javascript")
 
     @app.get("/static/lab.js")
     def lab_javascript():

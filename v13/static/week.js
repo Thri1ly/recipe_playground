@@ -43,6 +43,8 @@ function setWeekBusy(flag){
  $('week').setAttribute('aria-busy',String(flag))
 }
 async function loadWeek(start=weekData?.start||monday()){
+ const target=!weekData&&new URLSearchParams(location.search).get('prep');
+ if(target&&/^\d{4}-\d\d-\d\d\/(早|午|晚)餐$/.test(target))start=monday(target.split('/')[0]);
  if(weekBusy)return;
  if(dirty&&weekData&&start!==weekData.start&&!confirm('切换周次将放弃未保存的设置，继续吗？')){
   $('monday').value=weekData.start;return
@@ -51,6 +53,7 @@ async function loadWeek(start=weekData?.start||monday()){
  try{showWeek(await api('weeks/'+start))}
  catch(e){$('monday').value=weekData?.start||'';fail(e)}
  finally{setWeekBusy(false)}
+ if(target&&weekData?.slots.some(s=>s.id===target))openPrep(target)
 }
 async function changeWeek(action,extra={}){
  if(weekBusy||!weekData)return;
@@ -60,6 +63,7 @@ async function changeWeek(action,extra={}){
   const next=await api('weeks/'+weekData.start,{action,revision:weekData.revision,...extra});
   if($('sheet').open)$('sheet').close();
   showWeek(next);
+  prepChanged();
  }catch(e){
   if(e.message.includes('已变化')){
    $('sheet').close();
@@ -116,7 +120,8 @@ function showWeek(w){
   <article class="day"><div class="dateTag"><b>周${'一二三四五六日'[i]}</b>${date.slice(5).replace('-',' / ')}</div>
   <div class="meals">${w.slots.filter(s=>s.date===date).map(slotCard).join('')}</div>
   <div class="nutrition">${overview(day,'全天已知小计')}</div></article>`).join('');
- renderList(w,valid,count)
+ renderList(w,valid,count);
+ showAttention()
 }
 
 function spanRange(values){
@@ -201,7 +206,8 @@ function slotCard(s){
  return `<div class="meal ${locked?'fixed':''} ${s.errors.length?'conflict':''}" data-slot="${s.id}">
   <div class="mealTop"><b>${s.meal}</b> ${s.mode==='single'?'单菜':'三菜一汤'} · ${dishes.length} 道
   ${s.valid||locked?act(locked?'unlock':'lock',icon('lock')+(locked?'解锁':'锁餐'),'lock'):''}</div>
-  ${weekData.kitchen_revision?`<button class="mealShop" data-do="shopping" aria-label="${s.date} ${s.meal} 本餐采购清单">${icon('basket')}本餐采购清单</button>`:''}
+  ${weekData.kitchen_revision?`<div class="mealTools"><button class="mealShop" data-do="shopping" aria-label="${s.date} ${s.meal} 本餐采购清单">${icon('basket')}本餐采购清单</button>
+  <button class="mealPrep" data-do="prep" aria-label="${s.date} ${s.meal} 开始备菜" ${s.dishes.length?'':'disabled'}>${icon('pot')}开始备菜</button></div>`:''}
   ${dishes.map(dishCard).join('')||'<div class="dishName">尚未安排</div>'}
   ${noChoice?'<p class="warn">无合规菜，请核对上方排除项</p>':''}
   ${(s.notes||[]).map(t=>'<p class="warn">'+esc(t)+'</p>').join('')}
@@ -226,6 +232,7 @@ $('days').onclick=e=>{
  if(action==='detail')return detail(key);
  if(dirty)return notify('请先保存设置或重新安排');
  if(action==='shopping')return mealShopping(s);
+ if(action==='prep')return openPrep(slot);
  if(action==='clear_meal'){
   if(confirm('清空 '+s.date+' '+s.meal+' 的 '+s.dishes.length+' 道菜？采购与营养将同步更新。'))return changeWeek(action,{slot,confirm_drop:true});
   return
@@ -300,7 +307,7 @@ function purchaseRow(row){
  </div>`
 }
 
-async function mealShopping(s){
+async function mealShopping(s,resume){
  const w=weekData, path='weeks/'+w.start+'/shopping';
  const request={slot:s.id,revision:w.revision};
  sheet(s.date+' · '+s.meal+'采购清单','<div id="mealShopping">正在核对本餐投料…</div>');
@@ -324,13 +331,18 @@ async function mealShopping(s){
  const empty=!s.dishes.length?'本餐尚未安排，请先选菜。':!dishes.length?'没有有效菜谱，请先处理失效菜。':'有效菜谱暂无投料。';
  panel.innerHTML=`<div class="purchaseScroll">
   <div class="purchaseMenu">${w.settings.people} 人 · 计入 ${dishes.length} 道${s.locked?' · 已锁餐':''}
-  <p>${esc(dishes.map(d=>d.title).join('、'))}</p>${excluded}</div>
+  <p>${esc(dishes.map(d=>d.title).join('、'))}</p>${excluded}
+  ${s.dishes.length?button('toPrep',resume?'返回备菜':'开始备菜'):''}</div>
   ${total?`<p class="muted">勾选已备好的食材，只记名称，不扣用量。已有仍需核对数量。${w.kitchen.enabled?'':'库存已停用，仍可记录，暂不参与推荐。'}</p>
   ${list.items.length?'<h3>可合计 · '+list.items.length+'</h3>'+list.items.map(purchaseRow).join(''):''}
   ${list.pending.length?'<h3>原谱待核 · '+list.pending.length+'</h3>'+list.pending.map(purchaseRow).join(''):''}`:'<p>'+empty+'</p>'}
  </div>
  ${total?`<div class="purchaseBar">${button('cancelShopping','取消')}
  <span id="checkedCount" role="status"></span>${button('addStock','加入我的厨房','primary')}</div>`:''}`;
+ if($('toPrep'))$('toPrep').onclick=()=>{
+  if(panel.querySelector('input:checked')&&!confirm('切换会放弃尚未加入厨房的勾选，继续吗？'))return;
+  openPrep(s.id,resume)
+ };
  if(!total)return;
  const checked=()=>[...panel.querySelectorAll('input:checked')].map(i=>i.value);
  function update(){
@@ -349,8 +361,10 @@ async function mealShopping(s){
    const result=await api(path,{...request,ids:checked()});
    message=`厨房新增 ${result.added.length} 种，已有或重复 ${result.skipped} 项。${w.kitchen.enabled?'请核对实际余量。':'库存仍停用，已记录。'}`;
    showWeek(await api('weeks/'+w.start));
+   prepChanged();
    if(location.hash!=='#week')await route();
-   dialog.close();notify(message)
+   if(resume&&location.hash==='#week')await openPrep(s.id,resume,message);
+   else {dialog.close();notify(message)}
   }catch(e){
    if(!message)return problem(e);
    dialog.close();notify(message+' 刷新失败，请重新加载页面。')

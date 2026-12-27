@@ -1,0 +1,68 @@
+.mealTools{display:flex;gap:6px;flex-wrap:wrap}
+.meal .mealTools button{flex:1 1 auto;width:auto;min-height:44px;margin:4px 0;padding:6px;gap:4px;font-size:15px}
+.meal .mealPrep{color:white;background:var(--sage);border-color:var(--sage)}
+.meal .mealPrep:hover{background:#314a35}
+#attention:not(:empty){background:#edf3e8;border-radius:14px;margin:14px 0;padding:14px 18px;color:var(--sage)}
+#attention b .ico{vertical-align:middle}
+#attention button{width:100%;text-align:left;justify-content:start;padding:10px 0;border:0;border-radius:0;border-top:1px solid #d1decb;margin-top:6px;background:none;min-height:44px;display:grid;grid-template-columns:auto 1fr auto;gap:0 18px}
+#attention button span{color:var(--ink);font-weight:400;font-size:15px}
+.prepFlex,.prepChoices,.prepRecipes{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.prepFlex{justify-content:space-between}
+#sheet:has(#prepPanel){width:min(780px,96%);max-width:96vw;overflow:hidden;max-height:95dvh}
+#sheet:has(#prepPanel) .top{padding:8px 20px;height:60px}
+#sheet:has(#prepPanel) #content{padding:0}
+#sheet:has(#prepPanel) #error:empty{display:none}
+#prepPanel{display:flex;flex-direction:column;font-size:17px;line-height:1.55;height:min(810px,calc(95dvh - 64px))}
+#prepPanel button,#toPrep,#returnPrep{min-height:44px;font-size:16px;padding:7px 12px}
+#prepPanel :focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+#prepPanel .prepFlex b{margin-right:auto}
+#prepPanel small{display:block;color:#615e52;font-size:15px}
+#prepPanel a{color:var(--sage);font-size:15px;text-decoration:underline;display:inline-block;padding:6px 4px 6px 0}
+#prepPanel details{margin:5px 0}
+#prepPanel summary{color:var(--sage);min-height:44px;font-weight:600;padding:9px 0;cursor:pointer}
+.prepBar{padding:6px 20px 0;flex:none;box-shadow:0 5px 12px #48412a0c;border-bottom:1px solid var(--line)}
+#prepPanel progress{height:7px;display:block;margin:6px 0}
+.prepTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px 0}
+#prepPanel .prepTabs button{padding:5px;background:transparent;border:none}
+#prepPanel button[aria-pressed=true]{background:var(--sage);color:white}
+.prepTiming strong{display:block}
+#sheet:has(#prepPanel) #close{width:44px;height:44px}
+.prepAlert,#prepStatus,.prepCard.risk strong{color:#992f10}
+#prepPanel button.prepAlert{width:100%;background:#fff0df;border:none;border-radius:9px;margin:2px 0 6px}
+#prepScroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:12px 20px 24px}
+#prepPanel .prepRecipes button{padding:5px 8px;font-size:15px;color:var(--sage)}
+.prepTiming,.prepCard{background:#fff;border:1px solid var(--line);padding:12px 16px;border-radius:14px;margin:12px 0}
+.prepTiming{background:#eff4e9;border:none}
+.prepCard.inactive{background:#f2f0ea}
+.prepCard.ask{border-left:5px solid #af7825}
+.prepCard.risk{background:#fff1e5;border-color:#edc2a6}
+.prepCard strong{display:block;color:var(--sage)}
+#prepPanel #stockJump{display:flex;width:100%;margin-top:8px;color:#6d4710;background:#f9f0dc;border:none}
+.prepStats,#prepForm>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.prepStats div{font-size:15px;color:#4c5e48}
+.prepStats b{display:block;color:var(--sage);font-size:22px;line-height:1.4}
+#prepForm label{min-width:0;margin:0;font-size:16px}
+#prepForm select,#prepForm input{display:block;min-height:46px;width:100%;margin-top:4px;padding:7px}
+#content .prepTick{display:flex;gap:11px;align-items:center;min-height:46px;margin:0;cursor:pointer}
+.prepTick input{width:24px;height:24px;accent-color:var(--sage);margin:0;flex:none}
+.prepTick:has(:checked){color:var(--sage);text-decoration:line-through}
+.prepCard:has(.prepTick :checked){background:#eef4e8}
+@media(max-width:670px){
+ #attention:not(:empty){padding:12px}
+ #attention button{grid-template-columns:1fr auto;gap:3px 9px}
+ #attention button span{grid-column:1}
+ #attention button .ico{grid-area:1/2/3/3}
+ #sheet:has(#prepPanel) .top{padding:6px 12px}
+ #sheet:has(#prepPanel) h2{font-size:18px}
+ #prepScroll,.prepBar{padding-inline:10px}
+ .prepTiming,.prepCard{padding:10px 12px}
+ #prepPanel button{padding-inline:8px}
+ #prepPanel .prepRecipes button{padding-inline:6px}
+ .prepRecipes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #prepPanel .prepFlex{font-size:16px}
+ .prepStats b{font-size:20px}
+}
+@media(max-height:540px){
+ #prepPanel{display:block;overflow:auto}
+ #prepScroll{overflow:visible}
+}

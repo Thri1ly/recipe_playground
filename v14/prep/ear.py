@@ -73,6 +73,32 @@ def events(dish):
         contexts[s["id"]] = subject
 
 
+def raw_mix(dish, usage):
+    """Trace an explicit raw-to-salad action, not just a missing cook time."""
+    other = {u["name"] for u in dish["uses"] if not EAR.search(u["name"]) and u["name"] != "水"}
+    subjects = {}
+    for index, step in enumerate(dish["steps"]):
+        parents = step.get("after", [])
+        subject, raw = subjects.get(parents[0], (False, False)) if len(parents)==1 else (False, False)
+        if not index and not other:
+            subject = True
+        for clause in re.split("[，,；;。]", re.sub(r"[\s*]", "", step["text"])):
+            if EAR.search(clause):
+                subject = True
+            elif any(n in clause for n in other) and not clause.startswith(("直接", "捞出直接")):
+                subject, raw = False, False
+            if subject and re.search("已熟|熟黑?木耳|煮熟|焯熟|蒸熟|熟制", clause):
+                subject, raw = False, False
+                continue
+            if not subject or re.search("不要|不可|不能|禁止|切勿|勿将|不建议|避免|熟|焯|煮|(?<![无不免])加热|蒸|炒|炖", clause):
+                continue
+            direct = re.search("直接(?:将|把|用)?(?:生?黑?木耳)?(?:凉拌|冷拌|拌|加.{0,8}拌)", clause)
+            raw = raw or bool(re.search("生黑?木耳|[无不免]加热", clause+usage["name"]))
+            if direct or (raw or re.search("泡发后|浸泡后", clause)) and re.search("凉拌|冷拌|拌匀", clause):
+                return step
+        subjects[step["id"]] = subject, raw
+
+
 def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
     traces = list(events(dish))
     common = dict(key=dish["key"], title=dish["title"], binding=u["binding"], name=u["name"])
@@ -123,6 +149,11 @@ def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
         flag(holds, "同菜多份木耳，无法确认各步对应的投料。")
 
     heat = [e for e in traces if e not in soaks]
+    precooked = re.search("熟(?:制)?(?:的)?黑?木耳|黑?木耳[（(]?已熟", u["evidence"])
+    if state in ("干", "已泡发") and not heat and not precooked:
+        direct = raw_mix(dish, u)
+        if direct:
+            flag(issues, "原谱明确用未熟木耳直接拌食，禁止生食，请换菜或修正原谱。", direct)
     cold = dish.get("form") == "凉拌" or re.search("冷拌|凉拌|拌匀|拌汁", text)
     def follows(first, later):
         return first["step"] == later["step"] or first["step"] in later["parents"]
@@ -133,7 +164,10 @@ def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
     def hydrated(e):
         return state != "干" or any(follows(a,e) and traces.index(a)<traces.index(e) for a in soaks)
 
-    if cold and len(heat)==1 and heat[0]["action"] in ("焯","焯烫","煮"):
+    if cold and not heat:
+        if not any(i.get("binding")==u["binding"] for i in issues):
+            flag(holds, "未找到本份木耳冷拌前彻底熟制的步骤证据，请核对原料和原谱。")
+    elif cold and len(heat)==1 and heat[0]["action"] in ("焯","焯烫","煮"):
         e = heat[0]
         if short(e) and (e["boiling"] or e["action"].startswith("焯")) and hydrated(e):
             if state and not issues and not holds:

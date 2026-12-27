@@ -17,6 +17,7 @@ class Settings(Contract):
     burners: int = Field(2, ge=1, le=2)
     arrival: Clock | None = None
     serve: Clock | None = None
+    active_minutes: int | None = Field(None, ge=1, le=1440)
 
     def available(self):
         def minute(t):
@@ -97,6 +98,9 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
                                 nonce=secrets.token_hex(16)), sort_keys=True)
         store.save_prep(monday, pos, context, previous, saved)
         revision = token("prep-2", pos, rev, saved)
+    clock = result["time"]
+    clock["active_conflict"] = (cfg.active_minutes is not None and
+                                clock["hands_lower_seconds"] > cfg.active_minutes * 60)
     excluded = [d for d in slot["dishes"] if not d["valid"]]
     checks = {d["key"]: {k:planner.options[d["key"]][k] for k in ("public","personal","evidence")}
               for d in slot["dishes"] if d["key"] in planner.options}
@@ -120,22 +124,31 @@ def meal(store, library, pos, update=None, override=None):
 def upcoming(store, library, today=None):
     day = today or date.today().isoformat()
     locate(day)
-    result, cache = [], {}
-    for d in (day, (date.fromisoformat(day) + timedelta(days=1)).isoformat()):
-        start = locate(d)
-        if start not in cache:
+    dates = (day, (date.fromisoformat(day) + timedelta(days=1)).isoformat())
+    result = []
+    for start in dict.fromkeys(map(locate, dates)):
+        if store.week_context(start)[2] is None:
+            continue
+        for attempt in range(3):
             p, ctx, revision = load_plan(store, library, start, None)
-            cache[start] = (p, ctx, p.render(), revision(ctx[2]))
-        args = cache[start]
-        for s in args[2]["slots"]:
-            if s["date"] != d or not s["dishes"]:
+            try:
+                week = p.render()
+                views = [build(store, p, ctx, week, revision(ctx[2]), s)
+                         for s in week["slots"] if s["date"] in dates and s["dishes"]]
+                break
+            except ValueError:
+                # Only replay a read invalidated by a concurrent kitchen or menu edit.
+                if attempt == 2 or store.week_context(start) == ctx:
+                    raise
+        for view in views:
+            if not view["dishes"] and not view["excluded"]:
                 continue
-            view = build(store, *args, s)
             attention = {k:view[k] for k in ("issues","holds","reminders","excluded","replace")}
+            attention["time_alert"] = view["time"]["active_conflict"] or view["time"]["conflict"]
             attention["questions"] = [q for q in view["questions"] if not q["answer"]]
             attention["waits"] = [{k:w[k] for k in ("title","key","line","seconds","conditional","conflict")}
                                   for w in view["waits"] if not w["blocked"] and
                                   (w["seconds"] is None or w["seconds"] >= 600)]
             if any(attention.values()):
-                result.append(dict(slot=s["id"], **attention))
+                result.append(dict(slot=view["slot"], **attention))
     return dict(today=day, slots=result)

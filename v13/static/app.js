@@ -205,7 +205,7 @@ async function detail(key){
   $('delete').onclick=()=>{
    sheet('删除个人食谱','<p>确认删除「'+esc(d.title)+'」？删除后无法恢复。</p>'+button('yes','确认删除','primary')+' '+button('no','取消'));
    $('no').onclick=()=>detail(key);
-   $('yes').onclick=async()=>{await api('delete/'+key,{confirmed:true,revision:d.revision});$('sheet').close();await refresh();notify('已删除个人食谱')}
+   $('yes').onclick=async()=>{await api('delete/'+key,{confirmed:true,revision:d.revision});$('sheet').close();await refresh();prepChanged();notify('已删除个人食谱')}
   }
  }
 }
@@ -231,7 +231,7 @@ $('kitchen').onclick=()=>{
    k[id]=Object.fromEntries(vals)
   }
   await api('kitchen',k,expected?{'X-Kitchen-Revision':expected}:{});
-  $('sheet').close();await refresh();notify('厨房档案已保存')
+  $('sheet').close();await refresh();prepChanged();notify('厨房档案已保存')
  }
 };
 $('add').onclick=()=>edit();
@@ -311,7 +311,7 @@ function preview(existing,body,p){
  $('save').onclick=async()=>{
   if($('accept')&&!$('accept').checked)throw Error('请先确认新增实体');
   const res=await validate('confirm',{...body,token:p.token,confirmed:true,accept_new:!!$('accept')});
-  if(res){$('sheet').close();page=1;tab='我的食谱';$('search').value='';await refresh();notify('已保存到个人库');await detail(res.saved)}
+  if(res){$('sheet').close();page=1;tab='我的食谱';$('search').value='';await refresh();prepChanged();notify('已保存到个人库');await detail(res.saved)}
  }
 }
 window.addEventListener('DOMContentLoaded',async()=>{token=(await api('session')).token;await refresh()});
