@@ -41,6 +41,8 @@
 .prepStats,#prepForm>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
 .prepStats div{font-size:15px;color:#4c5e48}
 .prepStats b{display:block;color:var(--sage);font-size:22px;line-height:1.4}
+#prepForm .extraPan{display:flex;align-items:center;gap:8px;margin:8px 0}
+#prepForm .extraPan input{width:22px;height:22px;min-height:22px;margin:0}
 #prepForm label{min-width:0;margin:0;font-size:16px}
 #prepForm select,#prepForm input{display:block;min-height:46px;width:100%;margin-top:4px;padding:7px}
 #content .prepTick{display:flex;gap:11px;align-items:center;min-height:46px;margin:0;cursor:pointer}

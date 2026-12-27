@@ -78,12 +78,13 @@ CN = dict(zip("半一两二三四五六七八九十", [.5, 1, 2, *range(2, 11)])
 def durations(text):
     clean = re.sub(r"[\s*]", "", text)
     alt = bool(re.search(r"也可改|或[^，。]*\d+(?:分钟|秒)|若时间充裕|分钟/", clean))
-    prev = 0
+    prev, last = 0, None
     for match in TIME.finditer(clean):
         a, b, unit = match.groups()
         factor = 3600 if "小时" in unit else 900 if "刻" in unit else 60 if unit == "分钟" else 1
         lo, hi = [float(CN.get(n, n)) * factor for n in (a, b or a)]
-        clause = re.split("[，。、；（）]", clean[prev:match.start()])[-1]
+        prefix = clean[prev:match.start()]
+        clause = re.split("[，。、；（）,]", prefix)[-1]
         prev = match.end()
         operation = action_text(clause)
         lead = WAIT.search(operation)
@@ -94,7 +95,18 @@ def durations(text):
                 else "未分类")
         uncertain = bool(alt or re.search("可选|约|通常|不超过|最多|或者|可加|可多|可再|可续|可冷藏|末$|最后$", clause) or
                          hi < lo or lo <= 0 or not clause or re.search(r"\d、$", clean[:match.start()]))
-        yield dict(raw=match.group(), clause=clause, low=lo, high=hi, kind=kind,
+        # An interval between stirs and a restatement of the previous
+        # endpoint are not extra work. Keep the original expressions visible.
+        if re.search(r"每(?:隔)?$", clause):
+            kind = "间隔"
+        elif last == (lo, hi) and not clause and re.match("之?后|时关火", clean[match.end():]):
+            kind = "时点"
+        if re.search(r"(?:如果|若|如|尚|仍)?(?:没|未|不够)熟[^。；]*?(?:加热|续热|再热)", prefix):
+            uncertain = True
+        last = lo, hi
+        switches = re.findall("关火|熄火|离火|停火|关闭火源|开火|加热|复火|复热|再煮|再炒|[大中小]火", clean[:match.start()])
+        off_heat = bool(switches and switches[-1] in {"关火", "熄火", "离火", "停火", "关闭火源"})
+        yield dict(raw=match.group(), clause=clause, low=lo, high=hi, kind=kind, off_heat=off_heat,
                    action=lead.group() if lead else "", conditional=uncertain)
 
 

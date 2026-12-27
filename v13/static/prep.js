@@ -53,13 +53,17 @@ function prepTiming(v){
   ${t.conflict?'<strong class="prepAlert">总时间窗不足，请提早开始、推迟开饭或换菜。</strong>':''}
   ${t.active_conflict?'<strong class="prepAlert">动手时间不足，请增加可用时间或减少菜品。</strong>':''}
   <small>${t.unknown.length?'有 '+t.unknown.length+' 步时长不明。':''}只计已知下限，含待核与阻断步骤，不保证准点。</small>
+  ${v.pan_conflicts.length?`<strong class="prepAlert">${esc(v.pan_conflicts.join('、'))}有多道菜已占锅，先核对进度或重新确认第二口锅。</strong>`:''}
   <details id="prepConfig"><summary>调整时间与灶数</summary>
    <form id="prepForm"><div>
     <label>到家 / 开始<input type="time" name="arrival" value="${arrival||''}"></label>
     <label>同日开饭<input type="time" name="serve" value="${serve||''}"></label>
     <label>动手分钟<input type="number" inputmode="numeric" name="active_minutes" min="1" max="1440" placeholder="可留空" value="${active_minutes||''}"></label>
     <label>可用灶眼<select name="burners"><option value="2">双灶（默认）</option><option value="1" ${burners===1?'selected':''}>单灶</option></select></label>
-   </div><button class="primary">保存本餐设置</button></form>
+   </div>
+   ${v.shared_pans.length?'<small>带盖与普通锅默认共用一口。只有另备可用的同型锅和所需锅盖时才勾选。换菜或变更厨具后请重新确认。</small>':''}
+   ${v.shared_pans.map(name=>`<label class="extraPan"><input type="checkbox" name="extra_pans" value="${esc(name)}" ${v.settings.extra_pans.includes(name)?'checked':''}>本餐可用两口${esc(name)}</label>`).join('')}
+   <button class="primary">保存本餐设置</button></form>
   </details></section>`
 }
 function prepRefs(v,ids=[]){
@@ -124,6 +128,8 @@ function prepHeat(v){
   return s?esc(s.title)+' L'+s.line:'待核'
  };
  return `<p>${esc(v.assumptions)}</p>
+ <p class="prepLoads">全餐已知占用（含已做） · 灶合计 ${prepDuration(v.time.stove_load_seconds)}
+ ${Object.entries(v.time.physical_load_seconds).map(([k,t])=>` · ${esc(k)} ${prepDuration(t)}`).join('')}</p>
  <details><summary>各菜厨具与共用冲突 · ${v.resources.length} 项</summary>
  ${v.dishes.map(d=>`<p>${esc(d.title)} · ${esc(d.plans.map(p=>p.names.join('、')+(p.complete?'':'（未核全）')).join(' 或 ')||'未标明')}</p>`).join('')}
  ${v.resources.map(r=>`<p>${esc(r.resource)} · ${ref(r.first)} → ${ref(r.next)}<br>${esc(r.note)}</p>`).join('')}</details>
@@ -136,10 +142,12 @@ function prepSteps(v,phase){
  return (steps.length?'':`<p>原谱没有单列这一阶段的步骤。</p>`)+steps.map(s=>{
   const override=v.overrides.some(x=>x.step===s.id);
   const substitution=/新?鲜湿?黑?木耳/.test(s.text);
-  const timing=s.durations.map(d=>d.raw+(d.conditional?'（条件）':'')).join('、');
+  const timing=s.durations.map(d=>d.raw+(['时点','间隔'].includes(d.kind)?'（'+d.kind+'）':d.conditional?'（条件）':d.off_heat?'（关火后）':'')).join('、');
   return `<div class="prepCard ${s.task?'':'inactive'} ${override?'risk':''}">
    ${prepTask(s.task,s.done,'#'+s.seq+'　'+s.title+' · L'+s.line)}
    <small>${esc(v.phases[s.phase])} · ${esc(timing||'时长未知')} ${s.burner?' · 灶 '+s.burner:''} ${esc(s.devices.join('、'))}</small>
+   ${Object.entries(s.assigned).filter(([k,n])=>k!==n).map(([,n])=>`<small>使用 ${esc(n)}</small>`).join('')}
+   ${(s.pan_notes||[]).map(note=>`<small>${esc(note)}</small>`).join('')}
    ${substitution?'<p class="prepAlert">本计划不采用鲜木耳替代。仅按核实的干制品状态处理。</p>':''}
    ${!s.task||override?`<p class="prepAlert">${esc(s.instruction)}</p><details><summary>原步骤 · 仅供核对</summary>${esc(s.original_text||s.text)}</details>`:
    s.original_text?`<p><b>必做部分</b> · ${esc(s.text)}</p><small>${esc(s.instruction)}</small><details><summary>原步骤 · 仅供核对</summary>${esc(s.original_text)}</details>`:
@@ -163,7 +171,7 @@ function prepRender(v,phase,message){
  const done=tasks.filter(t=>t.done).length;
  const disabled=v.blocked.length+v.pending.length+v.excluded.length;
  const warnings=[v.blocked.length?'阻断 '+v.blocked.length+' 道':'',v.pending.length?'待核 '+v.pending.length+' 道':'',
-  v.excluded.length?'失效 '+v.excluded.length+' 道':'',v.time.conflict||v.time.active_conflict?'时间不足':''].filter(Boolean);
+  v.excluded.length?'失效 '+v.excluded.length+' 道':'',v.time.conflict||v.time.active_conflict?'时间不足':'',v.pan_conflicts.length?'核对占锅':''].filter(Boolean);
  const required=v.dishes.flatMap(d=>d.uses).filter(u=>!u.optional);
  const missing=new Set(required.filter(u=>!u.stock).map(u=>u.name)).size;
  const stock=new Set(required.filter(u=>u.stock).map(u=>u.name)).size;
@@ -220,7 +228,7 @@ async function openPrep(slot,resume,message=''){
   e.preventDefault();
   const f=new FormData(e.target);
   writePrep(p,{settings:{arrival:f.get('arrival')||null,serve:f.get('serve')||null,
-   active_minutes:+f.get('active_minutes')||null,burners:+f.get('burners')}},{focus:'prepConfig'})
+   active_minutes:+f.get('active_minutes')||null,burners:+f.get('burners'),extra_pans:f.getAll('extra_pans')}},{focus:'prepConfig'})
  };
  await reloadPrep(p,resume,message)
 }

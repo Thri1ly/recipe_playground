@@ -102,6 +102,11 @@ def review(dish, answers):
 
     # Scan even when an unsafe ingredient is optional, omitted from the list or embedded in prose.
     food_names = "".join(u["name"] for u in dish["uses"])
+    for first, later in zip(steps, steps[1:]):
+        if (re.search(r"油热(?:后)?放入", first["text"]) and
+                re.search(r"锅.*(?:碗内|碗里|碗中).*油.*加热", later["text"])):
+            stop("前一步已要求热油，后一步才把碗里的油入锅加热。原谱次序矛盾，请停用该方案并核对来源。",
+                 [], [first, later], holds)
     fungus = re.search("木耳|银耳|雪耳|干香菇", compact + food_names)
     soaking = [s for s in steps if re.search("浸|泡|发制", s["text"])]
     if fungus and soaking and not ear_evidence:

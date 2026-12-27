@@ -11,11 +11,12 @@ from v14.planner import load_plan
 
 Clock = Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
 Id = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
-RULES = "prep-4"  # Reject pre-upgrade writes without resetting unaffected task progress.
+RULES = "prep-5"  # Reject pre-upgrade writes without resetting unaffected task progress.
 
 
 class Settings(Contract):
     burners: int = Field(2, ge=1, le=2)
+    extra_pans: list[str] = Field(default_factory=list, max_length=16)
     arrival: Clock | None = None
     serve: Clock | None = None
     active_minutes: int | None = Field(None, ge=1, le=1440)
@@ -57,6 +58,11 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
     if override:
         cfg = Settings.model_validate({**cfg.model_dump(), **override})
     data = list(dishes(planner, week, slot, rev))
+    # Kitchen names don't encode counts. A second physical pan requires a
+    # separate, meal-local confirmation, invalidated on equipment/menu edits.
+    scope = token(planner.kitchen.enabled, planner.kitchen.equipment, planner.picks.get(pos))
+    if state.get("pan_scope") != scope:
+        cfg.extra_pans = []
     revision = token(RULES, pos, rev, previous)
     if update:
         if update.revision != revision or not data:
@@ -64,8 +70,11 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
         cfg = update.settings or cfg
     answers = state.get("answers", {})
     done = set(state.get("done", []))
-    result = plan_meal(data, answers, cfg.burners, cfg.available(), done)
+    result = plan_meal(data, answers, cfg.burners, cfg.available(), done, cfg.extra_pans)
     if update:
+        if update.settings and (len(set(cfg.extra_pans)) != len(cfg.extra_pans) or
+                                not set(cfg.extra_pans) <= set(result["shared_pans"])):
+            raise ValueError("请只确认本餐需要的第二口同型锅")
         if update.answers and update.checks:
             raise ValueError("修改食材状态后，请按新清单勾选")
         allowed = {q["id"]: q["options"] for q in result["questions"]}
@@ -78,7 +87,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
             else:
                 answers[k] = v
         if update.answers:
-            result = plan_meal(data, answers, cfg.burners, cfg.available(), done)
+            result = plan_meal(data, answers, cfg.burners, cfg.available(), done, cfg.extra_pans)
             # Forget dependent confirmations as soon as their prerequisites change.
             visible = {q["id"] for q in result["questions"]}
             answers = {k:v for k,v in answers.items() if k in visible}
@@ -98,9 +107,17 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
         # Validate the final checkbox state in dependency order. Undoing a parent
         # clears downstream completion in dishes with a retained mandatory clause.
         completed = set()
+        by_id = {s["id"]: s for s in result["order"]}
         for step in result["order"]:
             if not step["done"]:
                 continue
+            if update.checks.get(step["task"]):
+                for end in step["release_after"]:
+                    waiting = by_id[end]
+                    occupied = any(by_id[i]["done"] and by_id[i]["key"] == waiting["key"]
+                                   for i in step["resource_after"])
+                    if occupied and end not in completed:
+                        raise ValueError("同一口锅还在使用，请先完成前菜并清洁锅具")
             if result["knowledge"][step["key"]]["excerpts"] and not set(step["after"]) <= completed:
                 if update.checks.get(step["task"]):
                     raise ValueError("请先完成本菜的前置步骤，再勾选后续步骤")
@@ -108,7 +125,14 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
                 done.discard(step["task"])
             else:
                 completed.add(step["id"])
-        saved = json.dumps(dict(answers=answers, done=sorted(done), settings=cfg.model_dump(),
+        if update.checks:
+            # A newly loaded pan remains assigned to that dish even after
+            # changes to another recipe. Keep the POST and next GET identical.
+            result = plan_meal(data, answers, cfg.burners, cfg.available(), done, cfg.extra_pans)
+            if result["pan_conflicts"] and any(update.checks.get(s["task"]) and
+                    set(s["assigned"].values()).intersection(result["pan_conflicts"]) for s in result["order"]):
+                raise ValueError("同一口锅存在多份进行中的记录，请先核对进度和锅具")
+        saved = json.dumps(dict(answers=answers, done=sorted(done), settings=cfg.model_dump(), pan_scope=scope,
                                 nonce=secrets.token_hex(16)), sort_keys=True)
         store.save_prep(monday, pos, context, previous, saved)
         revision = token(RULES, pos, rev, saved)
@@ -120,7 +144,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
               for d in slot["dishes"] if d["key"] in planner.options}
     return dict(slot=pos, mode=slot["mode"], revision=revision, week_revision=rev,
                 settings=cfg.model_dump(), assumptions=f"单人，默认双灶，本次{cfg.burners}灶。"
-                "同种锅按一件，设备未核全时须先确认。时长不明仅排顺序。",
+                "同型锅默认一口，带盖不另算。第二口需在本餐确认。设备未核全时须先确认。时长不明仅排顺序。",
                 kitchen_enabled=planner.kitchen.enabled, checks=checks, excluded=excluded,
                 dishes=data, **result)
 
