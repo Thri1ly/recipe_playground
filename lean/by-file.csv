@@ -52,7 +52,7 @@ scripts/model.py,tools,图谱构建与公用,56,56,56,0,0
 scripts/perf_demo.ps1,tools,服务与隔离种子,27,7,7,-20,0
 scripts/queries.py,tools,核验推理与执行,66,66,66,0,0
 scripts/report.py,tools,评估审阅与报告,138,138,138,0,0
-scripts/size.py,tools,计时计量,0,52,52,52,0
+scripts/size.py,tools,计时计量,0,52,53,52,1
 scripts/summarize_ingest.py,tools,计时计量,51,51,51,0,0
 scripts/verify_inference.py,tools,核验推理与执行,127,127,127,0,0
 tests/queries/cq1_allergen_vegan.rq,rules,rules,10,10,10,0,0

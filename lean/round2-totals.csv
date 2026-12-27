@@ -1,20 +1,20 @@
 scope,revision,files,sloc,tokens,python_statements,bytes
 main,before,145,13396,198603,10295,807704
-main,after,149,13382,197906,10328,810366
+main,after,149,13383,197909,10329,810480
 all code,before,168,16515,242357,13292,977110
-all code,after,175,16731,244092,13503,992879
+all code,after,175,16732,244095,13504,992993
 all files,before,974,16515,242357,13292,45742326
-all files,after,997,16731,244092,13503,46405063
+all files,after,1012,16732,244095,13504,46912687
 online,before,40,6156,94475,3697,364998
 online,after,41,6262,95205,3830,372452
 tools,before,87,6874,95623,6598,414736
-tools,after,90,6754,94196,6498,409944
+tools,after,90,6755,94199,6499,410058
 rules,before,18,366,8505,0,27970
 rules,after,18,366,8505,0,27970
 tests,before,23,3119,43754,2997,169406
 tests,after,26,3349,46186,3175,182513
 other,before,806,0,0,0,44765216
-other,after,822,0,0,0,45412184
+other,after,837,0,0,0,45919694
 ,before,3,0,0,0,25651
 ,after,3,0,0,0,25651
 .HowToCook,before,2,0,0,0,2422
@@ -22,7 +22,7 @@ other,after,822,0,0,0,45412184
 .css,before,4,487,10300,0,30159
 .css,after,4,454,9880,0,28970
 .csv,before,34,0,0,0,1586583
-.csv,after,38,0,0,0,1676745
+.csv,after,44,0,0,0,1760395
 .exit,before,3,0,0,0,5
 .exit,after,3,0,0,0,5
 .html,before,4,83,2013,0,263997
@@ -36,17 +36,17 @@ other,after,822,0,0,0,45412184
 .json,before,154,0,0,0,5799944
 .json,after,154,0,0,0,5799944
 .jsonl,before,26,0,0,0,252637
-.jsonl,after,29,0,0,0,271766
+.jsonl,after,32,0,0,0,288749
 .log,before,76,0,0,0,689546
 .log,after,76,0,0,0,689546
 .md,before,124,0,0,0,691227
-.md,after,126,0,0,0,707899
+.md,after,127,0,0,0,725717
 .png,before,94,0,0,0,11144979
-.png,after,100,0,0,0,11660678
+.png,after,103,0,0,0,12047078
 .ps1,before,7,224,3025,0,10220
 .ps1,after,8,190,2503,0,8611
 .py,before,131,14013,184822,13292,810651
-.py,after,137,14299,187905,13503,830080
+.py,after,137,14300,187908,13504,830194
 .rq,before,10,80,1279,0,4008
 .rq,after,10,80,1279,0,4008
 .sha256,before,1,0,0,0,378
@@ -60,7 +60,7 @@ other,after,822,0,0,0,45412184
 .ttl,before,36,286,7226,0,7012040
 .ttl,after,36,286,7226,0,7012040
 .txt,before,55,0,0,0,238590
-.txt,after,56,0,0,0,243896
+.txt,after,58,0,0,0,246555
 .webp,before,168,0,0,0,16040158
 .webp,after,168,0,0,0,16040158
 .xml,before,3,0,0,0,542
