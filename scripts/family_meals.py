@@ -74,7 +74,7 @@ def replay():
             counts.update(meals=1, questions=len(answers), overrides=len(view["overrides"]),
                           separate_cuts=sum("切法不同" in i["reasons"] for i in view["refused"]))
     assert not evidence and counts["recipes"] == 232 and counts["uses"] == 1978 and counts["steps"] == 750
-    assert counts["optional"] == 13
+    assert counts["optional"] == 13 and counts["overrides"] == 0
     print(dict(counts))
 
 

@@ -127,7 +127,9 @@ def review(dish, answers):
         stop("未确认肉禽或水产熟制，建议换菜。", ["clean", "who"], steps)
     overrides = []
     for s in steps:
-        if raw and (re.search(RAW_WASH, s["text"]) or "盐洗" in s["text"]) and "熟鸡" not in s["text"]:
+        # Mask just the fruit, preserving distances and any meat elsewhere in the step.
+        wash_text = s["text"].replace("牛油果", "鳄梨果")
+        if raw and (re.search(RAW_WASH, wash_text) or "盐洗" in wash_text) and "熟鸡" not in wash_text:
             overrides.append(dict(key=dish["key"], title=dish["title"], step=s["id"], line=s["line"],
                                   message="原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
                                   sources=["clean"]))

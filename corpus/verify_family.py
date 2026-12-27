@@ -102,6 +102,7 @@ def inspect(lib):
         projection = dict(row, steps=steps, uses=uses)
         audit = review(projection, {})
         assert not audit["issues"] and not audit["holds"], (title, audit["issues"], audit["holds"])
+        assert not audit["overrides"], (title, audit["overrides"])
         assert not audit["skipped"] and not audit["omitted"] and not audit["excerpts"], title
         counts.update(steps=len(steps), uses=len(uses), questions=len(audit["questions"]),
                       profiles=len(audit["profiles"]), movable=sum(a["movable"] for a in actions(projection)))

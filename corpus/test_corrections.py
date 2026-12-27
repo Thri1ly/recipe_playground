@@ -175,6 +175,15 @@ def test_method_review_against_steps(library):
     assert not list(waits(dict(steps=[dict(text="泡打粉过筛。")])))
 
 
+def test_avocado_never_hides_a_raw_wash(library):
+    dish, _ = meal(library, "a800948")
+    assert not review(dish, {})["overrides"]
+    for text in ("洗净牛肉。", "牛油果去皮，洗净生牛肉。", "牛油果去核，虾仁清洗后煮熟。"):
+        step = dict(dish["steps"][0], text=text)
+        warnings = review(dict(dish, steps=[step]), {})["overrides"]
+        assert len(warnings) == 1 and warnings[0]["step"] == step["id"]
+
+
 def test_heating_devices_and_cold_spots(library):
     counts = Counter()
     for k, r in RECORDS.items():
