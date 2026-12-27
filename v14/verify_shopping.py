@@ -1,12 +1,11 @@
 """Isolated browser checks. Use a new output directory, never a running notebook."""
 import argparse
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
 
-from v13.store import Kitchen, UserKB
-from .verify_dashboard import START, act, download, go, new_page, serve, shot
+from v13.store import Kitchen
+from .verify_dashboard import rehearsal, START, act, download, go, new_page, serve, shot
 from .verify_week import verify
 
 
@@ -151,21 +150,13 @@ def restart(browser, base, db, errors, out, names):
 
 
 def main(out):
-    out.mkdir(parents=True, exist_ok=False)
-    errors = []
-    with TemporaryDirectory(prefix="shopping-") as directory, sync_playwright() as pw:
-        path = Path(directory)
-        db = UserKB(path)
-        browser = pw.chromium.launch(channel="chrome", headless=True)
-        print("Chrome", browser.version)
+    with rehearsal(out) as (browser, path, db, errors):
         with serve(path) as base:
             week = desktop(browser, base, db, errors, out)
             names = phone(browser, base, db, errors, out, week)
             concurrent_edit(browser, base, db, errors)
         with serve(path) as base:
             restart(browser, base, db, errors, out, names)
-        browser.close()
-    assert not errors, errors
     print("passed · desktop, phone, export, restart, disabled, risk")
 
 

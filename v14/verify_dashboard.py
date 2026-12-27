@@ -221,25 +221,31 @@ def restart(browser,base,out,errors):
     p.close()
 
 
-def main(out):
+@contextmanager
+def rehearsal(out):
     out.mkdir(parents=True, exist_ok=False)
     errors = []
-    with TemporaryDirectory(prefix="dashboard-") as directory, sync_playwright() as pw:
-        path = Path(directory)
-        db = UserKB(path)
+    with TemporaryDirectory(prefix="recipe-ui-") as directory, sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome", headless=True)
+        print("Chrome", browser.version, flush=True)
+        try:
+            yield browser, Path(directory), UserKB(Path(directory)), errors
+        finally:
+            browser.close()
+        assert not errors, errors
+
+
+def main(out):
+    with rehearsal(out) as (b, path, db, errors):
         old = dict(key="R04",title="糖拌西红柿",locked=True,version=FULL_SHA,rules="1.4.1",reason="手动选菜")
         saved = json.dumps(dict(settings={},picks={LEGACY+"/午餐":old},roll=1))
         db.save_week(LEGACY,saved,db.week_context(LEGACY))
-        b = pw.chromium.launch(channel="chrome",headless=True)
-        print("Chrome",b.version)
         with serve(path) as base:
             schedule(b,base,out,errors)
             personal(b,base,out,errors)
         with serve(path) as base:
             restart(b,base,out,errors)
-        b.close()
         assert db.week_context(LEGACY)[2] == saved
-        assert not errors, errors
     print("passed · restart, legacy, four pages, no HTTP/console errors")
 
 

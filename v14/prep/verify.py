@@ -2,9 +2,8 @@
 from datetime import date
 from pathlib import Path
 import sys
-from tempfile import TemporaryDirectory
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
 from rdflib import Graph
 
 from v13.build import Builder
@@ -13,7 +12,7 @@ from v13.contract import offline
 from v13.store import Entry, UserKB, Kitchen
 from v14.planner import Change, weekly
 from v13.library import Library
-from v14.verify_dashboard import serve, shot, new_page, go, act
+from v14.verify_dashboard import rehearsal, serve, shot, new_page, go, act
 from .demo import SAMPLE, START, URL, seed
 
 MEAL = f'[data-slot="{SAMPLE}"]'
@@ -222,14 +221,8 @@ def private_case(path):
 
 
 def main(out):
-    out.mkdir(parents=True,exist_ok=False)
-    errors=[]
-    with TemporaryDirectory(prefix="prep-ui-") as temp, sync_playwright() as pw:
-        directory=Path(temp)
+    with rehearsal(out) as (browser, directory, db, errors):
         seed(directory,date(2026,12,27))
-        db=UserKB(directory)
-        browser=pw.chromium.launch(channel='chrome',headless=True)
-        print("Chrome",browser.version,flush=True)
         with serve(directory) as base:
             desktop(browser,base,errors,out)
             phone(browser,base,db,errors,out)
@@ -253,8 +246,6 @@ def main(out):
             phase(p,1)
             expect(p.locator('#prepPanel input')).to_have_count(0)
             p.close()
-        browser.close()
-    assert not errors,errors
     print('个人单菜直接拌食被阻断，空餐入口禁用。无非预期控制台和 HTTP 错误。')
 
 
