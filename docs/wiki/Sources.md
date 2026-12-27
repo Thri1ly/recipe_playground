@@ -12,7 +12,7 @@
 
 后两项与 HowToCook 的 106 篇合为增补 114 篇。可查[逐篇索引](../../corpus/index.csv)、[原文锚点](../../corpus/anchors.csv)与[来源指纹](../../corpus/sources.json)。同一菜品的不同做法分别计篇。网页内容可能变化，指纹不符时先复核，不直接覆盖旧记录。
 
-[家常卷](../../corpus/family/SOURCES.md)另有 232 篇，来自香港衞生署及各供稿方、Omnivore’s Cookbook、味の素和福井県。逐菜查[来源和操作摘要](../../corpus/family/index.csv)、[投料定位](../../corpus/family/anchors.csv)和[材料对齐](../../corpus/family/bindings.csv)。福井県资料依 CC BY 4.0 译写，其余限事实记录与独立编写的中文操作。原站文章和照片未随库授权。
+[家常卷](../../corpus/family/SOURCES.md)另有 232 篇，来自香港衞生署及各供稿方 30 篇、Omnivore’s Cookbook 48 篇、味の素 146 篇和福井県 8 篇。原页标注中餐 45 篇、中式风格 140 篇，口径见[逐条分组](../../corpus/family/source_review.csv)。逐菜查[来源和操作摘要](../../corpus/family/index.csv)、[投料定位](../../corpus/family/anchors.csv)和[材料对齐](../../corpus/family/bindings.csv)。福井県资料依 CC BY 4.0 译写，其余限事实记录与独立编写的中文操作。原站文章和照片未随库授权。
 
 **图片**　家常卷 232 篇使用通用插画占位。21 张上游图按固定 HowToCook 提交的原文引用选取并转为 WebP，见[一期记录](../../v13/ACCEPTANCE.md)。另 147 张为离线 AI 示意图，含原库 33 张和新增 114 张。[逐图清单](../../corpus/previews/index.csv)可查提示词与文件。不能据图推定实际用量、成分或烹调结果。
 
