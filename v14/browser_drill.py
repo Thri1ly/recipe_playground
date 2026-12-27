@@ -329,14 +329,23 @@ def personal(browser, base, client):
     print("Archived v1.3 SQLite / personal pick + lock / 9 unresolved / old recipe and kitchen rows unchanged OK")
 
 
-if __name__ == "__main__":
+@contextmanager
+def phase_session(out, phases, *, fixed=None, default=None, minimum=1024, timeout=30):
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["before","after","personal"])
-    parser.add_argument("--port",type=int,default=8814)
+    parser.add_argument("phase", choices=phases)
+    if fixed is None:
+        parser.add_argument("--port", type=int, default=default, required=default is None)
     args = parser.parse_args()
-    if args.port in (8731, 8741, 8742) or not 1024 <= args.port <= 65535:
+    port = fixed if fixed is not None else args.port
+    if port in (8731, 8741, 8742) or not minimum <= port <= 65535:
         raise ValueError("Use a separate demo port")
-    OUT.mkdir(exist_ok=True)
-    with managed(args.port, 30) as (browser, base, client):
+    out.mkdir(exist_ok=True)
+    with managed(port, timeout) as session:
         print(args.phase, flush=True)
-        {"before":before, "after":after, "personal":personal}[args.phase](browser, base, client)
+        yield args.phase, session
+
+
+if __name__ == "__main__":
+    phases = {"before":before, "after":after, "personal":personal}
+    with phase_session(OUT, phases, default=8814) as (phase, session):
+        phases[phase](*session)

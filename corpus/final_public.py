@@ -2,6 +2,7 @@
 import httpx
 from playwright.sync_api import expect
 from v14.browser_drill import chrome
+from .browser import recommend
 from . import final_drill as drill
 from .final_drill import shot,page,problems
 
@@ -51,21 +52,13 @@ def find(p,prefix):
     p.click("#findLink")
     expect(p.locator("#criteria")).to_contain_text("168 道符合")
     for term in ["鱼汤","花生过敏 想吃鱼","花生过敏","对麻油过敏","素菜","荤菜","快手","快手素菜"]:
-        p.fill("#wish",term)
-        with p.expect_response(lambda r:r.url.endswith("/recommend") and r.request.post_data_json["text"]==term) as resp:
-            p.locator("#wish").press("Enter")
-        result=resp.value.json()
-        expect(p.locator("#criteria")).to_contain_text(str(len(result["results"]))+" 道符合")
+        result=recommend(p,term)
         print(prefix,term,len(result["results"]),"incomplete",result["incomplete"])
-        if term=="鱼汤":assert len(result["results"])==4
         if term=="花生过敏 想吃鱼":
             i=result["intent"]
             assert i["require"]==["鱼"] and i["allergens"]==["花生"] and i["unknown"]==[]
             expect(p.locator("#criteria")).to_contain_text("过敏排除 花生")
             shot(p,prefix+"-mixed")
-        if term=="对麻油过敏":
-            assert not result["results"]
-            expect(p.locator("#criteria")).to_contain_text("请确认过敏原")
         if term=="快手素菜":
             expect(p.locator("#criteria")).to_contain_text("蛋奶素")
             expect(p.locator("#criteria")).to_contain_text("20 分钟")

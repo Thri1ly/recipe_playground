@@ -1,5 +1,4 @@
 """Real Chrome drill for a fresh, explicitly marked --Demo instance only."""
-import argparse
 import json
 import subprocess
 import sys
@@ -8,7 +7,7 @@ from playwright.sync_api import expect
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from v14.browser_drill import ROOT, managed, open_page as navigate, shot as capture
+from v14.browser_drill import ROOT, phase_session, open_page as navigate, shot as capture
 
 OUT = ROOT / ".tools/browser-evidence"
 SAMPLE = ROOT / "skills/recipe-ingest/examples"
@@ -112,9 +111,5 @@ def run(browser, mode):
 
 
 if __name__ == "__main__":
-    mode = argparse.ArgumentParser()
-    mode.add_argument("mode",choices=["before","after"])
-    opts = mode.parse_args()
-    OUT.mkdir(exist_ok=True)
-    with managed(8732, 30) as (browser, _, client):
-        run(browser, opts.mode)
+    with phase_session(OUT, ("before","after"), fixed=8732) as (mode, session):
+        run(session[0], mode)

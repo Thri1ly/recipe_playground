@@ -1,12 +1,11 @@
 """Run with a seeded, dedicated notebook.ps1 -Demo. Never use the default store."""
-import argparse
 import json
 from playwright.sync_api import expect
 
 if __package__:
-    from .browser_drill import ROOT, managed, open_page, submit, kitchen, shot as capture
+    from .browser_drill import ROOT, phase_session, open_page, submit, kitchen, shot as capture
 else:
-    from browser_drill import ROOT, managed, open_page, submit, kitchen, shot as capture
+    from browser_drill import ROOT, phase_session, open_page, submit, kitchen, shot as capture
 
 OUT = ROOT / ".tools/lab-evidence"
 WEEK = "/api/weeks/2027-01-04"
@@ -128,13 +127,6 @@ def after(browser):
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser()
-    parser.add_argument("phase",choices=["before","after"])
-    parser.add_argument("--port",type=int,required=True)
-    args=parser.parse_args()
-    if not 8800<=args.port<=65535:
-        raise ValueError("Use a dedicated test port")
-    OUT.mkdir(exist_ok=True)
-    with managed(args.port, 500) as (browser, base, client):
-        print(args.phase, flush=True)
-        (before if args.phase=="before" else after)(browser)
+    phases = {"before":before, "after":after}
+    with phase_session(OUT, phases, minimum=8800, timeout=500) as (phase, (browser,base,client)):
+        phases[phase](browser)

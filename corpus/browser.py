@@ -13,6 +13,20 @@ def shot(p,name):
     capture(p, name, OUT)
 
 
+def recommend(p, term):
+    p.fill("#wish",term)
+    with p.expect_response(lambda r:r.url.endswith("/api/recommend") and r.request.post_data_json["text"]==term) as wait:
+        p.locator("#wish").press("Enter")
+    result = wait.value.json()
+    expect(p.locator("#criteria")).to_contain_text(str(len(result["results"]))+" 道符合")
+    if term=="鱼汤":
+        assert len(result["results"])==4
+    if term=="对麻油过敏":
+        expect(p.locator("#criteria")).to_contain_text("请确认过敏原")
+        assert not result["results"]
+    return result
+
+
 def run(browser,api,phase):
     data=api.get('/api/recipes').json()['rows']
     ids={r['title']:r['key'] for r in data}
@@ -50,8 +64,7 @@ def run(browser,api,phase):
         shot(p,'phone-detail' if mobile else 'detail')
         p.locator('#close').click()
         p.locator('#findLink').click()
-        p.locator('#wish').fill('想吃鱼且要喝汤')
-        p.locator('#wish').press('Enter')
+        recommend(p,'想吃鱼且要喝汤')
         expect(p.locator('#criteria')).to_contain_text('4 道符合')
         p.locator('#criteria').evaluate("e=>e.scrollIntoView()")
         shot(p,'phone' if mobile else 'desktop')
