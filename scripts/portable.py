@@ -14,7 +14,7 @@ def application():
     sample = json.loads((ROOT / "v12/lock/sample.json").read_bytes())
     files = {f.relative_to(ROOT).as_posix() for f in RULES}
     files.update("""
-        notebook.ps1 data/LICENSE.HowToCook corpus/SOURCES.md corpus/previews/index.csv
+        notebook.ps1 PORTABLE.md lean/LICENSE.ROBOT data/LICENSE.HowToCook review/blank_v1.2/LICENSE.HowToCook corpus/previews/index.csv
         v12/out/contributions.json pantry/sources.json v14/SOURCES.md ontology/recipe_core.ttl
         v14/foods.csv v14/prep/sources.tsv v14/prep/cards.tsv v14/prep/handling.ttl
     """.split())
@@ -25,7 +25,7 @@ def application():
         if name.startswith(("skills/recipe-ingest/", "v13/static/")):
             files.add(name)
     for folder, modules in {
-        "v13": "__init__ __main__ receipts",
+        "v13": "__init__ __main__",
         "v14": "__init__ balance estimate planner shopping",
         "v14/prep": "__init__ api ear extract knowledge optional safety schedule",
     }.items():
