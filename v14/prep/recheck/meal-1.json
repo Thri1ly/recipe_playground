@@ -1,0 +1,3534 @@
+{
+ "slot": "2026-12-29/晚餐",
+ "mode": "balanced",
+ "revision": "d3bccbbf565e6925a31a1b3dbb1b76ab86d71baf7fc842f15d1148468ed2962a",
+ "week_revision": "2088f5e0561f785a367bd7bcc346db149b7f91224be6cc2d134fea94fbaf2d9f",
+ "settings": {
+  "burners": 1,
+  "arrival": "18:50",
+  "serve": "19:30"
+ },
+ "assumptions": "单人，默认双灶，本次1灶。同种锅按一件，设备未核全时须先确认。时长不明仅排顺序。",
+ "kitchen_enabled": true,
+ "checks": {
+  "R42": {
+   "public": "未设置",
+   "personal": "未设置",
+   "evidence": []
+  },
+  "C51a4793a1e08": {
+   "public": "未设置",
+   "personal": "未设置",
+   "evidence": []
+  },
+  "C9d5b2964d96a": {
+   "public": "未设置",
+   "personal": "未设置",
+   "evidence": []
+  },
+  "C949bd05cd61f": {
+   "public": "未设置",
+   "personal": "未设置",
+   "evidence": []
+  }
+ },
+ "excluded": [],
+ "dishes": [
+  {
+   "key": "R42",
+   "title": "白灼虾",
+   "form": "",
+   "plans": [
+    {
+     "names": [
+      "平底锅",
+      "盘子",
+      "锅盖"
+     ],
+     "complete": false
+    }
+   ],
+   "private": false,
+   "minutes": null,
+   "estimate": 15.0,
+   "steps": [
+    {
+     "id": "http://example.org/ontology/recipe#R42_S01",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 43,
+     "index": 0,
+     "text": "1. 洋葱切小块，姜切片，平铺平底锅。",
+     "after": [],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe#R42_S02",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 44,
+     "index": 1,
+     "text": "2. 活虾冲洗一下（去除虾线、剪刀减掉虾腿虾须子都是可选操作），控水，铺在平底锅的洋葱、姜片之上。",
+     "after": [
+      "http://example.org/ontology/recipe#R42_S01"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe#R42_S03",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 45,
+     "index": 2,
+     "text": "3. 锅内倒入料酒，盖上锅盖，中火 1 分钟，小火 5 分钟，关火 5 分钟。",
+     "after": [
+      "http://example.org/ontology/recipe#R42_S02"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe#R42_S04",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 48,
+     "index": 3,
+     "text": "  - 葱切成葱花、蒜切碎、倒入酱油、芝麻、香醋，搅拌之。",
+     "after": [],
+     "parallel": [
+      [
+       46,
+       "4. 和上一步并行操作，制作蘸料："
+      ]
+     ],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe#R42_S05",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 49,
+     "index": 4,
+     "text": "  - 油烧热，淋入蘸料。",
+     "after": [
+      "http://example.org/ontology/recipe#R42_S04"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe#R42_S06",
+     "key": "R42",
+     "title": "白灼虾",
+     "line": 51,
+     "index": 5,
+     "text": "5. 虾出锅，用干净的盘子装好。",
+     "after": [
+      "http://example.org/ontology/recipe#R42_S03"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    }
+   ],
+   "uses": [
+    {
+     "name": "虾",
+     "ingredient": "http://example.org/ontology/recipe#New86902fa0e945aa",
+     "stock": false,
+     "recorded": null,
+     "reason": "条件用量",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 29,
+     "usage": "http://example.org/ontology/recipe#R42_U29",
+     "raw": "- 虾 250g * 份数（建议 1-2 人份）",
+     "original": "- 虾 250g * 份数（建议 1-2 人份）",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 虾 250g * 份数（建议 1-2 人份）",
+     "binding": "41585b6be51c1fb9c18ad92145f62c894c8f9124eb8b1711a3c6df9944e94894"
+    },
+    {
+     "name": "葱",
+     "ingredient": "http://example.org/ontology/recipe#I43",
+     "stock": false,
+     "recorded": null,
+     "reason": "计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 30,
+     "usage": "http://example.org/ontology/recipe#R42_U30",
+     "raw": "1 根",
+     "original": "- 葱 一根",
+     "unit": "根",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 葱 一根",
+     "binding": "44e01383fe57defaef4e4042009c259a84efef52a1c48e0eef5c4230e61407f5"
+    },
+    {
+     "name": "姜",
+     "ingredient": "http://example.org/ontology/recipe#I17",
+     "stock": false,
+     "recorded": null,
+     "reason": "计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 31,
+     "usage": "http://example.org/ontology/recipe#R42_U31",
+     "raw": "1 块",
+     "original": "- 姜 一块",
+     "unit": "块",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 姜 一块",
+     "binding": "cca96dfc868b3ce9424e85d2500c844189c421ec210911965c784ab752e710fa"
+    },
+    {
+     "name": "洋葱",
+     "ingredient": "http://example.org/ontology/recipe#I20",
+     "stock": false,
+     "recorded": null,
+     "reason": "计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 32,
+     "usage": "http://example.org/ontology/recipe#R42_U32",
+     "raw": "1 头",
+     "original": "- 洋葱 一头",
+     "unit": "头",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 洋葱 一头",
+     "binding": "34e7fecff9cf95696cfd26d6ef448dd5bcf3a0b2cc477a6e6043eea2bbe9aa1b"
+    },
+    {
+     "name": "蒜",
+     "ingredient": "http://example.org/ontology/recipe#I06",
+     "stock": false,
+     "recorded": null,
+     "reason": "区间",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 33,
+     "usage": "http://example.org/ontology/recipe#R42_U33",
+     "raw": "5–8 瓣",
+     "original": "- 蒜 5-8 瓣",
+     "unit": "瓣",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 蒜 5-8 瓣",
+     "binding": "07b38f99083e2e250de3e05c0c659795afebf915d7b3339b75e4adb1bb7fd6b0"
+    },
+    {
+     "name": "食用油",
+     "ingredient": "http://example.org/ontology/recipe#I01",
+     "stock": false,
+     "recorded": null,
+     "reason": "区间",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 34,
+     "usage": "http://example.org/ontology/recipe#R42_U34",
+     "raw": "10–15 ml",
+     "original": "- 食用油 10-15ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 食用油 10-15ml",
+     "binding": "380da3f79068a7f3bfe843c68848701f04b1f273645eaece952ba44ccad82df4"
+    },
+    {
+     "name": "料酒",
+     "ingredient": "http://example.org/ontology/recipe#I27_R42",
+     "stock": false,
+     "recorded": null,
+     "unit": "ml",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 35,
+     "usage": "http://example.org/ontology/recipe#R42_U35",
+     "raw": "20 ml",
+     "original": "- 料酒 20 ml",
+     "amount": "20",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "ml",
+     "evidence": "- 料酒 20 ml",
+     "binding": "f0bca3972a29b8d04775855d9773db300b4f5c0abc2ffd72a036d79c169ee50b"
+    },
+    {
+     "name": "酱油",
+     "ingredient": "http://example.org/ontology/recipe#SoySauce_R42",
+     "stock": false,
+     "recorded": null,
+     "reason": "区间",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 36,
+     "usage": "http://example.org/ontology/recipe#R42_U36",
+     "raw": "10–15 ml",
+     "original": "- 酱油 10-15ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 酱油 10-15ml",
+     "binding": "0d7bbd2b34c496cd76cb62e2c1037b60728bb117908af31fcea5cda87d18e9af"
+    },
+    {
+     "name": "芝麻",
+     "ingredient": "http://example.org/ontology/recipe#Newe0df14af49c71d",
+     "stock": false,
+     "recorded": null,
+     "reason": "计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 37,
+     "usage": "http://example.org/ontology/recipe#R42_U37",
+     "raw": "1 把",
+     "original": "- 芝麻 一把",
+     "unit": "把",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "- 芝麻 一把",
+     "binding": "6e74ff70a5ac066391c9c7590bc00ef63b3e0c822ec2d2e54a0e1e1e790c0a99"
+    },
+    {
+     "name": "香醋",
+     "ingredient": "http://example.org/ontology/recipe#I56_R42",
+     "stock": false,
+     "recorded": null,
+     "unit": "ml",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "白灼虾",
+     "key": "R42",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 38,
+     "usage": "http://example.org/ontology/recipe#R42_U38",
+     "raw": "10 ml",
+     "original": "- 香醋 10 ml",
+     "amount": "10",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "ml",
+     "evidence": "- 香醋 10 ml",
+     "binding": "0443c45ee507c4b352913ea0f133c3c625ee3bac38414e265c6d0435840689ef"
+    }
+   ],
+   "scale": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1"
+  },
+  {
+   "key": "C51a4793a1e08",
+   "title": "炒茄子",
+   "form": "炒菜",
+   "plans": [
+    {
+     "names": [
+      "碗",
+      "锅",
+      "锅铲"
+     ],
+     "complete": false
+    }
+   ],
+   "private": false,
+   "minutes": null,
+   "estimate": 20.0,
+   "steps": [
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+     "key": "C51a4793a1e08",
+     "title": "炒茄子",
+     "line": 12,
+     "index": 0,
+     "text": "茄子洗切菱形块，可备葱花、切八角，选肉末则先中火油炒变色盛出。",
+     "after": [],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+     "key": "C51a4793a1e08",
+     "title": "炒茄子",
+     "line": 13,
+     "index": 1,
+     "text": "锅内热油六成可放八角虾皮葱花，九成下茄炒约40秒，添酱油。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+     "key": "C51a4793a1e08",
+     "title": "炒茄子",
+     "line": 14,
+     "index": 2,
+     "text": "半软后回肉快炒，可加糖醋，全部变软变色盛出。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    }
+   ],
+   "uses": [
+    {
+     "name": "茄子",
+     "ingredient": "http://example.org/ontology/recipe/pantry#i201ef732defdf752",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 2,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u1",
+     "raw": "1.8 个",
+     "original": "1.8个",
+     "unit": "个",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "茄子 1.8个",
+     "binding": "9f15baa520b9839a5caf0fb78cf909d559185ca5d5ed3da16530273d4b1b2779"
+    },
+    {
+     "name": "八角",
+     "ingredient": "http://example.org/ontology/recipe#Newfb82c4b4663bea",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选、计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 3,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u2",
+     "raw": "1 个",
+     "original": "1个",
+     "unit": "个",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 八角 1个",
+     "binding": "3361cbf7e3125cc40b75b758a30d95fb4a42553b3c336258e02cb64d634c9430"
+    },
+    {
+     "name": "虾皮",
+     "ingredient": "http://example.org/ontology/recipe#New00fa4e8d1e8600",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选、定性或约数",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 4,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u3",
+     "raw": "半把",
+     "original": "半把",
+     "unit": "",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 虾皮 半把",
+     "binding": "6884b244ccaa7ee408fe07927f2c3e1c103599e508b9e911447b494c0343fd6f"
+    },
+    {
+     "name": "香葱",
+     "ingredient": "http://example.org/ontology/recipe#Newb266e198e3e6ed",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选、计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 5,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u4",
+     "raw": "2 颗",
+     "original": "2颗",
+     "unit": "颗",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 香葱 2颗",
+     "binding": "a1369d079c0ef177ea26ea0ac94460d7fd4a9d305573894475f12281b5d737bc"
+    },
+    {
+     "name": "肉末",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i7685b1cef48a0abecb42f422",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 6,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u5",
+     "raw": "50 g",
+     "original": "50g",
+     "unit": "g",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 肉末 50g",
+     "binding": "e6a7e029db467f5b1f9d8f7459c421b8d2e11d57159282b39dfe20a3779027c4"
+    },
+    {
+     "name": "酱油",
+     "ingredient": "http://example.org/ontology/recipe/corpus#ica09b616ba4093ae84cf45d3",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 7,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u6",
+     "raw": "40 ml",
+     "original": "40ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "酱油 40ml",
+     "binding": "e51e387efeb0f3e65c4d235c68ad077e9441b4c760132d0da5de5f020a6da226"
+    },
+    {
+     "name": "糖",
+     "ingredient": "http://example.org/ontology/recipe#I24",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 8,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u7",
+     "raw": "5 g",
+     "original": "5g",
+     "unit": "g",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 糖 5g",
+     "binding": "7cc79b02e19031995f1d880fbe379ac4ae0b32c367130a61c002dbdb0cde86d3"
+    },
+    {
+     "name": "醋",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i22035657d16c97b0ff51bcb7",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 9,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u8",
+     "raw": "10 ml",
+     "original": "10ml",
+     "unit": "ml",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 醋 10ml",
+     "binding": "ec64d50b4c92912a65ceb4d1748942b3975a7b62691344bc94363b79f4c29761"
+    },
+    {
+     "name": "菜籽油",
+     "ingredient": "http://example.org/ontology/recipe/pantry#i74e847c19b598908",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、定性或约数",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 10,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u9",
+     "raw": "锅底两倍另炒肉10-15ml",
+     "original": "锅底两倍另炒肉10-15ml",
+     "unit": "",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "菜籽油 锅底两倍另炒肉10-15ml",
+     "binding": "9081600904faa2af9ae11bdb16eaca84841afdb73f28bdc3ab541eda2f73229f"
+    },
+    {
+     "name": "花生油",
+     "ingredient": "http://example.org/ontology/recipe#New5b48dcb398f159",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选、定性或约数",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "炒茄子",
+     "key": "C51a4793a1e08",
+     "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 11,
+     "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u10",
+     "raw": "替菜籽油",
+     "original": "替菜籽油",
+     "unit": "",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 花生油 替菜籽油",
+     "binding": "9ced7c93eb4e620f1b40e65ab8c9a923ee4452c9b77d8c8ddd9bab5d0507f127"
+    }
+   ],
+   "scale": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核"
+  },
+  {
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "form": "凉拌",
+   "plans": [
+    {
+     "names": [
+      "大碗",
+      "锅"
+     ],
+     "complete": false
+    }
+   ],
+   "private": false,
+   "minutes": null,
+   "estimate": null,
+   "steps": [
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "line": 13,
+     "index": 0,
+     "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+     "after": [],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "line": 14,
+     "index": 1,
+     "text": "锅中水沸放木耳大火煮1.5至2分钟，切碎蒜椒，加盐糖、生抽醋、香油和芥末调汁。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3",
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "line": 15,
+     "index": 2,
+     "text": "木耳沥水后入碗拌匀。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    }
+   ],
+   "uses": [
+    {
+     "name": "干木耳",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i8fcfb4e68b73faebf4eaa9c1",
+     "stock": false,
+     "recorded": null,
+     "unit": "g",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 2,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+     "raw": "20 g",
+     "original": "20g",
+     "amount": "20",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "g",
+     "evidence": "干木耳 20g",
+     "binding": "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8"
+    },
+    {
+     "name": "湿木耳",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i4c284c0922fbf7e453a8430c",
+     "stock": false,
+     "recorded": null,
+     "reason": "可选",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 3,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au2",
+     "raw": "120 g",
+     "original": "120g",
+     "unit": "g",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 湿木耳 120g",
+     "binding": "5c40b1b01fd29551a01e581e7078d8f5ddf0cd8b74e23346dc2e12d1f9427310"
+    },
+    {
+     "name": "蒜",
+     "ingredient": "http://example.org/ontology/recipe#I06",
+     "stock": false,
+     "recorded": null,
+     "reason": "区间",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 4,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au3",
+     "raw": "2–3 个",
+     "original": "2-3个",
+     "unit": "个",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "蒜瓣 2-3个",
+     "binding": "9e3e649dce4520605d0dfbc97d20f7921440a1885f95d4eb395bc58059529e84"
+    },
+    {
+     "name": "小米辣",
+     "ingredient": "http://example.org/ontology/recipe#I35",
+     "stock": false,
+     "recorded": null,
+     "reason": "计件或单位未换算",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 5,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au4",
+     "raw": "2 个",
+     "original": "2个",
+     "unit": "个",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "小米辣 2个",
+     "binding": "74189e6a4b6e3dba87e8e7d53bbedb09d9f2f5a517f279e73d01589bd08be3a3"
+    },
+    {
+     "name": "盐",
+     "ingredient": "http://example.org/ontology/recipe#I04",
+     "stock": false,
+     "recorded": null,
+     "unit": "g",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 6,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au5",
+     "raw": "2 g",
+     "original": "2g",
+     "amount": "2",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "g",
+     "evidence": "盐 2g",
+     "binding": "481909114a571d5864cd97519a6a98555545bc42a3f5b5571d3cba0c7a913d18"
+    },
+    {
+     "name": "糖",
+     "ingredient": "http://example.org/ontology/recipe#I24",
+     "stock": false,
+     "recorded": null,
+     "reason": "区间",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 7,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au6",
+     "raw": "5–10 g",
+     "original": "5-10g",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "糖 5-10g",
+     "binding": "f83ba340e39a4fb61b1071e626bff4730f15ea9341a6c71b085dcea8d4c30e4e"
+    },
+    {
+     "name": "生抽",
+     "ingredient": "http://example.org/ontology/recipe/corpus#ic65511411c8e9140e555e0bb",
+     "stock": false,
+     "recorded": null,
+     "unit": "ml",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 8,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au7",
+     "raw": "15 ml",
+     "original": "15ml",
+     "amount": "15",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "ml",
+     "evidence": "生抽 15ml",
+     "binding": "d4dd4c5a8a9262be794207100b30d28128fb789224bbefabc2bf1a4bb6e0a38d"
+    },
+    {
+     "name": "醋",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i6b8cd0a7bf809007610eeb65",
+     "stock": false,
+     "recorded": null,
+     "unit": "ml",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 9,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au8",
+     "raw": "15 ml",
+     "original": "15ml",
+     "amount": "15",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "ml",
+     "evidence": "醋 15ml",
+     "binding": "704deb7436e5b48e28b2f4983b133945a1d6b9d5b9a925160364ab69e0f443ef"
+    },
+    {
+     "name": "香油",
+     "ingredient": "http://example.org/ontology/recipe/corpus#ifd40ea20b8825e4d91f07018",
+     "stock": false,
+     "recorded": null,
+     "unit": "ml",
+     "separate": false,
+     "warning": "名称有歧义，仅记原名，请确认芝麻油或调味油",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 10,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au9",
+     "raw": "5 ml",
+     "original": "5ml",
+     "amount": "5",
+     "optional": false,
+     "stock_note": "未计库存",
+     "original_unit": "ml",
+     "evidence": "香油 5ml",
+     "binding": "652b2a20ca38cedff585fbbb9a1e16f08da4851814b8ea99cd3f2f396b64615d"
+    },
+    {
+     "name": "芥末",
+     "ingredient": "http://example.org/ontology/recipe/corpus#ie430023288c52aa3f736bd7f",
+     "stock": false,
+     "recorded": null,
+     "reason": "可选、定性或约数",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 11,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au10",
+     "raw": "约2厘米",
+     "original": "约2厘米",
+     "unit": "",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 芥末 约2厘米",
+     "binding": "59fe79f66904239380383fb9011ae034e5c98b7463788e94420d2cd2d9c8b7b1"
+    },
+    {
+     "name": "水",
+     "ingredient": "http://example.org/ontology/recipe#I03",
+     "stock": false,
+     "recorded": null,
+     "reason": "定性或约数",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "凉拌木耳",
+     "key": "C9d5b2964d96a",
+     "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+     "derived": false,
+     "line": 12,
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au11",
+     "raw": "泡发约400ml另煮",
+     "original": "泡发约400ml另煮",
+     "unit": "",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "水 泡发约400ml另煮",
+     "binding": "6d0f228facae234719c66a6059698802e437c46fadecb3ef23aedcd259900ef4"
+    }
+   ],
+   "scale": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1"
+  },
+  {
+   "key": "C949bd05cd61f",
+   "title": "羊肉汤",
+   "form": "汤羹",
+   "plans": [
+    {
+     "names": [
+      "锅"
+     ],
+     "complete": false
+    }
+   ],
+   "private": false,
+   "minutes": null,
+   "estimate": 30.0,
+   "steps": [
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+     "key": "C949bd05cd61f",
+     "title": "羊肉汤",
+     "line": 12,
+     "index": 0,
+     "text": "羊肉切长条，大葱切段，另用常温水1000ml与葱和酒同煮羊肉，沸2分钟后捞洗沥干。",
+     "after": [],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs2",
+     "key": "C949bd05cd61f",
+     "title": "羊肉汤",
+     "line": 13,
+     "index": 1,
+     "text": "锅内热油炒肉2分钟至微黄，加入所列开水大火5分钟。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    },
+    {
+     "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs3",
+     "key": "C949bd05cd61f",
+     "title": "羊肉汤",
+     "line": 14,
+     "index": 2,
+     "text": "下盐与白胡椒再滚5分钟，盛出拌香菜与孜然粉。",
+     "after": [
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs2"
+     ],
+     "parallel": [],
+     "order": "directlyPrecedes"
+    }
+   ],
+   "uses": [
+    {
+     "name": "羊肉",
+     "ingredient": "http://example.org/ontology/recipe/corpus#id9714da062cbad986bfb0c04",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 2,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+     "raw": "300 g",
+     "original": "300g",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "羊肉 300g",
+     "binding": "092470033d3f8c0586f79c72e86fcd64b57ae55f7b804ed4d6a837debbce38de"
+    },
+    {
+     "name": "食用油",
+     "ingredient": "http://example.org/ontology/recipe#I01",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 3,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu2",
+     "raw": "10 ml",
+     "original": "10ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "食用油 10ml",
+     "binding": "6001c1bbc5a3d049ed8ba628839ddb60c5c83a5f290f710121aedf68946843c7"
+    },
+    {
+     "name": "料酒",
+     "ingredient": "http://example.org/ontology/recipe/corpus#ifb11b3f8bfc11628432df08b",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": true,
+     "warning": "同名配方分列，库存只记名称，请核对配方",
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 4,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu3",
+     "raw": "20 ml",
+     "original": "20ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "料酒 20ml",
+     "binding": "494973ff644e1bbadaba81f513a3e31073fc1f9dc613cab0f5704d4cde9c615f"
+    },
+    {
+     "name": "大葱",
+     "ingredient": "http://example.org/ontology/recipe/pantry#i6db8ed4f7390bd80",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 5,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu4",
+     "raw": "50 g",
+     "original": "50g",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "大葱 50g",
+     "binding": "70ab065257637886bd3e08073e62b258e10b814201380ce91460a9fb09b86a70"
+    },
+    {
+     "name": "水",
+     "ingredient": "http://example.org/ontology/recipe#I03",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 6,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu5",
+     "raw": "1000 ml",
+     "original": "1000ml",
+     "unit": "ml",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "水 1000ml",
+     "binding": "b585ba02e5dbca9c4ee68989dca2befda0d6395941148ec857b9f46f8dce0653"
+    },
+    {
+     "name": "白胡椒粉",
+     "ingredient": "http://example.org/ontology/recipe#I29",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 7,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu6",
+     "raw": "1 g",
+     "original": "1g",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "白胡椒粉 1g",
+     "binding": "5a1a1c58c355046926430cc7bf1fc761d9bfe7664e5e2f657ea400bd8e3be6db"
+    },
+    {
+     "name": "盐",
+     "ingredient": "http://example.org/ontology/recipe#I04",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 8,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu7",
+     "raw": "5 g",
+     "original": "5g",
+     "unit": "g",
+     "optional": false,
+     "stock_note": "未计库存",
+     "evidence": "盐 5g",
+     "binding": "4a9a23c76ca471af435f089ba12a7eb6906aa8638c9b93b1f6f9733738c0a80a"
+    },
+    {
+     "name": "孜然粉",
+     "ingredient": "http://example.org/ontology/recipe/pantry#i2104a0ad0d59e6de",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 9,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu8",
+     "raw": "1 g",
+     "original": "1g",
+     "unit": "g",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 孜然粉 1g",
+     "binding": "09b8ca940cdd47362ab9fca2d0909bf67b3aa8a14132029b28ff1159b2ce7bc0"
+    },
+    {
+     "name": "香菜",
+     "ingredient": "http://example.org/ontology/recipe/pantry#ic9e242ad4a46ad36",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 10,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu9",
+     "raw": "20 g",
+     "original": "20g",
+     "unit": "g",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 香菜 20g",
+     "binding": "d80ae98086e0249a259e24bb3b5b2a01b1eee28d8db789e2107501abccf03e24"
+    },
+    {
+     "name": "羊杂",
+     "ingredient": "http://example.org/ontology/recipe/corpus#i9027836eedfc8253bcff47cf",
+     "stock": false,
+     "recorded": null,
+     "reason": "份数不确定、可选、缺用量",
+     "separate": false,
+     "date": "2026-12-29",
+     "meal": "晚餐",
+     "title": "羊肉汤",
+     "key": "C949bd05cd61f",
+     "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+     "scale_factor": "1",
+     "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+     "derived": false,
+     "line": 11,
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu10",
+     "raw": "用量未知",
+     "original": "用量未知",
+     "unit": "",
+     "optional": true,
+     "stock_note": "未计库存",
+     "evidence": "可选或替代 · 羊杂 未列独立量",
+     "binding": "a520db3a149788847ce458e8c3c4ee6b48e807544fd6b18d7d869652b8d06262"
+    }
+   ],
+   "scale": "原方份数未知，未折算 · 原谱 × 1 待核"
+  }
+ ],
+ "phases": [
+  "前置提醒",
+  "洗切分装",
+  "设备与下锅",
+  "临上桌"
+ ],
+ "preparation": [
+  {
+   "id": "d45b98e2c29e4b4345beeb736298286a9497c1824302aa0d605a1bb654c7a82a",
+   "done": false,
+   "portions": [
+    "9b2138789465387a7206e2e8ad3beb27e352e8b0b1fbb360b1fb9f161399ac67"
+   ],
+   "completed": [],
+   "label": "葱 · 葱花 · 即食，未预洗时先用流水洗净，单份处理",
+   "parts": [
+    {
+     "name": "葱",
+     "cut": "葱花",
+     "group": "即食",
+     "step": "http://example.org/ontology/recipe#R42_S04",
+     "line": 48,
+     "source": {
+      "name": "葱",
+      "ingredient": "http://example.org/ontology/recipe#I43",
+      "stock": false,
+      "recorded": null,
+      "reason": "计件或单位未换算",
+      "separate": false,
+      "date": "2026-12-29",
+      "meal": "晚餐",
+      "title": "白灼虾",
+      "key": "R42",
+      "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+      "scale_factor": "1",
+      "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+      "derived": false,
+      "line": 30,
+      "usage": "http://example.org/ontology/recipe#R42_U30",
+      "raw": "1 根",
+      "original": "- 葱 一根",
+      "unit": "根",
+      "optional": false,
+      "stock_note": "未计库存",
+      "evidence": "- 葱 一根",
+      "binding": "44e01383fe57defaef4e4042009c259a84efef52a1c48e0eef5c4230e61407f5"
+     },
+     "movable": true
+    }
+   ],
+   "excluded": [],
+   "executable": [
+    "44e01383fe57defaef4e4042009c259a84efef52a1c48e0eef5c4230e61407f5"
+   ],
+   "note": "",
+   "merge_opportunity": false,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  },
+  {
+   "id": "a767179c0db371c7c921d4af05e54bd0031c1b4cdb5b7531738129f519c9d7b9",
+   "done": false,
+   "portions": [
+    "72cc102aee092384807575c6206cb0b0975eba7ee5ea86ef1a8d3c181b74312c"
+   ],
+   "completed": [],
+   "label": "姜 · 片 · 待加热，未预洗时先用流水洗净，单份处理",
+   "parts": [
+    {
+     "name": "姜",
+     "cut": "片",
+     "group": "待加热",
+     "step": "http://example.org/ontology/recipe#R42_S01",
+     "line": 43,
+     "source": {
+      "name": "姜",
+      "ingredient": "http://example.org/ontology/recipe#I17",
+      "stock": false,
+      "recorded": null,
+      "reason": "计件或单位未换算",
+      "separate": false,
+      "date": "2026-12-29",
+      "meal": "晚餐",
+      "title": "白灼虾",
+      "key": "R42",
+      "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+      "scale_factor": "1",
+      "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+      "derived": false,
+      "line": 31,
+      "usage": "http://example.org/ontology/recipe#R42_U31",
+      "raw": "1 块",
+      "original": "- 姜 一块",
+      "unit": "块",
+      "optional": false,
+      "stock_note": "未计库存",
+      "evidence": "- 姜 一块",
+      "binding": "cca96dfc868b3ce9424e85d2500c844189c421ec210911965c784ab752e710fa"
+     },
+     "movable": true
+    }
+   ],
+   "excluded": [],
+   "executable": [
+    "cca96dfc868b3ce9424e85d2500c844189c421ec210911965c784ab752e710fa"
+   ],
+   "note": "",
+   "merge_opportunity": false,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  },
+  {
+   "id": "fe55e5552d850e478affa5c7af0c9458ac839fb6f04c02bdbf65a0fe15f9cc5f",
+   "done": false,
+   "portions": [
+    "706aa343b3ee2037bed35f3b002c57b36d2f864dbb6848ee3dc827b61bdceea3"
+   ],
+   "completed": [],
+   "label": "洋葱 · 小块 · 待加热，未预洗时先用流水洗净，单份处理",
+   "parts": [
+    {
+     "name": "洋葱",
+     "cut": "小块",
+     "group": "待加热",
+     "step": "http://example.org/ontology/recipe#R42_S01",
+     "line": 43,
+     "source": {
+      "name": "洋葱",
+      "ingredient": "http://example.org/ontology/recipe#I20",
+      "stock": false,
+      "recorded": null,
+      "reason": "计件或单位未换算",
+      "separate": false,
+      "date": "2026-12-29",
+      "meal": "晚餐",
+      "title": "白灼虾",
+      "key": "R42",
+      "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+      "scale_factor": "1",
+      "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+      "derived": false,
+      "line": 32,
+      "usage": "http://example.org/ontology/recipe#R42_U32",
+      "raw": "1 头",
+      "original": "- 洋葱 一头",
+      "unit": "头",
+      "optional": false,
+      "stock_note": "未计库存",
+      "evidence": "- 洋葱 一头",
+      "binding": "34e7fecff9cf95696cfd26d6ef448dd5bcf3a0b2cc477a6e6043eea2bbe9aa1b"
+     },
+     "movable": true
+    }
+   ],
+   "excluded": [],
+   "executable": [
+    "34e7fecff9cf95696cfd26d6ef448dd5bcf3a0b2cc477a6e6043eea2bbe9aa1b"
+   ],
+   "note": "",
+   "merge_opportunity": false,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  },
+  {
+   "id": "4884ba083d5a63986aa70fec54806cd6b41579462f753cf458f48bf5bf006484",
+   "done": false,
+   "portions": [
+    "961b9e48f08b2509d7fa26063ee9e278ebdf6a47beb9a571ceb8d167cbcc9726"
+   ],
+   "completed": [],
+   "label": "蒜 · 碎 · 即食，未预洗时先用流水洗净，单份处理",
+   "parts": [
+    {
+     "name": "蒜",
+     "cut": "碎",
+     "group": "即食",
+     "step": "http://example.org/ontology/recipe#R42_S04",
+     "line": 48,
+     "source": {
+      "name": "蒜",
+      "ingredient": "http://example.org/ontology/recipe#I06",
+      "stock": false,
+      "recorded": null,
+      "reason": "区间",
+      "separate": false,
+      "date": "2026-12-29",
+      "meal": "晚餐",
+      "title": "白灼虾",
+      "key": "R42",
+      "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+      "scale_factor": "1",
+      "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+      "derived": false,
+      "line": 33,
+      "usage": "http://example.org/ontology/recipe#R42_U33",
+      "raw": "5–8 瓣",
+      "original": "- 蒜 5-8 瓣",
+      "unit": "瓣",
+      "optional": false,
+      "stock_note": "未计库存",
+      "evidence": "- 蒜 5-8 瓣",
+      "binding": "07b38f99083e2e250de3e05c0c659795afebf915d7b3339b75e4adb1bb7fd6b0"
+     },
+     "movable": true
+    }
+   ],
+   "excluded": [
+    {
+     "key": "C9d5b2964d96a",
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+     "title": "凉拌木耳",
+     "status": "待核"
+    }
+   ],
+   "executable": [
+    "07b38f99083e2e250de3e05c0c659795afebf915d7b3339b75e4adb1bb7fd6b0"
+   ],
+   "note": "凉拌木耳 待核，暂不处理",
+   "merge_opportunity": true,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  },
+  {
+   "id": "a8c5fb6052dbf5d37dbc9368450b417b3258d550ef34530d34d06c52c6b34210",
+   "done": false,
+   "portions": [
+    "f0e6246a299b0480dcafceff1d6a209a1d2895c5336a15573c2e2245ce78ebba"
+   ],
+   "completed": [],
+   "label": "茄子 · 菱形块 · 待加热，未预洗时先用流水洗净，单份处理",
+   "parts": [
+    {
+     "name": "茄子",
+     "cut": "菱形块",
+     "group": "待加热",
+     "step": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+     "line": 12,
+     "source": {
+      "name": "茄子",
+      "ingredient": "http://example.org/ontology/recipe/pantry#i201ef732defdf752",
+      "stock": false,
+      "recorded": null,
+      "reason": "份数不确定、计件或单位未换算",
+      "separate": false,
+      "date": "2026-12-29",
+      "meal": "晚餐",
+      "title": "炒茄子",
+      "key": "C51a4793a1e08",
+      "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+      "scale_factor": "1",
+      "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+      "derived": false,
+      "line": 2,
+      "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u1",
+      "raw": "1.8 个",
+      "original": "1.8个",
+      "unit": "个",
+      "optional": false,
+      "stock_note": "未计库存",
+      "evidence": "茄子 1.8个",
+      "binding": "9f15baa520b9839a5caf0fb78cf909d559185ca5d5ed3da16530273d4b1b2779"
+     },
+     "movable": true
+    }
+   ],
+   "excluded": [],
+   "executable": [
+    "9f15baa520b9839a5caf0fb78cf909d559185ca5d5ed3da16530273d4b1b2779"
+   ],
+   "note": "",
+   "merge_opportunity": false,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  },
+  {
+   "id": null,
+   "done": false,
+   "portions": [],
+   "completed": [],
+   "label": "大葱 · 段 · 待加热",
+   "parts": [],
+   "excluded": [
+    {
+     "key": "C949bd05cd61f",
+     "step": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+     "title": "羊肉汤",
+     "status": "待核"
+    }
+   ],
+   "executable": [],
+   "note": "羊肉汤 待核，暂不处理",
+   "merge_opportunity": false,
+   "executable_merge": false,
+   "merged": false,
+   "phase": 1
+  }
+ ],
+ "order": [
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "line": 13,
+   "index": 0,
+   "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+   "after": [],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "45分钟",
+     "clause": "木耳泡",
+     "low": 2700.0,
+     "high": 2700.0,
+     "kind": "提前",
+     "action": "泡",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 2,
+   "lead": 2700.0,
+   "phase": 0,
+   "seq": 1,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S01",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 43,
+   "index": 0,
+   "text": "1. 洋葱切小块，姜切片，平铺平底锅。",
+   "after": [],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 1,
+   "seq": 2,
+   "prep": [
+    "a767179c0db371c7c921d4af05e54bd0031c1b4cdb5b7531738129f519c9d7b9",
+    "fe55e5552d850e478affa5c7af0c9458ac839fb6f04c02bdbf65a0fe15f9cc5f"
+   ],
+   "task": "e2ee1ffdcb9f3da507300853f16a140e5523164f804e247479e3cfceae8c80d9",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S02",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 44,
+   "index": 1,
+   "text": "2. 活虾冲洗一下（去除虾线、剪刀减掉虾腿虾须子都是可选操作），控水，铺在平底锅的洋葱、姜片之上。",
+   "after": [
+    "http://example.org/ontology/recipe#R42_S01"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 1,
+   "seq": 3,
+   "prep": [],
+   "task": "f9af2d28579ef4cc91b3d871716ca05f1ceb577dbc136d219e24cf67636510ad",
+   "done": false,
+   "instruction": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。 仅完成其余安全操作。"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S03",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 45,
+   "index": 2,
+   "text": "3. 锅内倒入料酒，盖上锅盖，中火 1 分钟，小火 5 分钟，关火 5 分钟。",
+   "after": [
+    "http://example.org/ontology/recipe#R42_S02"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "平底锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "1分钟",
+     "clause": "中火",
+     "low": 60.0,
+     "high": 60.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    },
+    {
+     "raw": "5分钟",
+     "clause": "小火",
+     "low": 300.0,
+     "high": 300.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    },
+    {
+     "raw": "5分钟",
+     "clause": "关火",
+     "low": 300.0,
+     "high": 300.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 4,
+   "prep": [],
+   "task": "96734bca0e00feec7547ca940fda14ff8f032a875a3bacade35d1e7922b294a1",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S04",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 48,
+   "index": 3,
+   "text": "  - 葱切成葱花、蒜切碎、倒入酱油、芝麻、香醋，搅拌之。",
+   "after": [],
+   "parallel": [
+    [
+     46,
+     "4. 和上一步并行操作，制作蘸料："
+    ]
+   ],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 2,
+   "alongside": "http://example.org/ontology/recipe#R42_S03",
+   "seq": 5,
+   "prep": [
+    "d45b98e2c29e4b4345beeb736298286a9497c1824302aa0d605a1bb654c7a82a",
+    "4884ba083d5a63986aa70fec54806cd6b41579462f753cf458f48bf5bf006484"
+   ],
+   "task": "8822f3fdaf8aeae996ecb51915db53579eb76f2956c8cadffa3e66497bd65412",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S05",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 49,
+   "index": 4,
+   "text": "  - 油烧热，淋入蘸料。",
+   "after": [
+    "http://example.org/ontology/recipe#R42_S04"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "另锅待核"
+   ],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 6,
+   "prep": [],
+   "task": "71d9ce428e6a72009391e6dbb14f4cb9e40e8a435f1b468f0a87faafc7f73cb8",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe#R42_S06",
+   "key": "R42",
+   "title": "白灼虾",
+   "line": 51,
+   "index": 5,
+   "text": "5. 虾出锅，用干净的盘子装好。",
+   "after": [
+    "http://example.org/ontology/recipe#R42_S03"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 0,
+   "lead": 0,
+   "phase": 3,
+   "seq": 7,
+   "prep": [],
+   "task": "60ebe12821b66ce995cd1a43bc067f35b6079477d15ca69efa522569fdf71a2b",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+   "key": "C51a4793a1e08",
+   "title": "炒茄子",
+   "line": 12,
+   "index": 0,
+   "text": "茄子洗切菱形块，可备葱花、切八角，选肉末则先中火油炒变色盛出。",
+   "after": [],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 1,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 8,
+   "prep": [
+    "a8c5fb6052dbf5d37dbc9368450b417b3258d550ef34530d34d06c52c6b34210"
+   ],
+   "task": "f5eda758416339d350d2bc654249221fec29c317abc431c40c45d273c8f9f409",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+   "key": "C51a4793a1e08",
+   "title": "炒茄子",
+   "line": 13,
+   "index": 1,
+   "text": "锅内热油六成可放八角虾皮葱花，九成下茄炒约40秒，添酱油。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "40秒",
+     "clause": "九成下茄炒约",
+     "low": 40.0,
+     "high": 40.0,
+     "kind": "动手",
+     "action": "",
+     "conditional": true
+    }
+   ],
+   "order_in_meal": 1,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 9,
+   "prep": [],
+   "task": "2dcee759398d627edddc21314e97079e73a44e4e2ecf8443576906213d0e7416",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+   "key": "C51a4793a1e08",
+   "title": "炒茄子",
+   "line": 14,
+   "index": 2,
+   "text": "半软后回肉快炒，可加糖醋，全部变软变色盛出。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 1,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 10,
+   "prep": [],
+   "task": "ccaa8295009171f9e9d91c74dd7e4b8971ac5794ae1a3325c0c9ff6e461bb63b",
+   "done": false,
+   "instruction": "按原步骤，已分装的食材勿重复处理"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "line": 14,
+   "index": 1,
+   "text": "锅中水沸放木耳大火煮1.5至2分钟，切碎蒜椒，加盐糖、生抽醋、香油和芥末调汁。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "1.5至2分钟",
+     "clause": "锅中水沸放木耳大火煮",
+     "low": 90.0,
+     "high": 120.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 2,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 11,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3",
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "line": 15,
+   "index": 2,
+   "text": "木耳沥水后入碗拌匀。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [],
+   "alternative": false,
+   "durations": [],
+   "order_in_meal": 2,
+   "lead": 0,
+   "phase": 3,
+   "seq": 12,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+   "key": "C949bd05cd61f",
+   "title": "羊肉汤",
+   "line": 12,
+   "index": 0,
+   "text": "羊肉切长条，大葱切段，另用常温水1000ml与葱和酒同煮羊肉，沸2分钟后捞洗沥干。",
+   "after": [],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "2分钟",
+     "clause": "沸",
+     "low": 120.0,
+     "high": 120.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 3,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 13,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs2",
+   "key": "C949bd05cd61f",
+   "title": "羊肉汤",
+   "line": 13,
+   "index": 1,
+   "text": "锅内热油炒肉2分钟至微黄，加入所列开水大火5分钟。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "2分钟",
+     "clause": "锅内热油炒肉",
+     "low": 120.0,
+     "high": 120.0,
+     "kind": "动手",
+     "action": "",
+     "conditional": false
+    },
+    {
+     "raw": "5分钟",
+     "clause": "加入所列开水大火",
+     "low": 300.0,
+     "high": 300.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 3,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 14,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  },
+  {
+   "id": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs3",
+   "key": "C949bd05cd61f",
+   "title": "羊肉汤",
+   "line": 14,
+   "index": 2,
+   "text": "下盐与白胡椒再滚5分钟，盛出拌香菜与孜然粉。",
+   "after": [
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs2"
+   ],
+   "parallel": [],
+   "order": "directlyPrecedes",
+   "devices": [
+    "通用灶",
+    "锅"
+   ],
+   "alternative": false,
+   "durations": [
+    {
+     "raw": "5分钟",
+     "clause": "下盐与白胡椒再滚",
+     "low": 300.0,
+     "high": 300.0,
+     "kind": "等待",
+     "action": "",
+     "conditional": false
+    }
+   ],
+   "order_in_meal": 3,
+   "lead": 0,
+   "phase": 2,
+   "burner": 1,
+   "seq": 15,
+   "prep": [],
+   "task": null,
+   "done": false,
+   "instruction": "待核，先查看本菜食材或熟制条件"
+  }
+ ],
+ "cuts": [
+  {
+   "name": "葱",
+   "cut": "葱花",
+   "group": "即食",
+   "step": "http://example.org/ontology/recipe#R42_S04",
+   "line": 48,
+   "source": {
+    "name": "葱",
+    "ingredient": "http://example.org/ontology/recipe#I43",
+    "stock": false,
+    "recorded": null,
+    "reason": "计件或单位未换算",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "白灼虾",
+    "key": "R42",
+    "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+    "derived": false,
+    "line": 30,
+    "usage": "http://example.org/ontology/recipe#R42_U30",
+    "raw": "1 根",
+    "original": "- 葱 一根",
+    "unit": "根",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "- 葱 一根",
+    "binding": "44e01383fe57defaef4e4042009c259a84efef52a1c48e0eef5c4230e61407f5"
+   },
+   "movable": true
+  },
+  {
+   "name": "姜",
+   "cut": "片",
+   "group": "待加热",
+   "step": "http://example.org/ontology/recipe#R42_S01",
+   "line": 43,
+   "source": {
+    "name": "姜",
+    "ingredient": "http://example.org/ontology/recipe#I17",
+    "stock": false,
+    "recorded": null,
+    "reason": "计件或单位未换算",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "白灼虾",
+    "key": "R42",
+    "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+    "derived": false,
+    "line": 31,
+    "usage": "http://example.org/ontology/recipe#R42_U31",
+    "raw": "1 块",
+    "original": "- 姜 一块",
+    "unit": "块",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "- 姜 一块",
+    "binding": "cca96dfc868b3ce9424e85d2500c844189c421ec210911965c784ab752e710fa"
+   },
+   "movable": true
+  },
+  {
+   "name": "洋葱",
+   "cut": "小块",
+   "group": "待加热",
+   "step": "http://example.org/ontology/recipe#R42_S01",
+   "line": 43,
+   "source": {
+    "name": "洋葱",
+    "ingredient": "http://example.org/ontology/recipe#I20",
+    "stock": false,
+    "recorded": null,
+    "reason": "计件或单位未换算",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "白灼虾",
+    "key": "R42",
+    "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+    "derived": false,
+    "line": 32,
+    "usage": "http://example.org/ontology/recipe#R42_U32",
+    "raw": "1 头",
+    "original": "- 洋葱 一头",
+    "unit": "头",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "- 洋葱 一头",
+    "binding": "34e7fecff9cf95696cfd26d6ef448dd5bcf3a0b2cc477a6e6043eea2bbe9aa1b"
+   },
+   "movable": true
+  },
+  {
+   "name": "蒜",
+   "cut": "碎",
+   "group": "即食",
+   "step": "http://example.org/ontology/recipe#R42_S04",
+   "line": 48,
+   "source": {
+    "name": "蒜",
+    "ingredient": "http://example.org/ontology/recipe#I06",
+    "stock": false,
+    "recorded": null,
+    "reason": "区间",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "白灼虾",
+    "key": "R42",
+    "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+    "derived": false,
+    "line": 33,
+    "usage": "http://example.org/ontology/recipe#R42_U33",
+    "raw": "5–8 瓣",
+    "original": "- 蒜 5-8 瓣",
+    "unit": "瓣",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "- 蒜 5-8 瓣",
+    "binding": "07b38f99083e2e250de3e05c0c659795afebf915d7b3339b75e4adb1bb7fd6b0"
+   },
+   "movable": true
+  },
+  {
+   "name": "茄子",
+   "cut": "菱形块",
+   "group": "待加热",
+   "step": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+   "line": 12,
+   "source": {
+    "name": "茄子",
+    "ingredient": "http://example.org/ontology/recipe/pantry#i201ef732defdf752",
+    "stock": false,
+    "recorded": null,
+    "reason": "份数不确定、计件或单位未换算",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "炒茄子",
+    "key": "C51a4793a1e08",
+    "basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "原方 1–2 人份，区间未折算 · 原谱 × 1 待核",
+    "derived": false,
+    "line": 2,
+    "usage": "http://example.org/ontology/recipe/corpus#C51a4793a1e08u1",
+    "raw": "1.8 个",
+    "original": "1.8个",
+    "unit": "个",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "茄子 1.8个",
+    "binding": "9f15baa520b9839a5caf0fb78cf909d559185ca5d5ed3da16530273d4b1b2779"
+   },
+   "movable": true
+  },
+  {
+   "name": "蒜",
+   "cut": "碎",
+   "group": "即食",
+   "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+   "line": 14,
+   "source": {
+    "name": "蒜",
+    "ingredient": "http://example.org/ontology/recipe#I06",
+    "stock": false,
+    "recorded": null,
+    "reason": "区间",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "凉拌木耳",
+    "key": "C9d5b2964d96a",
+    "basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "合餐 2 人，非汤需求 ÷ 3，至少一份原谱 · 原方 1 人份 × 1",
+    "derived": false,
+    "line": 4,
+    "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au3",
+    "raw": "2–3 个",
+    "original": "2-3个",
+    "unit": "个",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "蒜瓣 2-3个",
+    "binding": "9e3e649dce4520605d0dfbc97d20f7921440a1885f95d4eb395bc58059529e84"
+   },
+   "movable": true
+  },
+  {
+   "name": "羊肉",
+   "cut": "条",
+   "group": "生肉",
+   "step": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+   "line": 12,
+   "source": {
+    "name": "羊肉",
+    "ingredient": "http://example.org/ontology/recipe/corpus#id9714da062cbad986bfb0c04",
+    "stock": false,
+    "recorded": null,
+    "reason": "份数不确定",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "羊肉汤",
+    "key": "C949bd05cd61f",
+    "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+    "derived": false,
+    "line": 2,
+    "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+    "raw": "300 g",
+    "original": "300g",
+    "unit": "g",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "羊肉 300g",
+    "binding": "092470033d3f8c0586f79c72e86fcd64b57ae55f7b804ed4d6a837debbce38de"
+   },
+   "movable": false
+  },
+  {
+   "name": "大葱",
+   "cut": "段",
+   "group": "待加热",
+   "step": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+   "line": 12,
+   "source": {
+    "name": "大葱",
+    "ingredient": "http://example.org/ontology/recipe/pantry#i6db8ed4f7390bd80",
+    "stock": false,
+    "recorded": null,
+    "reason": "份数不确定",
+    "separate": false,
+    "date": "2026-12-29",
+    "meal": "晚餐",
+    "title": "羊肉汤",
+    "key": "C949bd05cd61f",
+    "basis": "原方份数未知，未折算 · 原谱 × 1 待核 · 此项列原量未合计",
+    "scale_factor": "1",
+    "scale_basis": "原方份数未知，未折算 · 原谱 × 1 待核",
+    "derived": false,
+    "line": 5,
+    "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu4",
+    "raw": "50 g",
+    "original": "50g",
+    "unit": "g",
+    "optional": false,
+    "stock_note": "未计库存",
+    "evidence": "大葱 50g",
+    "binding": "70ab065257637886bd3e08073e62b258e10b814201380ce91460a9fb09b86a70"
+   },
+   "movable": true
+  }
+ ],
+ "refused": [
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "葱",
+     "葱花"
+    ],
+    [
+     "茄子",
+     "菱形块"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "葱",
+     "葱花"
+    ],
+    [
+     "蒜",
+     "碎"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "葱",
+     "葱花"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "葱",
+     "葱花"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "姜",
+     "片"
+    ],
+    [
+     "茄子",
+     "菱形块"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "姜",
+     "片"
+    ],
+    [
+     "蒜",
+     "碎"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "姜",
+     "片"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "姜",
+     "片"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "洋葱",
+     "小块"
+    ],
+    [
+     "茄子",
+     "菱形块"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "洋葱",
+     "小块"
+    ],
+    [
+     "蒜",
+     "碎"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "洋葱",
+     "小块"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S01",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "洋葱",
+     "小块"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "蒜",
+     "碎"
+    ],
+    [
+     "茄子",
+     "菱形块"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "蒜",
+     "碎"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe#R42_S04",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "蒜",
+     "碎"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "茄子",
+     "菱形块"
+    ],
+    [
+     "蒜",
+     "碎"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "茄子",
+     "菱形块"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同"
+   ],
+   "cuts": [
+    [
+     "茄子",
+     "菱形块"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同",
+    "依赖、可选或分量不明"
+   ],
+   "cuts": [
+    [
+     "蒜",
+     "碎"
+    ],
+    [
+     "羊肉",
+     "条"
+    ]
+   ]
+  },
+  {
+   "pair": [
+    "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+    "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+   ],
+   "reasons": [
+    "不同食材",
+    "切法不同",
+    "卫生分区不同"
+   ],
+   "cuts": [
+    [
+     "蒜",
+     "碎"
+    ],
+    [
+     "大葱",
+     "段"
+    ]
+   ]
+  }
+ ],
+ "opportunities": [
+  {
+   "host": "http://example.org/ontology/recipe#R42_S03",
+   "task": "http://example.org/ontology/recipe#R42_S04",
+   "evidence": [
+    [
+     46,
+     "4. 和上一步并行操作，制作蘸料："
+    ]
+   ],
+   "note": "原文明确并行。仅在等候时依次动手，火候优先，来不及则顺延。",
+   "preview_only": false
+  },
+  {
+   "host": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+   "task": "http://example.org/ontology/recipe#R42_S01",
+   "evidence": [
+    [
+     13,
+     "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。"
+    ]
+   ],
+   "note": "仅在明确等待段穿插下一项，先清洁，需照看时顺延。",
+   "preview_only": true
+  }
+ ],
+ "resources": [
+  {
+   "resource": [
+    "通用灶"
+   ],
+   "first": "http://example.org/ontology/recipe#R42_S03",
+   "next": "http://example.org/ontology/recipe#R42_S05",
+   "note": "共用器具或单灶，顺延至释放后"
+  },
+  {
+   "resource": "锅",
+   "first": "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+   "next": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+   "note": "共用器具，等前菜释放并清洁后再用"
+  },
+  {
+   "resource": "锅",
+   "first": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+   "next": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+   "note": "共用器具，等前菜释放并清洁后再用"
+  }
+ ],
+ "time": {
+  "window_minutes": 40,
+  "hands_lower_seconds": 120.0,
+  "elapsed_lower_seconds": 2790.0,
+  "stove_load_seconds": 1290.0,
+  "device_load_seconds": {
+   "平底锅": 360.0,
+   "另锅待核": 0.0,
+   "锅": 930.0
+  },
+  "conflict": true,
+  "unknown": [
+   "http://example.org/ontology/recipe#R42_S01",
+   "http://example.org/ontology/recipe#R42_S02",
+   "http://example.org/ontology/recipe#R42_S04",
+   "http://example.org/ontology/recipe#R42_S05",
+   "http://example.org/ontology/recipe#R42_S06",
+   "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+   "http://example.org/ontology/recipe/corpus#C51a4793a1e08s2",
+   "http://example.org/ontology/recipe/corpus#C51a4793a1e08s3",
+   "http://example.org/ontology/recipe/corpus#C9d5b2964d96as3"
+  ],
+  "note": "仅计可辨认的明确时长下限，含原方案待核或阻断步骤。未标时动作只排序，不能推断能否准时开饭。"
+ },
+ "waits": [
+  {
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "line": 13,
+   "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+   "seconds": 2700.0,
+   "conditional": false,
+   "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+   "conflict": true,
+   "blocked": false,
+   "pending": true
+  }
+ ],
+ "questions": [
+  {
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "binding": "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8",
+   "name": "干木耳",
+   "id": "0f3883ffb38677cadb601cf53776a8a41733043961af094bc7022a7847b78523",
+   "kind": "熟透",
+   "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+   "line": 14,
+   "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+   "sources": [
+    "ear"
+   ],
+   "options": [
+    "已核实本步木耳彻底熟透后才冷拌"
+   ],
+   "answer": null,
+   "prompt": "凉拌木耳 L14 仅有短时焯煮。须核实木耳内部彻底熟透后才可冷拌，不能仅按分钟判断。"
+  },
+  {
+   "id": "092470033d3f8c0586f79c72e86fcd64b57ae55f7b804ed4d6a837debbce38de",
+   "kind": "初态",
+   "key": "C949bd05cd61f",
+   "title": "羊肉汤",
+   "name": "羊肉",
+   "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+   "line": 2,
+   "options": [
+    "鲜或已解冻",
+    "冷冻"
+   ],
+   "prompt": "是否需要预留冷藏解冻时间？",
+   "answer": null
+  }
+ ],
+ "holds": [],
+ "reminders": [
+  {
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "binding": "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8",
+   "name": "干木耳",
+   "line": 2,
+   "message": "先洗净再少量现泡，冷水不超过2小时，温水不超过1小时，尽快熟制，不建议隔夜。",
+   "sources": [
+    "ear",
+    "earSoak"
+   ],
+   "steps": []
+  }
+ ],
+ "issues": [],
+ "overrides": [
+  {
+   "key": "R42",
+   "title": "白灼虾",
+   "step": "http://example.org/ontology/recipe#R42_S02",
+   "line": 44,
+   "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+   "sources": [
+    "clean"
+   ]
+  }
+ ],
+ "blocked": [],
+ "pending": [
+  "C949bd05cd61f",
+  "C9d5b2964d96a"
+ ],
+ "cleaning": "即食与待加热分板分盘。接触生肉禽蛋或水产后洗手，清洁刀、板、台面和容器再换组。",
+ "knowledge": {
+  "R42": {
+   "issues": [],
+   "holds": [],
+   "ear_evidence": {},
+   "questions": [],
+   "reminders": [],
+   "profiles": {
+    "41585b6be51c1fb9c18ad92145f62c894c8f9124eb8b1711a3c6df9944e94894": {
+     "name": "虾",
+     "group": "生水产",
+     "initial": "鲜活或冷冻",
+     "target": "待熟制",
+     "condition": "冷冻时冷藏解冻，按包装核实",
+     "risk": "生汁污染",
+     "action": "http://example.org/ontology/recipe/prep#分板",
+     "sources": [
+      "clean",
+      "sea"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_虾"
+    },
+    "44e01383fe57defaef4e4042009c259a84efef52a1c48e0eef5c4230e61407f5": {
+     "name": "葱",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_葱"
+    },
+    "cca96dfc868b3ce9424e85d2500c844189c421ec210911965c784ab752e710fa": {
+     "name": "姜",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_姜"
+    },
+    "34e7fecff9cf95696cfd26d6ef448dd5bcf3a0b2cc477a6e6043eea2bbe9aa1b": {
+     "name": "洋葱",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_洋葱"
+    },
+    "07b38f99083e2e250de3e05c0c659795afebf915d7b3339b75e4adb1bb7fd6b0": {
+     "name": "蒜",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_蒜"
+    }
+   },
+   "cards": [
+    {
+     "name": "虾",
+     "title": "白灼虾",
+     "line": "58",
+     "tip": "这份平底锅做法起步避开大火防糊底。",
+     "key": "R42",
+     "evidence": "  - 开始不能大火、防止糊底。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE/%E7%99%BD%E7%81%BC%E8%99%BE.md#L58"
+    },
+    {
+     "name": "葱",
+     "title": "白灼虾",
+     "line": "48",
+     "tip": "做蘸汁时可切葱花，与酱油、芝麻、香醋拌匀。",
+     "key": "R42",
+     "evidence": "  - 葱切成葱花、蒜切碎、倒入酱油、芝麻、香醋，搅拌之。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE/%E7%99%BD%E7%81%BC%E8%99%BE.md#L48"
+    },
+    {
+     "name": "姜",
+     "title": "清蒸鲈鱼",
+     "line": "10",
+     "tip": "蒸鱼时可把姜分切成片和丝，分别备好。",
+     "key": "C547705f2774c",
+     "evidence": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC.md#L1-L56"
+    },
+    {
+     "name": "洋葱",
+     "title": "白灼虾",
+     "line": "43",
+     "tip": "切小块与姜片一起铺在平底锅底。",
+     "key": "R42",
+     "evidence": "1. 洋葱切小块，姜切片，平铺平底锅。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E7%99%BD%E7%81%BC%E8%99%BE/%E7%99%BD%E7%81%BC%E8%99%BE.md#L43"
+    },
+    {
+     "name": "蒜",
+     "title": "蒜苔炒肉末",
+     "line": "9",
+     "tip": "这道炒菜用拍碎后切末的蒜。",
+     "key": "Cc76a2b7f954a",
+     "evidence": "蒜苔约190g切5厘米段，肉约20g依原做法切丝，蒜拍碎切末。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%92%9C%E8%8B%94%E7%82%92%E8%82%89%E6%9C%AB.md#L1-L46"
+    }
+   ],
+   "overrides": [
+    {
+     "key": "R42",
+     "title": "白灼虾",
+     "step": "http://example.org/ontology/recipe#R42_S02",
+     "line": 44,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ]
+  },
+  "C51a4793a1e08": {
+   "issues": [],
+   "holds": [],
+   "ear_evidence": {},
+   "questions": [],
+   "reminders": [],
+   "profiles": {
+    "9f15baa520b9839a5caf0fb78cf909d559185ca5d5ed3da16530273d4b1b2779": {
+     "name": "茄子",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_茄子"
+    },
+    "a1369d079c0ef177ea26ea0ac94460d7fd4a9d305573894475f12281b5d737bc": {
+     "name": "香葱",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_香葱"
+    },
+    "e6a7e029db467f5b1f9d8f7459c421b8d2e11d57159282b39dfe20a3779027c4": {
+     "name": "肉末",
+     "group": "生肉",
+     "initial": "鲜冷藏或冷冻",
+     "target": "待熟制",
+     "condition": "未熟制，冷冻时先冷藏解冻",
+     "risk": "生汁污染",
+     "action": "http://example.org/ontology/recipe/prep#分板",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_肉末"
+    }
+   },
+   "cards": [
+    {
+     "name": "茄子",
+     "title": "烤茄子",
+     "line": "9",
+     "tip": "擦干后用叉子扎孔再抹油。",
+     "key": "C6573f2eb3d7f",
+     "evidence": "酱油、孜然、盐、蒜蓉和椒碎拌匀，约200g茄子洗干擦净，叉扎4至8下，抹15至25ml油。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/vegetable_dish/%E7%83%A4%E8%8C%84%E5%AD%90/%E7%83%A4%E8%8C%84%E5%AD%90.md#L1-L57"
+    },
+    {
+     "name": "香葱",
+     "title": "清蒸鲈鱼",
+     "line": "10",
+     "tip": "葱白切段，葱绿切丝，葱丝浸冷水。",
+     "key": "C547705f2774c",
+     "evidence": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/aquatic/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B2%88%E9%B1%BC.md#L1-L56"
+    }
+   ],
+   "overrides": []
+  },
+  "C9d5b2964d96a": {
+   "issues": [],
+   "holds": [],
+   "ear_evidence": {
+    "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8": [
+     {
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+      "line": 13,
+      "parents": [],
+      "action": "泡",
+      "clause": "木耳泡45分钟",
+      "boiling": false,
+      "low": 2700.0,
+      "high": 2700.0,
+      "certain": true,
+      "mode": "未知",
+      "limit": null
+     },
+     {
+      "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "line": 14,
+      "parents": [
+       "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1"
+      ],
+      "action": "煮",
+      "clause": "锅中水沸放木耳大火煮1.5至2分钟",
+      "boiling": true,
+      "low": 90.0,
+      "high": 120.0,
+      "certain": true
+     }
+    ]
+   },
+   "questions": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "binding": "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8",
+     "name": "干木耳",
+     "id": "0f3883ffb38677cadb601cf53776a8a41733043961af094bc7022a7847b78523",
+     "kind": "熟透",
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+     "line": 14,
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+     "sources": [
+      "ear"
+     ],
+     "options": [
+      "已核实本步木耳彻底熟透后才冷拌"
+     ],
+     "answer": null,
+     "prompt": "凉拌木耳 L14 仅有短时焯煮。须核实木耳内部彻底熟透后才可冷拌，不能仅按分钟判断。"
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "binding": "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8",
+     "name": "干木耳",
+     "line": 2,
+     "message": "先洗净再少量现泡，冷水不超过2小时，温水不超过1小时，尽快熟制，不建议隔夜。",
+     "sources": [
+      "ear",
+      "earSoak"
+     ],
+     "steps": []
+    }
+   ],
+   "profiles": {
+    "c66753a01feed203a4401764235c6e42f963a4bda8c72bd1e459342a52300bd8": {
+     "name": "干木耳",
+     "group": "菌耳",
+     "initial": "干",
+     "target": "尽快熟制",
+     "condition": "干制品需按包装核对泡发",
+     "risk": "久泡产毒",
+     "action": "http://example.org/ontology/recipe/prep#核实泡发",
+     "sources": [
+      "ear",
+      "earSoak",
+      "soak"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_干木耳"
+    },
+    "5c40b1b01fd29551a01e581e7078d8f5ddf0cd8b74e23346dc2e12d1f9427310": {
+     "name": "湿木耳",
+     "group": "菌耳",
+     "initial": "鲜湿",
+     "target": "尽快熟制",
+     "condition": "干制品需按包装核对泡发",
+     "risk": "久泡产毒",
+     "action": "http://example.org/ontology/recipe/prep#核实泡发",
+     "sources": [
+      "ear",
+      "earSoak",
+      "soak"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_湿木耳"
+    },
+    "9e3e649dce4520605d0dfbc97d20f7921440a1885f95d4eb395bc58059529e84": {
+     "name": "蒜",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_蒜"
+    },
+    "74189e6a4b6e3dba87e8e7d53bbedb09d9f2f5a517f279e73d01589bd08be3a3": {
+     "name": "小米辣",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_小米辣"
+    }
+   },
+   "cards": [
+    {
+     "name": "蒜",
+     "title": "蒜苔炒肉末",
+     "line": "9",
+     "tip": "这道炒菜用拍碎后切末的蒜。",
+     "key": "Cc76a2b7f954a",
+     "evidence": "蒜苔约190g切5厘米段，肉约20g依原做法切丝，蒜拍碎切末。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E8%92%9C%E8%8B%94%E7%82%92%E8%82%89%E6%9C%AB.md#L1-L46"
+    },
+    {
+     "name": "小米辣",
+     "title": "小炒黄牛肉",
+     "line": "9",
+     "tip": "本例将小米椒切成丝。",
+     "key": "C824114aa00bd",
+     "evidence": "牛里脊切3毫米以内薄片抓匀酱油，切芹菜与香菜段、小米椒丝和野山椒粒。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89.md#L1-L47"
+    }
+   ],
+   "overrides": []
+  },
+  "C949bd05cd61f": {
+   "issues": [],
+   "holds": [],
+   "ear_evidence": {},
+   "questions": [
+    {
+     "id": "092470033d3f8c0586f79c72e86fcd64b57ae55f7b804ed4d6a837debbce38de",
+     "kind": "初态",
+     "key": "C949bd05cd61f",
+     "title": "羊肉汤",
+     "name": "羊肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "profiles": {
+    "092470033d3f8c0586f79c72e86fcd64b57ae55f7b804ed4d6a837debbce38de": {
+     "name": "羊肉",
+     "group": "生肉",
+     "initial": "鲜冷藏或冷冻",
+     "target": "待熟制",
+     "condition": "未熟制，冷冻时先冷藏解冻",
+     "risk": "生汁污染",
+     "action": "http://example.org/ontology/recipe/prep#分板",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_羊肉"
+    },
+    "70ab065257637886bd3e08073e62b258e10b814201380ce91460a9fb09b86a70": {
+     "name": "大葱",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_大葱"
+    },
+    "d80ae98086e0249a259e24bb3b5b2a01b1eee28d8db789e2107501abccf03e24": {
+     "name": "香菜",
+     "group": "鲜蔬",
+     "initial": "未预洗",
+     "target": "洁净待切",
+     "condition": "未标注预洗即食且未清洗",
+     "risk": "表面污染",
+     "action": "http://example.org/ontology/recipe/prep#流水洗",
+     "sources": [
+      "clean",
+      "produce"
+     ],
+     "iri": "http://example.org/ontology/recipe/prep#food_香菜"
+    }
+   },
+   "cards": [
+    {
+     "name": "大葱",
+     "title": "清蒸鳜鱼",
+     "line": "13",
+     "tip": "可选外层切丝、泡水。",
+     "key": "C575da7e2ff66",
+     "evidence": "大葱取外层与小葱、去籽红椒切丝泡水。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC/%E6%B8%85%E8%92%B8%E9%B3%9C%E9%B1%BC.md#L1-L55"
+    },
+    {
+     "name": "香菜",
+     "title": "小炒黄牛肉",
+     "line": "10",
+     "tip": "这份小炒在关火时才撒香菜。",
+     "key": "C824114aa00bd",
+     "evidence": "锅内大火热油半分钟，爆两种椒，下牛肉与芹菜旺炒1分钟，关火撒香菜。",
+     "url": "https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes/meat_dish/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89/%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89.md#L1-L47"
+    }
+   ],
+   "overrides": []
+  }
+ },
+ "sources": {
+  "who": {
+   "id": "who",
+   "authority": "WHO 食品安全五要点",
+   "scope": "所有家庭备餐",
+   "url": "https://www.who.int/publications/i/item/9789241594639",
+   "checked": "2026-12-27",
+   "summary": "保持清洁，生熟分开，彻底煮熟，保持安全温度，用安全的水和原料。"
+  },
+  "clean": {
+   "id": "clean",
+   "authority": "FoodSafety.gov 四步骤",
+   "scope": "肉禽蛋水产及接触面、解冻与腌制",
+   "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+   "checked": "2026-12-27",
+   "summary": "不冲洗生肉禽蛋和水产防飞溅，与即食食物分板分盘。接触后洗手并以热肥皂水清洁厨具台面。冷藏解冻或腌制，勿在台面进行。"
+  },
+  "produce": {
+   "id": "produce",
+   "authority": "FDA 果蔬",
+   "scope": "未预洗鲜果蔬",
+   "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely",
+   "checked": "2026-12-27",
+   "summary": "处理前用流动水充分冲洗，不用肥皂或洗涤剂。已标注预洗即食的按包装说明。"
+  },
+  "sea": {
+   "id": "sea",
+   "authority": "FDA 水产",
+   "scope": "生鲜、冷冻水产",
+   "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+   "checked": "2026-12-27",
+   "summary": "与即食食物隔离，冷冻水产提前在冰箱冷藏室缓慢解冻，彻底烹熟。不能单靠颜色判断新鲜度。"
+  },
+  "shell": {
+   "id": "shell",
+   "authority": "香港食物安全中心 解冻洗浸",
+   "scope": "活双壳贝类",
+   "url": "https://www.cfs.gov.hk/tc_chi/programme/programme_haccp/programme_haccp_tips04.html",
+   "checked": "2026-12-27",
+   "summary": "受控环境吐沙只能降低污染，不能当成杀菌。先向供应商核实是否已经净化，仍须彻底煮熟。"
+  },
+  "soak": {
+   "id": "soak",
+   "authority": "香港食物安全中心 浸泡菇类",
+   "scope": "干银耳、木耳和花菇等干菇",
+   "url": "https://www.cfs.gov.hk/tc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_200_04.html",
+   "checked": "2026-12-27",
+   "summary": "先用流动清水洗净，洁净容器少量浸泡。室温一般不宜超过两小时，较长需冷藏。泡好尽快烹煮，黏滑或异味丢弃。"
+  },
+  "ear": {
+   "id": "ear",
+   "authority": "北京市市场监督管理局",
+   "scope": "木耳选购、泡发与熟制",
+   "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202604/t20260406_4574886.html",
+   "checked": "2026-12-27",
+   "summary": "优先正规包装干木耳，慎食鲜木耳。即泡即食不隔夜，变质丢弃，耐热毒素不能靠加热消除。沸水焯1–3分钟，凉拌须煮熟，炒煮不少于10分钟。"
+  },
+  "marinate": {
+   "id": "marinate",
+   "authority": "USDA FSIS Ask（检索正文，直连受限，交叉核对 clean）",
+   "scope": "生肉禽腌制",
+   "url": "https://ask.fsis.usda.gov/article/How-long-can-meat-and-poultry-be-marinated",
+   "checked": "2026-12-27",
+   "summary": "肉禽在冰箱内腌制，不留存用过的腌汁，不将接触生肉的腌汁直接作蘸料。"
+  },
+  "earSoak": {
+   "id": "earSoak",
+   "authority": "北京市市场监督管理局 新春食安",
+   "scope": "干木耳的冷水、温水与隔夜密封冷藏泡发",
+   "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202602/t20260213_4514447.html",
+   "checked": "2026-12-27",
+   "summary": "冷水最多2小时，温水最多1小时。隔夜须密封冷藏并控制在24小时内，黏滑或有异味丢弃。该条件不外推到银耳或普通常温隔夜。"
+  }
+ },
+ "replace": [
+  {
+   "key": "C9d5b2964d96a",
+   "title": "凉拌木耳",
+   "message": "换成无需长时间等待且符合厨房限制的菜，或调整开饭时间。"
+  }
+ ]
+}

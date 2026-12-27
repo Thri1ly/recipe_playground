@@ -63,9 +63,14 @@ def evaluate(out):
         heat = [(s["title"],s["line"]) for s in steps if re.search(r"[煮烤蒸焖炖]\d+分钟",s["text"])]
         b["heat"] = [(s["title"],s["line"]) for s in steps if any(
             t["kind"] == "等待" for t in durations(s["text"]))]
+        inaccessible = set(c["blocked"] + c["pending"])
+        leaks = [show(x) for g in c["preparation"] for x in g["parts"] if x["source"]["key"] in inaccessible]
+        assert not leaks and not any(s["task"] and s["key"] in inaccessible for s in c["order"])
         results[slot] = dict(A=dict(waits=a, merges=[], heat=heat), B=b,
                              C=dict(b, waits=c["waits"], executable_merges=combined,
-                                    **{a:c[a] for a in ("issues","overrides","questions","reminders","blocked")}))
+                                    excluded_parts=[e for g in c["preparation"] for e in g["excluded"]],
+                                    unauthorized=leaks,
+                                    **{a:c[a] for a in ("issues","overrides","questions","reminders","blocked","pending","holds")}))
     scores = {}
     for stage in "ABC":
         rows = [r[stage] for r in results.values()]
@@ -82,15 +87,27 @@ def evaluate(out):
         for pair in pairs:
             l, r = [(pair[side], int(pair["line"+index])) for side,index in (("left","1"),("right","2"))]
             assert all(any(s["line"]==ln for s in names[t]["steps"]) for t,ln in [l,r])
-            merged = any({l,r} <= {tuple(x[:2]) for x in batch} for row in rows for batch in row["merges"])
+            expected = {(l, lc, r, rc) for lc in pair["left_cuts"].split("|")
+                        for rc in pair["right_cuts"].split("|")}
+            merged = any((tuple(a[:2]),a[2]+a[3],tuple(b[:2]),b[2]+b[3]) in expected
+                         for row in rows for batch in row["merges"] for a in batch for b in batch)
             lines = {s["id"]:(d["title"],s["line"]) for d in raw for s in d["steps"]}
-            rejected = any({lines[k] for k in x["pair"]} == {l,r} for row in rows for x in row.get("refused",[]))
+            found_pairs = set()
+            for row in rows:
+                for x in row.get("refused",[]):
+                    if pair["required"] not in x["reasons"]:
+                        continue
+                    a,b = [(lines[step],"".join(cut)) for step,cut in zip(x["pair"],x["cuts"])]
+                    found_pairs.update([a+b,b+a])
+            rejected = expected <= found_pairs
             score["pairs"].append(dict(**pair, detected="合" if merged else "分" if rejected else "未识别"))
         score["question_count"] = sum(len(r.get("questions", [])) for r in rows)
         score["risks"] = {}
-        for kind, field in (("禁洗","overrides"), ("阻断","issues"), ("提前","reminders"), ("初态","questions")):
+        for kind, field in (("禁洗","overrides"), ("阻断","issues"), ("提前","reminders"),
+                            ("初态","questions"), ("熟透","questions")):
             expected = {(r["title"], int(r["line"])) for r in safety if r["kind"] == kind}
-            observed = {(i["title"], i.get("line",0)) for row in rows for i in row.get(field, [])}
+            observed = {(i["title"], i.get("line",0)) for row in rows for i in row.get(field, [])
+                        if field != "questions" or i["kind"] == kind}
             score["risks"][kind] = classify(expected, observed)
         scores[stage] = score
     freq = Counter(u["name"] for r in lib.rows.values() for u in r["ingredients"])

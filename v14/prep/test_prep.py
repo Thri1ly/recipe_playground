@@ -88,11 +88,13 @@ def test_evening(meals):
     assert two["time"]["elapsed_lower_seconds"] >= 2700 and two["time"]["conflict"]
     assert two["time"]["hands_lower_seconds"] == 120
     assert two["waits"][0]["seconds"] == 2700 and two["waits"][0]["conflict"]
-    assert two["blocked"] == [KEYS[2]] and not any(s["task"] for s in two["order"] if s["key"] == KEYS[2])
-    assert [q["name"] for q in two["questions"]] == ["羊肉"]
-    garlic, = [b for b in two["preparation"] if b["merged"]]
-    assert [(a["name"], a["source"]["raw"]) for a in garlic["parts"]] == [("蒜","5–8 瓣"),("蒜","2–3 个")]
-    assert len(garlic["executable"]) == 1
+    assert not two["blocked"] and set(two["pending"]) == set(KEYS[2:])
+    assert not any(s["task"] for s in two["order"] if s["key"] in two["pending"])
+    assert [q["kind"] for q in two["questions"]] == ["熟透","初态"]
+    garlic, = [b for b in two["preparation"] if b["merge_opportunity"]]
+    assert [(a["name"], a["source"]["raw"]) for a in garlic["parts"]] == [("蒜","5–8 瓣")]
+    assert len(garlic["executable"]) == 1 and not garlic["merged"] and not garlic["executable_merge"]
+    assert any(g["label"].startswith("大葱") and not g["id"] for g in two["preparation"])
     assert any("切法不同" in pair["reasons"] for pair in two["refused"])
     assert all(s.get("burner", 1) == 1 for s in one["order"])
     assert any(s.get("burner") == 2 and s["line"] == 49 for s in two["order"])
@@ -112,7 +114,7 @@ def test_devices_and_durations():
 
 @pytest.mark.parametrize("name,step", [
     ("银耳","常温浸泡一夜，煮熟。"), ("木耳","前一天泡发，第二天炒15分钟。"),
-    ("干木耳","木耳泡4小时，煮12分钟。"), ("鸡肉","放在台面上解冻，再加热。"),
+    ("干木耳","木耳冷水泡4小时，煮12分钟。"), ("鸡肉","放在台面上解冻，再加热。"),
     ("鸡腿","室温腌30分钟后烤熟。"), ("花甲","吐沙即可杀菌。"), ("鲜木耳","洗净后直接凉拌。")])
 def test_unsafe(name, step):
     d = dict(key="other", title="新试做", uses=[dict(binding="b", optional=False, line=2, key="other",
@@ -123,7 +125,7 @@ def test_unsafe(name, step):
 
 def test_no_merge_when_unsafe(meals):
     first = plan_meal(meals[MEAL], {}, 2, None)
-    a, b = next(g["parts"] for g in first["preparation"] if g["merged"])
+    a, b = [a for a in first["cuts"] if a["name"] == "蒜"]
     for change_b in [dict(movable=False),dict(cut="末"),dict(group="待加热"),
                      dict(source=dict(b["source"], ingredient="different"))]:
         groups, refused = batches([a,dict(b,**change_b)])
@@ -170,7 +172,7 @@ def test_old_store_restart_stale_and_scope(client):
     assert v["time"]["window_minutes"] == 40 and v["settings"]["burners"] == 2
     assert not sqlite3.connect(db.file).execute("SELECT name FROM sqlite_master WHERE name='meal_prep'").fetchone()
     assert [s["key"] for s in v["dishes"]] == KEYS and v["mode"] == "balanced"
-    q = v["questions"][0]["id"]
+    q = next(q["id"] for q in v["questions"] if q["kind"] == "初态")
     for other_view, answer in [(read(c,other),"冷冻"), (v,"已经处理")]:
         update(c,other_view,422,answers={q:answer})
     task = v["preparation"][0]["id"]
@@ -185,7 +187,7 @@ def test_old_store_restart_stale_and_scope(client):
     with connect(db.file.parent) as c2:
         after = read(c2)
         assert after["preparation"][0]["done"] and after["settings"]["burners"] == 1
-        assert after["questions"][0]["answer"] == "鲜或已解冻"
+        assert next(x["answer"] for x in after["questions"] if x["id"] == q) == "鲜或已解冻"
         assert not read(c2,other)["preparation"][0]["done"]
         update(c2,after,checks={task:False})
     assert not read(c)["preparation"][0]["done"]

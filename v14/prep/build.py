@@ -72,7 +72,7 @@ def build():
             for attr, value in dict(name=name, group=group, initial=state, target=target,
                                     condition=condition, risk=risk).items():
                 g.add((n, K[attr], Literal(value)))
-            for ref in refs.split() + (["ear"] if "木耳" in name else []):
+            for ref in refs.split() + (["ear","earSoak"] if "木耳" in name else []):
                 g.add((n, K.cites, K[ref]))
             entry = pantry.lookup(name)
             if entry:

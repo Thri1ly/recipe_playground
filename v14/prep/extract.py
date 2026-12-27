@@ -110,8 +110,16 @@ def actions(dish):
             term = r"(?:大蒜|蒜头|蒜)(?!苔|苗|蓉酱)"
         if name == "葱":
             term = r"(?<![洋大小香])葱"
+        if name in ("红椒","红辣椒") and sum(a["name"] in ("红椒","红辣椒") for a in dish["uses"]) == 1:
+            term = "红辣?椒"
+        # A single trailing verb may govern several listed objects. Stop at other verbs.
+        siblings = [re.escape(v["name"]) for v in dish["uses"] if v["name"] != name]
+        if any(v["name"] in ("红辣椒","红椒") for v in dish["uses"]):
+            siblings.append("红辣?椒")
+        sibling = "|".join(siblings) or "(?!)"
+        listed = rf"{term}(?:取外层|去籽|去皮)?(?:[与和、](?:去籽|去皮)?(?:{sibling}))+切成?({cuts})"
         patterns = [re.compile(rf"{term}(?:去皮|拍碎|洗净|洗|去蒂|，)*(?:切成?|剁|拍)(?:长|短|蒜)?({cuts})"),
-                    re.compile(rf"{term}(?:和|与)[\u4e00-\u9fa5]{{1,4}}切成?({cuts})"),
+                    re.compile(listed),
                     re.compile(rf"(?:切|剁)({cuts}){term}|切{term}({cuts})|{term}(拍碎|末|蓉)")]
         for step in dish["steps"]:
             text = re.sub(r"[\s*]", "", step["text"])
@@ -144,8 +152,6 @@ def batches(candidates):
     for a, b in combinations(candidates, 2):
         if a["source"]["key"] == b["source"]["key"]:
             continue
-        if a["name"] != b["name"] and not (a["name"].endswith("葱") and b["name"].endswith("葱")):
-            continue
         reason = []
         if a["source"]["ingredient"] != b["source"]["ingredient"] or a["name"] != b["name"]:
             reason.append("不同食材")
@@ -156,7 +162,8 @@ def batches(candidates):
         if not (a["movable"] and b["movable"]):
             reason.append("依赖、可选或分量不明")
         if reason:
-            refused.append(dict(pair=[a["step"], b["step"]], reasons=reason))
+            refused.append(dict(pair=[a["step"], b["step"]], reasons=reason,
+                                cuts=[[v["name"],v["cut"]] for v in (a,b)]))
     for action in candidates:
         if not action["movable"]:
             continue

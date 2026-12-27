@@ -71,6 +71,29 @@ def drill(out):
             undo = dict(slot=slot,revision=again["revision"],checks={task:False})
             r = c.post("/api/prep",json=undo).raise_for_status().json()
             assert not r["preparation"][0]["done"]
+            def garlic(data):
+                return next(g for g in data["preparation"] if g["merge_opportunity"])
+
+            q, = [q for q in r["questions"] if q["kind"]=="熟透"]
+            assert q["line"] == 14 and len(garlic(r)["parts"]) == 1
+            def answer(data, value):
+                return c.post("/api/prep",json=dict(slot=slot,revision=data["revision"],
+                              answers={q["id"]:value})).raise_for_status().json()
+            confirmed = answer(r, q["options"][0])
+            assert garlic(confirmed)["executable_merge"] and confirmed["time"]["conflict"]
+            merged = garlic(confirmed)["id"]
+            marked = c.post("/api/prep",json=dict(slot=slot,revision=confirmed["revision"],
+                             checks={merged:True})).raise_for_status().json()
+            reset = answer(marked, None)
+            assert not garlic(reset)["merged"] and len(garlic(reset)["parts"]) == 1
+            denied = c.post("/api/prep",json=dict(slot=slot,revision=reset["revision"],checks={merged:True}))
+            assert denied.status_code == 422
+            restored = answer(reset,q["options"][0])
+            assert not garlic(restored)["done"] and len(garlic(restored)["completed"]) == 1
+            log.update(question=q, revoked_merge_status=denied.status_code,
+                       transition=[dict(state=state, pending=data["pending"], group=garlic(data))
+                                   for state,data in zip(["待核","确认","勾选","撤回","重确认"],
+                                                         [r,confirmed,marked,reset,restored])])
             log.update(restart=True, undo=True)
         write(out,"drill.json",log)
         print("OK", log["port"], log["restart_port"], log["stale"])

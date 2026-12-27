@@ -1,0 +1,3 @@
+validate-profile --profile DL OK
+reason --reasoner HermiT OK
+1117 triples 80 profiles fcfaf2055170c12663d2829e0eae68d01214edd9f79ec6b0cb3ba5467b092774

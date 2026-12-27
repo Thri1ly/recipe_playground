@@ -41,4 +41,4 @@ def lookup(row):
     if candidate and candidate["name"] == row["name"]:
         return candidate
     # Novel personal IRIs: exact controlled names only, never equate the ingredients.
-    return profiles.get(row["name"])
+    return profiles.get({"红辣椒":"红椒"}.get(row["name"],row["name"]))

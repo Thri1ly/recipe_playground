@@ -195,7 +195,9 @@ def plan_meal(dishes, answers, burners, available, done=()):
         return [v for r in analysis.values() for v in r[attr]]
     warnings = gather("issues")
     blocked = {w["key"] for w in warnings}
-    pending = {q["key"] for q in gather("questions") if not q["answer"]}
+    pending = ({q["key"] for q in gather("questions") if not q["answer"]} |
+               {h["key"] for h in gather("holds")}) - blocked
+    unavailable = blocked | pending
     current = {d["key"]: token([u["binding"] for u in d["uses"]],
                                [(q["id"], q["answer"]) for q in analysis[d["key"]]["questions"]])
                for d in dishes}
@@ -205,25 +207,40 @@ def plan_meal(dishes, answers, burners, available, done=()):
     for group in groups:
         parts = group["parts"]
         _, name, cut, hygiene = group["match"]
-        active = [a for a in parts if a["source"]["key"] not in blocked]
-        portions = [token("cut", cut, hygiene, a["source"]["binding"]) for a in active]
+        active = [a for a in parts if a["source"]["key"] not in unavailable]
+        excluded = [dict(key=a["source"]["key"], step=a["step"], title=a["source"]["title"],
+                         status="阻断" if a["source"]["key"] in blocked else "待核")
+                    for a in parts if a["source"]["key"] in unavailable]
+        # Bind progress to the approved state. A legacy pending portion cannot become complete.
+        portions = []
+        for a in active:
+            source = a["source"]
+            key = source["key"]
+            # Preserve the old identity for dishes that never needed an answer.
+            approval = [current[key]] if analysis[key]["questions"] else []
+            portions.append(token("cut", cut, hygiene, source["binding"], *approval))
         task_id = token("batch", sorted(portions))
         for a in active:
             by_step[a["step"]].append(task_id)
         profile = lookup(parts[0]["source"])
         wash = "未预洗时先用流水洗净，" if profile["action"].endswith("#流水洗") else ""
+        label = f"{name} · {cut} · {hygiene}"
+        if active:
+            label += "，" + wash + ("按菜分装" if len(active)>1 else "单份处理")
         prep.append(dict(id=task_id if active else None, done=bool(active) and all(x in done for x in portions),
                          portions=portions, completed=[x for x in portions if x in done],
-                         label=f"{name} · {cut} · {hygiene}，{wash}按菜分装", parts=parts,
+                         label=label, parts=active, excluded=excluded,
                          executable=[a["source"]["binding"] for a in active],
-                         note="仅处理可执行份，阻断菜的分量不备" if len(active) < len(parts) else "",
-                         merged=len(parts)>1, phase=1))
+                         note="、".join(e["title"]+" "+e["status"]+"，暂不处理" for e in excluded),
+                         merge_opportunity=len(parts)>1, executable_merge=len(active)>1,
+                         merged=len(active)>1, phase=1))
     source_waits = [w for d in dishes for w in waits(d)
                     if not ("干菇" in w["text"] and any(u["name"] == "香菇" and
                             answers.get(u["binding"]) == "鲜湿" for u in d["uses"]))]
     for w in source_waits:
         w["conflict"] = available is not None and bool(w["seconds"] and w["seconds"] > available*60)
         w["blocked"] = w["key"] in blocked
+        w["pending"] = w["key"] in pending
     clock = timing(all_nodes, burners, available)
     windows, conflicts = interleave(all_nodes, burners)
     skip = {w["step"]: w["message"] for w in gather("overrides")}
@@ -233,7 +250,7 @@ def plan_meal(dishes, answers, burners, available, done=()):
         s["prep"] = by_step[s["id"]]
         s["task"] = None if key in blocked | pending or s["alternative"] else token(current[key], s["id"], s["text"])
         s["done"] = s["task"] in done
-        s["instruction"] = ("阻断，换菜或复核原谱" if key in blocked else "先确认食材状态" if key in pending
+        s["instruction"] = ("阻断，换菜或复核原谱" if key in blocked else "待核，先查看本菜食材或熟制条件" if key in pending
                             else skip.get(s["id"], "按原步骤，已分装的食材勿重复处理"))
         if s["alternative"]:
             s["instruction"] = "替代方案，仅作参考，不能与主方案叠加执行。"
@@ -250,7 +267,7 @@ def plan_meal(dishes, answers, burners, available, done=()):
         replace.append(max(cost, key=cost.get))
     return dict(phases=PHASES, preparation=prep, order=all_nodes, cuts=candidates, refused=refused,
                 opportunities=windows, resources=conflicts, time=clock, waits=source_waits,
-                questions=gather("questions"), reminders=notes, issues=warnings, overrides=gather("overrides"),
+                questions=gather("questions"), holds=gather("holds"), reminders=notes, issues=warnings, overrides=gather("overrides"),
                 blocked=sorted(blocked), pending=sorted(pending), cleaning=CLEAN, knowledge=analysis,
                 sources=knowledge()[4], replace=[dict(key=d["key"], title=d["title"],
                 message="换成无需长时间等待且符合厨房限制的菜，或调整开饭时间。"

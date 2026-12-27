@@ -1,0 +1,5379 @@
+{
+ "2026-12-28/午餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 10,
+     "text": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs1"
+    },
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 11,
+     "text": "净鱼擦干划刀，盐洗去黏液，内外抹盐腌至少10分钟，酒仅在清单列出。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2"
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "line": 14,
+     "text": "牛肉末用腌盐、酒和1茶匙淀粉抓腌，豆腐与白或褐蘑菇切丁。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鲈鱼",
+     10,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "蒜苔炒肉末",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "土豆",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "胡萝卜",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "西湖牛肉羹",
+     14,
+     "蘑菇",
+     "丁",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     39
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 10,
+     "text": "姜切片和丝，葱白切段、葱绿切丝，丝浸冷水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    },
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "line": 11,
+     "text": "净鱼擦干划刀，盐洗去黏液，内外抹盐腌至少10分钟，酒仅在清单列出。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "line": 14,
+     "text": "牛肉末用腌盐、酒和1茶匙淀粉抓腌，豆腐与白或褐蘑菇切丁。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鲈鱼",
+     10,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "蒜苔炒肉末",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "土豆",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     37,
+     "胡萝卜",
+     "细丝",
+     "待加热"
+    ],
+    [
+     "西湖牛肉羹",
+     14,
+     "蘑菇",
+     "丁",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C547705f2774cs1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "土豆",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe#R28_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "胡萝卜",
+       "细丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R28_S01",
+      "http://example.org/ontology/recipe/corpus#Ce412eb1903fcs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "细丝"
+      ],
+      [
+       "蘑菇",
+       "丁"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鲈鱼",
+     12
+    ],
+    [
+     "炒土豆和胡萝卜蒸菜",
+     39
+    ],
+    [
+     "西湖牛肉羹",
+     16
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "Cc76a2b7f954a",
+     "step": "http://example.org/ontology/recipe/corpus#Cc76a2b7f954as1",
+     "title": "蒜苔炒肉末",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "step": "http://example.org/ontology/recipe/corpus#C547705f2774cs2",
+     "line": 11,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "8e330edf98d1edeaba40cd2fdee1dafce3eff020222dd429334d293794d935c0",
+     "kind": "初态",
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "name": "鲈鱼",
+     "usage": "http://example.org/ontology/recipe/corpus#C547705f2774cu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "52f4dea4ee2924d1b9a0a8d05e60065ffeeeb4e6e8733577448c7a9bd8be0b79",
+     "kind": "初态",
+     "key": "Cc76a2b7f954a",
+     "title": "蒜苔炒肉末",
+     "name": "五花肉",
+     "usage": "http://example.org/ontology/recipe/corpus#Cc76a2b7f954au2",
+     "line": 3,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "3005e15f46941df6a74a8feeef7eb51be2993c450f007186180125f4169a6399",
+     "kind": "初态",
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "name": "牛肉末",
+     "usage": "http://example.org/ontology/recipe/corpus#Ce412eb1903fcu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C547705f2774c",
+     "title": "清蒸鲈鱼",
+     "binding": "8e330edf98d1edeaba40cd2fdee1dafce3eff020222dd429334d293794d935c0",
+     "line": 2,
+     "name": "鲈鱼",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean"
+     ],
+     "steps": []
+    },
+    {
+     "key": "Ce412eb1903fc",
+     "title": "西湖牛肉羹",
+     "binding": "3005e15f46941df6a74a8feeef7eb51be2993c450f007186180125f4169a6399",
+     "line": 2,
+     "name": "牛肉末",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C547705f2774c",
+    "Cc76a2b7f954a",
+    "Ce412eb1903fc"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-28/晚餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "蛏抱蛋",
+     11
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     13
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     14
+    ]
+   ]
+  },
+  "B": {
+   "waits": [],
+   "merges": [],
+   "cuts": [
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "荸荠",
+     "片",
+     "待加热"
+    ],
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "胡萝卜",
+     "片",
+     "待加热"
+    ],
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "蒜",
+     "片",
+     "待加热"
+    ],
+    [
+     "凉拌金针菇",
+     11,
+     "蒜",
+     "末",
+     "即食"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "荸荠",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "蛏抱蛋",
+     11
+    ],
+    [
+     "凉拌金针菇",
+     12
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     13
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     14
+    ]
+   ]
+  },
+  "C": {
+   "waits": [],
+   "merges": [],
+   "cuts": [
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "荸荠",
+     "片",
+     "待加热"
+    ],
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "胡萝卜",
+     "片",
+     "待加热"
+    ],
+    [
+     "荸荠炒荷兰豆",
+     8,
+     "蒜",
+     "片",
+     "待加热"
+    ],
+    [
+     "凉拌金针菇",
+     11,
+     "蒜",
+     "末",
+     "即食"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "荸荠",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "胡萝卜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C7af0ebbb09fes1",
+      "http://example.org/ontology/recipe/corpus#Ca4fb0751e170s1"
+     ],
+     "reasons": [
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "蛏抱蛋",
+     11
+    ],
+    [
+     "凉拌金针菇",
+     12
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     13
+    ],
+    [
+     "山药南瓜炖鸡汤",
+     14
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "a45bfeea7850f16a7155d6abf23e31bb21194663077ad2a8fd986b5c263159be",
+     "kind": "初态",
+     "key": "C4c944fb35c21",
+     "title": "山药南瓜炖鸡汤",
+     "name": "鸡肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C4c944fb35c21u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C9c598d5ae097",
+     "title": "蛏抱蛋",
+     "binding": "00e218629ded0fd38ed152bbf807be069c6c2d13db0eb2caa6da5c1af248ed05",
+     "line": 2,
+     "name": "蛏子",
+     "message": "提前核实净化状态。吐沙不能杀菌，仍须彻底煮熟。",
+     "sources": [
+      "sea",
+      "shell"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C4c944fb35c21"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-29/午餐": {
+  "A": {
+   "waits": [
+    {
+     "key": "Cdea3a1be2e77",
+     "line": 8,
+     "text": "玉米温水泡15分钟或沸水煮5分钟，反复用纸吸到湿润无水滴，摇匀裹淀粉。",
+     "seconds": 900
+    }
+   ],
+   "merges": [],
+   "heat": [
+    [
+     "椒盐玉米",
+     8
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "Cd50d59c1ca77",
+     "title": "话梅煮毛豆",
+     "line": 6,
+     "text": "盐入清水，毛豆泡一刻钟。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cd50d59c1ca77s1"
+    },
+    {
+     "key": "Cdea3a1be2e77",
+     "title": "椒盐玉米",
+     "line": 8,
+     "text": "玉米温水泡15分钟或沸水煮5分钟，反复用纸吸到湿润无水滴，摇匀裹淀粉。",
+     "seconds": 900.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe/corpus#Cdea3a1be2e77s1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清炒菜心",
+     8,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "排骨苦瓜汤",
+     10,
+     "排骨",
+     "小块",
+     "生肉"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cae415e5e8699s2",
+      "http://example.org/ontology/recipe/corpus#C558559ec84a0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "排骨",
+       "小块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "话梅煮毛豆",
+     7
+    ],
+    [
+     "椒盐玉米",
+     8
+    ],
+    [
+     "排骨苦瓜汤",
+     11
+    ],
+    [
+     "排骨苦瓜汤",
+     12
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "Cd50d59c1ca77",
+     "title": "话梅煮毛豆",
+     "line": 6,
+     "text": "盐入清水，毛豆泡一刻钟。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cd50d59c1ca77s1",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    },
+    {
+     "key": "Cdea3a1be2e77",
+     "title": "椒盐玉米",
+     "line": 8,
+     "text": "玉米温水泡15分钟或沸水煮5分钟，反复用纸吸到湿润无水滴，摇匀裹淀粉。",
+     "seconds": 900.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe/corpus#Cdea3a1be2e77s1",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清炒菜心",
+     8,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "排骨苦瓜汤",
+     10,
+     "排骨",
+     "小块",
+     "生肉"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#Cae415e5e8699s2",
+      "http://example.org/ontology/recipe/corpus#C558559ec84a0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "排骨",
+       "小块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "话梅煮毛豆",
+     7
+    ],
+    [
+     "椒盐玉米",
+     8
+    ],
+    [
+     "排骨苦瓜汤",
+     11
+    ],
+    [
+     "排骨苦瓜汤",
+     12
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C558559ec84a0",
+     "title": "排骨苦瓜汤",
+     "step": "http://example.org/ontology/recipe/corpus#C558559ec84a0s1",
+     "line": 10,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "55e41561bce5c48169bf39242953566c4327723fe875c4ef45f7aaf81e3c32c7",
+     "kind": "初态",
+     "key": "C558559ec84a0",
+     "title": "排骨苦瓜汤",
+     "name": "排骨",
+     "usage": "http://example.org/ontology/recipe/corpus#C558559ec84a0u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C558559ec84a0"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-29/晚餐": {
+  "A": {
+   "waits": [
+    {
+     "key": "C9d5b2964d96a",
+     "line": 13,
+     "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+     "seconds": 2700
+    }
+   ],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "line": 13,
+     "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+     "seconds": 2700.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1"
+    }
+   ],
+   "merges": [
+    [
+     [
+      "白灼虾",
+      48,
+      "蒜",
+      "碎",
+      "即食"
+     ],
+     [
+      "凉拌木耳",
+      14,
+      "蒜",
+      "碎",
+      "即食"
+     ]
+    ]
+   ],
+   "cuts": [
+    [
+     "白灼虾",
+     48,
+     "葱",
+     "葱花",
+     "即食"
+    ],
+    [
+     "白灼虾",
+     43,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "白灼虾",
+     43,
+     "洋葱",
+     "小块",
+     "待加热"
+    ],
+    [
+     "白灼虾",
+     48,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "炒茄子",
+     12,
+     "茄子",
+     "菱形块",
+     "待加热"
+    ],
+    [
+     "凉拌木耳",
+     14,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "羊肉汤",
+     12,
+     "羊肉",
+     "条",
+     "生肉"
+    ],
+    [
+     "羊肉汤",
+     12,
+     "大葱",
+     "段",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "白灼虾",
+     45
+    ],
+    [
+     "凉拌木耳",
+     14
+    ],
+    [
+     "羊肉汤",
+     12
+    ],
+    [
+     "羊肉汤",
+     13
+    ],
+    [
+     "羊肉汤",
+     14
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "line": 13,
+     "text": "木耳泡45分钟（新鲜湿木耳免泡），去根彻底洗净。",
+     "seconds": 2700.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as1",
+     "conflict": true,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [
+    [
+     [
+      "白灼虾",
+      48,
+      "蒜",
+      "碎",
+      "即食"
+     ],
+     [
+      "凉拌木耳",
+      14,
+      "蒜",
+      "碎",
+      "即食"
+     ]
+    ]
+   ],
+   "cuts": [
+    [
+     "白灼虾",
+     48,
+     "葱",
+     "葱花",
+     "即食"
+    ],
+    [
+     "白灼虾",
+     43,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "白灼虾",
+     43,
+     "洋葱",
+     "小块",
+     "待加热"
+    ],
+    [
+     "白灼虾",
+     48,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "炒茄子",
+     12,
+     "茄子",
+     "菱形块",
+     "待加热"
+    ],
+    [
+     "凉拌木耳",
+     14,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "羊肉汤",
+     12,
+     "羊肉",
+     "条",
+     "生肉"
+    ],
+    [
+     "羊肉汤",
+     12,
+     "大葱",
+     "段",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "葱",
+       "葱花"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S01",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "小块"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "茄子",
+       "菱形块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R42_S04",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C51a4793a1e08s1",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "茄子",
+       "菱形块"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "羊肉",
+       "条"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+      "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "大葱",
+       "段"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "白灼虾",
+     45
+    ],
+    [
+     "凉拌木耳",
+     14
+    ],
+    [
+     "羊肉汤",
+     12
+    ],
+    [
+     "羊肉汤",
+     13
+    ],
+    [
+     "羊肉汤",
+     14
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "C9d5b2964d96a",
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+     "title": "凉拌木耳",
+     "status": "待核"
+    },
+    {
+     "key": "C949bd05cd61f",
+     "step": "http://example.org/ontology/recipe/corpus#C949bd05cd61fs1",
+     "title": "羊肉汤",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "R42",
+     "title": "白灼虾",
+     "step": "http://example.org/ontology/recipe#R42_S02",
+     "line": 44,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "binding": "5c2883850df2daf80ee7d1c539c295dc9911c7eb463bcee92000e4b4308ff5d7",
+     "name": "干木耳",
+     "id": "c6c4929ef33f57a69d4f86ee6d326e6530660b5feb16cb45f03ac258d4fed60c",
+     "kind": "熟透",
+     "usage": "http://example.org/ontology/recipe/corpus#C9d5b2964d96au1",
+     "line": 14,
+     "step": "http://example.org/ontology/recipe/corpus#C9d5b2964d96as2",
+     "sources": [
+      "ear"
+     ],
+     "options": [
+      "已核实本步木耳彻底熟透后才冷拌"
+     ],
+     "answer": null,
+     "prompt": "凉拌木耳 L14 仅有短时焯煮。须核实木耳内部彻底熟透后才可冷拌，不能仅按分钟判断。"
+    },
+    {
+     "id": "1538067fa3d7df3c3f7696ffb5bea28351720b07766f0a7ce38cc23f08e9c91d",
+     "kind": "初态",
+     "key": "C949bd05cd61f",
+     "title": "羊肉汤",
+     "name": "羊肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C949bd05cd61fu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C9d5b2964d96a",
+     "title": "凉拌木耳",
+     "binding": "5c2883850df2daf80ee7d1c539c295dc9911c7eb463bcee92000e4b4308ff5d7",
+     "name": "干木耳",
+     "line": 2,
+     "message": "先洗净再少量现泡，冷水不超过2小时，温水不超过1小时，尽快熟制，不建议隔夜。",
+     "sources": [
+      "ear",
+      "earSoak"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C949bd05cd61f",
+    "C9d5b2964d96a"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-30/午餐": {
+  "A": {
+   "waits": [
+    {
+     "key": "Cfc120554b9fc",
+     "line": 10,
+     "text": "削皮莴笋和萝卜都切条，拌盐静置10分钟（萝卜后续去向未详）。",
+     "seconds": 600
+    },
+    {
+     "key": "C40592a1584ef",
+     "line": 13,
+     "text": "鲫鱼去鳞、内脏、腮、黑膜和腥线后洗净划刀，放姜片、料酒和盐腌10分钟。",
+     "seconds": 600
+    }
+   ],
+   "merges": [],
+   "heat": [
+    [
+     "凉拌莴笋",
+     11
+    ],
+    [
+     "鲫鱼豆腐汤",
+     16
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "Cfc120554b9fc",
+     "title": "凉拌莴笋",
+     "line": 10,
+     "text": "削皮莴笋和萝卜都切条，拌盐静置10分钟（萝卜后续去向未详）。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cfc120554b9fcs1"
+    },
+    {
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "line": 13,
+     "text": "鲫鱼去鳞、内脏、腮、黑膜和腥线后洗净划刀，放姜片、料酒和盐腌10分钟。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C40592a1584efs1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "洋葱炒鸡蛋",
+     8,
+     "洋葱",
+     "片",
+     "待加热"
+    ],
+    [
+     "酸辣土豆丝",
+     13,
+     "土豆",
+     "丝",
+     "待加热"
+    ],
+    [
+     "酸辣土豆丝",
+     13,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "鲫鱼豆腐汤",
+     14,
+     "豆腐",
+     "块",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "土豆",
+       "丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "丝"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "凉拌莴笋",
+     11
+    ],
+    [
+     "鲫鱼豆腐汤",
+     16
+    ],
+    [
+     "鲫鱼豆腐汤",
+     17
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "Cfc120554b9fc",
+     "title": "凉拌莴笋",
+     "line": 10,
+     "text": "削皮莴笋和萝卜都切条，拌盐静置10分钟（萝卜后续去向未详）。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cfc120554b9fcs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    },
+    {
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "line": 13,
+     "text": "鲫鱼去鳞、内脏、腮、黑膜和腥线后洗净划刀，放姜片、料酒和盐腌10分钟。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C40592a1584efs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "洋葱炒鸡蛋",
+     8,
+     "洋葱",
+     "片",
+     "待加热"
+    ],
+    [
+     "酸辣土豆丝",
+     13,
+     "土豆",
+     "丝",
+     "待加热"
+    ],
+    [
+     "酸辣土豆丝",
+     13,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "鲫鱼豆腐汤",
+     14,
+     "豆腐",
+     "块",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "土豆",
+       "丝"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C11b4b5d7abe0s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "洋葱",
+       "片"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "土豆",
+       "丝"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C9190d44233e7s1",
+      "http://example.org/ontology/recipe/corpus#C40592a1584efs2"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "凉拌莴笋",
+     11
+    ],
+    [
+     "鲫鱼豆腐汤",
+     16
+    ],
+    [
+     "鲫鱼豆腐汤",
+     17
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "step": "http://example.org/ontology/recipe/corpus#C40592a1584efs1",
+     "line": 13,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "b5f7feecfc8ab5a394f8d5c5db2ecd40919d556b08ccaebf214baafe640c9a0e",
+     "kind": "初态",
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "name": "鲫鱼",
+     "usage": "http://example.org/ontology/recipe/corpus#C40592a1584efu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "6d4ec1a0655a606199c52ab7c9ce91a9ecd9565001cd68a724778c83a06bcb22",
+     "kind": "初态",
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "name": "香菇",
+     "usage": "http://example.org/ontology/recipe/corpus#C40592a1584efu3",
+     "line": 4,
+     "options": [
+      "干",
+      "鲜湿"
+     ],
+     "prompt": "核对干湿状态，决定是否需要泡发。",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C40592a1584ef",
+     "title": "鲫鱼豆腐汤",
+     "binding": "b5f7feecfc8ab5a394f8d5c5db2ecd40919d556b08ccaebf214baafe640c9a0e",
+     "line": 2,
+     "name": "鲫鱼",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C40592a1584ef"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-30/晚餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "R09",
+     "title": "烤鸡翅",
+     "line": 33,
+     "text": "2. 加盐、黑胡椒粉、酱油、料酒进行腌制 30-40 分钟",
+     "seconds": 1800.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe#R09_S02"
+    }
+   ],
+   "merges": [],
+   "cuts": [],
+   "refused": [],
+   "heat": [
+    [
+     "烤鸡翅",
+     39
+    ],
+    [
+     "烤鸡翅",
+     40
+    ],
+    [
+     "清蒸南瓜",
+     30
+    ],
+    [
+     "蚝油三鲜菇",
+     19
+    ],
+    [
+     "白萝卜丝清汤",
+     11
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "R09",
+     "title": "烤鸡翅",
+     "line": 33,
+     "text": "2. 加盐、黑胡椒粉、酱油、料酒进行腌制 30-40 分钟",
+     "seconds": 1800.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe#R09_S02",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [],
+   "refused": [],
+   "heat": [
+    [
+     "烤鸡翅",
+     39
+    ],
+    [
+     "烤鸡翅",
+     40
+    ],
+    [
+     "清蒸南瓜",
+     30
+    ],
+    [
+     "蚝油三鲜菇",
+     19
+    ],
+    [
+     "白萝卜丝清汤",
+     11
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "5a63bacff9bd7b338d23c4f9740216d84aaf9c69dd7d4e86a9652e6765676d19",
+     "kind": "初态",
+     "key": "R09",
+     "title": "烤鸡翅",
+     "name": "鸡翅",
+     "usage": "http://example.org/ontology/recipe#R09_U20",
+     "line": 20,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "R09",
+     "title": "烤鸡翅",
+     "binding": "5a63bacff9bd7b338d23c4f9740216d84aaf9c69dd7d4e86a9652e6765676d19",
+     "line": 20,
+     "name": "鸡翅",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "R09"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-31/午餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [],
+   "merges": [],
+   "cuts": [
+    [
+     "茭白炒肉",
+     12,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "茭白炒肉",
+     12,
+     "蒜",
+     "碎",
+     "待加热"
+    ],
+    [
+     "烤茄子",
+     9,
+     "蒜",
+     "蓉",
+     "待加热"
+    ],
+    [
+     "黄瓜皮蛋汤",
+     12,
+     "黄瓜",
+     "薄片",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "蓉"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "蒜",
+       "蓉"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "蓉"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "茭白炒肉",
+     13
+    ],
+    [
+     "烤茄子",
+     10
+    ],
+    [
+     "烤茄子",
+     11
+    ]
+   ]
+  },
+  "C": {
+   "waits": [],
+   "merges": [],
+   "cuts": [
+    [
+     "茭白炒肉",
+     12,
+     "姜",
+     "片",
+     "待加热"
+    ],
+    [
+     "茭白炒肉",
+     12,
+     "蒜",
+     "碎",
+     "待加热"
+    ],
+    [
+     "烤茄子",
+     9,
+     "蒜",
+     "蓉",
+     "待加热"
+    ],
+    [
+     "黄瓜皮蛋汤",
+     12,
+     "黄瓜",
+     "薄片",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "蒜",
+       "蓉"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "片"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "蒜",
+       "蓉"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "碎"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C6573f2eb3d7fs1",
+      "http://example.org/ontology/recipe/corpus#C502a2a1b61c0s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "蓉"
+      ],
+      [
+       "黄瓜",
+       "薄片"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "茭白炒肉",
+     13
+    ],
+    [
+     "烤茄子",
+     10
+    ],
+    [
+     "烤茄子",
+     11
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "C77632e4f909d",
+     "step": "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+     "title": "茭白炒肉",
+     "status": "待核"
+    },
+    {
+     "key": "C77632e4f909d",
+     "step": "http://example.org/ontology/recipe/corpus#C77632e4f909ds1",
+     "title": "茭白炒肉",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "1154c9e7b4bfce5688a08415cb2f0ec5c306fa223415e33e4e59c39332b85414",
+     "kind": "初态",
+     "key": "C77632e4f909d",
+     "title": "茭白炒肉",
+     "name": "瘦肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C77632e4f909du2",
+     "line": 3,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C77632e4f909d"
+   ],
+   "holds": []
+  }
+ },
+ "2026-12-31/晚餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "金针菇日本豆腐煲",
+     15
+    ],
+    [
+     "白菜豆腐汤",
+     15
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C575da7e2ff66",
+     "title": "清蒸鳜鱼",
+     "line": 13,
+     "text": "大葱取外层与小葱、去籽红椒切丝泡水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鳜鱼",
+     13,
+     "大葱",
+     "丝",
+     "待加热"
+    ],
+    [
+     "清蒸鳜鱼",
+     13,
+     "小葱",
+     "丝",
+     "待加热"
+    ],
+    [
+     "清蒸鳜鱼",
+     13,
+     "红辣椒",
+     "丝",
+     "待加热"
+    ],
+    [
+     "蒜蓉炒芹菜",
+     30,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "金针菇日本豆腐煲",
+     13,
+     "蒜",
+     "碎",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "大葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "大葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "红辣椒",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "红辣椒",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R05_S02",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鳜鱼",
+     14
+    ],
+    [
+     "金针菇日本豆腐煲",
+     15
+    ],
+    [
+     "白菜豆腐汤",
+     15
+    ],
+    [
+     "白菜豆腐汤",
+     16
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C575da7e2ff66",
+     "title": "清蒸鳜鱼",
+     "line": 13,
+     "text": "大葱取外层与小葱、去籽红椒切丝泡水。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清蒸鳜鱼",
+     13,
+     "大葱",
+     "丝",
+     "待加热"
+    ],
+    [
+     "清蒸鳜鱼",
+     13,
+     "小葱",
+     "丝",
+     "待加热"
+    ],
+    [
+     "清蒸鳜鱼",
+     13,
+     "红辣椒",
+     "丝",
+     "待加热"
+    ],
+    [
+     "蒜蓉炒芹菜",
+     30,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "金针菇日本豆腐煲",
+     13,
+     "蒜",
+     "碎",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "大葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "大葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe#R05_S02"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "红辣椒",
+       "丝"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C575da7e2ff66s2",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "红辣椒",
+       "丝"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R05_S02",
+      "http://example.org/ontology/recipe/corpus#C2e8d27218fc6s1"
+     ],
+     "reasons": [
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "碎"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "清蒸鳜鱼",
+     14
+    ],
+    [
+     "金针菇日本豆腐煲",
+     15
+    ],
+    [
+     "白菜豆腐汤",
+     15
+    ],
+    [
+     "白菜豆腐汤",
+     16
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "da40deedb3aa3510c0e0ec5609299490f05ba78226a110a0c1be7e376af1031d",
+     "kind": "初态",
+     "key": "C575da7e2ff66",
+     "title": "清蒸鳜鱼",
+     "name": "鳜鱼",
+     "usage": "http://example.org/ontology/recipe/corpus#C575da7e2ff66u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C575da7e2ff66"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-01/午餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "Cb435c11c8067",
+     "title": "紫菜蛋花汤",
+     "line": 12,
+     "text": "干紫菜泡清水15分钟，沥水，打散鸡蛋。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cb435c11c8067s1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "茄子炖土豆",
+     11,
+     "肉",
+     "丝",
+     "生肉"
+    ],
+    [
+     "茄子炖土豆",
+     11,
+     "蒜",
+     "拍碎",
+     "待加热"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "凉拌鸡丝",
+     12
+    ],
+    [
+     "水油焖蔬菜",
+     29
+    ],
+    [
+     "紫菜蛋花汤",
+     13
+    ],
+    [
+     "紫菜蛋花汤",
+     14
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "Cb435c11c8067",
+     "title": "紫菜蛋花汤",
+     "line": 12,
+     "text": "干紫菜泡清水15分钟，沥水，打散鸡蛋。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#Cb435c11c8067s1",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "茄子炖土豆",
+     11,
+     "肉",
+     "丝",
+     "生肉"
+    ],
+    [
+     "茄子炖土豆",
+     11,
+     "蒜",
+     "拍碎",
+     "待加热"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "凉拌鸡丝",
+     12
+    ],
+    [
+     "水油焖蔬菜",
+     29
+    ],
+    [
+     "紫菜蛋花汤",
+     13
+    ],
+    [
+     "紫菜蛋花汤",
+     14
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "C150f56720d90",
+     "step": "http://example.org/ontology/recipe/corpus#C150f56720d90s1",
+     "title": "茄子炖土豆",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "ec81b56455d8a9cebe4b559f350f145ba97e25523fed73277dd2abeb17cbaf0d",
+     "kind": "初态",
+     "key": "Cd9904098db67",
+     "title": "凉拌鸡丝",
+     "name": "鸡胸肉",
+     "usage": "http://example.org/ontology/recipe/corpus#Cd9904098db67u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "e43ecf2ec416621e845d8cc81fa12d6df7506060bc0cdd2df475461ec9c3725c",
+     "kind": "初态",
+     "key": "C150f56720d90",
+     "title": "茄子炖土豆",
+     "name": "肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C150f56720d90u3",
+     "line": 4,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C150f56720d90",
+    "Cd9904098db67"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-01/晚餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "蒜蓉虾",
+     8
+    ],
+    [
+     "西红柿豆腐汤羹",
+     13
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C322c053e9c0d",
+     "title": "虎皮青椒",
+     "line": 9,
+     "text": "青椒去蒂洗净纵切三四片，蒜末浸油，另把糖、生抽、醋、盐调匀。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清炒花菜",
+     30,
+     "蒜",
+     "片",
+     "待加热"
+    ],
+    [
+     "虎皮青椒",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "西红柿豆腐汤羹",
+     12,
+     "豆腐",
+     "块",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R02_S02",
+      "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R02_S02",
+      "http://example.org/ontology/recipe/corpus#C2a19546cdca8s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1",
+      "http://example.org/ontology/recipe/corpus#C2a19546cdca8s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "蒜蓉虾",
+     8
+    ],
+    [
+     "清炒花菜",
+     32
+    ],
+    [
+     "清炒花菜",
+     38
+    ],
+    [
+     "西红柿豆腐汤羹",
+     13
+    ],
+    [
+     "西红柿豆腐汤羹",
+     14
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C322c053e9c0d",
+     "title": "虎皮青椒",
+     "line": 9,
+     "text": "青椒去蒂洗净纵切三四片，蒜末浸油，另把糖、生抽、醋、盐调匀。",
+     "seconds": null,
+     "conditional": null,
+     "step": "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "清炒花菜",
+     30,
+     "蒜",
+     "片",
+     "待加热"
+    ],
+    [
+     "虎皮青椒",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "西红柿豆腐汤羹",
+     12,
+     "豆腐",
+     "块",
+     "其他"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R02_S02",
+      "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R02_S02",
+      "http://example.org/ontology/recipe/corpus#C2a19546cdca8s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "片"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C322c053e9c0ds1",
+      "http://example.org/ontology/recipe/corpus#C2a19546cdca8s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "豆腐",
+       "块"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "蒜蓉虾",
+     8
+    ],
+    [
+     "清炒花菜",
+     32
+    ],
+    [
+     "清炒花菜",
+     38
+    ],
+    [
+     "西红柿豆腐汤羹",
+     13
+    ],
+    [
+     "西红柿豆腐汤羹",
+     14
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "dc374b744bd60d0a4d2e91428961a12cffdfdf39347f89319b5d6836cf1a7023",
+     "kind": "初态",
+     "key": "C4a879c3b12a8",
+     "title": "蒜蓉虾",
+     "name": "海虾",
+     "usage": "http://example.org/ontology/recipe/corpus#C4a879c3b12a8u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C4a879c3b12a8"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-02/午餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "R25",
+     "title": "乾隆白菜",
+     "line": 41,
+     "text": "6. 撒上熟白芝麻，装盘即可食用；若时间充裕，可**静置 5 分钟**待其入味后再食用",
+     "seconds": 300.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe#R25_S06"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "雷椒皮蛋",
+     12,
+     "葱",
+     "碎",
+     "即食"
+    ],
+    [
+     "雷椒皮蛋",
+     12,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "雷椒皮蛋",
+     12,
+     "小米辣",
+     "碎",
+     "即食"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "金针菇汤",
+     26
+    ],
+    [
+     "金针菇汤",
+     28
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "R25",
+     "title": "乾隆白菜",
+     "line": 41,
+     "text": "6. 撒上熟白芝麻，装盘即可食用；若时间充裕，可**静置 5 分钟**待其入味后再食用",
+     "seconds": 300.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe#R25_S06",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "雷椒皮蛋",
+     12,
+     "葱",
+     "碎",
+     "即食"
+    ],
+    [
+     "雷椒皮蛋",
+     12,
+     "蒜",
+     "碎",
+     "即食"
+    ],
+    [
+     "雷椒皮蛋",
+     12,
+     "小米辣",
+     "碎",
+     "即食"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "金针菇汤",
+     26
+    ],
+    [
+     "金针菇汤",
+     28
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "f2ed3ec65414d190c4309e4396188227c1131e288f506d49885981e740fb0f60",
+     "kind": "初态",
+     "key": "C824114aa00bd",
+     "title": "小炒黄牛肉",
+     "name": "牛里脊",
+     "usage": "http://example.org/ontology/recipe/corpus#C824114aa00bdu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C824114aa00bd"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-02/晚餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": []
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "Cfd7f7c26bb57",
+     "title": "宋嫂鱼羹",
+     "line": 20,
+     "text": "鲜香菇切片或干菇用四分之一杯温水泡约20分钟挤干切片，留水。",
+     "seconds": 1200.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe/corpus#Cfd7f7c26bb57s1"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "凉拌豆腐",
+     41,
+     "小葱",
+     "葱花",
+     "即食"
+    ],
+    [
+     "凉拌豆腐",
+     42,
+     "蒜",
+     "末",
+     "即食"
+    ],
+    [
+     "蒜蓉西兰花",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "洋葱炒猪肉",
+     40,
+     "洋葱",
+     "片",
+     "待加热"
+    ],
+    [
+     "洋葱炒猪肉",
+     40,
+     "蒜",
+     "拍碎",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1"
+     ],
+     "reasons": [
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "凉拌豆腐",
+     39
+    ],
+    [
+     "蒜蓉西兰花",
+     10
+    ],
+    [
+     "宋嫂鱼羹",
+     21
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "Cfd7f7c26bb57",
+     "title": "宋嫂鱼羹",
+     "line": 20,
+     "text": "鲜香菇切片或干菇用四分之一杯温水泡约20分钟挤干切片，留水。",
+     "seconds": 1200.0,
+     "conditional": true,
+     "step": "http://example.org/ontology/recipe/corpus#Cfd7f7c26bb57s1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "凉拌豆腐",
+     41,
+     "小葱",
+     "葱花",
+     "即食"
+    ],
+    [
+     "凉拌豆腐",
+     42,
+     "蒜",
+     "末",
+     "即食"
+    ],
+    [
+     "蒜蓉西兰花",
+     9,
+     "蒜",
+     "末",
+     "待加热"
+    ],
+    [
+     "洋葱炒猪肉",
+     40,
+     "洋葱",
+     "片",
+     "待加热"
+    ],
+    [
+     "洋葱炒猪肉",
+     40,
+     "蒜",
+     "拍碎",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S05",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "小葱",
+       "葱花"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1"
+     ],
+     "reasons": [
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe#R26_S06",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "切法不同",
+      "卫生分区不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "洋葱",
+       "片"
+      ]
+     ]
+    },
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C92f286f58f84s1",
+      "http://example.org/ontology/recipe#R08_S01"
+     ],
+     "reasons": [
+      "切法不同"
+     ],
+     "cuts": [
+      [
+       "蒜",
+       "末"
+      ],
+      [
+       "蒜",
+       "拍碎"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "凉拌豆腐",
+     39
+    ],
+    [
+     "蒜蓉西兰花",
+     10
+    ],
+    [
+     "宋嫂鱼羹",
+     21
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "R08",
+     "step": "http://example.org/ontology/recipe#R08_S01",
+     "title": "洋葱炒猪肉",
+     "status": "待核"
+    },
+    {
+     "key": "R08",
+     "step": "http://example.org/ontology/recipe#R08_S01",
+     "title": "洋葱炒猪肉",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [],
+   "questions": [
+    {
+     "id": "03160b4d7ab22446c4fe7228ca15a9e8be839c9063fe500f6b9b1817c11f9c7b",
+     "kind": "初态",
+     "key": "R08",
+     "title": "洋葱炒猪肉",
+     "name": "猪肉",
+     "usage": "http://example.org/ontology/recipe#R08_U23",
+     "line": 23,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "60b7615a28cc71407229ebb4a5c2ffa1e1fe0d3b7bfb510f10070c743981fd2d",
+     "kind": "初态",
+     "key": "Cfd7f7c26bb57",
+     "title": "宋嫂鱼羹",
+     "name": "白肉鱼片",
+     "usage": "http://example.org/ontology/recipe/corpus#Cfd7f7c26bb57u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "f09da88721136de9474a16409b68144d91e7255d25edc3840146f16fdbb9824d",
+     "kind": "初态",
+     "key": "Cfd7f7c26bb57",
+     "title": "宋嫂鱼羹",
+     "name": "香菇",
+     "usage": "http://example.org/ontology/recipe/corpus#Cfd7f7c26bb57u12",
+     "line": 13,
+     "options": [
+      "干",
+      "鲜湿"
+     ],
+     "prompt": "核对干湿状态，决定是否需要泡发。",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "Cfd7f7c26bb57",
+    "R08"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-03/午餐": {
+  "A": {
+   "waits": [],
+   "merges": [],
+   "heat": [
+    [
+     "玉米排骨汤",
+     17
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "R04",
+     "title": "糖拌西红柿",
+     "line": 34,
+     "text": "7. 放入冰箱冷藏 10 分钟",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe#R04_S07"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "玉米排骨汤",
+     14,
+     "玉米",
+     "块",
+     "待加热"
+    ],
+    [
+     "玉米排骨汤",
+     14,
+     "姜",
+     "片",
+     "待加热"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "玉米排骨汤",
+     17
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "R04",
+     "title": "糖拌西红柿",
+     "line": 34,
+     "text": "7. 放入冰箱冷藏 10 分钟",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe#R04_S07",
+     "conflict": false,
+     "blocked": false,
+     "pending": false
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "玉米排骨汤",
+     14,
+     "玉米",
+     "块",
+     "待加热"
+    ],
+    [
+     "玉米排骨汤",
+     14,
+     "姜",
+     "片",
+     "待加热"
+    ]
+   ],
+   "refused": [],
+   "heat": [
+    [
+     "玉米排骨汤",
+     17
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [
+    {
+     "key": "C38f5fbfaae40",
+     "step": "http://example.org/ontology/recipe/corpus#C38f5fbfaae40s1",
+     "title": "玉米排骨汤",
+     "status": "待核"
+    },
+    {
+     "key": "C38f5fbfaae40",
+     "step": "http://example.org/ontology/recipe/corpus#C38f5fbfaae40s1",
+     "title": "玉米排骨汤",
+     "status": "待核"
+    }
+   ],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C4dbabae17621",
+     "title": "油焖大虾",
+     "step": "http://example.org/ontology/recipe/corpus#C4dbabae17621s1",
+     "line": 12,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "b42f97eab419f0b007b827eadad6dd39ab5ee70c879120441fb7a166590e99a5",
+     "kind": "初态",
+     "key": "C4dbabae17621",
+     "title": "油焖大虾",
+     "name": "虾",
+     "usage": "http://example.org/ontology/recipe/corpus#C4dbabae17621u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "c1ca0865771e4a550882e8cbff6e3100eacf09996e199adbcbc0a670ae6f8b93",
+     "kind": "初态",
+     "key": "C38f5fbfaae40",
+     "title": "玉米排骨汤",
+     "name": "排骨",
+     "usage": "http://example.org/ontology/recipe/corpus#C38f5fbfaae40u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [],
+   "blocked": [],
+   "pending": [
+    "C38f5fbfaae40",
+    "C4dbabae17621"
+   ],
+   "holds": []
+  }
+ },
+ "2027-01-03/晚餐": {
+  "A": {
+   "waits": [
+    {
+     "key": "C95eb9c00a57f",
+     "line": 10,
+     "text": "鸡腿约400g洗净，加盐焗鸡粉与5ml油腌15分钟，蒸锅水开后蒸20分钟。",
+     "seconds": 900
+    },
+    {
+     "key": "C6e1381b6647e",
+     "line": 12,
+     "text": "肉以生粉、半量生抽和老抽腌10分钟，期间沸水焯土豆约5分钟。",
+     "seconds": 600
+    }
+   ],
+   "merges": [],
+   "heat": [
+    [
+     "姜葱捞鸡",
+     10
+    ],
+    [
+     "奶白鱼汤",
+     15
+    ]
+   ]
+  },
+  "B": {
+   "waits": [
+    {
+     "key": "C95eb9c00a57f",
+     "title": "姜葱捞鸡",
+     "line": 10,
+     "text": "鸡腿约400g洗净，加盐焗鸡粉与5ml油腌15分钟，蒸锅水开后蒸20分钟。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C95eb9c00a57fs1"
+    },
+    {
+     "key": "C6e1381b6647e",
+     "title": "瘦肉土豆片",
+     "line": 12,
+     "text": "肉以生粉、半量生抽和老抽腌10分钟，期间沸水焯土豆约5分钟。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C6e1381b6647es2"
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "姜葱捞鸡",
+     11,
+     "姜",
+     "蓉",
+     "待加热"
+    ],
+    [
+     "炒青菜",
+     8,
+     "蒜",
+     "末",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C95eb9c00a57fs2",
+      "http://example.org/ontology/recipe/corpus#C8b9856cd2047s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "蓉"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "姜葱捞鸡",
+     10
+    ],
+    [
+     "炒青菜",
+     10
+    ],
+    [
+     "奶白鱼汤",
+     14
+    ],
+    [
+     "奶白鱼汤",
+     15
+    ]
+   ]
+  },
+  "C": {
+   "waits": [
+    {
+     "key": "C95eb9c00a57f",
+     "title": "姜葱捞鸡",
+     "line": 10,
+     "text": "鸡腿约400g洗净，加盐焗鸡粉与5ml油腌15分钟，蒸锅水开后蒸20分钟。",
+     "seconds": 900.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C95eb9c00a57fs1",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    },
+    {
+     "key": "C6e1381b6647e",
+     "title": "瘦肉土豆片",
+     "line": 12,
+     "text": "肉以生粉、半量生抽和老抽腌10分钟，期间沸水焯土豆约5分钟。",
+     "seconds": 600.0,
+     "conditional": false,
+     "step": "http://example.org/ontology/recipe/corpus#C6e1381b6647es2",
+     "conflict": false,
+     "blocked": false,
+     "pending": true
+    }
+   ],
+   "merges": [],
+   "cuts": [
+    [
+     "姜葱捞鸡",
+     11,
+     "姜",
+     "蓉",
+     "待加热"
+    ],
+    [
+     "炒青菜",
+     8,
+     "蒜",
+     "末",
+     "待加热"
+    ]
+   ],
+   "refused": [
+    {
+     "pair": [
+      "http://example.org/ontology/recipe/corpus#C95eb9c00a57fs2",
+      "http://example.org/ontology/recipe/corpus#C8b9856cd2047s1"
+     ],
+     "reasons": [
+      "不同食材",
+      "切法不同",
+      "依赖、可选或分量不明"
+     ],
+     "cuts": [
+      [
+       "姜",
+       "蓉"
+      ],
+      [
+       "蒜",
+       "末"
+      ]
+     ]
+    }
+   ],
+   "heat": [
+    [
+     "姜葱捞鸡",
+     10
+    ],
+    [
+     "炒青菜",
+     10
+    ],
+    [
+     "奶白鱼汤",
+     14
+    ],
+    [
+     "奶白鱼汤",
+     15
+    ]
+   ],
+   "executable_merges": [],
+   "excluded_parts": [],
+   "unauthorized": [],
+   "issues": [],
+   "overrides": [
+    {
+     "key": "C95eb9c00a57f",
+     "title": "姜葱捞鸡",
+     "step": "http://example.org/ontology/recipe/corpus#C95eb9c00a57fs1",
+     "line": 10,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    },
+    {
+     "key": "C6e1381b6647e",
+     "title": "瘦肉土豆片",
+     "step": "http://example.org/ontology/recipe/corpus#C6e1381b6647es1",
+     "line": 11,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    },
+    {
+     "key": "Cd8458160fd68",
+     "title": "奶白鱼汤",
+     "step": "http://example.org/ontology/recipe/corpus#Cd8458160fd68s1",
+     "line": 12,
+     "message": "原文冲洗生肉禽或水产有飞溅风险。禁止执行冲洗动作，按包装核实处理方式。",
+     "sources": [
+      "clean"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "a108017a0186b949db62dbda747d6b0a5d93042039021b5aa20d7b0ff90a05b8",
+     "kind": "初态",
+     "key": "C95eb9c00a57f",
+     "title": "姜葱捞鸡",
+     "name": "鸡腿",
+     "usage": "http://example.org/ontology/recipe/corpus#C95eb9c00a57fu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "336434c3d178b2500a9f67e5cccff7bde5874fcf2958678b665a5dd772d585db",
+     "kind": "初态",
+     "key": "C6e1381b6647e",
+     "title": "瘦肉土豆片",
+     "name": "瘦肉",
+     "usage": "http://example.org/ontology/recipe/corpus#C6e1381b6647eu1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    },
+    {
+     "id": "6b8b29e0d52ca3e8b48271c014a4f327ae41c09869c30bd48971dd3092d67045",
+     "kind": "初态",
+     "key": "Cd8458160fd68",
+     "title": "奶白鱼汤",
+     "name": "海鱼",
+     "usage": "http://example.org/ontology/recipe/corpus#Cd8458160fd68u1",
+     "line": 2,
+     "options": [
+      "鲜或已解冻",
+      "冷冻"
+     ],
+     "prompt": "是否需要预留冷藏解冻时间？",
+     "answer": null
+    }
+   ],
+   "reminders": [
+    {
+     "key": "C95eb9c00a57f",
+     "title": "姜葱捞鸡",
+     "binding": "a108017a0186b949db62dbda747d6b0a5d93042039021b5aa20d7b0ff90a05b8",
+     "line": 2,
+     "name": "鸡腿",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "steps": []
+    },
+    {
+     "key": "C6e1381b6647e",
+     "title": "瘦肉土豆片",
+     "binding": "336434c3d178b2500a9f67e5cccff7bde5874fcf2958678b665a5dd772d585db",
+     "line": 2,
+     "name": "瘦肉",
+     "message": "在冰箱冷藏室腌制，生腌汁不得直接作蘸料。",
+     "sources": [
+      "clean",
+      "marinate"
+     ],
+     "steps": []
+    }
+   ],
+   "blocked": [],
+   "pending": [
+    "C6e1381b6647e",
+    "C95eb9c00a57f",
+    "Cd8458160fd68"
+   ],
+   "holds": []
+  }
+ }
+}

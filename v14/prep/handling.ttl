@@ -201,6 +201,7 @@ p:food_山药 a p:Handling ;
 p:food_干木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
+        p:earSoak,
         p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
@@ -251,6 +252,7 @@ p:food_排骨 a p:Handling ;
 p:food_木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
+        p:earSoak,
         p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
@@ -311,6 +313,7 @@ p:food_海鱼 a p:Handling ;
 p:food_湿木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
+        p:earSoak,
         p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
@@ -905,6 +908,7 @@ p:food_鲈鱼 a p:Handling ;
 p:food_鲜木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
+        p:earSoak,
         p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
@@ -1036,6 +1040,7 @@ p:food_黄瓜 a p:Handling ;
 p:food_黑木耳 a p:Handling ;
     p:action p:核实泡发 ;
     p:cites p:ear,
+        p:earSoak,
         p:soak ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
@@ -1296,6 +1301,11 @@ p:ear a p:Source ;
     p:scope "木耳选购、泡发与熟制" ;
     p:summary "优先正规包装干木耳，慎食鲜木耳。即泡即食不隔夜，变质丢弃，耐热毒素不能靠加热消除。沸水焯1–3分钟，凉拌须煮熟，炒煮不少于10分钟。" ;
     p:url "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202604/t20260406_4574886.html" .
+
+p:earSoak a p:Source ;
+    p:scope "干木耳的冷水、温水与隔夜密封冷藏泡发" ;
+    p:summary "冷水最多2小时，温水最多1小时。隔夜须密封冷藏并控制在24小时内，黏滑或有异味丢弃。该条件不外推到银耳或普通常温隔夜。" ;
+    p:url "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202602/t20260213_4514447.html" .
 
 p:who a p:Source ;
     p:scope "所有家庭备餐" ;

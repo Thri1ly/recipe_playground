@@ -55,7 +55,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
     if override:
         cfg = Settings.model_validate({**cfg.model_dump(), **override})
     data = list(dishes(planner, week, slot, rev))
-    revision = token("prep-1", pos, rev, previous)
+    revision = token("prep-2", pos, rev, previous)
     if update:
         if update.revision != revision or not data:
             raise ValueError("备菜清单失效或本餐无有效菜，请刷新")
@@ -77,8 +77,13 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
                 answers[k] = v
         if update.answers:
             result = plan_meal(data, answers, cfg.burners, cfg.available(), done)
-        tasks = {t["task"]:t for t in result["order"] if t["task"]}
-        tasks.update({t["id"]:t for t in result["preparation"] if t["id"]})
+            # Forget dependent confirmations as soon as their prerequisites change.
+            visible = {q["id"] for q in result["questions"]}
+            answers = {k:v for k,v in answers.items() if k in visible}
+        eligible = {d["key"] for d in data} - set(result["blocked"]) - set(result["pending"])
+        tasks = {t["task"]:t for t in result["order"] if t["task"] and t["key"] in eligible}
+        tasks.update({t["id"]:t for t in result["preparation"] if t["id"] and t["parts"]
+                      and all(a["source"]["key"] in eligible for a in t["parts"])})
         if not update.checks.keys() <= tasks.keys():
             raise ValueError("只能勾选本餐当前可执行任务")
         atoms = {k:t.get("portions", [k]) for k,t in tasks.items()}
@@ -91,7 +96,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
         saved = json.dumps(dict(answers=answers, done=sorted(done), settings=cfg.model_dump(),
                                 nonce=secrets.token_hex(16)), sort_keys=True)
         store.save_prep(monday, pos, context, previous, saved)
-        revision = token("prep-1", pos, rev, saved)
+        revision = token("prep-2", pos, rev, saved)
     excluded = [d for d in slot["dishes"] if not d["valid"]]
     checks = {d["key"]: {k:planner.options[d["key"]][k] for k in ("public","personal","evidence")}
               for d in slot["dishes"] if d["key"] in planner.options}
@@ -126,7 +131,7 @@ def upcoming(store, library, today=None):
             if s["date"] != d or not s["dishes"]:
                 continue
             view = build(store, *args, s)
-            attention = {k:view[k] for k in ("issues","reminders","excluded","replace")}
+            attention = {k:view[k] for k in ("issues","holds","reminders","excluded","replace")}
             attention["questions"] = [q for q in view["questions"] if not q["answer"]]
             attention["waits"] = [{k:w[k] for k in ("title","key","line","seconds","conditional","conflict")}
                                   for w in view["waits"] if not w["blocked"] and
