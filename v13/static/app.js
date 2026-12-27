@@ -192,7 +192,7 @@ async function refresh(){
 window.onhashchange=()=>{route();window.scrollTo(0,0)};
 function kcal(n){
  if(!n||!n.covered)return '营养未知'+(n?' · 覆盖 0/'+n.total+' 项':'');
- const range=[...new Set(n.subtotal.kcal.map(v=>Number(Number(v).toFixed(2))))].join('–');
+ const range=spanRange(n.subtotal.kcal);
  return '单菜原谱参考 · 已知投料约 '+range+' 千卡 · 覆盖 '+n.covered+'/'+n.total+' 项'+(n.covered<n.total?'，仅为已知小计':'')+'。采用 USDA 食品与份量代理，未计烹调损耗。'
 }
 async function detail(key){
@@ -305,6 +305,17 @@ async function validate(path,body){
  try{return await api(path,body)}catch(e){fail(e)}
  finally{clearInterval(clock);busy=false;status.replaceChildren();controls.forEach(el=>el.disabled=false)}
 }
+async function confirmDraft(body,preview,trial=false){
+ const accept=$(trial?'trialAccept':'accept');
+ if(accept&&!accept.checked)throw Error(trial?'请先核对新增实体':'请先确认新增实体');
+ const result=await validate(trial?'lab/confirm':'confirm',{...body,token:preview.token,confirmed:true,accept_new:!!accept});
+ if(!result)return;
+ $('sheet').close();
+ if(!trial){page=1;tab='我的食谱';$('search').value=''}
+ await refresh();
+ if(!trial){prepChanged();notify('已保存到个人库')}
+ await detail(result.saved)
+}
 function preview(existing,body,p){
  const d=p.draft, lines=d.source.text.split('\n');
  sheet('入库预览 · '+d.title.text,'<div class="notice">SHACL、OWL 2 DL、HermiT 均通过 · '+p.checks.triples+' 条三元组</div><p>'+esc(d.source.url||'本地摘文')+' · '+esc(d.source.fetched_at||d.extractor)+' · '+esc(p.form||'形态未知')+'</p>'+
@@ -315,10 +326,6 @@ function preview(existing,body,p){
  (p.pending.length?'<label><input type="checkbox" id="accept"> 确认新增 '+esc(p.pending.join('、'))+'</label>':'')+
  '<div class="actions">'+button('back','返回修订')+button('save','确认保存','primary')+'</div><div id="status"></div>');
  $('back').onclick=()=>correct(existing,d);
- $('save').onclick=async()=>{
-  if($('accept')&&!$('accept').checked)throw Error('请先确认新增实体');
-  const res=await validate('confirm',{...body,token:p.token,confirmed:true,accept_new:!!$('accept')});
-  if(res){$('sheet').close();page=1;tab='我的食谱';$('search').value='';await refresh();prepChanged();notify('已保存到个人库');await detail(res.saved)}
- }
+ $('save').onclick=()=>confirmDraft(body,p)
 }
 window.addEventListener('DOMContentLoaded',async()=>{token=(await api('session')).token;await refresh()});

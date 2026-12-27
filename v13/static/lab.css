@@ -3,7 +3,7 @@
 #labQuery label{font-size:14px;font-weight:600}
 #labQuery :is(select,input:not([type=checkbox])),#trialForm select{width:100%;display:block;margin-top:5px;font-weight:400}
 #labQuery label:has([type=checkbox]){align-self:center;padding-top:19px}
-#labKitchen{font-size:14px;color:var(--soft);margin-top:16px}
+#labKitchen{font-size:14px;color:var(--soft);margin-top:35px}
 .labLayout{grid-template-columns:minmax(0,30%) minmax(0,1fr);align-items:start;gap:30px;overflow-wrap:anywhere}
 .pairGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
 .baseCard,.pairCard{border:1px solid var(--line);border-radius:19px;background:#fffef9;overflow:hidden}
@@ -19,7 +19,6 @@
 @media(max-width:940px){
  .bar{height:auto;padding-top:12px}
  nav{order:3;width:100%;justify-content:space-around;height:45px;gap:5px}
- #labQuery{grid-template-columns:1fr 1fr}
  #labQuery label:first-child{grid-column:1/-1}
  .labLayout{grid-template-columns:100%;gap:16px}
  .baseCard{display:grid;grid-template-columns:28% 1fr;align-items:stretch}
@@ -42,7 +41,6 @@
 #labQuery .basePick{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:relative}
 #labQuery label,.basePick{min-width:0}
 #baseCount{position:absolute;left:0;top:100%;width:max-content;max-width:150%;font-size:13px;color:var(--sage)}
-#labKitchen{margin-top:35px}
 .picker{display:flex;flex-direction:column;max-height:66dvh}
 .pickFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
 #content .pickFilters label{margin:0 0 9px}

@@ -130,10 +130,6 @@ function editTrial(q,r,id,prior){
    (preview.pending.length?`<label><input id="trialAccept" type="checkbox"> 已核对新增实体 ${esc(preview.pending.join('、'))}</label>`:'')+
    '<div class="actions">'+button('trialBack','修改草案')+button('trialSave','确认另存','primary')+'</div><div id="status"></div>');
   $('trialBack').onclick=()=>editTrial(q,r,id,data);
-  $('trialSave').onclick=async()=>{
-   if($('trialAccept')&&!$('trialAccept').checked)throw Error('请先核对新增实体');
-   const result=await validate('lab/confirm',{...data,token:preview.token,confirmed:true,accept_new:!!$('trialAccept')});
-   if(result){$('sheet').close();await refresh();await detail(result.saved)}
-  }
+  $('trialSave').onclick=()=>confirmDraft(data,preview,true)
  }
 }

@@ -42,7 +42,7 @@ function setWeekBusy(flag){
  $('week').inert=flag;
  $('week').setAttribute('aria-busy',String(flag))
 }
-async function loadWeek(start=weekData?.start||monday()){
+async function loadWeek(start=weekData?.start||monday(),change){
  const target=!weekData&&new URLSearchParams(location.search).get('prep');
  if(target&&/^\d{4}-\d\d-\d\d\/(早|午|晚)餐$/.test(target))start=monday(target.split('/')[0]);
  if(weekBusy)return;
@@ -50,27 +50,25 @@ async function loadWeek(start=weekData?.start||monday()){
   $('monday').value=weekData.start;return
  }
  setWeekBusy(true);
- try{showWeek(await api('weeks/'+start))}
- catch(e){$('monday').value=weekData?.start||'';fail(e)}
- finally{setWeekBusy(false)}
+ try{
+  const next=await api('weeks/'+start,change);
+  if(change)$('sheet').close();
+  showWeek(next);
+  if(change)prepChanged()
+ }catch(e){
+  if(!change)$('monday').value=weekData?.start||'';
+  else if(e.message.includes('已变化')){
+   $('sheet').close();
+   showWeek(await api('weeks/'+start))
+  }
+  fail(e)
+ }finally{setWeekBusy(false)}
  if(target&&weekData?.slots.some(s=>s.id===target))openPrep(target)
 }
 async function changeWeek(action,extra={}){
  if(weekBusy||!weekData)return;
  if(dirty&&!extra.settings)throw Error('请先保存设置或重新安排');
- setWeekBusy(true);
- try{
-  const next=await api('weeks/'+weekData.start,{action,revision:weekData.revision,...extra});
-  if($('sheet').open)$('sheet').close();
-  showWeek(next);
-  prepChanged();
- }catch(e){
-  if(e.message.includes('已变化')){
-   $('sheet').close();
-   showWeek(await api('weeks/'+weekData.start))
-  }
-  fail(e)
- }finally{setWeekBusy(false)}
+ return loadWeek(weekData.start,{action,revision:weekData.revision,...extra})
 }
 $('earlier').onclick=()=>loadWeek(monday($('monday').value,-7));
 $('later').onclick=()=>loadWeek(monday($('monday').value,7));
@@ -250,7 +248,7 @@ function picker(s){
   $('addBatch').textContent='加入本餐 · 已选 '+chosen.size+' 道';
   $('selectedDishes').innerHTML=[...chosen].map(k=>`<button data-drop="${esc(k)}" aria-label="取消选择${esc(weekData.options[k].title)}">${esc(weekData.options[k].title)} ×</button>`).join('');
  }
- function filter(){
+ function filter(offset=0){
   const text=$('filterChoice').value.trim(), kind=$('choiceKind').value;
   const occupied=new Set([...existing,...chosen].map(k=>weekData.options[k]?.family).filter(Boolean));
   const blocked=x=>existing.has(x.key)||(!chosen.has(x.key)&&occupied.has(x.family));
@@ -261,16 +259,15 @@ function picker(s){
   $('choices').innerHTML=found.map(x=>`<div class="row">
    <div><b>${esc(x.title)}</b> · ${esc(x.kind)}<br><small>${esc(x.basis)} · 公开 ${x.public} / 自家 ${x.personal}</small></div>
    <button data-pick="${esc(x.key)}" ${blocked(x)?'disabled':''} aria-pressed="${chosen.has(x.key)}">${blocked(x)?'同菜已选':chosen.has(x.key)?'✓ 已选':'选用'}</button></div>`).join('')||'<p>没有符合的菜，请换关键词或类别。</p>';
-  $('choices').scrollTop=0;update()
+  $('choices').scrollTop=offset;update()
  }
- $('filterChoice').oninput=filter;$('choiceKind').onchange=filter;
+ $('filterChoice').oninput=$('choiceKind').onchange=()=>filter();
  $('choices').onclick=e=>{
   const btn=e.target.closest('[data-pick]');if(!btn||btn.disabled)return;
   const key=btn.dataset.pick;
 
   if(chosen.has(key))chosen.delete(key);else chosen.add(key);
-  const offset=$('choices').scrollTop;
-  filter();$('choices').scrollTop=offset;
+  filter($('choices').scrollTop);
   $('choices').querySelector('[data-pick="'+key+'"]').focus({preventScroll:true})
  };
  $('selectedDishes').onclick=e=>{if(chosen.delete(e.target.dataset.drop))filter()};
