@@ -96,6 +96,19 @@ def durations(text):
                    action=lead.group() if lead else "", conditional=uncertain)
 
 
+def cut_matches(patterns, text):
+    # Prefer explicit object + verb. A reversed "切片蒜" can otherwise take
+    # the previous ingredient's verb in "姜切片蒜剁碎". A nested "蒜拍碎"
+    # in "蒜拍碎切末" likewise belongs to one continuous transformation.
+    accepted = []
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            if any(m.start() < match.end() and match.start() < m.end() for m in accepted):
+                continue
+            accepted.append(match)
+            yield ("拍碎" if match[0].endswith("拍碎") else next(c for c in match.groups() if c))
+
+
 def actions(dish):
     """Conservative lexical spans. Do not infer cuts from the recipe title."""
     cuts = "|".join(sorted(knowledge()[2], key=lambda s: (-len(s), s)))
@@ -128,9 +141,8 @@ def actions(dish):
             cut = "拍碎" if found[0].endswith("拍碎") else next(c for c in found.groups() if c)
             # A second shape or a split portion may refer to a different use of
             # the same ingredient. Keep the entire original step in that case.
-            shapes = {next(c for c in m.groups() if c)
-                      for s in dish["steps"] for p in patterns
-                      for m in p.finditer(re.sub(r"[\s*]", "", s["text"]))}
+            shapes = {shape for s in dish["steps"]
+                      for shape in cut_matches(patterns, re.sub(r"[\s*]", "", s["text"]))}
             divided = re.search(r"切(?:成)?(?:薄|细|粗)?(?:片|丝|丁|段|块|末|圈)[和与、或再转](?:切)?(?:薄|细|粗)?(?:片|丝|丁|段|块|末|圈)|分[成作]?[两二三四]|余下|其余|另取|剩下|半份|一半", text)
             previous = "".join(s["text"] for s in dish["steps"][:step["index"]])
             cold = dish["form"] == "凉拌" or re.search("调汁|蘸料|蘸汁|生吃|即食|凉拌", text) or step["parallel"]

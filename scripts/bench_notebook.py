@@ -9,6 +9,17 @@ from time import perf_counter
 import psutil
 
 
+def output_digest(key, value):
+    # A prep profile dictionary is keyed by volatile bindings. Masking the
+    # keys after sorting would randomize the order and create duplicate keys.
+    payload = json.dumps(value, sort_keys=True)
+    if key == "prep":
+        usage = {u["binding"]:u["usage"] for d in value["dishes"] for u in d["uses"]}
+        payload = re.sub(r'"([a-f0-9]{64})"', lambda m: json.dumps(usage.get(m[1], m[1])), payload)
+        payload = json.dumps(json.loads(payload), sort_keys=True)
+    return hashlib.sha256(re.sub(r'"[a-f0-9]{64}"', '"<digest>"', payload).encode()).hexdigest()
+
+
 def run(client, started, *, family=False):
     metrics = {}
     outputs = {}
@@ -16,8 +27,7 @@ def run(client, started, *, family=False):
     def log(key, t, value):
         metrics[key] = round((perf_counter()-t)*1000, 2)
         # Compare content independently of capability, revision and task nonces.
-        payload = re.sub(r'"[a-f0-9]{64}"', '"<digest>"', json.dumps(value, sort_keys=True))
-        outputs[key] = hashlib.sha256(payload.encode()).hexdigest()
+        outputs[key] = output_digest(key, value)
         return value
 
     def request(key, url, body=None):

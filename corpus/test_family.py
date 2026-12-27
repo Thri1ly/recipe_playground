@@ -66,6 +66,14 @@ def test_cut_is_not_moved_when_shape_changes(text):
     assert candidates and not any(i["movable"] for i in candidates)
 
 
+@pytest.mark.parametrize("text,cut", [("蒜拍碎。", "拍碎"), ("姜切片蒜剁碎。", "碎"), ("蒜拍碎切末。", "末")])
+def test_overlapping_expressions_are_one_cut(text, cut):
+    step = dict(id="one", line=2, index=0, text=text, after=[], parallel=[])
+    dish = dict(steps=[step], uses=[dict(name="蒜", ingredient="urn:garlic", optional=False)], form="炒菜")
+    action, = actions(dish)
+    assert action["movable"] and action["cut"] == cut
+
+
 @pytest.mark.parametrize("name", ["去皮鸡柳", "鸡肉丸", "猪肩肉片", "扇贝柱", "鱿鱼筒"])
 def test_uncooked_meat_is_blocked(name):
     use = dict(key="test", title="检查", binding="one", usage="urn:test", name=name,

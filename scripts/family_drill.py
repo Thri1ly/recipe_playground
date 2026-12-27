@@ -32,6 +32,15 @@ def browse(browser, base, mobile, errors, rows, records):
         seen.extend(keys)
         assert p.locator("#grid .aiNote").filter(has_text="插画占位").count() == sum(k in records for k in keys)
         fit(p)
+        # Rapid page changes can cancel the lazy requests and strand an open
+        # proactor connection on Windows. Decode each photographed card before
+        # changing the DOM. A missing image must not pass via the art fallback.
+        photos = p.locator("#grid img[data-dish]")
+        assert photos.count() == sum(k not in records for k in keys)
+        photos.evaluate_all("""imgs => Promise.all(imgs.map(img => {
+            img.loading = 'eager';
+            return img.decode();
+        }))""")
     assert len(set(seen)) == len(seen) == len(rows) == 400
     print("phone" if mobile else "desktop", len(seen), "34 pages", round(perf_counter()-start, 2), flush=True)
     # UI projection and title ranking, including rows near the end.
@@ -51,6 +60,7 @@ def browse(browser, base, mobile, errors, rows, records):
     p.click("#query button.primary")
     expect(p.locator("#grid .card")).to_have_count(5)
     fit(p)
+    p.wait_for_load_state("networkidle")
     p.close()
 
 
@@ -78,6 +88,7 @@ def meal(browser, base, mobile, errors, purchase=False):
     p.locator(".mealPrep").first.click()
     expect(p.locator(".prepTiming")).to_be_visible()
     fit(p)
+    p.wait_for_load_state("networkidle")
     p.close()
     return added
 
