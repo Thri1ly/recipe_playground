@@ -21,9 +21,16 @@ B_INPUTS = {
 }
 FIELDS = {'event':(), 'name':(2,), 'quantity':(3,), 'unit':(4,), 'joint':(2,3,4),
           'equipment':(), 'steps':()}
-def verify(directory=A):
-    for name,digest in SEAL.items():
+def check_files(directory, manifest):
+    for name,digest in manifest.items():
         assert sha(directory/name)==digest, name
+
+def rows(path):
+    with (V/path).open(encoding="utf8") as f:
+        return list(csv.DictReader(f,delimiter="\t"))
+
+def verify(directory=A):
+    check_files(directory,SEAL)
     meta=read(directory/'meta.json')
     assert meta['phase']=='A' and meta['reviewer_kind']=='ai' and not meta['strict_human_blind']
     for rec in meta['blank_package_audit']['top_level_hashes']:
@@ -75,29 +82,25 @@ def check_counts(pred,ref,ids,field,official):
         assert sorted([*k,*v] for k,v in a.items() if b.get(k)!=v)==official[key]
     return stats
 
+def changes_between(old,new):
+    return dict(removed=[r for r in old if r not in new],added=[r for r in new if r not in old])
+
 def revisions(current,base,ledger):
     assert sha(V/'before_A.json')=='0af528209530aed691e18be44cba67cfc52c9ef45c74a13e36876e400584c350'
     prev=read(V/'before_A.json')
     changes={'commit':prev['commit'],'raw_changed':False,'curation':{},'queries':{}}
     for i,d in ledger.items():
-        diff={}
-        for k,values in d['after'].items():
-            old=prev['curated'][i][k]
-            if old!=values:
-                diff[k]=dict(removed=[r for r in old if r not in values],added=[r for r in values if r not in old])
+        before=prev['curated'][i]
+        diff={k:changes_between(before[k],v) for k,v in d['after'].items() if before[k]!=v}
         if diff or d['declared'] or d['estimate'] or i=='R41':
             changes['curation'][i]=dict(group='hold' if i>='R45' else 'dev',delta=diff,basis=d['basis'],
                 declarations=d['declared'],estimate=d['estimate'],strictTime=d['minutes'])
     for name,data in [('base',base),('queries',current)]:
-        changes['queries'][name]={}
-        for k,rows in data.items():
-            old=prev[name].get(k,[])
-            changes['queries'][name][k]=dict(removed=[r for r in old if r not in rows],added=[r for r in rows if r not in old])
+        changes['queries'][name]={k:changes_between(prev[name].get(k,[]),v) for k,v in data.items()}
     write(OUT/'post_A_changes.json',changes)
 
 def run():
-    for name,h in B_INPUTS.items():
-        assert sha(V/"original_8ce79fa"/name)==h,name
+    check_files(V/"original_8ce79fa",B_INPUTS)
     current=read(OUT/'extended.json')
     base=read(OUT/'base.json')
     ledger=read(OUT/'corrections.json')

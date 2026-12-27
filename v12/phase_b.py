@@ -1,6 +1,6 @@
 """Audit sealed B, the evidence register, and every nutrient vector offline."""
 from decimal import Decimal as D
-from phase_a import A, V, OUT, SEAL, B_INPUTS, read, write, sha, csv
+from phase_a import A, V, OUT, SEAL, B_INPUTS, read, write, rows, check_files
 
 B_SEAL = {
     'phase_b_review.json':'3fb51e3ad83bfbb9f0af771c93f4d6b779166e73b4fb84e6492d5f1a54719065',
@@ -14,17 +14,10 @@ PIN = {
     'out/ai_metrics.tsv':'383c22b1aea62ff19163d01ec0f3f0df09c44aadad55a4f7d069b36851dc2231',
     'out/ai_errors.tsv':'f4a64eb56e7bc1e826e003b54c69484c3d9daf74aa0bcb72d76b86fdc21e9931'}
 
-def rows(p):
-    with (V/p).open(encoding='utf8') as f:
-        return list(csv.DictReader(f,delimiter='\t'))
-
 def check_register(directory=A):
-    for name,h in (SEAL|B_SEAL).items():
-        assert sha(directory/name)==h,name
-    for name,h in PIN.items():
-        assert sha(V/name)==h,name
-    for name,h in B_INPUTS.items():
-        assert sha(V/'original_8ce79fa'/name)==h,name
+    check_files(directory,SEAL|B_SEAL)
+    check_files(V,PIN)
+    check_files(V/'original_8ce79fa',B_INPUTS)
     b=read(directory/'phase_b_review.json')
     assert b['baseline_commit'].startswith('8ce79fa') and not b['strict_human_blind']
     g={x['id']:x for x in b['external_sources_audit']['items']}

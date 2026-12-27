@@ -2,11 +2,7 @@
 import markdown
 import phase_b_report
 from phase_a_report import section
-from score import ROOT,LOCK,read
-from pathlib import Path
-import csv
-V=ROOT/'v12'
-O=V/'out'
+from phase_a import V, OUT as O, LOCK, read, rows as tsv
 def load(name):return read(O/(name+'.json'))
 def pct(a,b):return f'{100*a/b:.1f}%' if b else 'N/A'
 def tri(c):return '/'.join(str(c[k]) for k in 'YNU')+('/'+str(c['N/A_NO_HEAT']) if 'N/A_NO_HEAT' in c else '')
@@ -111,8 +107,7 @@ def main():
         [i,titles[i]]+[z['base'][1]+'→'+z['extended'][1] for q in ['cq1a','cq1b'] for z in [a[i+q]]]+[next(r[2] for r in d['cq3'] if r[0]==i),n+'/'+total] for i,_,n,total,*_ in d['cq7']])
     paragraph('## 附录　外证索引')
     paragraph('查验日期 2026-12-26。USDA 数据为 CC0 1.0，其他来源仅列事实与原链接，未假定开放授权。外链只用于人工核查，显示本报告无需联网。')
-    with (V/'sources.tsv').open(encoding='utf8') as f:
-        table(['来源','条目','依据及适用范围'],[[f"[{r['id']}]({r['url']})",r['document']+' '+r['entry'],r['basis']+'。'+r['scope']] for r in csv.DictReader(f,delimiter='\t')])
+    table(['来源','条目','依据及适用范围'],[[f"[{r['id']}]({r['url']})",r['document']+' '+r['entry'],r['basis']+'。'+r['scope']] for r in tsv('sources.tsv')])
     content='\n'.join(md)
     (V/'report.md').write_text(content,'utf8',newline='\n')
     body=markdown.markdown(content,extensions=['tables'])
