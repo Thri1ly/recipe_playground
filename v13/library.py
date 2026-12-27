@@ -1,7 +1,7 @@
 """Read models and deterministic intent parser. All explicit conditions are conjunctive."""
 import json
 import re
-from collections import Counter
+from collections import Counter, namedtuple
 from functools import cached_property
 from typing import Protocol
 
@@ -162,20 +162,31 @@ def _parse_food(text, vocabulary):
     return result
 
 
-def quantity(g, node):
+Quantity = namedtuple("Quantity", "kind unit amount text original")
+
+
+def quantity_info(g, node):
     q = g.value(node, R.hasQuantity)
+    if not q:
+        return Quantity("Unknown", "", None, "用量未知", "用量未知")
     kind = str(g.value(q,R.quantityKind))
     unit = g.value(q,R.hasUnit)
     suffix = label(g,unit) if unit else ""
+    amount = g.value(q,R.amount)
+    raw = g.value(q,R.rawQuantityText)
     def display(n):
         return re.sub(r"^([+-]?\d+)\.0+$",r"\1",str(n))
     if kind == "Exact":
-        return f"{display(g.value(q,R.amount))} {suffix}"
-    if kind == "Range":
-        return f"{display(g.value(q,R['lower']))}–{display(g.value(q,R['upper']))} {suffix}"
-    if kind == "Unknown":
-        return "用量未知"
-    return str(g.value(q,R.description) or g.value(q,R.rawQuantityText) or "用量未知")
+        text = f"{display(amount)} {suffix}"
+    elif kind == "Range":
+        text = f"{display(g.value(q,R['lower']))}–{display(g.value(q,R['upper']))} {suffix}"
+    else:
+        text = "用量未知" if kind == "Unknown" else str(g.value(q,R.description) or raw or "用量未知")
+    return Quantity(kind, suffix, amount, text, str(raw or text))
+
+
+def quantity(g, node):
+    return quantity_info(g, node).text
 
 
 def line(g, node, field):
@@ -186,6 +197,7 @@ class Library:
     def __init__(self, catalog, snapshot):
         self.catalog, self.snapshot = catalog, snapshot
         personal = snapshot.graph()
+        self.nutrition = {}
         self.versions = {k: catalog.versions.get(k, FULL_SHA) for k in catalog.records}
         self.versions.update({e.key: digest(e.payload + e.triples) for e in snapshot.entries})
         self.private = {e.key: json.loads(e.payload) for e in snapshot.entries}
@@ -198,10 +210,13 @@ class Library:
             return
         if not hasattr(catalog, "_public_rows"):
             self.graph = Union(catalog.base, catalog.overlay)
-            catalog._public_rows = json.dumps({i:self.project(i) for i in ids}, ensure_ascii=False)
+            public = json.dumps({i:self.project(i) for i in ids}, ensure_ascii=False)
+            catalog._public_rows = public, self.nutrition
+        public, nutrition = catalog._public_rows
+        self.nutrition.update(nutrition)
         self.graph = Union(catalog.base, catalog.overlay, personal)
         self.rows = {i:self.project(i) for i in self.private}
-        self.rows.update(json.loads(catalog._public_rows))
+        self.rows.update(json.loads(public))
 
     def project(self,key):
         c, g = self.catalog, self.graph
@@ -235,9 +250,9 @@ class Library:
         minutes = g.value(rec,R.totalTimeMinutes)
         approx = g.value(rec,R.estimatedTimeMinutes)
         nut = estimate(ingredients) if key in c.versions else NUTRI.get(key)
-        nutrition = None
         if nut:
-            nutrition = {k:nut[k] for k in ("covered","total","status","subtotal")}
+            self.nutrition[key] = nut
+        nutrition = nut and {k:nut[k] for k in ("covered","total","status","subtotal")}
         row = dict(key=key, title=label(g,rec), supplement=key in c.versions, private=bool(draft), form=form, form_lines=refs,
                     ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,
                     estimate=float(approx) if approx else None, time_ref=str(g.value(rec,R.timeSource)),

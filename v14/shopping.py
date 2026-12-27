@@ -3,10 +3,9 @@ from collections import Counter
 from fractions import Fraction
 import json
 import pantry
-from .estimate import estimate
 
 from v13.catalog import P, R, digest, label
-from v13.library import NUTRI, line, quantity
+from v13.library import line, quantity_info
 from v13.risk import canonical
 from .balance import structure
 
@@ -36,15 +35,9 @@ def portion(graph, rec):
     return None, "原方份数未知，未折算"
 
 
-def purchase(g, usage, ratio):
-    q = g.value(usage, R.hasQuantity)
-    kind = str(g.value(q, R.quantityKind)) if q else "Unknown"
-    unit = g.value(q, R.hasUnit) if q else None
-    name = label(g, unit) if unit else ""
-    raw = quantity(g, usage) if q else "用量未知"
-    if q and kind in ("Qualitative", "Conditional"):
-        raw = str(g.value(q, R.rawQuantityText) or raw)
-    amount = g.value(q, R.amount) if q else None
+def purchase(g, usage, ratio, info=None):
+    kind, name, amount, text, original = info or quantity_info(g, usage)
+    raw = original if kind in ("Qualitative", "Conditional") else text
     reasons = []
     if ratio is None:
         reasons.append("份数不确定")
@@ -80,15 +73,17 @@ def scale(slot, option, people, sides):
     return dict(scale_factor=number(ratio), scale_basis=f"{rule} · {basis} × {number(ratio)}")
 
 
-def totals(dishes):
+def totals(dishes, day=None):
     rows = [d["nutrition"] for d in dishes]
     known = [r for r in rows if r["subtotal"]]
     covered = sum(r["covered"] for r in rows)
     total = sum(r["total"] for r in rows)
-    subtotal = None
-    if known:
-        subtotal = {name: [round(float(sum(Fraction(r["subtotal"][name][i]) for r in known)), 2)
-                           for i in (0, 1)] for name in known[0]["subtotal"]}
+    exact = {name: [sum(Fraction(r["subtotal"][name][i]) for r in known) for i in (0, 1)]
+             for name in known[0]["subtotal"]} if known else {}
+    if day is not None:
+        day.update(valid_dishes=len(rows), covered=covered, total=total,
+                   kcal=[round(float(x), 1) for x in exact["kcal"]] if exact else None)
+    subtotal = {name: [round(float(x), 2) for x in pair] for name, pair in exact.items()} or None
     missing = Counter()
     for r in rows:
         missing.update(r["missing"])
@@ -106,10 +101,9 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         meal = slot["meal"]
         row = lib.rows[key]
         rec = P[key] if row["private"] else R[key]
-        size = options[key]["servings"]
         factors = scale(slot, options[key], people, sides)
         dish.update(factors)
-        ratio = Fraction(factors["scale_factor"]) if size else None
+        ratio = Fraction(factors["scale_factor"]) if options[key]["servings"] else None
         basis = factors["scale_basis"]
         src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis, **factors,
                    derived=row["derived"])
@@ -120,12 +114,9 @@ def summary(lib, slots, people, stock, options, ingredients=()):
             lines[uid], usage_ids[ln] = ln, uid
             item = g.value(usage, R.refersToIngredient)
             name = label(g, item)
-            raw, reason, unit, value = purchase(g, usage, ratio)
-            q = g.value(usage, R.hasQuantity)
-            original_unit = g.value(q,R.hasUnit) if q else None
-            ref = dict(**src, line=ln, usage=str(usage), raw=raw,
-                       original=str(g.value(q,R.rawQuantityText) or raw) if q else raw,
-                       unit=label(g,original_unit) if original_unit else "")
+            info = quantity_info(g, usage)
+            raw, reason, unit, value = purchase(g, usage, ratio, info)
+            ref = dict(**src, line=ln, usage=str(usage), raw=raw, original=info.original, unit=info.unit)
             key_name = canonical(name)
             common = dict(name=name, ingredient=str(item), stock=key_name in stock,
                           recorded=recorded.get(key_name))
@@ -137,25 +128,22 @@ def summary(lib, slots, people, stock, options, ingredients=()):
             group["amount"] += value
             group["sources"].append(dict(**ref, amount=number(value)))
 
-        nut = estimate(row["ingredients"]) if row["supplement"] else NUTRI.get(key)
+        nut = lib.nutrition.get(key, {})
         sources = []
-        for c in nut["contributions"] if nut else []:
+        for c in nut.get("contributions", ()):
             uid = c["usage"] if "usage" in c else usage_ids[c["line"]]
             sources.append(dict(usage=uid, line=lines[uid], name=c["ingredient"], fdc=c.get("fdc"),
                                 missing=c.get("missing"), via=c.get("via"), proxy=c.get("proxy"),
                                 massG=c.get("massG"), food=c.get("food")))
-        missing = Counter(s["missing"] for s in sources if s["missing"])
-        if not nut:
-            missing["暂无营养映射"] = len(usages)
-        dish["batch_nutrition"] = dict(covered=nut["covered"] if nut else 0, total=len(usages),
-                                       subtotal=nut["subtotal"] if nut else None, sources=sources,
-                                       missing=dict(missing), basis="单菜原谱参考 · 未乘系数，不另行累计")
-        gaps = dict(missing) if size else {"原谱份数不确定": len(usages)}
+        missing = dict(Counter(s["missing"] for s in sources if s["missing"])) if nut else {"暂无营养映射": len(usages)}
+        dish["batch_nutrition"] = dict(covered=nut.get("covered", 0), total=len(usages),
+                                       subtotal=nut.get("subtotal"), sources=sources,
+                                       missing=missing, basis="单菜原谱参考 · 未乘系数，不另行累计")
+        gaps = missing if ratio else {"原谱份数不确定": len(usages)}
         dish["nutrition"] = dict(**factors, covered=0, total=len(usages), subtotal=None,
                                  missing=gaps, sources=[])
-        day["total"] += len(usages)
-        if not nut or not size or not nut["covered"]:
-            why = "份数不确定" if not size else "无已覆盖投料"
+        if not ratio or not nut.get("covered"):
+            why = "份数不确定" if not ratio else "无已覆盖投料"
             day["gaps"].append(f"{meal} {row['title']} 未计入 · {why}")
             return
         dish["nutrition"].update(
@@ -164,43 +152,34 @@ def summary(lib, slots, people, stock, options, ingredients=()):
                       for name, values in nut["subtotal"].items()},
             sources=[dict(usage=s["usage"], line=s["line"], name=s["name"], fdc=s["fdc"],
                           missing=s["missing"]) for s in sources])
-        day["covered"] += nut["covered"]
         day["batches"].append(f"{meal} {row['title']} · {basis}")
-        if day["kcal"] is None:
-            day["kcal"] = [Fraction(), Fraction()]
-        for idx, kcal in enumerate(nut["subtotal"]["kcal"]):
-            day["kcal"][idx] += Fraction(kcal) * ratio
         missing_names = [c["ingredient"] for c in nut["contributions"] if c.get("missing")]
         if missing_names:
             day["gaps"].append(f"{meal} {row['title']} 缺 " + "、".join(missing_names))
         if not row["complete"]:
             day["gaps"].append(f"{meal} {row['title']} 投料清单未核全")
 
-    all_dishes = []
     by_date = {}
     for slot in slots:
         valid = [d for d in slot["dishes"] if d["valid"]]
         by_date.setdefault(slot["date"], []).extend(valid)
-        all_dishes.extend(valid)
         sides = sum(not options[d["key"]]["features"]["soup"] for d in valid)
-        day = days.setdefault(slot["date"], dict(meals=0, valid=0, valid_dishes=0, covered=0,
-                                                 total=0, gaps=[], kcal=None, batches=[]))
+        day = days.setdefault(slot["date"], dict(meals=0, valid=0, gaps=[], batches=[]))
         day["meals"] += 1
         day["valid"] += int(slot["valid"])
         if not slot["dishes"]:
             day["gaps"].append(slot["meal"] + "未计入（空位）")
-        day["valid_dishes"] += len(valid)
         for dish in slot["dishes"]:
             if dish["valid"]:
                 include(day, slot, dish, sides)
             else:
                 day["gaps"].append(f"{slot['meal']} {dish['title']} 未计入 · 待处理")
         slot["nutrition"] = totals(valid)
-    for date, day in days.items():
-        day["nutrition"] = totals(by_date[date])
-        day["structure"] = structure([options[d["key"]]["features"] for d in by_date[date]])
-        if day["kcal"] is not None:
-            day["kcal"] = [round(float(x), 1) for x in day["kcal"]]
+    for date, dishes in by_date.items():
+        day = days[date]
+        day["nutrition"] = totals(dishes, day)
+        day["structure"] = structure([options[d["key"]]["features"] for d in dishes])
+    all_dishes = [dish for dishes in by_date.values() for dish in dishes]
     compounds = {}
     for row in [*groups.values(), *pending]:
         compounds.setdefault(row["name"], set()).add(row["ingredient"])
