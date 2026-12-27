@@ -15,11 +15,11 @@
 
 ## 内容与依赖
 
-含 54 道原始食谱和 114 道补充食谱，图示及来源见各菜详情与 corpus/previews/index.csv。AI 示意图不作为配料证据。原文授权见 data/LICENSE.HowToCook 和 review/blank_v1.2/LICENSE.HowToCook。另见 pantry/sources.json、v14/SOURCES.md、v14/foods.csv 中的 USDA 来源和 v14/prep/sources.tsv。外链仅供人工查阅。
+含原始 54 篇、首卷 114 篇和家常卷 232 篇。前两组图示见 corpus/previews/index.csv，家常卷使用通用插画占位。原页、署名、许可说明和版本见各菜详情与 corpus/family/SOURCES.md、corpus/family/sources.json。AI 示意图不作为配料证据。原文授权见 data/LICENSE.HowToCook 和 review/blank_v1.2/LICENSE.HowToCook。另见 pantry/sources.json、v14/SOURCES.md、v14/foods.csv 中的 USDA 来源和 v14/prep/sources.tsv。外链仅供人工查阅。
 
 内置 CPython 3.12（.venv/Scripts/LICENSE.txt）及 Python 依赖（Lib/site-packages 下各 dist-info 的许可证和元数据）、OpenJDK 21 运行环境（.tools/java/legal）、ROBOT（[v1.9.11 许可原件](https://github.com/ontodev/robot/blob/v1.9.11/LICENSE.txt) 保存在 lean/LICENSE.ROBOT，另见 .tools/robot.jar 内 META-INF）和 Owlready2 中的 HermiT（owlready2/hermit/readme.txt 及随附许可）。保留各自授权。此包仅供本机试用，无个人库、测试工具或重新采集与构图脚本。完整工程保留重建能力。
 
-## 三个纳入来源
+## 首卷的三个来源
 
 1. [HowToCook 固定树](https://github.com/Anduin2017/HowToCook/tree/060a7433067336951686c23c9c9c0cf0bc87a32b/dishes) 的 375 个 Markdown 文件。按仓库贡献者署名，采用仓库 [Unlicense](https://github.com/Anduin2017/HowToCook/blob/060a7433067336951686c23c9c9c0cf0bc87a32b/LICENSE)。正文引用第三方不等于第三方授予相同许可。仅取事实，未复制原图或整篇文本。旧 54 个路径与 v12 清单完全重合的全部排除。
 2. [xiongwilee/recipes 固定 README](https://github.com/xiongwilee/recipes/blob/5e881f9d3b4cc61498e5869dfe4bc647c8082e5c/README.md) 的 30 个三级正文小节，排除方括号目录链接。该版本未见独立许可，按仓库贡献者署名。只用第 183–204 和 207–243 行可核的事实，重新编写摘要。同源菜名按节区分，照片不收。未据此推断相片或更早原作的作者。

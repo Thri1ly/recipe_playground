@@ -1,14 +1,14 @@
 # 三餐小记 · 食谱本体
 
-**v1.0.0**　[安装与排错](docs/wiki/Setup.md) · [跟做一顿晚餐](docs/wiki/Walkthrough.md) · [Wiki](docs/wiki/Home.md) · [七次迭代](CHANGELOG.md) · [发行说明](docs/releases/v1.0.0.md)
+**400 篇源码版**　[安装与排错](docs/wiki/Setup.md) · [跟做一顿晚餐](docs/wiki/Walkthrough.md) · [Wiki](docs/wiki/Home.md) · [七次迭代](CHANGELOG.md) · [v1.0.0 发行记录](docs/releases/v1.0.0.md)
 
 一个在自己电脑上运行的中文食谱手账。搜一道菜，试改一份配方，给一家人排好一周的三菜一汤。采购单能追到每道菜的原文，备菜时还能查出哪一步会耽误开饭。
 
 **想做饭**，先试搜「鱼汤」。**想研究知识图谱**，可以沿着卡片上的投料、步骤和行号，查看同一条证据怎样影响检索、忌口筛选与排餐。
 
-![食谱库检索鱼汤，四张结果卡片均标有 AI 示意](lean/screens/r3-desktop-fish.png)
+[本次增补与实测](corpus/family/REPORT.md) · [232 篇清单](corpus/family/index.csv) · [来源与使用范围](corpus/family/SOURCES.md)
 
-> 从 168 篇公开食谱中找到 4 篇鱼汤。全库对应 164 个菜品，同一道菜可以有多种做法。21 张图取自上游，147 张为 AI 示意，不能据图判断用料或熟度。
+> 400 篇公开食谱对应 396 道菜，检索「鱼汤」可找到 5 篇。同一道菜可以有多种做法。保留 21 张上游图和 147 张 AI 示意图，新增 232 篇使用通用插画占位。请按食谱核实用料和熟度。
 
 ## 先跑一个独立试用库
 
@@ -27,7 +27,7 @@ pwsh -NoProfile -File .\notebook.ps1 start -Demo -Port $port
 打开脚本打印的 `http://127.0.0.1:端口/`。在同一窗口可以查看食谱数。用完再执行最后一行停服。
 
 ```powershell
-(Invoke-RestMethod "http://127.0.0.1:$port/api/recipes" -NoProxy).rows.Count  # 新库应为 168
+(Invoke-RestMethod "http://127.0.0.1:$port/api/recipes" -NoProxy).rows.Count  # 空个人库应为 400
 
 # 试用结束后
 pwsh -NoProfile -File .\notebook.ps1 stop -Demo -Port $port
@@ -52,7 +52,7 @@ pwsh -NoProfile -File .\notebook.ps1 stop -Demo -Port $port
 | --- | --- |
 | [v13](v13/) · [v14](v14/) · [备菜](v14/prep/) | FastAPI、网页、个人库、周计划、采购、实验室与任务编排 |
 | [数据](data/) · [本体](ontology/) · [v12](v12/) | 原文与评估基线、OWL 词汇、SHACL 约束、54 篇证据与营养 |
-| [增补语料](corpus/) · [食材目录](pantry/) · [录菜接口](skills/recipe-ingest/SKILL.md) | 114 篇中餐、1,707 个食材与调料概念、宿主录入约定 |
+| [增补语料](corpus/) · [食材目录](pantry/) · [录菜接口](skills/recipe-ingest/SKILL.md) | 114 篇首卷与 232 篇家常菜、1,707 个食材与调料概念、宿主录入约定 |
 | [脚本](scripts/) · [测试](tests/) · [审校](review/) · [报告](reports/) · [工程复核](lean/) | 构建、查询、回归与分阶段实测。各模块也有自己的测试 |
 | [架构](docs/wiki/Architecture.md) · [复验](docs/wiki/Development.md) · [Wiki 同步](docs/WIKI.md) · [来源和许可](docs/wiki/Sources.md) | 图如何合并、怎样核对数字、哪些内容可以追溯到上游 |
 

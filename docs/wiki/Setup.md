@@ -14,7 +14,7 @@
 | ROBOT 1.9.11 | 项目按 SHA-256 核对 JAR。HermiT 由 Owlready2 依赖提供 |
 | Git | 克隆、比对和开发时使用。下载源码压缩包也能试用 |
 
-从[项目发行列表](https://github.com/Thri1ly/recipe_playground/releases)取 v1.0.0 的源码，解压到新的可写目录。仓库里的 CMD、URL 快捷方式和 [PORTABLE.md](../../PORTABLE.md) 描述另行构建的便携包。源码请用下面的步骤。
+将含有 `corpus/family/lock.json` 的当前源码检出或解压到新的可写目录。[v1.0.0](https://github.com/Thri1ly/recipe_playground/releases/tag/v1.0.0) 保留最初的 168 篇。仓库里的 CMD、URL 快捷方式和 [PORTABLE.md](../../PORTABLE.md) 描述另行构建的便携包。源码请用下面的步骤。
 
 ## 一次性安装和首次启动
 
@@ -39,7 +39,7 @@ $base = "http://127.0.0.1:$port"
 pwsh -NoProfile -File .\notebook.ps1 status -Demo -Port $port
 ```
 
-新库依次可见 `200`、`168` 和服务地址、PID。页签分别是 `#book`、`#find`、`#week`、`#lab`。若只想查食谱，无需重建语料、生成图片或运行评估。
+新库依次可见 `200`、`400` 和服务地址、PID。页签分别是 `#book`、`#find`、`#week`、`#lab`。若只想查食谱，无需重建语料、生成图片或运行评估。
 
 ## 日常启停
 

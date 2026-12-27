@@ -12,12 +12,14 @@
 
 后两项与 HowToCook 的 106 篇合为增补 114 篇。可查[逐篇索引](../../corpus/index.csv)、[原文锚点](../../corpus/anchors.csv)与[来源指纹](../../corpus/sources.json)。同一菜品的不同做法分别计篇。网页内容可能变化，指纹不符时先复核，不直接覆盖旧记录。
 
-**图片**　21 张上游图按固定 HowToCook 提交的原文引用选取并转为 WebP，见[一期记录](../../v13/ACCEPTANCE.md)。另 147 张为离线 AI 示意图，含原库 33 张和新增 114 张。[逐图清单](../../corpus/previews/index.csv)可查提示词与文件。不能据图推定实际用量、成分或烹调结果。
+[家常卷](../../corpus/family/SOURCES.md)另有 232 篇，来自香港衞生署及各供稿方、Omnivore’s Cookbook、味の素和福井県。逐菜查[来源和操作摘要](../../corpus/family/index.csv)、[投料定位](../../corpus/family/anchors.csv)和[材料对齐](../../corpus/family/bindings.csv)。福井県资料依 CC BY 4.0 译写，其余限事实记录与独立编写的中文操作。原站文章和照片未随库授权。
+
+**图片**　家常卷 232 篇使用通用插画占位。21 张上游图按固定 HowToCook 提交的原文引用选取并转为 WebP，见[一期记录](../../v13/ACCEPTANCE.md)。另 147 张为离线 AI 示意图，含原库 33 张和新增 114 张。[逐图清单](../../corpus/previews/index.csv)可查提示词与文件。不能据图推定实际用量、成分或烹调结果。
 
 ## 食材名称、营养与厨房知识
 
 - [食材目录署名](../../pantry/README.md)和[来源清单](../../pantry/sources.json)记录了台湾卫生福利部食品药物管理署食品营养成分资料集（政府資料開放授權條款第 1 版）、美国农业部农业研究局 FoodData Central（CC0）、Public Health England 的 CoFID 2021（Open Government Licence v3.0）、FoodOn contributors（CC BY 4.0）和 Wikipedia contributors（相关改编按 CC BY-SA 4.0）。中译、分类、别名筛选由项目整理，具体署名及修订号请保留原清单。
-- 营养使用 USDA FoodData Central 的 SR Legacy 2018-04。查[原样本依据](../../v12/sources.tsv)、[增补食品表](../../v14/foods.csv)和[逐谱覆盖](../../v14/final/coverage.csv)。代理食品与份量区间仅用于估算，已知小计不能当作一餐完整营养或个体膳食建议。
+- 营养使用 USDA FoodData Central 的 SR Legacy 2018-04。查[原样本依据](../../v12/sources.tsv)、[增补食品表](../../v14/foods.csv)和[早期逐谱覆盖](../../v14/final/coverage.csv)。代理食品与份量区间仅用于估算，已知小计不能当作一餐完整营养或个体膳食建议。
 - [风味依据](../../v14/SOURCES.md)区分来源做法与本地试配建议。[备菜来源](../../v14/prep/sources.tsv)、[技巧卡](../../v14/prep/cards.tsv)和[安全台账](../../v14/prep/safety.tsv)记录适用范围。规则覆盖有限，无法替代商品标签、实际状态检查和专业判断。
 
 ## 发布和复用
