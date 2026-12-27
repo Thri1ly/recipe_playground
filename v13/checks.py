@@ -1,4 +1,5 @@
 """Fail-closed validation on the staged import closure. Never follow remote imports."""
+import gc
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, ExitStack
@@ -222,6 +223,8 @@ def reason(graph, *, realize=False, constraints=None):
                 classified = pool.submit(run, "-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(), *args)
                 if constraints:
                     constraints()
+                # Retire cycles from temporary RDF graphs while the JVMs validate the sealed copy.
+                gc.collect()
                 dl.result()
                 status = classified.result().strip()
         else:
