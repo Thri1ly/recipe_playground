@@ -1,7 +1,7 @@
 """Read only on 8745. Write drills require a separate owned disposable instance."""
 import sys
 from playwright.sync_api import expect
-from v14.browser_drill import choose, load, PATH, START, managed, shot as capture
+from v14.browser_drill import choose, load, PATH, managed, shot as capture
 from . import HERE
 
 PORT={'show':8745, 'before':18747, 'after':18747}

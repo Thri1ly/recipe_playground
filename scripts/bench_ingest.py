@@ -7,7 +7,6 @@ import socket
 import httpx
 import uvicorn
 import functools
-import hashlib
 import json
 import os
 import platform

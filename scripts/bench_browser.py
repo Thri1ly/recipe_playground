@@ -1,6 +1,5 @@
 """Supplementary UI smoke timing. Uses a fresh local server, KB and browser profile."""
 import json
-import os
 from pathlib import Path
 import tempfile
 from time import perf_counter
