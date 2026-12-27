@@ -100,7 +100,7 @@ function slotCard(s){
  const noChoice=!weekData.excluded[s.period].available;
  function dishCard(d){
   const opt=weekData.options[d.key],r=getRow(d.key);
-  const picture=r?(r.photo?`<img class="cover" src="/static/photos/${r.key}.webp" alt="">`:art(r)):'';
+  const picture=r?dishImage(r,'mini'):'';
   const headline=opt?act('detail',`<span class="mini">${picture}</span>${esc(d.title)}`,'recipeTitle'):esc(d.title);
   const recheck=!legacyWeek&&d.errors.length&&opt&&!opt[s.period].length;
   return `<div class="dish" data-key="${esc(d.key)}">

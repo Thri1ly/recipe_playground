@@ -71,7 +71,7 @@ async function labSearch(){
  const dish=getRow(q.base);
  $('labKitchen').textContent=(r.profile?'使用自家声明':'仅按公开证据')+' · 忌口和过敏原 '+([...kitchen.avoid,...kitchen.allergens].join('、')||'未设置')+' · 条件启用后，证据不足将排除';
  area.innerHTML=`<div class="labLayout">
-  <article class="baseCard"><div class="picture">${dish.photo?`<img class="cover" alt="" src="/static/photos/${dish.key}.webp">`:art(dish)}</div>
+  <article class="baseCard"><div class="picture">${dishImage(dish,'base')}</div>
   <div class="entry"><div class="eyebrow">底菜手记</div><h2>${esc(r.title)}</h2>
   <div class="labFood">${esc(r.ingredients.map(x=>x.name).join('、'))}</div>
   <p class="muted">公开 ${r.public_conservative.status} / 自家 ${r.personal_override.status}</p>

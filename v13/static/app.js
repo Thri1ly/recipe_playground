@@ -34,10 +34,24 @@ $('close').onclick=()=>{if(!busy)$('sheet').close()};
 $('sheet').oncancel=e=>{if(busy)e.preventDefault()};
 function hero(){
  const [key,desc]=featured[slide],r=getRow(key);
- $('hero').innerHTML='<div class="spread"><div class="feature"><div class="eyebrow">'+icon('star')+'今日翻牌</div><h2>'+esc(r.title)+'</h2>'+meta(r)+'<p>'+desc+'</p>'+button('view','查看做法 '+icon('arrow'),'primary')+sprig+'</div><img class="cover" src="/static/photos/'+key+'.webp" alt="'+esc(r.title)+'"></div><div class="pager">'+button('prev',icon('prev'))+'0'+(slide+1)+' / 03'+button('next',icon('next'))+'</div>';
+ $('hero').innerHTML='<div class="spread"><div class="feature"><div class="eyebrow">'+icon('star')+'今日翻牌</div><h2>'+esc(r.title)+'</h2>'+meta(r)+'<p>'+desc+'</p>'+button('view','查看做法 '+icon('arrow'),'primary')+sprig+'</div>'+dishImage(r,'hero')+'</div><div class="pager">'+button('prev',icon('prev'))+'0'+(slide+1)+' / 03'+button('next',icon('next'))+'</div>';
  $('view').onclick=()=>detail(key);
  for(const k of ['prev','next']){$(k).setAttribute('aria-label',k==='prev'?'上一道':'下一道');$(k).onclick=()=>{slide=(slide+(k==='prev'?2:1))%3;hero()}}
 }
+function dishImage(r,view){
+ if(!r.photo)return art(r);
+ const path='/static/photos/'+(r.ai_photo?'ai/':'')+encodeURIComponent(r.key)+'.webp';
+ const label=view==='mini'?'AI':view==='detail'?'AI 生成示意 · 配料以原文为准':'AI 示意';
+ const note=r.ai_photo?`<span class="aiNote" title="AI 生成示意，配料以食谱为准">${label}</span>`:'';
+ return `<img class="${view==='detail'?'photo':'cover'}" data-dish="${esc(r.key)}" src="${path}" loading="${view==='card'?'lazy':'eager'}" alt="">${note}`;
+}
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!img.matches?.('img[data-dish]'))return;
+ const r=getRow(img.dataset.dish);
+ img.parentElement.querySelector('.aiNote')?.remove();
+ img.outerHTML=r?art(r):'';
+},true);
 function art(r){
  const soup=['粥','汤羹','饮品'].includes(r.form),colors=['#e2e7d6','#f4dec3','#ecd9c9','#e9e6ce'];
  const plate=inside=>'<svg viewBox="0 0 240 145" class="art" aria-label="食谱插画" preserveAspectRatio="xMidYMid slice"><rect width="240" height="145" fill="'+colors[r.title.length%4]+'"/><g stroke="#76573e" stroke-width="2.4" stroke-linejoin="round" fill="#fffaf1"><ellipse cx="120" cy="77" rx="68" ry="52"/><ellipse cx="120" cy="77" rx="57" ry="43" stroke-width="1"/>'+inside+'</g></svg>';
@@ -65,7 +79,7 @@ function cards(data,find=false){
   if(find){
     explanation='<div class="reason">'+esc(d.reasons.join(' · ')||'符合当前筛选')+'<small>'+esc(d.missing===null?'未启用库存比对':d.missing.length?'缺 '+d.missing.join('、'):'已列食材齐全')+'</small><small>'+esc(d.tools===null?'未启用厨具比对':(d.tools.length?'缺 '+d.tools.join('、'):'已列厨具齐全')+(d.plan_complete?'':' · 方案未核全'))+'</small><small>公开 '+d.public_conservative.status+' / 自家 '+d.personal_override.status+' · '+(r.nutrition?.covered?'营养覆盖 '+r.nutrition.covered+'/'+r.nutrition.total:'营养未知')+'</small></div>'
   }
-  return '<button class="card" data-key="'+r.key+'"><div class="picture">'+(r.photo?'<img class="cover" loading="lazy" src="/static/photos/'+r.key+'.webp" alt="">':art(r))+(r.private||r.form?'<span class="badge">'+(r.derived?'改良稿':r.private?'我的食谱':esc(r.form))+'</span>':'')+'</div><div class="entry"><h3>'+esc(r.title)+'</h3><p>'+esc((subs.length?subs:names).join(' · '))+'</p>'+meta(r)+explanation+'</div></button>'
+  return '<button class="card" data-key="'+r.key+'"><div class="picture">'+dishImage(r,'card')+(r.private||r.form?'<span class="badge">'+(r.derived?'改良稿':r.private?'我的食谱':esc(r.form))+'</span>':'')+'</div><div class="entry"><h3>'+esc(r.title)+'</h3><p>'+esc((subs.length?subs:names).join(' · '))+'</p>'+meta(r)+explanation+'</div></button>'
  }).join('');
  grid.querySelectorAll('button').forEach(el=>el.onclick=()=>detail(el.dataset.key))
 }
@@ -177,7 +191,7 @@ function kcal(n){
 async function detail(key){
  const d=await api('recipes/'+key);
  const origin=d.private?(d.source.url||'本地摘文')+' '+(d.source.fetched_at||''):d.supplement?d.source.author+' · '+d.source.locator+' · '+d.source.license:'HowToCook · '+d.key+' · '+d.source.source_path;
- sheet(d.title,(d.photo?'<img class="photo" src="/static/photos/'+key+'.webp" alt="">':'')+
+ sheet(d.title,(d.photo?'<div class="detailPicture">'+dishImage(d,'detail')+'</div>':'')+
  meta(d)+(d.supplement?'<p class="notice">来源做法摘要 · '+(d.source.servings==='-'?'人数未明':esc(d.source.servings)+' 人份')+' · <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source.url)+'">查看原文 ↗</a><br>可选和替代项见步骤。计时以实际熟度为准，未注明时点的备料请查原文。</p>':'')+(d.lineage?lineageNote(d.lineage):'')+'<p class="muted">'+esc(kcal(d.nutrition))+'<br>时间依据 · '+esc(d.time_ref)+'</p>'+
  (d.private?'<div class="actions">'+(d.lineage?'':button('change','修改食谱'))+button('delete','删除','warn')+'</div>':'')+
  '<h3>食材与用量</h3><small>'+(d.complete?'清单已核对':'清单未核全')+(d.supplement?' · L 为摘要行号':d.lineage?' · L 为改良稿行号':' · L 为原文行号')+'</small>'+

@@ -1,5 +1,7 @@
 # HowToCook 食谱本体 · 执行版 1.1
 
+> [本机食谱预览版](http://127.0.0.1:18748/#book) · [图片覆盖与截图](corpus/previews/README.md) · [逐菜提示词及文件清单](corpus/previews/index.csv)
+>
 > [最终交付报告和复验步骤](corpus/final/REPORT.md) · [本机试用四页新版](http://127.0.0.1:8747/)
 >
 > [中期记录 · P0 数据修正与 P1 性能](corpus/revision/REPORT.md)

@@ -1,4 +1,7 @@
 """End-to-end API boundaries on fresh SQLite databases, independent of the UI."""
+import csv
+from hashlib import sha256
+
 from fastapi.testclient import TestClient
 import pytest
 from v13.web import create_app
@@ -29,6 +32,28 @@ def test_types_and_source(api):
     assert not veg.intersection({"手抓饼","鱼香肉丝","豆豉鲮鱼油麦菜","昂刺鱼豆腐汤"})
     assert any("." in i["amount"] for r in rows for i in r["ingredients"])
     assert not any(i["amount"].endswith(".0 g") for r in rows for i in r["ingredients"])
+
+
+def test_public_previews(api):
+    rows = {r["key"]: r for r in api.get("/api/recipes").json()["rows"]}
+    with (ROOT / "corpus/previews/index.csv").open(encoding="utf-8-sig", newline="") as stream:
+        manifest = list(csv.DictReader(stream))
+    assert len(manifest) == len(rows) == 168
+    assert {item["编号"] for item in manifest} == rows.keys()
+    assert len({item["SHA256"] for item in manifest}) == len(rows)
+    for item in manifest:
+        key = item["编号"]
+        row = rows[key]
+        assert row["photo"] and row["title"] == item["菜名"]
+        assert item["状态"] == ("已生成" if row["ai_photo"] else "原图保留")
+        assert bool(item["提示词"]) == row["ai_photo"]
+        if row["ai_photo"]:
+            assert row["title"] + "。" in item["提示词"]
+        path = "static/photos/" + ("ai/" if row["ai_photo"] else "") + key + ".webp"
+        assert item["文件"] == "v13/" + path
+        response = api.get("/" + path)
+        assert response.status_code == 200 and response.content[8:12] == b"WEBP"
+        assert sha256(response.content).hexdigest() == item["SHA256"]
 
 
 def test_style_and_allergy(api):

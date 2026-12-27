@@ -18,7 +18,9 @@ from .store import Contract, Names
 
 NUTRI = json.loads((ROOT / "v12/out/contributions.json").read_bytes())
 FORMS = ["汤羹", "汤面", "粥", "米饭", "蒸蛋羹", "拌面", "饮品", "炒菜", "凉拌", "糕点"]
-PHOTOS = {p.stem for p in (ROOT / "v13/static/photos").glob("*.webp")}
+PHOTO_DIR = ROOT / "v13/static/photos"
+PHOTOS = {p.stem for p in PHOTO_DIR.glob("*.webp")}
+AI_PHOTOS = {p.stem for p in (PHOTO_DIR / "ai").glob("*.webp")} - PHOTOS
 ORDER = "R11 R19 R45 R27 R25 R06 R42 R37 R04 R30 R18 R12 R38 R05 R14 R20 R31 R44 R46 R51 R33".split()
 
 
@@ -262,7 +264,8 @@ class Library:
                     ingredients=ingredients, plans=plans, minutes=float(minutes) if minutes else None,
                     estimate=float(approx) if approx else None, time_ref=str(g.value(rec,R.timeSource)),
                     complete=bool(g.value(rec,R.ingredientListComplete)), nutrition=nutrition,
-                    photo=key in PHOTOS, derived=bool(g.value(rec,P.derivedFrom)))
+                    photo=key in PHOTOS or key in AI_PHOTOS, ai_photo=key in AI_PHOTOS,
+                    derived=bool(g.value(rec,P.derivedFrom)))
         # Kneaded wrappers with a filling belong with staples, even when the
         # second filling is seafood. Require both flour and actual step evidence.
         if any(i["name"]=="面粉" and not i["optional"] for i in ingredients):
