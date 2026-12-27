@@ -198,12 +198,14 @@ def exact_roundtrip(path, graph):
 
 
 def reason(graph, *, realize=False, constraints=None):
+    split = isinstance(graph, StagingGraph) and graph.separate_classes and not realize
+    if constraints is not None and not split:
+        constraints()
     if any(graph.triples((None, OWL.imports, None))):
         raise ValueError("只接受本地展开后的图")
     jar = robot_jar()
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "staging.nt"
-        split = isinstance(graph, StagingGraph) and graph.separate_classes and not realize
         if split and graph.version:
             incremental.encode(graph,path,exact_roundtrip)
         else:
@@ -225,15 +227,13 @@ def reason(graph, *, realize=False, constraints=None):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 dl = pool.submit(profile)
                 classified = pool.submit(run, "-cp", CLASSPATH, str(ROOT / "v13/Classify.java"), path.as_uri(), *args)
-                if constraints:
+                if constraints is not None:
                     constraints()
                 # Retire cycles from temporary RDF graphs while the JVMs validate the sealed copy.
                 gc.collect()
                 dl.result()
                 status = classified.result().strip()
         else:
-            if constraints:
-                constraints()
             profile()
         results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
         kinds = (T.FishRecipe, T.SoupRecipe, T.FishSoupRecipe)
@@ -293,11 +293,7 @@ def check(graph, base, *, realize=False):
         shacl(graph, base, rules)
         passed = True
 
-    if isinstance(graph, StagingGraph) and graph.separate_classes and not realize:
-        result = reason(graph, constraints=constraints)
-    else:
-        constraints()
-        result = reason(graph, realize=realize)
+    result = reason(graph, realize=realize, constraints=constraints)
     return {**result, "SHACL": passed}
 
 

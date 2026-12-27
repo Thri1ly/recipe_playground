@@ -62,23 +62,22 @@ FORMS = {
 }
 
 
+# First matching suffix wins: 蛋羹 must precede 羹. These imply no ingredients.
+TITLE_FORMS = {
+    ("蛋羹", "蒸水蛋"): T.Custard,
+    ("汤面", "汤粉", "汤米线"): T.SoupNoodles,
+    "粥": T.Congee,
+    ("汤", "羹"): T.SoupDish,
+    "饭": T.RiceDish,
+    "拌面": T.DryNoodles,
+}
+
+
 def form_for_title(name):
-    # Only form, never ingredients. A soup base or 汤圆 does not imply soup.
-    if name.endswith(("蛋羹", "蒸水蛋")):
-        return T.Custard
-    if name.endswith(("汤面", "汤粉", "汤米线")):
-        return T.SoupNoodles
-    if name.endswith("粥"):
-        return T.Congee
-    if name.endswith(("汤", "羹")):
-        return T.SoupDish
-    if name.endswith("饭"):
-        return T.RiceDish
-    if name.endswith("拌面"):
-        return T.DryNoodles
-    if name.startswith("凉拌"):
-        return T.ColdDish
-    return None
+    for suffix, kind in TITLE_FORMS.items():
+        if name.endswith(suffix):
+            return kind
+    return T.ColdDish if name.startswith("凉拌") else None
 
 
 class Union(ReadOnlyGraphAggregate):
@@ -101,15 +100,14 @@ class Union(ReadOnlyGraphAggregate):
         s, p, o = triple
         if isinstance(p, RDFPath):
             yield from ((a, p, b) for a, b in p.eval(self, s, o))
-            return
-        if s is not None and p is not None and o is None:
+        elif s is not None and p is not None and o is None:
             yield from self._lookup(s).get(p, ())
-            return
-        seen = set()
-        for item in super().triples(triple):
-            if item not in seen:
-                seen.add(item)
-                yield item
+        else:
+            seen = set()
+            for item in super().triples(triple):
+                if item not in seen:
+                    seen.add(item)
+                    yield item
 
     def __len__(self):
         return sum(1 for _ in self)
@@ -212,9 +210,7 @@ class Catalog:
                 nodes.update(directory.objects(group, pantry.NS.broader))
         for kind in (OWL.Class, OWL.AnnotationProperty, OWL.ObjectProperty, OWL.DatatypeProperty):
             nodes.update(directory.subjects(RDF.type, kind))
-        for node in nodes:
-            for triple in directory.triples((node, None, None)):
-                graph.add(triple)
+        graph += (triple for node in nodes for triple in directory.triples((node, None, None)))
         return graph
 
     def audit(self):
