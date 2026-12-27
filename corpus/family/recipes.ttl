@@ -9060,7 +9060,6 @@ c:C006011e82a0ds1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "卷心菜切大块，与水、鸡汤粉一同煮软。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac,
         c:ef2654d82269cf3261315 .
 
 c:C006011e82a0du1 a r:IngredientUsage,
@@ -10044,8 +10043,7 @@ c:C063d73020f35s1 a r:CookingStep,
     r:stepEvidence "C063d73020f35:7" ;
     r:stepIndex 1 ;
     r:stepText "银鲑去皮去骨切小块，卷心菜切块，姜切细丝。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C063d73020f35u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11939,8 +11937,7 @@ c:C1cd3e77cf227s1 a r:CookingStep,
     r:stepText "卷心菜切块，锅中大火烧热，下油和花椒，炒到香浓转深褐，调小火捞净花椒。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
         c:ea0deb249a3edcdc4f33d,
-        c:eb42b82b5fac73fb63036,
-        c:ed331f3770756f725b4ac .
+        c:eb42b82b5fac73fb63036 .
 
 c:C1cd3e77cf227u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12275,8 +12272,7 @@ c:C1e4659adda35s1 a r:CookingStep,
     r:stepEvidence "C1e4659adda35:19" ;
     r:stepIndex 1 ;
     r:stepText "熟鳗鱼和卷心菜切块，双椒切滚刀块，圣女果剖半。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C1e4659adda35u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12599,8 +12595,7 @@ c:C2126ff797597s1 a r:CookingStep,
     r:stepEvidence "C2126ff797597:7" ;
     r:stepIndex 1 ;
     r:stepText "厚炸豆腐分八块，菠菜切5厘米段。" ;
-    r:usesMethod c:e0f1c31737dd729de3328,
-        c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C2126ff797597u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -13214,8 +13209,7 @@ c:C24761afda535s1 a r:CookingStep,
     r:stepEvidence "C24761afda535:10" ;
     r:stepIndex 1 ;
     r:stepText "卷心菜和胡萝卜切丝，洋葱薄切，猪肉薄片改切2厘米宽。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C24761afda535u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -16972,7 +16966,6 @@ c:C38aa78d1dc3es1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "烤豆腐切约1厘米厚4厘米长的条，与洗净的芹菜段拌生抽、醋和糖。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e968b7246844665912905,
         c:ea0deb249a3edcdc4f33d .
 
 c:C38aa78d1dc3eu1 a r:IngredientUsage,
@@ -18189,8 +18182,7 @@ c:C40d4949f8860s1 a r:CookingStep,
     r:stepEvidence "C40d4949f8860:7" ;
     r:stepIndex 1 ;
     r:stepText "薄肉片改切4厘米宽，卷心菜切块，青椒滚刀切。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C40d4949f8860u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19411,8 +19403,7 @@ c:C4c23cea86739s1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "舞茸撕小块，杏鲍菇和卷心菜切块，西兰花拆小朵，甜豆抽筋对切。" ;
     r:usesMethod c:e790ec219fe1cb99f335f,
-        c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac .
+        c:ea0deb249a3edcdc4f33d .
 
 c:C4c23cea86739u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -32599,7 +32590,7 @@ c:Ca277d5bf727cs1 a r:CookingStep,
     r:stepEvidence "Ca277d5bf727c:12" ;
     r:stepIndex 1 ;
     r:stepText "熟咸蛋黄压碎，豆腐切1厘米方块，豌豆如冷冻先解冻。" ;
-    r:usesMethod c:e2968c9b1c81115c4f643,
+    r:usesMethod c:e242370ea7d7f865c7d29,
         c:e6f5cfa0eb74d41da3f8f,
         c:ea0deb249a3edcdc4f33d .
 
@@ -34152,7 +34143,6 @@ c:Cb2efbe73483bs1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "卷心菜、胡萝卜和洋葱切丝，意大利面下沸水煮熟沥出。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed331f3770756f725b4ac,
         c:ef2654d82269cf3261315 .
 
 c:Cb2efbe73483bu1 a r:IngredientUsage,
@@ -44649,8 +44639,7 @@ c:Cfdbdc5a94740s1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "卷心菜切1.5厘米方块，大葱切末，鸡蛋打散。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ea6d53684dc2887f01584,
-        c:ed331f3770756f725b4ac .
+        c:ea6d53684dc2887f01584 .
 
 c:Cfdbdc5a94740u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -45298,6 +45287,10 @@ c:e0e8ad830228644267383 a r:Dish,
         t:SoupDish,
         owl:NamedIndividual ;
     rdfs:label "西兰花土豆奶汤"@zh .
+
+c:e0f1c31737dd729de3328 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "炸"@zh .
 
 c:e0ff64762751d61199fb4 a r:Dish,
         t:DryNoodles,
@@ -46762,6 +46755,7 @@ c:i0abe322e35caeef749d206d6a a r:Assessment,
     r:target "composition" .
 
 c:i0b3d091f7ec4869bbb56ddd0 a r:Ingredient,
+        t:Shrimp,
         owl:NamedIndividual ;
     rdfs:label "熟虾"@zh ;
     r:hasAssessment c:i0b3d091f7ec4869bbb56ddd0a ;
@@ -47260,6 +47254,7 @@ c:i18880bc86dbf90faeef82cfaa a r:Assessment,
     r:target "composition" .
 
 c:i195357cde618412fdee68cbd a r:Ingredient,
+        t:Shrimp,
         owl:NamedIndividual ;
     rdfs:label "带壳虾"@zh ;
     r:hasAssessment c:i195357cde618412fdee68cbda ;
@@ -50424,6 +50419,7 @@ c:i543f31f5d954a1a067302e97a a r:Assessment,
     r:target "composition" .
 
 c:i544589c2f4243e6898b1eed9 a r:Ingredient,
+        t:Shrimp,
         owl:NamedIndividual ;
     rdfs:label "干樱花虾"@zh ;
     r:hasAssessment c:i544589c2f4243e6898b1eed9a ;
@@ -55050,6 +55046,7 @@ c:iad2d0e698dc8e9d50dbf5c94a a r:Assessment,
     r:target "composition" .
 
 c:iad33e3f61238f657b2e678a7 a r:Ingredient,
+        t:Shellfish,
         owl:NamedIndividual ;
     rdfs:label "熟扇贝柱"@zh ;
     r:hasAssessment c:iad33e3f61238f657b2e678a7a ;
@@ -57146,6 +57143,7 @@ c:ida453f002ea4299b57545085a a r:Assessment,
     r:target "composition" .
 
 c:ida75dead49aa29b4fb49cbbc a r:Ingredient,
+        t:Shrimp,
         owl:NamedIndividual ;
     rdfs:label "干樱花虾"@zh ;
     r:hasAssessment c:ida75dead49aa29b4fb49cbbca ;
@@ -59212,8 +59210,7 @@ c:C035cab247c11s5 a r:CookingStep,
     r:stepText "虾回锅，搅匀汁水倒下炒稠，拌入无盐烤腰果。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e28c270412d4f0c97d0ef,
-        c:e5eb0857ceee8da156cf7,
-        c:e968b7246844665912905 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:C05a825bb9cccs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59248,8 +59245,7 @@ c:C063d73020f35s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "耐热碗铺卷心菜、豆芽、鱼块，挤上调味膏，撒姜丝。" ;
     r:usesMethod c:ea1eedbbdafdac842b3f7,
-        c:eb42b82b5fac73fb63036,
-        c:ed331f3770756f725b4ac .
+        c:eb42b82b5fac73fb63036 .
 
 c:C063d73020f35s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59518,8 +59514,7 @@ c:C1cd3e77cf227s2 a r:CookingStep,
     r:stepEvidence "C1cd3e77cf227:9" ;
     r:stepIndex 2 ;
     r:stepText "恢复中大火，干辣椒和卷心菜快炒30秒，加盐再炒2至3分钟，至叶软边微焦。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C1cd3e77cf227s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59579,8 +59574,7 @@ c:C1ec5808215e1s2 a r:CookingStep,
     r:stepEvidence "C1ec5808215e1:9" ;
     r:stepIndex 2 ;
     r:stepText "热油炒鱿鱼和三种配菜至全熟，加两人份装调料炒匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C2126ff797597s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59596,8 +59590,7 @@ c:C2126ff797597s3 a r:CookingStep,
     r:stepEvidence "C2126ff797597:9" ;
     r:stepIndex 3 ;
     r:stepText "菠菜软后加原方两人装青椒肉丝调料，炒熟裹匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C2254512fbeaes2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59963,8 +59956,7 @@ c:C2d97c2502694s5 a r:CookingStep,
     r:stepText "搅匀酱汁入锅炒稠，鸡丁回锅确认熟透，放无盐烤腰果拌匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e28c270412d4f0c97d0ef,
-        c:e5eb0857ceee8da156cf7,
-        c:e968b7246844665912905 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:C2f60a83bd2a8s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60012,8 +60004,7 @@ c:C31d59d42fb2ds4 a r:CookingStep,
     r:stepEvidence "C31d59d42fb2d:10" ;
     r:stepIndex 4 ;
     r:stepText "奶冻沿边脱模切1厘米方块，配草莓与果汁。" ;
-    r:usesMethod c:e2968c9b1c81115c4f643,
-        c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C31ddf850d2c0s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60275,8 +60266,7 @@ c:C40d4949f8860s2 a r:CookingStep,
     r:stepEvidence "C40d4949f8860:8" ;
     r:stepIndex 2 ;
     r:stepText "热油先炒卷心菜和青椒，软后盛出。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ed331f3770756f725b4ac .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C40d4949f8860s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60391,7 +60381,7 @@ c:C4b4d74a535c2s2 a r:CookingStep,
     r:stepEvidence "C4b4d74a535c2:13" ;
     r:stepIndex 2 ;
     r:stepText "中火热油炒午餐肉约1分钟至微黄，加姜末和笋再炒1分钟，下豌豆炒至解冻。" ;
-    r:usesMethod c:e2968c9b1c81115c4f643,
+    r:usesMethod c:e242370ea7d7f865c7d29,
         c:e5eb0857ceee8da156cf7 .
 
 c:C4b4d74a535c2s3 a r:CookingStep,
@@ -60443,7 +60433,6 @@ c:C4c23cea86739s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "沸水煮熟双菇、卷心菜、西兰花和甜豆，沥干，与牛油果、番茄和熟虾摆盘，淋调好的蛋黄酱蚝油汁。" ;
     r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ed331f3770756f725b4ac,
         c:edb50bd14192afc08d3f2,
         c:ef2654d82269cf3261315 .
 
@@ -60482,8 +60471,7 @@ c:C4d48b7c748bes4 a r:CookingStep,
     r:stepText "拌入原方3至4人装调料，炒匀浇面。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e5eb0857ceee8da156cf7,
-        c:ea889ecf5622a8a816aad,
-        c:eb42b82b5fac73fb63036 .
+        c:ea889ecf5622a8a816aad .
 
 c:C4d8c08fb13d4s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60577,8 +60565,7 @@ c:C5160c747851ds3 a r:CookingStep,
     r:stepEvidence "C5160c747851d:11" ;
     r:stepIndex 3 ;
     r:stepText "余油炒肉末和洋葱至肉熟，放青椒炒透，关火放调料再开火炒匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C5160c747851ds4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60779,8 +60766,7 @@ c:C5a1b770145c4s3 a r:CookingStep,
     r:stepEvidence "C5a1b770145c4:10" ;
     r:stepIndex 3 ;
     r:stepText "原锅小火炒熟肉丝，关火下调料，再开中火炒至裹匀，回锅蔬菜炒至豆芽彻底熟透。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C5bcb536a1273s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60849,8 +60835,7 @@ c:C5d6cd3a7465as5 a r:CookingStep,
     r:stepIndex 5 ;
     r:stepText "关火放调料，复火拌炒裹匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:C5d8b57417180s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61133,8 +61118,7 @@ c:C6b360735b660s2 a r:CookingStep,
     r:stepEvidence "C6b360735b660:7" ;
     r:stepIndex 2 ;
     r:stepText "热芝麻油依次下白瓜、红甜椒，炒至白瓜发软，加原方三至四人装调料大火炒熟炒匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C6b43ef9b97b8s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61648,8 +61632,7 @@ c:C898a4b9e9ed7s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "热油炒散肉末至全熟，关火加川式麻婆豆腐调料，复火搅匀。" ;
     r:usesMethod c:e28c270412d4f0c97d0ef,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:C898a4b9e9ed7s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61814,8 +61797,7 @@ c:C9262f9b450a5s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "泡菜粗切、葱切圈，与薯泥、蛋黄酱、淀粉、辣椒酱、鸡汤粉和1茶匙水拌匀，分四份做成圆饼。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea0deb249a3edcdc4f33d,
-        c:ef9dfdbbfaef616c27618 .
+        c:ea0deb249a3edcdc4f33d .
 
 c:C9262f9b450a5s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61978,8 +61960,7 @@ c:C9ebaafc87f03s3 a r:CookingStep,
     r:stepEvidence "C9ebaafc87f03:12" ;
     r:stepIndex 3 ;
     r:stepText "余油小火炒散肉丝，炒熟关火，加三至四人装调料，中火炒匀，倒回椒笋炒至裹汁。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C9ebaafc87f03s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62058,8 +62039,7 @@ c:Ca277d5bf727cs2 a r:CookingStep,
     r:stepEvidence "Ca277d5bf727c:13" ;
     r:stepIndex 2 ;
     r:stepText "中大火热油，转中火炒姜末和蛋黄至起泡。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ef9dfdbbfaef616c27618 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Ca277d5bf727cs3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62163,8 +62143,7 @@ c:Cac61178be389s2 a r:CookingStep,
     r:stepEvidence "Cac61178be389:13" ;
     r:stepIndex 2 ;
     r:stepText "热芝麻油炒米饭，放冷冻杂菜、蟹柳和首份调味膏炒熟热透装盘。" ;
-    r:usesMethod c:e2968c9b1c81115c4f643,
-        c:e5eb0857ceee8da156cf7,
+    r:usesMethod c:e5eb0857ceee8da156cf7,
         c:eb42b82b5fac73fb63036 .
 
 c:Cac61178be389s3 a r:CookingStep,
@@ -62359,8 +62338,7 @@ c:Cb4a6e7fe99f8s4 a r:CookingStep,
     r:stepIndex 4 ;
     r:stepText "全部炒熟后放菠菜炒匀，加麻婆茄子调料翻拌裹匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:Cb807837bc28ds2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62464,8 +62442,7 @@ c:Cc02a34e5e43es3 a r:CookingStep,
     r:stepEvidence "Cc02a34e5e43e:10" ;
     r:stepIndex 3 ;
     r:stepText "关火加三至四人装调料和葱末，再转中火炒至鸡蛋熟透、酱汁均匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cc09298e62d1es2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62827,8 +62804,7 @@ c:Cd1f890af8d4fs3 a r:CookingStep,
     r:stepEvidence "Cd1f890af8d4f:11" ;
     r:stepIndex 3 ;
     r:stepText "加水、鸡白汤调味料、豆腐和白菜煮沸，加盖约3分钟至肉菜熟透。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:Cd2177886d3b7s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63339,8 +63315,7 @@ c:Cf1b05a8582e6s3 a r:CookingStep,
     r:stepEvidence "Cf1b05a8582e6:16" ;
     r:stepIndex 3 ;
     r:stepText "姜、水、代糖、酱油、甜面酱和鸡汤粉烧开，加鸡柳、魔芋、笋、香菇和冷冻芋头煮到肉熟、芋头软糯熟透，撒葱花。" ;
-    r:usesMethod c:e2968c9b1c81115c4f643,
-        c:ea1eedbbdafdac842b3f7,
+    r:usesMethod c:ea1eedbbdafdac842b3f7,
         c:ef2654d82269cf3261315 .
 
 c:Cf25887e7d919s2 a r:CookingStep,
@@ -63392,7 +63367,6 @@ c:Cf33e42b0a895s2 a r:CookingStep,
     r:stepText "烧开水将拉面煮熟捞出，黄瓜、胡萝卜、卷心菜与洋葱切丝焯熟盖面。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:eb16114405b5a623d074d,
-        c:ed331f3770756f725b4ac,
         c:ef2654d82269cf3261315 .
 
 c:Cf33e42b0a895s3 a r:CookingStep,
@@ -63558,7 +63532,6 @@ c:Cfdbdc5a94740s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "余油炒熟肉末，淋酱油，依次炒入葱、卷心菜。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ed331f3770756f725b4ac,
         c:edb50bd14192afc08d3f2 .
 
 c:Cfdbdc5a94740s4 a r:CookingStep,
@@ -63644,10 +63617,6 @@ c:Cffb2d881c7b6s3 a r:CookingStep,
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:eb42b82b5fac73fb63036 .
 
-c:e0f1c31737dd729de3328 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "炸"@zh .
-
 c:e19c47a744dc27d8d1b49 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "食品袋"@zh .
@@ -63655,6 +63624,10 @@ c:e19c47a744dc27d8d1b49 a r:Equipment,
 c:e1ebaaf6ab25b190748cc a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "夹"@zh .
+
+c:e242370ea7d7f865c7d29 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "解冻"@zh .
 
 c:e300dbbbd0f3d1107dd2e a r:Unit,
         owl:NamedIndividual ;
@@ -63871,13 +63844,13 @@ c:e9940ed70b3bc0e0fd099 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "棵"@zh .
 
+c:ed331f3770756f725b4ac a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "卷"@zh .
+
 c:ed4f04443f71bae632311 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "烤箱"@zh .
-
-c:e2968c9b1c81115c4f643 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "冻"@zh .
 
 c:e6590fc5d1ac09d2e5846 a r:Equipment,
         owl:NamedIndividual ;
@@ -63957,6 +63930,10 @@ c:e1bb9a789582db2f44e81 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "勾芡"@zh .
 
+c:e968b7246844665912905 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "烤"@zh .
+
 c:ed1fd53eb6726b82107ab a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "冷藏"@zh .
@@ -63964,6 +63941,10 @@ c:ed1fd53eb6726b82107ab a r:CookingMethod,
 c:ee38e5346e9fe3ce08082 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "袋"@zh .
+
+c:ef9dfdbbfaef616c27618 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "泡"@zh .
 
 c:e61ead2ae7e6377889ab2 a r:CookingMethod,
         owl:NamedIndividual ;
@@ -63983,14 +63964,6 @@ c:e790ec219fe1cb99f335f a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "撕"@zh .
 
-c:e968b7246844665912905 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "烤"@zh .
-
-c:ef9dfdbbfaef616c27618 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "泡"@zh .
-
 c:e432c90e7c0cb77db22aa a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "耐热碗"@zh .
@@ -63998,10 +63971,6 @@ c:e432c90e7c0cb77db22aa a r:Equipment,
 c:e61f9ad2e13e98caf2d5e a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "微波"@zh .
-
-c:ed331f3770756f725b4ac a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "卷"@zh .
 
 c:e6384cb338712f85d89e9 a r:Equipment,
         owl:NamedIndividual ;

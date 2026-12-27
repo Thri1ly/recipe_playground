@@ -12,7 +12,7 @@ from .catalog import P,R,T,digest
 PIN = '5a5b5fe34f2bdba3d2ad1c4c6c4708617fa05afa0ba5446e25ed04547d9507f7'
 STATIC_PINS = {
     58403: PIN,  # v1.0.0
-    117525: '3c216f315afddf6f43e96558150c60e57bff0fc3a742b72d491efbb3c40d7ec1',
+    117494: 'a1bb9965ff1bf0b776e85b7ca1dfbd054dbc24a7eb5ceb38535cd9d63a420e71',
 }
 # Each individual has precisely one structural sort. Facets are optional and exclusive.
 FACETS = {

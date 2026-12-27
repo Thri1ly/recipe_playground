@@ -54,7 +54,7 @@ def ingredient(base,g,k,name, *, product=False, facet=None):
 def build(*, family=False):
     folder = HERE / "family" if family else HERE
     if family:
-        from .family_build import classify, measured, traits
+        from .family_build import classify, measured, traits, NOUNS, EXTRA_METHODS
     signals = families if family else legacy_families
     base = Catalog(extended=False)
     sources = read(folder/'sources.json')
@@ -166,7 +166,9 @@ def build(*, family=False):
             lines.append(text+'。')
             node = recipe.step(j,lines[-1],len(lines))
             actions = re.sub('蒸鱼豉油|蒸肉粉|蒸篦子|蒸锅|炒锅|饭锅|烧烤酱|芝麻酱|烤箱|炖锅|煎锅|炸酱','',text)
-            for method in (METHODS + ['煲','烫','打','浇','撕','剥','泡','冷藏','压','冲','微波','卷','煸','调','撒','淋','搅','夹','冻','熏','焗'] if family else METHODS):
+            if family:
+                actions = NOUNS.sub("", actions)
+            for method in (METHODS + EXTRA_METHODS if family else METHODS):
                 if method in actions:
                     props(g,node,usesMethod=entity(R.CookingMethod,method))
             parents = [j-1] if j>1 else []
