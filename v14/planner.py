@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from v13.build import ALIASES
+from v13.food import category as category  # Public import retained for existing callers.
 from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
 from v13.store import Contract, Names
