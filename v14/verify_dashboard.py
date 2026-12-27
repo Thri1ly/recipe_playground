@@ -4,7 +4,9 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from playwright.sync_api import sync_playwright, expect
+from functools import partial
+from playwright.sync_api import expect
+from .browser_drill import chrome, open_page, go_week as go, act as week_action, shopping_text
 from v13.catalog import FULL_SHA, ROOT
 from v13.store import UserKB
 from scripts.bench_ingest import server
@@ -31,51 +33,22 @@ def shot(page, out, name):
 
 
 def new_page(browser, base, errors, mobile=False):
-    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":1000},
-                         is_mobile=mobile, has_touch=mobile, accept_downloads=True)
-    p.set_default_timeout(30000)
-    p.on("pageerror", lambda e: errors.append(str(e)))
-    p.on("response", lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
-    p.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
-    p.goto(base+"/#week")
+    p = open_page(browser, base+"/#week", mobile, errors=errors, height=1000)
     p.wait_for_selector(".meal")
     return p
 
 
-def go(p, date):
-    if p.input_value("#monday") != date:
-        p.fill("#monday", date)
-        p.locator("#monday").blur()
-    expect(p.locator("#weekCount")).to_contain_text(date)
-    expect(p.locator("#week")).to_have_attribute("aria-busy","false")
-
-
-def act(p, selector):
-    with p.expect_response(lambda r: "/api/weeks/" in r.url and r.request.method=="POST") as waiting:
-        p.locator(selector).first.click()
-    r = waiting.value
-    assert r.ok, r.text()
-    expect(p.locator("#week")).to_have_attribute("aria-busy","false")
-    return r.json()
+act = partial(week_action, post=True)
 
 
 def download(p, w, out, tag):
-    if tag=="mobile":
-        p.click("#showList")
-    expect(p.locator(".occurrence")).to_have_count(len(w["pending"]))
-    with p.expect_download() as wait:
-        p.click("#export")
-    data = wait.value.path().read_text(encoding="utf-8-sig")
-    assert data.count("□ ") == len(w["items"])+len(w["pending"])
+    data = shopping_text(p, w, out, tag, tag=="mobile")
     refs = [s for item in w["items"] for s in item["sources"]] + [r["source"] for r in w["pending"]]
     for src in refs:
         assert any(src["key"] in line and src["scale_basis"] in line and f"L{src['line']} · " in line
                    and (src["original"] or src["raw"]) in line for line in data.splitlines())
     print("download",tag,len(refs),len(w["items"]),len(w["pending"]))
     assert "份量偏大" in data and "原谱 × 1 待核" in data
-    (out/(tag+".txt")).write_bytes(data.encode())
-    p.locator(".pendingGroup summary").first.click()
-    p.locator("#pendingTitle").scroll_into_view_if_needed()
     shot(p,out,tag+"-list")
     if tag=="mobile":
         p.click("#showDays")
@@ -225,13 +198,8 @@ def restart(browser,base,out,errors):
 def rehearsal(out):
     out.mkdir(parents=True, exist_ok=False)
     errors = []
-    with TemporaryDirectory(prefix="recipe-ui-") as directory, sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome", headless=True)
-        print("Chrome", browser.version, flush=True)
-        try:
-            yield browser, Path(directory), UserKB(Path(directory)), errors
-        finally:
-            browser.close()
+    with TemporaryDirectory(prefix="recipe-ui-") as directory, chrome() as browser:
+        yield browser, Path(directory), UserKB(Path(directory)), errors
         assert not errors, errors
 
 

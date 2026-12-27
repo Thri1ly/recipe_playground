@@ -1,7 +1,7 @@
 """Read only on 8745. Write drills require a separate owned disposable instance."""
 import sys
 from playwright.sync_api import expect
-from v14.browser_drill import choose, load, PATH, managed, shot as capture
+from v14.browser_drill import choose, load, open_page, PATH, managed, shot as capture
 from . import HERE
 
 PORT={'show':8745, 'before':18747, 'after':18747}
@@ -36,11 +36,7 @@ def run(browser,api,phase):
         return
     assert len(data)==168 and not api.get(PATH).json()['saved']
     for mobile in (False, True):
-        size=(390,844) if mobile else (1440,980)
-        p=browser.new_page(viewport=dict(zip(('width','height'),size)),is_mobile=mobile,has_touch=mobile)
-        p.set_default_timeout(20000)
-        p.on('pageerror',lambda e:print('PAGE ERROR',e,flush=True))
-        p.goto(BASE)
+        p = open_page(browser, BASE, mobile, timeout=20000)
         expect(p.locator('#count')).to_contain_text('168')
         p.get_by_role('button',name='新增食谱').click()
         expect(p.locator('#count')).to_contain_text('114')
@@ -59,7 +55,7 @@ def run(browser,api,phase):
         expect(p.locator('#criteria')).to_contain_text('4 道符合')
         p.locator('#criteria').evaluate("e=>e.scrollIntoView()")
         shot(p,'phone' if mobile else 'desktop')
-        print(size,p.locator('#grid h3').all_text_contents(),flush=True)
+        print(tuple(p.viewport_size.values()),p.locator('#grid h3').all_text_contents(),flush=True)
         p.close()
     if phase=='show':
         print('verified 168 total, 114 new, 4 fish soups in both viewports')

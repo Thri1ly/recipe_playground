@@ -3,7 +3,7 @@ import os
 import sys
 import time
 from playwright.sync_api import expect
-from v14.browser_drill import managed
+from v14.browser_drill import managed, open_page, act, go_week, shopping_text
 from v13.catalog import ROOT
 
 PORT=int(os.environ.get("P2_DRILL_PORT","18751"))
@@ -27,13 +27,7 @@ def shot(p,name):
 
 
 def page(browser,route,mobile=False):
-    p=browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":970},
-                        is_mobile=mobile,has_touch=mobile,accept_downloads=True)
-    p.set_default_timeout(30000)
-    p.on("pageerror",lambda exc:problems.append(str(exc)))
-    p.on("console",lambda msg:problems.append(msg.text) if msg.type=="error" else None)
-    p.on("response",lambda r:problems.append([r.status,r.url]) if r.status>=400 else None)
-    p.goto(BASE+"/#"+route)
+    p = open_page(browser, BASE+"/#"+route, mobile, errors=problems, height=970, event=list)
     p.wait_for_load_state("networkidle")
     return p
 
@@ -109,41 +103,12 @@ def lookup(client):
     return {r["title"]:r["key"] for r in client.get("/api/recipes").json()["rows"]}
 
 
-def act(p,sel,path):
-    with p.expect_response(lambda r:r.url.endswith(path)) as waiting:
-        p.locator(sel).first.click()
-    resp=waiting.value
-    assert resp.ok,resp.text()
-    expect(p.locator("#week")).to_have_attribute("aria-busy","false")
-    return resp.json()
-
-
-def go_week(p,start):
-    path="/api/weeks/"+start
-    p.wait_for_selector(".meal")
-    if p.input_value("#monday")!=start:
-        with p.expect_response(lambda r:r.url.endswith(path)):
-            p.fill("#monday",start)
-        expect(p.locator("#weekCount")).to_contain_text(start)
-    p.locator("#monday").blur()
-    return path
-
-
 def export(p,w,name):
-    if p.viewport_size["width"]<950:
-        p.click("#showList")
-    expect(p.locator(".occurrence")).to_have_count(len(w["pending"]))
-    with p.expect_download() as wait:
-        p.click("#export")
-    data=wait.value.path().read_text(encoding="utf-8-sig")
-    assert data.count("□ ")==len(w["items"])+len(w["pending"])
+    data = shopping_text(p, w, OUT, name, p.viewport_size["width"] < 950)
     for row in w["pending"]:
         src=row["source"]
         assert src["key"] in data and (src["original"] or src["raw"]) in data and "L"+str(src["line"])+" · " in data
-    (OUT/(name+".txt")).write_text(data,encoding="utf8",newline="\n")
     print(name,"exact",len(w["items"]),"pending",len(w["pending"]),"groups",len(w["pending_groups"]),"dishes",sum(x['valid_dishes'] for x in w['days'].values()))
-    p.locator(".pendingGroup summary").first.click()
-    p.locator("#pendingTitle").scroll_into_view_if_needed()
     shot(p,name)
 
 

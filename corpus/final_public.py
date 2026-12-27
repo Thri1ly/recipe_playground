@@ -1,6 +1,7 @@
 """Read-only acceptance drill on the release demo."""
 import httpx
-from playwright.sync_api import sync_playwright,expect
+from playwright.sync_api import expect
+from v14.browser_drill import chrome
 from . import final_drill as drill
 from .final_drill import shot,page,problems
 
@@ -86,16 +87,13 @@ def run():
         assert len(rows)==168 and sum(r["supplement"] for r in rows)==114 and not any(r["private"] for r in rows)
         assert c.get("/favicon.ico").is_success and c.get("/static/bowl.svg").is_success
         print("release",len(rows),"public recipes; supplemental 114; both icon paths OK")
-    with sync_playwright() as pw:
-        browser=pw.chromium.launch(channel="chrome",headless=True)
-        print(browser.version)
+    with chrome() as browser:
         for mobile in [False,True]:
             prefix="mobile" if mobile else "desktop"
             p=page(browser,"book",mobile)
             book(p,rows,prefix)
             find(p,prefix)
             p.close()
-        browser.close()
     print("console, HTTP or page failures",problems)
     assert not problems
 

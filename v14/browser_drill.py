@@ -15,6 +15,17 @@ PATH = "/api/weeks/" + START
 
 
 @contextmanager
+def chrome():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome", headless=True)
+        print("Chrome", browser.version, flush=True)
+        try:
+            yield browser
+        finally:
+            browser.close()
+
+
+@contextmanager
 def managed(port, timeout):
     """Restrict writable drills to the exact local demo process."""
     base = f"http://127.0.0.1:{port}"
@@ -25,13 +36,8 @@ def managed(port, timeout):
         if session["pid"] != mark["pid"] or session["port"] != port:
             raise ValueError("Unexpected server")
         client.headers["X-Notebook"] = session["token"]
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(channel="chrome", headless=True)
-            print("Chrome", browser.version, flush=True)
-            try:
-                yield browser, base, client
-            finally:
-                browser.close()
+        with chrome() as browser:
+            yield browser, base, client
 
 
 def shot(page, name, out=OUT, *, idle=True):
@@ -41,27 +47,42 @@ def shot(page, name, out=OUT, *, idle=True):
     page.screenshot(path=out / (name + ".png"), animations="disabled")
 
 
-def open_page(browser, url, mobile):
-    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":980},
-                         is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
-    p.on("pageerror", lambda error: print("PAGE ERROR", error, flush=True))
+def open_page(browser, url, mobile, *, errors=None, height=980, timeout=30000, event=tuple):
+    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":height},
+                         is_mobile=mobile, has_touch=mobile, accept_downloads=True)
+    p.set_default_timeout(timeout)
+    if errors is None:
+        p.on("pageerror", lambda e: print("PAGE ERROR", e, flush=True))
+    else:
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.on("response", lambda r: errors.append(event((r.status, r.url))) if r.status >= 400 else None)
+        p.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     p.goto(url)
     return p
 
 
+def go_week(p, start):
+    path = "/api/weeks/" + start
+    p.wait_for_selector(".meal")
+    if p.input_value("#monday") != start:
+        with p.expect_response(lambda r: r.url.endswith(path)):
+            p.fill("#monday", start)
+    p.locator("#monday").blur()
+    expect(p.locator("#weekCount")).to_contain_text(start)
+    expect(p.locator("#week")).to_have_attribute("aria-busy", "false")
+    return path
+
+
 def load(browser, base, mobile=False):
     p = open_page(browser, base + "/#week", mobile)
-    p.locator(".meal").first.wait_for()
-    if p.locator("#monday").input_value() != START:
-        with p.expect_response(lambda r: r.url.endswith(PATH)):
-            p.locator("#monday").fill(START)
-    expect(p.locator("#weekCount")).to_contain_text(START)
-    p.locator("#monday").blur()
+    go_week(p, START)
     return p
 
 
-def act(p, selector):
-    with p.expect_response(lambda r: "/api/weeks/" in r.url) as wait:
+def act(p, selector, path=None, *, post=False):
+    def matches(r):
+        return (r.url.endswith(path) if path else "/api/weeks/" in r.url) and (not post or r.request.method == "POST")
+    with p.expect_response(matches) as wait:
         p.locator(selector).first.click()
     response = wait.value
     assert response.ok, response.text()
@@ -78,12 +99,23 @@ def choose(p, index, key):
     return act(p, f'[data-pick="{key}"]')
 
 
-def export(p, name):
+def export(p, name, out=OUT):
     with p.expect_download() as wait:
         p.locator("#export").click()
     content = wait.value.path().read_text("utf-8-sig")
-    (OUT / (name + ".txt")).write_text(content, "utf8", newline="\n")
+    (out / (name + ".txt")).write_text(content, "utf8", newline="\n")
     return content
+
+
+def shopping_text(p, w, out, name, mobile):
+    if mobile:
+        p.click("#showList")
+    expect(p.locator(".occurrence")).to_have_count(len(w["pending"]))
+    data = export(p, name, out)
+    assert data.count("□ ") == len(w["items"]) + len(w["pending"])
+    p.locator(".pendingGroup summary").first.click()
+    p.locator("#pendingTitle").scroll_into_view_if_needed()
+    return data
 
 
 def lunch(p, key, action="remove"):
