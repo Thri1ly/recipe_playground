@@ -19,28 +19,46 @@ def api(tmp_path_factory):
         yield c
 
 
-def test_types_and_source(api):
+def test_types_and_source(edition, edition_api):
+    api = edition_api
     src=offline((ROOT/"v14/beef.txt").read_text(encoding="utf8"))
     assert [s.line for s in src.steps]==[5,6,7] and "来源说明" in src.source.text
     assert api.get("/favicon.ico").headers["content-type"].startswith("image/svg+xml")
     rows=api.get("/api/recipes").json()["rows"]
-    assert len(rows)==168
+    assert len(rows) == len({r["key"] for r in rows}) == edition.total
     sea={r["title"] for r in rows if r["seafood"]}
     veg={r["title"] for r in rows if r["vegetable"]}
+    assert len(sea) == (15 if edition.legacy else 42)
+    assert len(veg) == (33 if edition.legacy else 83)
     assert {"豆豉鲮鱼油麦菜","白灼虾","奶白鱼汤"}<=sea
+    if not edition.legacy:
+        assert {"干烧虾仁炒滑蛋", "芝麻金枪鱼拌胡萝卜", "白菜豆腐鱼头汤"} <= sea
+        assert "椒麻西葫芦片" in veg and "白菜豆腐鱼头汤" not in veg
     assert not sea.intersection({"排骨苦瓜汤","韭菜盒子","炒茄子","鱼香肉丝"})
     assert not veg.intersection({"手抓饼","鱼香肉丝","豆豉鲮鱼油麦菜","昂刺鱼豆腐汤"})
     assert any("." in i["amount"] for r in rows for i in r["ingredients"])
     assert not any(i["amount"].endswith(".0 g") for r in rows for i in r["ingredients"])
 
 
-def test_public_previews(api):
+def test_public_previews(edition, edition_api):
+    api = edition_api
     rows = {r["key"]: r for r in api.get("/api/recipes").json()["rows"]}
     with (ROOT / "corpus/previews/index.csv").open(encoding="utf-8-sig", newline="") as stream:
         manifest = list(csv.DictReader(stream))
-    assert len(manifest) == len(rows) == 168
-    assert {item["编号"] for item in manifest} == rows.keys()
-    assert len({item["SHA256"] for item in manifest}) == len(rows)
+    assert len(rows) == edition.total
+    photographed = {k for k,r in rows.items() if r["photo"]}
+    assert len(manifest) == len(photographed) == 168
+    assert {item["编号"] for item in manifest} == photographed
+    assert len({item["SHA256"] for item in manifest}) == len(photographed)
+    assert sum(bool(rows[k]["ai_photo"]) for k in photographed) == 147
+    with (ROOT / "corpus/family/index.csv").open(encoding="utf-8-sig", newline="") as stream:
+        family = {r["编号"] for r in csv.DictReader(stream)}
+    assert len(family) == 232 and family.isdisjoint(photographed)
+    assert rows.keys() - photographed == (set() if edition.legacy else family)
+    for k in rows.keys() - photographed:
+        assert not rows[k]["ai_photo"]
+        for subdir in ("", "ai/"):
+            assert api.get(f"/static/photos/{subdir}{k}.webp").status_code == 404
     for item in manifest:
         key = item["编号"]
         row = rows[key]
@@ -56,7 +74,8 @@ def test_public_previews(api):
         assert sha256(response.content).hexdigest() == item["SHA256"]
 
 
-def test_style_and_allergy(api):
+def test_style_and_allergy(edition, edition_api):
+    api = edition_api
     for phrase in ("花生过敏 想吃鱼","对花生过敏  我想吃鱼","想吃鱼但花生过敏"):
         i=local_parser(phrase,set())
         assert i.require==["鱼"] and i.allergens==["花生"] and not i.unknown
@@ -77,8 +96,13 @@ def test_style_and_allergy(api):
     assert search("快手菜 15分钟内")["intent"]["minutes"]==15
     d=search("花生过敏")
     assert d["incomplete"]>0 and d["incomplete"]<=d["excluded"]["忌口或过敏原未知"]
-    assert len(d["results"])+sum(d["excluded"].values())==168
-    assert not keys("花生过敏 想吃鱼") and len(keys("鱼汤"))==4
+    assert d["incomplete"] == (124 if edition.legacy else 325)
+    assert d["excluded"] == {"忌口或过敏原未知": 145 if edition.legacy else 346,
+                             "忌口或过敏原冲突": 10 if edition.legacy else 41}
+    assert len(d["results"]) + sum(d["excluded"].values()) == edition.total
+    assert len(d["results"]) == 13 and all(rows[i["key"]]["complete"] for i in d["results"])
+    assert not keys("花生过敏 想吃鱼")
+    assert {rows[k]["title"] for k in keys("鱼汤")} == edition.fish_soups
 
 
 def test_atomic_week(api):
@@ -134,11 +158,15 @@ def test_atomic_week(api):
         api.post("/api/kitchen",json={}).raise_for_status()
 
 
-def test_pairs(api):
+def test_pairs(edition, edition_api):
+    api = edition_api
     for goal in ("增甜","去腥","解腻"):
         d=api.post("/api/lab/availability",json={"goal":goal}).raise_for_status().json()
-        assert len(d)==168 and set(d.values())=={"可试搭配","暂无依据"}
+        assert len(d) == edition.total and set(d.values()) == {"可试搭配", "暂无依据"}
+        assert {k for k in d if d[k] == "可试搭配"} == {
+            "增甜": {"R03", "R09", "C28a9b2f06a8d", "C24562260b0e1"},
+            "去腥": {"R09", "C28a9b2f06a8d"}, "解腻": {"R09"}}[goal]
         for k in (k for k in d if d[k]=="可试搭配"):
             assert api.post("/api/lab/options",json={"base":k,"goal":goal}).json()["options"]
     d=api.post("/api/lab/availability",json={"goal":"增甜","minutes":60}).json()
-    assert set(d.values())=={"条件受限"}
+    assert len(d) == edition.total and set(d.values()) == {"条件受限"}

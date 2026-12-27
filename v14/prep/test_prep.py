@@ -67,7 +67,9 @@ def update(c, view, status=200, **data):
     return r.json()
 
 
-def test_all_edges_and_time(meals):
+def test_all_edges_and_time(edition, edition_library):
+    from . import knowledge as loader
+    meals = dict(fixed(edition_library))
     assert len(meals) == 14
     for group in meals.values():
         view = plan_meal(group, {}, 2, None)
@@ -80,7 +82,12 @@ def test_all_edges_and_time(meals):
         assert len(seen) == sum(len(d["steps"]) for d in group)
     with pytest.raises(ValueError):
         list(topology([dict(id="x", after=["y"]), dict(id="y", after=["x"])]))
-    assert len(knowledge()[0]) == 80 and len(knowledge()[3]) == 40
+    profiles, _, _, cards, _ = knowledge()
+    assert len(profiles) == (80 if edition.legacy else 175) and len(cards) == 40
+    assert len(Graph().parse(loader.HERE / "handling.ttl")) == (1117 if edition.legacy else 2536)
+    if not edition.legacy:
+        assert profiles["扇贝柱"]["group"] == "生水产"
+        assert profiles["去皮鸡柳"]["group"] == "生禽"
 
 
 def test_evening(meals):

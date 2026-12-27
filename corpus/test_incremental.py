@@ -9,7 +9,7 @@ from v13.store import UserKB
 from v13.extension_guard import partition
 
 
-def test_incremental_boundary(tmp_path,monkeypatch):
+def test_incremental_boundary(tmp_path,monkeypatch,edition):
     monkeypatch.setenv("RECIPE_INFERENCE_FAST","1")
     pipe=Pipeline(UserKB(tmp_path))
     calls=[]
@@ -28,7 +28,7 @@ def test_incremental_boundary(tmp_path,monkeypatch):
     ok=pipe.preview(new)
     assert ok["checks"]["consistent"] and any("--guarded-extension" in a for a in calls)
     audit=pipe._audit
-    assert len(audit.public)==58403
+    assert len(audit.public) == (58403 if edition.legacy else 117494)
     with pytest.raises(TypeError):
         audit.rows[None]=b"tampered"
     rec=P[ok["key"]]

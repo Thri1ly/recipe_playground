@@ -37,15 +37,15 @@ def test_loopback(app):
     assert not db.snapshot().entries
 
 
-def test_library(app):
-    c,db = app
+def test_library(edition, edition_api):
+    c = edition_api
     data = c.get("/api/recipes").json()
-    assert len(data["rows"]) == 168
+    assert len(data["rows"]) == len({r["key"] for r in data["rows"]}) == edition.total
     assert all("None" not in i["amount"] for r in data["rows"] for i in r["ingredients"])
     assert c.get("/api/recipes/R19").json()["lines"][26].startswith("- 三文鱼")
     h = hdr(c)
     names = {r["key"]:r["title"] for r in data["rows"]}
-    expected = {"昂刺鱼豆腐汤","鲫鱼豆腐汤","宋嫂鱼羹","奶白鱼汤"}
+    expected = edition.fish_soups
     def titles(**query):
         return {names[r["key"]] for r in c.post("/api/recommend", headers=h, json=query).json()["results"]}
     for q in ["想吃鱼且要喝汤","想吃鱼、想喝汤","鱼汤"]:
@@ -55,7 +55,16 @@ def test_library(app):
     d = c.post("/api/recommend",headers=h,json={"text":"鱼"}).json()
     assert [r["key"] for r in d["results"] if r["key"].startswith("R")] == ["R19"]
     assert titles(text="吃鱼",form="汤羹") == expected
-    assert titles(text="鱼",minutes=60) == {"奶白鱼汤","宋嫂鱼羹"}
+    timed_fish = {"奶白鱼汤", "宋嫂鱼羹"}
+    if not edition.legacy:
+        timed_fish.update({
+            "芝麻金枪鱼柿盅", "香油番茄拌金枪鱼", "香葱金枪鱼土豆泥", "豆瓣照烧鰤鱼",
+            "葱醋金枪鱼裙带菜冷豆腐", "煎三文鱼藕片浸醋汁", "双酱彩椒炒鳗鱼", "芝麻金枪鱼拌胡萝卜",
+            "葱姜热油蒸竹荚鱼", "芝麻醋汁蒸鳕鱼杂蔬", "包菜豆芽蒸银鲑", "豆豉蒸比目鱼片",
+            "三菇鳕鱼鸡虾粉丝锅", "茼蒿鲜贝鸡肉海鲜锅", "生菜鱼肉肠炒蛋",
+        })
+    assert titles(text="鱼",minutes=60) == timed_fish
+    assert all(0 < r["minutes"] <= 60 for r in data["rows"] if r["title"] in timed_fish)
     assert c.post("/api/recommend",headers=h,json={"text":"想喝汤","tools_ready":True}).json()["results"] == []
     assert c.post("/api/recommend",headers=h,json={"text":"想喝汤","in_stock":True}).json()["results"] == []
     d = c.post("/api/recommend",headers=h,json={"text":"想喝汤"}).json()

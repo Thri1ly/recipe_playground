@@ -312,12 +312,13 @@ def test_concurrent_change_rolls_back(tmp_path):
     assert not db.week_context(START)[2]
 
 
-def test_distinct_formulations_and_public_coverage(lib):
+def test_distinct_formulations_and_public_coverage(edition, edition_library):
+    lib = edition_library
     p = plan(lib)
     for pos, key in zip(p.positions, ["R07", "R26"]):
         p.choose(pos, key, "手动选菜")
     w = p.render()
-    assert w["coverage"] == {"reliable": 62, "total": 168}
+    assert w["coverage"] == {"reliable": 62 if edition.legacy else 274, "total": edition.total}
     soy = [x for x in w["items"] if x["name"] == "生抽"]
     assert len({x["ingredient"] for x in soy}) == 2
     assert all(x["separate"] and len(x["sources"]) == 1 for x in soy)
@@ -347,15 +348,16 @@ def check_balanced(w):
         assert all(f["mains"] and all(m["ingredient"] and m["line"] for m in f["mains"]) for f in facts)
 
 
-def test_balanced_default_and_breakfast(lib):
+def test_balanced_default_and_breakfast(edition, edition_library):
+    lib = edition_library
     w = generate(plan(lib))
     assert generate(plan(lib)) == w
     check_balanced(w)
     all_dishes = [d for slot in w["slots"] for d in slot["dishes"]]
     assert len(w["slots"]) == 14 and len(all_dishes) == 56
     assert len({d["family"] for d in all_dishes}) == 56
-    assert w["soup_pool"]["total"] == 18 and not w["repeated_soups"]
-    assert len(w["options"]) == 168 and any(d["key"].startswith("C") for d in all_dishes)
+    assert w["soup_pool"]["total"] == (18 if edition.legacy else 29) and not w["repeated_soups"]
+    assert len(w["options"]) == edition.total and any(d["key"].startswith("C") for d in all_dishes)
     assert w["options"]["R26"]["features"]["protein"]
     for slot in w["slots"]:
         facts = [w["options"][d["key"]]["features"] for d in slot["dishes"]]
@@ -365,21 +367,31 @@ def test_balanced_default_and_breakfast(lib):
     assert "大豆制品" in w["options"]["Ce1403c7d4ce7"]["features"]["groups"]
     for key in ("R13", "R14", "R18", "R19", "R24", "R30", "R45", "R51"):
         assert not w["options"][key]["features"]["soup"]
-    assert all({"主食", "水果"} <= set(part["structure"]["missing"])
-               for part in [w, *w["days"].values(), *w["slots"]])
+    # Only the new edition has pineapple and avocado mains in this week's selection.
+    fruits = set() if edition.legacy else {"菠萝", "牛油果"}
+    assert fruits == {m["name"] for d in all_dishes for m in w["options"][d["key"]]["features"]["mains"]
+                      if m["group"] == "水果"}
+    for part in [w, *w["days"].values(), *w["slots"]]:
+        structure = part["structure"]
+        assert "主食" in structure["missing"]
+        assert ("水果" in structure["missing"]) == fruits.isdisjoint(structure["mains"])
+    assert sum("水果" not in s["structure"]["missing"] for s in w["slots"]) == (0 if edition.legacy else 2)
     assert w["nutrition"]["known_dishes"] == sum(bool(d["nutrition"]["subtotal"]) for d in all_dishes)
     assert w["nutrition"]["covered"] == sum(x["covered"] for x in w["days"].values())
     assert 0 < w["nutrition"]["coverage"] < 1
     three = generate(plan(lib, meals=["晚餐", "早餐", "午餐"]))
     check_balanced(three)
-    assert len(three["slots"]) == 21 and three["repeated_soups"]
-    assert len({d["family"] for s in three["slots"] for d in s["dishes"] if d["role"] == "汤"}) == 18
+    assert len(three["slots"]) == 21
+    assert len(three["repeated_soups"]) == (3 if edition.legacy else 0)
+    assert len({d["family"] for s in three["slots"] for d in s["dishes"] if d["role"] == "汤"}) == (
+        18 if edition.legacy else 21)
     for locations in three["repeated_soups"].values():
         dates = [date.fromisoformat(p.split("/")[0]) for p in locations]
         assert all((b-a).days >= 2 for a, b in zip(dates, dates[1:]))
 
 
-def test_scarce_soup_and_restrictions(lib):
+def test_scarce_soup_and_restrictions(edition, edition_library):
+    lib = edition_library
     p = plan(lib)
     for key, option in p.options.items():
         if option["features"]["soup"] and key != "R16":
@@ -396,8 +408,13 @@ def test_scarce_soup_and_restrictions(lib):
     assert blocked["nutrition"]["subtotal"] is None and blocked["nutrition"]["coverage"] is None
     assert "无合规" in blocked["slots"][0]["notes"][0]
     timed = generate(plan(lib, minutes=10))
-    assert all(d["role"] != "汤" for s in timed["slots"][:10] for d in s["dishes"])
-    assert timed["slots"][0]["dishes"] and "汤" in timed["slots"][0]["missing"]
+    assert timed["soup_pool"]["weekday"] == (0 if edition.legacy else 1)
+    assert timed["slots"][0]["dishes"]
+    for i, slot in enumerate(timed["slots"][:10]):
+        expected = [] if edition.legacy or i not in (0, 4, 8) else ["菠菜胡萝卜蛋花汤"]
+        assert [d["title"] for d in slot["dishes"] if d["role"] == "汤"] == expected
+        assert ("汤" in slot["missing"]) == (not expected)
+        assert all(0 < lib.rows[d["key"]]["minutes"] <= 10 for d in slot["dishes"])
     allergy = generate(plan(lib, Kitchen(allergens=["花生"], absent={"酱油": ["花生"], "料酒": ["花生"]})))
     assert allergy["options"]["R09"]["personal"] == "未知"
     assert all(allergy["options"][d["key"]]["personal"] == "通过"
@@ -517,7 +534,8 @@ def test_role_boundaries(lib):
     assert grams("约200g") == 200 and grams("20ml") is None and grams("1 fl oz") is None
 
 
-def test_extended_nutrition_and_separation(lib):
+def test_extended_nutrition_and_separation(edition, edition_library):
+    lib = edition_library
     from .estimate import contribution
     def row(name, amount):
         return contribution(dict(name=name, amount=amount, optional=False))
@@ -527,7 +545,11 @@ def test_extended_nutrition_and_separation(lib):
     assert row("鸡蛋", "2 个")["massG"] == ["76", "126"]
     assert "missing" in row("鸡肉", "100 ml") and "missing" in row("姜", "少许")
     assert "约数" in row("西兰花", "约200g")["via"]
-    assert sum(bool(r["nutrition"]) for r in lib.rows.values() if r["supplement"]) == 114
+    from collections import Counter
+    statuses = [r["nutrition"] for r in lib.rows.values() if r["supplement"]]
+    assert len(statuses) == sum(map(bool, statuses)) == (114 if edition.legacy else 346)
+    assert Counter(n["status"] for n in statuses) == {
+        "partial": 110 if edition.legacy else 328, "none": 1 if edition.legacy else 15, "complete": 3}
     p = plan(lib, people=8)
     p.choose(SLOT, "C28a9b2f06a8d", "手动选菜")
     p.choose(SLOT, "C6f41690d80c8", "手动选菜")

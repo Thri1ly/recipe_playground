@@ -35,26 +35,52 @@ def test_rebuild_and_fail_closed(tmp_path, monkeypatch):
         Catalog()
 
 
-def test_graph_and_traceability():
+def test_graph_and_traceability(edition):
     cat = Catalog()
     g = cat.base + cat.overlay
-    lock = json.loads((HERE/"lock.json").read_bytes())
-    assert len(cat.versions) == 114 and set(cat.versions.values()) == {lock["recipes.ttl"]}
     assert len(set(cat.base.subjects(RDF.type,R.Recipe))) == 54
-    anchors = rows("anchors.csv")
-    bindings = rows("bindings.csv")
-    assert len(bindings) == len(anchors) == 1106
+    assert len(set(g.subjects(RDF.type, R.Recipe))) == edition.total
+    assert len(set(g.objects(None, R.realizesDish))) == (164 if edition.legacy else 396)
+    volumes = [("", 114, 1106, "纳入")]
+    if not edition.legacy:
+        volumes.append(("family/", 232, 1986, "采纳"))
+    expected = {}
+    for prefix, count, events, conclusion in volumes:
+        lock = json.loads((HERE / prefix / "lock.json").read_bytes())
+        keys = {x["编号"] for x in rows(prefix + "index.csv")}
+        assert len(keys) == count and keys.isdisjoint(expected)
+        expected.update(dict.fromkeys(keys, lock["recipes.ttl"]))
+        selected = [x for x in rows(prefix + "candidates.csv") if x["结论"] == conclusion]
+        assert len(selected) == count
+        assert {x["链接"] for x in selected} == {cat.records[k]["url"] for k in keys}
+        if prefix:
+            for x in selected:
+                rec = cat.records[x["食谱编号或说明"]]
+                assert (x["来源码"], x["链接"]) == (rec["code"], rec["url"])
+        anchors = rows(prefix + "anchors.csv")
+        bindings = rows(prefix + "bindings.csv")
+        assert len(bindings) == len(anchors) == events
+        assert {b["食谱"] for b in bindings} == keys
+        check_bindings(cat, g, anchors, bindings, family=bool(prefix))
+    assert cat.versions == expected
+    check_recipes(cat, g)
+
+
+def check_bindings(cat, g, anchors, bindings, *, family):
     assert len({(x["食谱"],x["证据行"]) for x in bindings}) == len(bindings)
-    assert {x["编号"] for x in rows("index.csv")} == set(cat.versions)
-    assert {x["链接"] for x in rows("candidates.csv") if x["结论"]=="纳入"} == {
-        cat.records[k]["url"] for k in cat.versions}
     for a,b in zip(anchors,bindings,strict=True):
         key,n = b["食谱"],int(b["证据行"])
-        assert (a["编号"],a["摘要行"],a["原词"],a["原量"]) == (key,str(n),b["原词"],b["用量"])
-        assert a["上游行或序号"] and a["定位方式"]!="查全段"
-        if a["定位方式"]!="食谱卡序号":
-            lo,hi = map(int,re.findall(r"\d+",cat.records[key]["locator"])[:2])
-            assert all(lo<=int(i)<=hi for i in a["上游行或序号"].split(","))
+        if family:
+            assert (a["编号"],a["证据行"],a["材料"],a["量"]) == (key,str(n),b["原词"],b["用量"])
+            assert a["原位置"] and a["来源码"] == cat.records[key]["code"]
+            for field in ("原字段SHA256", "步骤字段SHA256"):
+                assert re.fullmatch("[0-9a-f]{64}", a[field])
+        else:
+            assert (a["编号"],a["摘要行"],a["原词"],a["原量"]) == (key,str(n),b["原词"],b["用量"])
+            assert a["上游行或序号"] and a["定位方式"]!="查全段"
+            if a["定位方式"]!="食谱卡序号":
+                lo,hi = map(int,re.findall(r"\d+",cat.records[key]["locator"])[:2])
+                assert all(lo<=int(i)<=hi for i in a["上游行或序号"].split(","))
         u = C[f"{key}u{n-1}"]
         assert (R[key],R.hasIngredientUsage,u) in g
         assert str(g.value(u,R.usageEvidence))==f"{key}:{n}"
@@ -73,6 +99,9 @@ def test_graph_and_traceability():
             assert numbers == [g.value(q,p).toPython() for p in preds]
         else:
             assert unit is None
+
+
+def check_recipes(cat, g):
     for key in cat.versions:
         r = R[key]
         assert key == 'C'+digest(cat.records[key]["source_path"])[:12]

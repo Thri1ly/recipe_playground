@@ -42,7 +42,7 @@ def test_collisions(catalog):
     assert not list(catalog.overlay.subjects(OWL.sameAs,None))
 
 
-def test_lookup_http(tmp_path):
+def test_lookup_http(tmp_path, edition):
     with TestClient(create_app(tmp_path), base_url="http://127.0.0.1:8731") as client:
         assert client.get("/api/ingredients?q=marjoram").json()["items"][0]["简中名"] == "马郁兰"
         assert client.get("/api/ingredients?q=麻油").json()["review"]["候选"] == "芝麻油|花椒油"
@@ -50,11 +50,14 @@ def test_lookup_http(tmp_path):
         assert client.get("/api/ingredients?q=混合香料").json()["count"] >= 30
         assert client.get("/api/ingredients?q="+"x"*65).status_code == 422
         assert client.get("/api/kitchen").json()["ingredients"] == []
-        assert len(client.get("/api/recipes").json()["rows"]) == 168
+        rows = client.get("/api/recipes").json()["rows"]
+        assert len(rows) == len({r["key"] for r in rows}) == edition.total
+        assert not any(r["private"] for r in rows)
         assert not UserKB(tmp_path).file.exists()
 
 
-def test_real_directory_pipeline(tmp_path, catalog):
+def test_real_directory_pipeline(tmp_path, edition):
+    catalog = Catalog()
     db = UserKB(tmp_path)
     pipeline = Pipeline(db,catalog)
     raw = ("调料核对汤\n食材：郫縣豆瓣醬 3克、OREGANO 1g、魚露 2ml、"
@@ -64,14 +67,17 @@ def test_real_directory_pipeline(tmp_path, catalog):
     start = time.perf_counter()
     preview = pipeline.preview(draft, realize=True)
     print("preview", round(time.perf_counter()-start,2), preview["checks"], flush=True)
-    assert len(preview["checks"]["FishSoupRecipe"]) == 4
+    assert len(preview["checks"]["FishSoupRecipe"]) == len(edition.fish_soups)
+    assert set(preview["checks"]["FishSoupRecipe"]) == {
+        str(R[k]) for k, row in catalog.records.items() if row["title"] in edition.fish_soups}
     assert not any(k.startswith(str(P)) for k in preview["checks"]["FishSoupRecipe"])
     assert not db.file.exists()
     start = time.perf_counter()
     saved = pipeline.confirm(draft, preview["token"], confirmed=True, accept_new=True)
     print("confirm", round(time.perf_counter()-start,2), saved["checks"], flush=True)
     lib = Library(catalog,db.snapshot())
-    assert len(lib.rows) == 169 and not db.kitchen().ingredients
+    assert len(lib.rows) == edition.total + 1 and not db.kitchen().ingredients
+    assert lib.rows.keys() - catalog.records.keys() == {saved["saved"]}
     g = lib.graph
     key = saved["saved"]
     nodes = {g.value(u,R.refersToIngredient) for u in g.objects(P[key],R.hasIngredientUsage)}

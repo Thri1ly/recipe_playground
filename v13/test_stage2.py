@@ -58,13 +58,13 @@ def test_empty_generation_and_competing_writer(tmp_path):
     assert not db.snapshot().entries
 
 
-def test_views_across_updates(tmp_path, monkeypatch):
+def test_views_across_updates(tmp_path, monkeypatch, edition):
     monkeypatch.setenv("RECIPE_INFERENCE_FAST", "1")
     c = Catalog()
     db = UserKB(tmp_path)
     pipe = Pipeline(db, c)
     empty = Library(c, Snapshot())
-    assert len(empty.rows) == 168
+    assert len(empty.rows) == edition.total
     for amount in ("1克", "2克"):
         d = offline(sample().source.text.replace("1克", amount))
         snap = db.snapshot()
@@ -76,11 +76,13 @@ def test_views_across_updates(tmp_path, monkeypatch):
             updated = Library(c, state)
             assert project.call_count == 1
         assert not any(isinstance(g, ReadOnlyGraphAggregate) for g in updated.graph.graphs)
-        assert len(updated.rows) == 169 and len(empty.rows) == 168
+        assert len(updated.rows) == edition.total + 1 and len(empty.rows) == edition.total
         with monkeypatch.context() as m:
             m.setenv("RECIPE_INFERENCE_FAST", "0")
             full = Library(c, state)
         assert full.rows == updated.rows
+        assert updated.rows.keys() - empty.rows.keys() == {row.key}
+        assert all(updated.rows[k] == item for k, item in empty.rows.items())
         assert set(full.graph) == set(updated.graph)
         assert len(full.graph) == len(updated.graph)
         for key in ("R09", row.key):

@@ -6,7 +6,7 @@ from .checks import check, check_extension
 from .contract import offline
 
 
-def test_disjoint_and_realized_negatives():
+def test_disjoint_and_realized_negatives(edition):
     catalog = Catalog()
     print(check_extension())
     graph = catalog.base + catalog.overlay + Graph().parse(ROOT / "v13/personal.ttl")
@@ -26,7 +26,9 @@ def test_disjoint_and_realized_negatives():
     report = check(graph, catalog.base, realize=True)
     print(report)
     assert set(report["FishSoupRecipe"]) == {str(R[k]) for k,row in catalog.records.items()
-        if row["title"] in ("昂刺鱼豆腐汤","鲫鱼豆腐汤","宋嫂鱼羹","奶白鱼汤")}
+        if row["title"] in edition.fish_soups}
+    assert len(report["FishSoupRecipe"]) == len(edition.fish_soups)
+    assert not any(k.startswith(str(P)) for k in report["FishSoupRecipe"])
     assert str(P["U" + "0"*20]) in report["FishRecipe"]
     assert str(R.R19) in report["FishRecipe"]
     assert str(R.R16) in report["SoupRecipe"]

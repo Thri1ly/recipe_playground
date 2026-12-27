@@ -5,13 +5,16 @@ from .catalog import Catalog, ROOT, CORE, R, T, TAXONOMY, form_for_title
 from .store import Kitchen, UserKB
 
 
-def test_classification():
+def test_classification(edition):
     c = Catalog()
     assert list(Graph().parse(TAXONOMY).objects(None, OWL.imports)) == [CORE]
     assert not list(Graph().parse(ROOT / "ontology/recipe_core.ttl").objects(None, OWL.imports))
     assert not list(c.base.triples((None, RDF.type, T.Fish)))
     all_rows = list(c.audit())
-    assert len(all_rows) == 168
+    assert len(all_rows) == len(c.records) == edition.total
+    assert {i["title"] for i in all_rows if i["fish"] and i["soup"]} == edition.fish_soups
+    assert sum(i["fish"] for i in all_rows) == (11 if edition.legacy else 28)
+    assert sum(i["soup"] for i in all_rows) == (19 if edition.legacy else 45)
     rows = [r for r in all_rows if r["id"].startswith("R")]
     assert len(rows) == 54
     assert [row["id"] for row in rows if row["fish"]] == ["R19"]
