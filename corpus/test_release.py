@@ -43,7 +43,7 @@ def test_graph_and_traceability(edition):
     assert len(set(g.objects(None, R.realizesDish))) == (164 if edition.legacy else 396)
     volumes = [("", 114, 1106, "纳入")]
     if not edition.legacy:
-        volumes.append(("family/", 232, 1986, "采纳"))
+        volumes.append(("family/", 232, 1978, "采纳"))
     expected = {}
     for prefix, count, events, conclusion in volumes:
         lock = json.loads((HERE / prefix / "lock.json").read_bytes())

@@ -736,6 +736,18 @@ p:food_猪后腿肉 a p:Handling ;
     p:risk "生汁污染" ;
     p:target "待熟制" .
 
+p:food_猪外脊 a p:Handling ;
+    p:action p:分板 ;
+    p:cites p:clean,
+        p:marinate ;
+    p:condition "未熟制，冷冻时先冷藏解冻" ;
+    p:group "生肉" ;
+    p:ingredient <http://example.org/ontology/recipe/pantry#ib165b45712ec789d> ;
+    p:initial "鲜冷藏或冷冻" ;
+    p:name "猪外脊" ;
+    p:risk "生汁污染" ;
+    p:target "待熟制" .
+
 p:food_猪排骨 a p:Handling ;
     p:action p:分板 ;
     p:cites p:clean,
@@ -848,9 +860,7 @@ p:food_猪里脊片 a p:Handling ;
         p:marinate ;
     p:condition "未熟制，冷冻时先冷藏解冻" ;
     p:group "生肉" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i658d4475e7df15ddeaa42e77>,
-        <http://example.org/ontology/recipe/corpus#i7957de1d348cfed7ba0728fe>,
-        <http://example.org/ontology/recipe/corpus#ic105d6009e579dc0f9506e16> ;
+    p:ingredient p:term_猪里脊片 ;
     p:initial "鲜冷藏或冷冻" ;
     p:name "猪里脊片" ;
     p:risk "生汁污染" ;
@@ -2559,8 +2569,6 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#i635e5909806f28b62ce60e88> a p:Food .
 
-<http://example.org/ontology/recipe/corpus#i658d4475e7df15ddeaa42e77> a p:Food .
-
 <http://example.org/ontology/recipe/corpus#i65d693c9c07510d0efe51bc9> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i65fb88ab956ad8e868c0fe77> a p:Food .
@@ -2606,8 +2614,6 @@ p:url a owl:DatatypeProperty .
 <http://example.org/ontology/recipe/corpus#i782f1d4e64b0078260194792> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i7919a22b2415cefae03a3e4f> a p:Food .
-
-<http://example.org/ontology/recipe/corpus#i7957de1d348cfed7ba0728fe> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i7a4171414dbea0f2165899f3> a p:Food .
 
@@ -2760,8 +2766,6 @@ p:url a owl:DatatypeProperty .
 <http://example.org/ontology/recipe/corpus#ibfc3c4760e177cb9c6ffc942> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ibfcf30b77e308cb141f0dde8> a p:Food .
-
-<http://example.org/ontology/recipe/corpus#ic105d6009e579dc0f9506e16> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ic137b3b3f888a942fe039c78> a p:Food .
 
@@ -2981,6 +2985,8 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/pantry#iac76b3a72b004582> a p:Food .
 
+<http://example.org/ontology/recipe/pantry#ib165b45712ec789d> a p:Food .
+
 <http://example.org/ontology/recipe/pantry#iba71580dfb510df7> a p:Food .
 
 <http://example.org/ontology/recipe/pantry#ibcdc727e4599acca> a p:Food .
@@ -3022,6 +3028,8 @@ p:term_姜末 a p:Food .
 p:term_干银耳 a p:Food .
 
 p:term_猪瘦肉 a p:Food .
+
+p:term_猪里脊片 a p:Food .
 
 p:term_蒜末 a p:Food .
 

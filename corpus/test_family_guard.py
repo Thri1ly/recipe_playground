@@ -33,7 +33,7 @@ def test_current_guard_and_stale_confirmation(tmp_path, monkeypatch):
     second = pipeline.preview(drafts[1])
     assert any(calls) and second["checks"]["consistent"]
     audit = pipeline._audit
-    assert len(audit.public) == 117494
+    assert len(audit.public) == 117370
     with pytest.raises(TypeError):
         audit.rows[None] = b"changed"
     rules = Graph()

@@ -42,8 +42,8 @@ def inspect(lib):
     assert len(sources) == len(records) == len(bindings) == 232
     assert set(records) == {i["编号"] for i in table("index.csv")} == set(bindings)
     volume = Graph().parse(VOLUME / "recipes.ttl")
-    assert len(volume) == 56723 and not list(volume.triples((None, OWL.sameAs, None)))
-    assert len(set(volume.subjects(RDF.type, R.IngredientUsage))) == 1986
+    assert len(volume) == 56625 and not list(volume.triples((None, OWL.sameAs, None)))
+    assert len(set(volume.subjects(RDF.type, R.IngredientUsage))) == 1978
     for key, entry in records.items():
         rec = R[key]
         row = lib.detail(key, Kitchen())
@@ -110,7 +110,7 @@ def inspect(lib):
             assert verdict["status"] in {"未知", "冲突"} and verdict["unknown"]
         counts[risk["public_conservative"]["status"]] += 1
     print("400 recipes / 396 dishes / 232 additions", counts, flush=True)
-    assert counts["uses"] == 1986 and counts["optional"] == 8
+    assert counts["uses"] == 1978 and counts["optional"] == 13 and counts["steps"] == 750
     print(Counter(lib.rows[k]["kind"] for k in records), flush=True)
 
 
@@ -127,7 +127,7 @@ def verify():
         assert (item, RDF.type, R.Ingredient) in seed and seed.value(item, R.hasAssessment)
     del seed
     full = catalog.base + catalog.overlay + personal
-    assert len(full) == 153624
+    assert len(full) == 153529
     result = checks.check(full, catalog.base, realize=True)
     checks.require_complete(result, len(full), True)
     audits = list(catalog.audit())

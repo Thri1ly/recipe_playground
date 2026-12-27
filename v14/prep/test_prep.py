@@ -83,8 +83,8 @@ def test_all_edges_and_time(edition, edition_library):
     with pytest.raises(ValueError):
         list(topology([dict(id="x", after=["y"]), dict(id="y", after=["x"])]))
     profiles, _, _, cards, _ = knowledge()
-    assert len(profiles) == (80 if edition.legacy else 175) and len(cards) == 40
-    assert len(Graph().parse(loader.HERE / "handling.ttl")) == (1117 if edition.legacy else 2536)
+    assert len(profiles) == (80 if edition.legacy else 176) and len(cards) == 40
+    assert len(Graph().parse(loader.HERE / "handling.ttl")) == (1117 if edition.legacy else 2544)
     if not edition.legacy:
         assert profiles["扇贝柱"]["group"] == "生水产"
         assert profiles["去皮鸡柳"]["group"] == "生禽"

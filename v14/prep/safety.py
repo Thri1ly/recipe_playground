@@ -1,6 +1,7 @@
 """Only produce advisory data or stop a branch. Never mutate verbatim evidence."""
 import re
 
+from v13.food import action_text
 from .ear import check_ear, EAR, instructions, raw_mix, unsafe_ear_step
 from .extract import durations
 from .knowledge import knowledge, lookup
@@ -93,7 +94,7 @@ def review(dish, answers):
                     state = ask(["干", "鲜湿"], "核对干湿状态，决定是否需要泡发。")
                 if state == "干":
                     report(reminders, "按包装核实泡发条件，少量现泡尽快烹煮，不隔夜。变质直接丢弃。")
-                    if not re.search("泡|浸", text):
+                    if not re.search("泡|浸", action_text(text)):
                         report(holds, "原文缺少干制品泡发条件，请核实包装与原谱或换菜。")
     def stop(message, refs, affected, target=issues):
         target.append(dict(key=dish["key"], title=dish["title"], message=message, sources=refs,

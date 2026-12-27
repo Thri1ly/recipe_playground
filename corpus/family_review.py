@@ -5,7 +5,7 @@ import re
 import json
 import unicodedata
 
-from v13.catalog import Catalog, R
+from v13.catalog import Catalog, R, label
 from v13.library import Library
 from v13.store import Snapshot
 from v13.risk import canonical
@@ -17,7 +17,7 @@ ROOT = Path(__file__).parent / 'family'
 EQUIVALENTS = (
     "卷心菜 包菜 圆白菜 高丽菜 甘蓝", "番茄 西红柿", "土豆 马铃薯 洋芋", "鸡蛋 鸡蛋液 蛋液",
     "西兰花 西蓝花", "虾 虾仁 小虾仁 去头虾 带壳虾 鲜虾 中虾 海虾", "豌豆苗 豆苗",
-    "猪肉 肉片 猪肉片 猪里脊片 猪后腿肉 猪里脊 猪瘦肉 五花肉 瘦肉 猪肉末 肉末 猪肩肉片",
+    "猪肉 肉片 猪肉片 猪外脊 猪里脊片 猪后腿肉 猪里脊 猪瘦肉 五花肉 瘦肉 猪肉末 肉末 猪肩肉片",
     "鸡肉 鸡腿肉 鸡胸肉 去皮鸡胸肉 鸡肉末 鸡柳 去皮鸡柳 去皮鸡排 去皮鸡肉 鸡丝 鸡丁 鸡片",
     "牛肉 牛肉片 牛腿肉 肥牛片 牛腹肉 牛肩肉片 瘦牛腿肉 瘦牛肉片 牛肉粒 牛肉丝",
     "豆腐 老豆腐 嫩豆腐 即食老豆腐 即食嫩豆腐", "豆芽 黄豆芽", "青菜 小白菜 上海青 青江菜 小松菜",
@@ -52,7 +52,9 @@ def review():
         items = [WORDS.get(i,i) for i in (canonical(x['name']) for x in row["ingredients"] if not x["optional"])]
         text = ''.join(str(lib.graph.value(n, R.stepText)) for n in lib.steps(R[key]))
         main = [i for i in items if i not in SKIP]
-        features[key] = (set(items),set(main[:3]),set(title),set(re.findall('焯|拌|蒸|煮|炒|烤|煎|炖|熬|腌|焖|炸|冷藏|微波', text)),
+        methods = {label(lib.graph, m) for step in lib.steps(R[key]) for m in lib.graph.objects(step, R.usesMethod)}
+        techniques = set("焯 拌 蒸 煮 炒 烤 煎 炖 熬 腌 焖 炸 冷藏 微波".split())
+        features[key] = (set(items),set(main[:3]),set(title),methods & techniques,
                          {text[i:i+2] for i in range(len(text)-1)},title)
     count=0
     flagged=[]

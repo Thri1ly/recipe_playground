@@ -29,7 +29,7 @@ def test_types_and_source(edition, edition_api):
     sea={r["title"] for r in rows if r["seafood"]}
     veg={r["title"] for r in rows if r["vegetable"]}
     assert len(sea) == (15 if edition.legacy else 42)
-    assert len(veg) == (33 if edition.legacy else 83)
+    assert len(veg) == (33 if edition.legacy else 81)
     assert {"豆豉鲮鱼油麦菜","白灼虾","奶白鱼汤"}<=sea
     if not edition.legacy:
         assert {"干烧虾仁炒滑蛋", "芝麻金枪鱼拌胡萝卜", "白菜豆腐鱼头汤"} <= sea

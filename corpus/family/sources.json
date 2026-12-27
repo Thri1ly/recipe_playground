@@ -69,7 +69,8 @@
       "搅拌机"
     ],
     "references": [],
-    "code": "h1291"
+    "code": "h1291",
+    "note": "按卷馅用途补充芹菜切细，原方未限定尺寸。"
   },
   "彩椒南瓜炒百合": {
     "author": "潮家海鮮酒家 · 香港衞生署星級有營食肆運動",
@@ -249,7 +250,8 @@
       "炒锅"
     ],
     "references": [],
-    "code": "h1089"
+    "code": "h1089",
+    "note": "按炒制和汆烫用途补充切配方式，原方未限定尺寸。"
   },
   "白菜豆腐鱼头汤": {
     "author": "住家菜 · 香港衞生署星級有營食肆運動",
@@ -465,7 +467,8 @@
     ],
     "references": [],
     "code": "j2-29",
-    "time_basis": "福井県 · 所要時間"
+    "time_basis": "福井県 · 所要時間",
+    "note": "木鱼花为鱼类来源的柴鱼片，鱼类忌口需避开。"
   },
   "火龙果彩椒鸡片": {
     "author": "北京拉麵店 · 香港衞生署星級有營食肆運動",
@@ -551,7 +554,8 @@
       "煮锅"
     ],
     "references": [],
-    "code": "h636"
+    "code": "h636",
+    "note": "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "米汤番茄浸黑猪肉": {
     "author": "北園酒家 · 香港衞生署星級有營食肆運動",
@@ -570,22 +574,23 @@
     "references": [],
     "code": "h634"
   },
-  "芋头鲜虾红米煲仔饭": {
-    "author": "悅翠小廚 · 香港衞生署星級有營食肆運動",
-    "version": "HTML ab2c61ea4855",
-    "url": "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=592",
-    "source_path": "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=592",
-    "sha256": "ab2c61ea4855f23df6c613f70bf6c005b3d456e5215d66e9edbdd48ee46ad763",
-    "locator": "有營食譜 592 · 材料、份量、调味料与烹调步骤",
-    "license": "© 香港特区政府及原供稿方，仅记事实",
-    "category": "饭",
-    "cuisine": "香港食谱",
-    "accessed": "2026-12-27",
+  "鲜虾牛油果凉素面": {
+    "author": "AJINOMOTO PARK",
+    "version": "2018-04-17T11:02:55.000Z",
+    "url": "https://park.ajinomoto.co.jp/recipe/card/800948/",
+    "source_path": "https://park.ajinomoto.co.jp/recipe/card/800948/",
+    "sha256": "2a24bf506647534e2e23a1808cfb457d5142874c3cf0a6ffe4c87cd140416ca5",
+    "locator": "JSON-LD Recipe · recipeYield、recipeIngredient 1–6、recipeInstructions 1–3",
+    "license": "© 味の素株式会社等权利人，仅记事实",
+    "category": "面",
+    "cuisine": "日式中餐",
+    "accessed": "2026-12-28",
     "tools": [
-      "砂锅"
+      "煮锅"
     ],
     "references": [],
-    "code": "h592"
+    "code": "a800948",
+    "note": "鸡汤粉参照丸鶏がらスープ，选可直接拌食的产品。"
   },
   "玉米四鲜粥": {
     "author": "天虹海鮮酒家 · 香港衞生署星級有營食肆運動",
@@ -619,7 +624,8 @@
       "煮锅"
     ],
     "references": [],
-    "code": "h585"
+    "code": "h585",
+    "note": "木鱼花为鱼类来源的柴鱼片，鱼类忌口需避开。"
   },
   "松仁西芹雪花虾": {
     "author": "麥潔兒 · 香港衞生署星級有營食肆運動",
@@ -992,7 +998,7 @@
     ],
     "references": [],
     "code": "a704747",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。生米按米量杯每合180毫升，2合共360毫升，另计配方水。"
   },
   "五香花生拌芹菜": {
     "author": "Maggie Zhu",
@@ -1150,7 +1156,8 @@
       "煎锅"
     ],
     "references": [],
-    "code": "o281"
+    "code": "o281",
+    "note": "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "芒果椰奶黑米甜品": {
     "author": "Maggie Zhu",
@@ -1297,7 +1304,7 @@
     ],
     "references": [],
     "code": "a707340",
-    "note": "中华味调味粉参照 味の素KK 中華あじ。"
+    "note": "中华味调味粉参照 味の素KK 中華あじ。生米按米量杯每合180毫升，2合共360毫升，另计配方水。"
   },
   "豆瓣醋渍笋片": {
     "author": "AJINOMOTO PARK",
@@ -1352,7 +1359,9 @@
     ],
     "references": [],
     "code": "a704596",
-    "note": "麻婆茄子调料参照 Cook Do 麻婆茄子用。"
+    "note": "麻婆茄子调料参照 Cook Do 麻婆茄子用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_1",
+    "package": "三至四人装"
   },
   "洋葱番茄炒牛肉": {
     "author": "AJINOMOTO PARK",
@@ -1388,7 +1397,9 @@
     ],
     "references": [],
     "code": "a801130",
-    "note": "香味调味膏参照 Cook Do 香味ペースト，回锅肉调料参照 Cook Do 回鍋肉用。"
+    "note": "香味调味膏参照 Cook Do 香味ペースト，回锅肉调料参照 Cook Do 回鍋肉用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_8",
+    "package": "三至四人装"
   },
   "南瓜秋葵培根汤": {
     "author": "AJINOMOTO PARK",
@@ -1583,7 +1594,7 @@
     ],
     "references": [],
     "code": "a800415",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "豆瓣黄瓜拌章鱼": {
     "author": "AJINOMOTO PARK",
@@ -1895,7 +1906,9 @@
     ],
     "references": [],
     "code": "a709884",
-    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。"
+    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_4#pimno=A111008503",
+    "package": "两人装"
   },
   "辣椒蚝油炒白菜": {
     "author": "AJINOMOTO PARK",
@@ -2094,7 +2107,7 @@
     ],
     "references": [],
     "code": "a701304",
-    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。"
   },
   "味噌苦瓜茄子炒肉": {
     "author": "AJINOMOTO PARK",
@@ -2149,7 +2162,9 @@
     ],
     "references": [],
     "code": "a708460",
-    "note": "回锅肉调料参照 Cook Do 回鍋肉用。"
+    "note": "回锅肉调料参照 Cook Do 回鍋肉用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_8",
+    "package": "三至四人装"
   },
   "金针菇青椒炒鱿鱼丝": {
     "author": "AJINOMOTO PARK",
@@ -2167,9 +2182,11 @@
     ],
     "references": [],
     "code": "a700830",
-    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。"
+    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_4#pimno=A111008503",
+    "package": "两人装"
   },
-  "韭菜豆芽炒里脊丝": {
+  "韭菜豆芽炒猪外脊丝": {
     "author": "AJINOMOTO PARK",
     "version": "2022-08-18T19:48:25.000Z",
     "url": "https://park.ajinomoto.co.jp/recipe/card/706009/",
@@ -2185,7 +2202,10 @@
     ],
     "references": [],
     "code": "a706009",
-    "note": "四川香味炒肉调料参照 Cook Do 豚肉ともやしの四川香味炒め用。"
+    "note": "四川香味炒肉调料参照 Cook Do 豚肉ともやしの四川香味炒め用。原卡用薄切猪外脊，切细丝。原卡为1盒，未写净重。本版选原链接的常规装，每盒100克。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_9",
+    "product_variant": "A111035913",
+    "package": "100克装"
   },
   "番茄韭菜五花肉炒蛋": {
     "author": "AJINOMOTO PARK",
@@ -2221,7 +2241,7 @@
     ],
     "references": [],
     "code": "a802426",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。"
   },
   "西葫芦番茄拌辣鸡腿": {
     "author": "AJINOMOTO PARK",
@@ -2240,7 +2260,7 @@
     ],
     "references": [],
     "code": "a800890",
-    "note": "香味调味膏参照 Cook Do 香味ペースト。"
+    "note": "香味调味膏参照 Cook Do 香味ペースト。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "豆瓣汁拌土豆火腿丝": {
     "author": "AJINOMOTO PARK",
@@ -2259,7 +2279,7 @@
     ],
     "references": [],
     "code": "a010374",
-    "note": "帕露甜代糖参照 パルスイート。"
+    "note": "帕露甜代糖参照 パルスイート。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。"
   },
   "蚝油蛋黄酱拌藕菇": {
     "author": "AJINOMOTO PARK",
@@ -2314,7 +2334,8 @@
       "拌碗"
     ],
     "references": [],
-    "code": "a702246"
+    "code": "a702246",
+    "note": "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "紫苏洋葱拌番茄": {
     "author": "AJINOMOTO PARK",
@@ -2390,7 +2411,7 @@
     "references": [],
     "code": "a801390"
   },
-  "韭菜豆芽里脊焖面": {
+  "韭菜豆芽猪外脊焖面": {
     "author": "AJINOMOTO PARK",
     "version": "2022-02-18T20:54:07.000Z",
     "url": "https://park.ajinomoto.co.jp/recipe/card/706032/",
@@ -2406,7 +2427,7 @@
     ],
     "references": [],
     "code": "a706032",
-    "note": "减盐鸡汤粉参照 丸鶏がらスープ 塩分ひかえめ，日杯为200毫升。"
+    "note": "减盐鸡汤粉参照 丸鶏がらスープ 塩分ひかえめ，日杯为200毫升。原卡用薄切猪外脊3片共60克。"
   },
   "黑糖蒸蛋糕": {
     "author": "AJINOMOTO PARK",
@@ -2446,7 +2467,7 @@
     ],
     "references": [],
     "code": "a706090",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "姜香昆布蒸白菜": {
     "author": "AJINOMOTO PARK",
@@ -2484,7 +2505,7 @@
     ],
     "references": [],
     "code": "a708686",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。原卡总计5分钟，此处采用原卡另列的蒸锅做法，不作限时依据。"
   },
   "包菜豆芽蒸银鲑": {
     "author": "AJINOMOTO PARK",
@@ -2503,7 +2524,7 @@
     ],
     "references": [],
     "code": "a709603",
-    "note": "香味调味膏参照 Cook Do 香味ペースト。"
+    "note": "香味调味膏参照 Cook Do 香味ペースト。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "麻油蒸青江菜火腿菇": {
     "author": "AJINOMOTO PARK",
@@ -2522,7 +2543,7 @@
     ],
     "references": [],
     "code": "a801865",
-    "note": "香味调味膏参照 Cook Do 香味ペースト。"
+    "note": "香味调味膏参照 Cook Do 香味ペースト。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。"
   },
   "酸辣蒸鸡配拍黄瓜": {
     "author": "AJINOMOTO PARK",
@@ -2541,7 +2562,7 @@
     ],
     "references": [],
     "code": "a708759",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "柑橘醋辣蒸包菜五花肉": {
     "author": "AJINOMOTO PARK",
@@ -2559,7 +2580,8 @@
       "耐热盘"
     ],
     "references": [],
-    "code": "a802108"
+    "code": "a802108",
+    "note": "微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "姜蓉豆芽杂蔬汤": {
     "author": "AJINOMOTO PARK",
@@ -2613,7 +2635,7 @@
     ],
     "references": [],
     "code": "a801845",
-    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "椒香快炒秋葵": {
     "author": "Maggie Zhu",
@@ -2772,7 +2794,7 @@
     ],
     "references": [],
     "code": "a710000",
-    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "豆瓣姜汁拌芦笋芹菜豆腐": {
     "author": "AJINOMOTO PARK",
@@ -2808,7 +2830,10 @@
     ],
     "references": [],
     "code": "a704094",
-    "note": "川式麻婆豆腐调料参照 Cook Do 四川式麻婆豆腐用。"
+    "note": "川式麻婆豆腐调料参照 Cook Do 四川式麻婆豆腐用。原卡为1盒，未写净重。本版选原链接的常规装，每盒106.5克。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_2",
+    "product_variant": "A180248207",
+    "package": "106.5克装"
   },
   "姜丝豆腐肉丸汤": {
     "author": "AJINOMOTO PARK",
@@ -2902,7 +2927,7 @@
     ],
     "references": [],
     "code": "a801679",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。酱汁所列为调制量，实际淋用量按口味。"
   },
   "甜面酱肉末浇黄瓜豆腐": {
     "author": "AJINOMOTO PARK",
@@ -3220,7 +3245,16 @@
       "汤锅"
     ],
     "references": [],
-    "code": "o327"
+    "code": "o327",
+    "optional_groups": {
+      "蘸汁": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "note": "选干香菇方案，蘸汁四项为一组可选配料，不放进汤中。原卡总计110分钟，本做法依序泡菇、撇沫、炖煮，不作限时依据。葱为原页导读列出的可选装饰。"
   },
   "芝麻醋汁双色菜丝": {
     "author": "AJINOMOTO PARK",
@@ -3291,7 +3325,7 @@
     ],
     "references": [],
     "code": "a701754",
-    "note": "鸡汤粉参照 丸鶏がらスープ。"
+    "note": "鸡汤粉参照 丸鶏がらスープ。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。"
   },
   "双菇蚝油牛肉汤饭": {
     "author": "AJINOMOTO PARK",
@@ -3346,7 +3380,10 @@
     ],
     "references": [],
     "code": "a802594",
-    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。"
+    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。原卡为1盒，未写净重。本版选原链接的常规装，每盒100克。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_4",
+    "product_variant": "A111007012",
+    "package": "100克装"
   },
   "姜丝鲜贝粥": {
     "author": "AJINOMOTO PARK",
@@ -3508,7 +3545,9 @@
     ],
     "references": [],
     "code": "a800419",
-    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。"
+    "note": "青椒肉丝调料参照 Cook Do 青椒肉絲用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_4",
+    "package": "三至四人装"
   },
   "蒜泥白肉": {
     "author": "AJINOMOTO PARK",
@@ -3526,7 +3565,8 @@
       "拌碗"
     ],
     "references": [],
-    "code": "a801563"
+    "code": "a801563",
+    "note": "原卡总计10分钟，整块肉厚度影响熟制时间，不作限时依据。"
   },
   "芝麻肉末包菜炒饭": {
     "author": "AJINOMOTO PARK",
@@ -3583,7 +3623,7 @@
     "code": "a805812",
     "note": "香味调味膏参照 Cook Do 香味ペースト。"
   },
-  "芝麻辣炒厚炸豆腐里脊丝": {
+  "芝麻辣炒厚炸豆腐猪外脊丝": {
     "author": "AJINOMOTO PARK",
     "version": "2015-08-17T00:00:00.000Z",
     "url": "https://park.ajinomoto.co.jp/recipe/card/700238/",
@@ -3599,7 +3639,7 @@
     ],
     "references": [],
     "code": "a700238",
-    "note": "鲣鱼高汤粉参照 ほんだし。"
+    "note": "鲣鱼高汤粉参照 ほんだし。原卡用薄切猪外脊，切5毫米宽丝。"
   },
   "榨菜小葱炒肉片": {
     "author": "AJINOMOTO PARK",
@@ -3672,7 +3712,8 @@
       "耐热盘"
     ],
     "references": [],
-    "code": "a701072"
+    "code": "a701072",
+    "note": "微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "白味噌豆浆牛肉芋头锅": {
     "author": "AJINOMOTO PARK",
@@ -3710,7 +3751,7 @@
     ],
     "references": [],
     "code": "a801683",
-    "note": "香味调味膏参照 Cook Do 香味ペースト，日杯为200毫升。"
+    "note": "香味调味膏参照 Cook Do 香味ペースト，日杯为200毫升。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。"
   },
   "干烧虾仁炒滑蛋": {
     "author": "AJINOMOTO PARK",
@@ -3728,7 +3769,9 @@
     ],
     "references": [],
     "code": "a800865",
-    "note": "干烧虾仁调料参照 Cook Do 干焼蝦仁用。"
+    "note": "干烧虾仁调料参照 Cook Do 干焼蝦仁用。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_11",
+    "package": "三至四人装"
   },
   "蚝油西兰花炒牛肉": {
     "author": "AJINOMOTO PARK",
@@ -3749,23 +3792,23 @@
     "code": "a305175",
     "note": "帕露甜零卡代糖参照 パルスイート カロリーゼロ，鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
   },
-  "蒜薹双菇浇汁牛肉豆芽": {
+  "蚝油醋香莲藕炒鸡腿": {
     "author": "AJINOMOTO PARK",
-    "version": "2014-07-30T00:00:00.000Z",
-    "url": "https://park.ajinomoto.co.jp/recipe/card/305156/",
-    "source_path": "https://park.ajinomoto.co.jp/recipe/card/305156/",
-    "sha256": "02c2ef6bcedb5b39c06c1c6be6f244831e81ee146e2e6332db8374544cb5f5fe",
-    "locator": "JSON-LD Recipe · recipeYield、recipeIngredient 1–14、recipeInstructions 1–5",
+    "version": "2025-05-20T07:58:05.000Z",
+    "url": "https://park.ajinomoto.co.jp/recipe/card/804612/",
+    "source_path": "https://park.ajinomoto.co.jp/recipe/card/804612/",
+    "sha256": "6555faef3f1bac86f39ec90ba56bf52154fe60a5c1c226da8e0f5c9df81a33ca",
+    "locator": "JSON-LD Recipe · recipeYield、recipeIngredient 1–8、recipeInstructions 1–3",
     "license": "© 味の素株式会社等权利人，仅记事实",
-    "category": "烩",
+    "category": "炒",
     "cuisine": "日式中餐",
     "accessed": "2026-12-27",
     "tools": [
-      "煮锅"
+      "平底锅"
     ],
     "references": [],
-    "code": "a305156",
-    "note": "帕露甜零卡代糖参照 パルスイート カロリーゼロ，鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "code": "a804612",
+    "note": "蚝油参照 Cook Do オイスターソース。"
   },
   "韭菜葱丝蛋花汤": {
     "author": "AJINOMOTO PARK",
@@ -3819,7 +3862,7 @@
     ],
     "references": [],
     "code": "a010782",
-    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。原卡总计15分钟，分段烹调之外另需煮沸、剥壳和浸味，不作限时依据。"
   },
   "杂蔬肉片汤面": {
     "author": "AJINOMOTO PARK",
@@ -3856,7 +3899,7 @@
     ],
     "references": [],
     "code": "a702903",
-    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。"
+    "note": "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。选烧烤用牛腿肉片，原卡标注焼肉用。"
   },
   "芥末酱油牛肉卷萝卜丝": {
     "author": "AJINOMOTO PARK",
@@ -3875,7 +3918,7 @@
     ],
     "references": [],
     "code": "a700196",
-    "note": "中华味调味粉参照 味の素KK 中華あじ。"
+    "note": "中华味调味粉参照 味の素KK 中華あじ。微波需避免冷点，转动、静置和复查为编辑安全提示。"
   },
   "蒜薹牛肉丝两面黄": {
     "author": "AJINOMOTO PARK",
@@ -3895,7 +3938,7 @@
     "references": [],
     "code": "a701417"
   },
-  "辣白菜豆芽炒猪里脊": {
+  "辣白菜豆芽炒猪外脊": {
     "author": "AJINOMOTO PARK",
     "version": "2021-03-04T12:15:57.000Z",
     "url": "https://park.ajinomoto.co.jp/recipe/card/220030/",
@@ -3911,7 +3954,7 @@
     ],
     "references": [],
     "code": "a220030",
-    "note": "中华味调味粉参照 味の素KK 中華あじ。"
+    "note": "中华味调味粉参照 味の素KK 中華あじ。豚ロース肉为猪外脊。未选加蛋的变化做法。"
   },
   "四川芝麻酱汁白煮鸡": {
     "author": "AJINOMOTO PARK",
@@ -3966,7 +4009,10 @@
     ],
     "references": [],
     "code": "a704574",
-    "note": "八宝菜调料参照 Cook Do 八宝菜用。"
+    "note": "八宝菜调料参照 Cook Do 八宝菜用。原卡为1盒，未写净重。本版选原链接的常规装，每盒140克。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_10",
+    "product_variant": "A111048113",
+    "package": "140克装"
   },
   "豆瓣双菇炒鸡条": {
     "author": "AJINOMOTO PARK",
@@ -4021,7 +4067,10 @@
     ],
     "references": [],
     "code": "a703663",
-    "note": "麻婆茄子调料参照 Cook Do 麻婆茄子用。"
+    "note": "麻婆茄子调料参照 Cook Do 麻婆茄子用。原卡为1盒，未写净重。本版选原链接的常规装，每盒120克。",
+    "product_url": "https://www.ajinomoto.co.jp/products/detail/?ProductName=cookdo_1",
+    "product_variant": "A111007113",
+    "package": "120克装"
   },
   "大葱五花肉汤乌冬": {
     "author": "AJINOMOTO PARK",
@@ -4188,6 +4237,7 @@
       "平底锅"
     ],
     "references": [],
-    "code": "o632"
+    "code": "o632",
+    "note": "原卡总计20分钟，此处另需待锅油冷却，不作限时依据。原卡第3步用夹具夹纸吸油，关火、待油冷却为编辑安全提示。"
   }
 }

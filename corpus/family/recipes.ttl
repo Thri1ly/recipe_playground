@@ -164,7 +164,8 @@ r:C033b22741868 a r:Recipe,
     r:hasStep c:C033b22741868s1,
         c:C033b22741868s2,
         c:C033b22741868s3,
-        c:C033b22741868s4 ;
+        c:C033b22741868s4,
+        c:C033b22741868s5 ;
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
@@ -180,7 +181,7 @@ r:C033b22741868 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–6" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。酱汁所列为调制量，实际淋用量按口味。" ;
     c:sha256 "af7271544dfe7a6dc16cdee51e8715ab22ca1aa8a88d66283523e7d77f67098f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/801679/" ;
     c:version "2019-10-11T13:22:14.000Z" .
@@ -307,7 +308,7 @@ r:C063d73020f35 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–5、recipeInstructions 1–3" ;
-    c:note "香味调味膏参照 Cook Do 香味ペースト。" ;
+    c:note "香味调味膏参照 Cook Do 香味ペースト。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "c8694e2bc6a0a25648e57f1dab71bf232f0ef7ad682a6eed75e3d77a6ff3c3a8" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/709603/" ;
     c:version "2017-06-05T16:47:22.000Z" .
@@ -844,42 +845,6 @@ r:C1cd3e77cf227 a r:Recipe,
     c:url "https://omnivorescookbook.com/fried-cabbage/" ;
     c:version "2016-08-15T19:00:38+00:00" .
 
-r:C1d22cd89ca88 a r:Recipe,
-        c:Publication,
-        owl:NamedIndividual ;
-    rdfs:label "芋头鲜虾红米煲仔饭"@zh ;
-    r:difficultyUnknown "未编录" ;
-    r:hasEquipmentPlan c:C1d22cd89ca88p ;
-    r:hasIngredientUsage c:C1d22cd89ca88u1,
-        c:C1d22cd89ca88u2,
-        c:C1d22cd89ca88u3,
-        c:C1d22cd89ca88u4,
-        c:C1d22cd89ca88u5,
-        c:C1d22cd89ca88u6,
-        c:C1d22cd89ca88u7,
-        c:C1d22cd89ca88u8 ;
-    r:hasStep c:C1d22cd89ca88s1,
-        c:C1d22cd89ca88s2,
-        c:C1d22cd89ca88s3 ;
-    r:ingredientListComplete false ;
-    r:listBasis "公开事实摘要，未核全制品及替代项" ;
-    r:plansComplete false ;
-    r:realizesDish c:e6fcb68a6303ed4784c89 ;
-    r:servingSize 2 ;
-    r:sourceId "C1d22cd89ca88" ;
-    r:timeSource "无明确总时长或另需准备" ;
-    r:timeUnknown "无明确总时长" ;
-    c:accessed "2026-12-27" ;
-    c:author "悅翠小廚 · 香港衞生署星級有營食肆運動" ;
-    c:category "饭" ;
-    c:code "h592" ;
-    c:cuisine "香港食谱" ;
-    c:license "© 香港特区政府及原供稿方，仅记事实" ;
-    c:locator "有營食譜 592 · 材料、份量、调味料与烹调步骤" ;
-    c:sha256 "ab2c61ea4855f23df6c613f70bf6c005b3d456e5215d66e9edbdd48ee46ad763" ;
-    c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=592" ;
-    c:version "HTML ab2c61ea4855" .
-
 r:C1e4659adda35 a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
@@ -1079,7 +1044,7 @@ r:C231e8f50f1d6 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–15、recipeInstructions 1–5" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。生米按米量杯每合180毫升，2合共360毫升，另计配方水。" ;
     c:sha256 "8f17ec286c3248b12d7d3eb2598b1332ea487e00db0e6fa583ecd5fb77489b3b" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/704747/" ;
     c:version "2014-07-30T00:00:00.000Z" .
@@ -1156,7 +1121,7 @@ r:C2598794ce7d1 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–3" ;
-    c:note "中华味调味粉参照 味の素KK 中華あじ。" ;
+    c:note "中华味调味粉参照 味の素KK 中華あじ。生米按米量杯每合180毫升，2合共360毫升，另计配方水。" ;
     c:sha256 "4316769fe15c75d959ac252c5052a29676b0720f7e9e7b7be7a8f914530d1d47" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/707340/" ;
     c:version "2012-02-23T00:00:00.000Z" .
@@ -1204,7 +1169,7 @@ r:C261972d18ff5 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–17、recipeInstructions 1–5" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。选烧烤用牛腿肉片，原卡标注焼肉用。" ;
     c:sha256 "84c77785e8df99d0e648af26605e5382e2cb0fe0373a22dca662ee3a5e6512b9" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/702903/" ;
     c:version "2020-04-13T13:43:17.000Z" .
@@ -1241,7 +1206,7 @@ r:C26301eeece63 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–8、recipeInstructions 1–4" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "8dee88a0d0b5698b59647c0356432f86dd830d89fd21dcb55cbb41bce70d24cb" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/801845/" ;
     c:version "2020-07-28T09:53:23.000Z" .
@@ -2169,7 +2134,7 @@ r:C3d14ae16cd5d a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–9、recipeInstructions 1–4" ;
-    c:note "香味调味膏参照 Cook Do 香味ペースト。" ;
+    c:note "香味调味膏参照 Cook Do 香味ペースト。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "ba6ddfb042f72d0cbe9c24d32526ca0e4029271637ad6cf775e3be0891d4b19f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/800890/" ;
     c:version "2017-12-19T11:56:33.000Z" .
@@ -2799,7 +2764,7 @@ r:C50e1305e579b a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。" ;
     c:sha256 "44d72c1d83deb677b70a9069ae9d520d94d0ec192e8056556bfa9c2a53dc50f8" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/701754/" ;
     c:version "2014-07-30T00:00:00.000Z" .
@@ -2834,7 +2799,7 @@ r:C50f48679314a a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–6、recipeInstructions 1–2" ;
-    c:note "香味调味膏参照 Cook Do 香味ペースト。" ;
+    c:note "香味调味膏参照 Cook Do 香味ペースト。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。" ;
     c:sha256 "80a81acd0131176e8aa091b972400ef111c75336ff0302e22be1bcc5b5d6b75a" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/801865/" ;
     c:version "2020-09-14T10:12:28.000Z" .
@@ -2871,7 +2836,7 @@ r:C5160c747851d a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–7、recipeInstructions 1–4" ;
-    c:note "青椒肉丝调料参照 Cook Do 青椒肉絲用。" ;
+    c:note "青椒肉丝调料参照 Cook Do 青椒肉絲用。原卡为1盒，未写净重。本版选原链接的常规装，每盒100克。" ;
     c:sha256 "3f25a6df203e5fe45e34965b2788ad0155c1f56a7fd6cd472f2a6172c3430f7c" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/802594/" ;
     c:version "2022-12-02T19:18:41.000Z" .
@@ -3063,6 +3028,7 @@ r:C54fb30ce96e0 a r:Recipe,
     c:cuisine "福井乡土料理" ;
     c:license "CC BY 4.0 · 已翻译、改写、规范化" ;
     c:locator "CSV 数据行 29（不计表头）· 材料・数量・手順 / 分量见列头" ;
+    c:note "木鱼花为鱼类来源的柴鱼片，鱼类忌口需避开。" ;
     c:sha256 "855f0cca3dbd95afcac63410e6f3ed57c7208a02d5188e33e88cabb7e425e535" ;
     c:url "https://www.pref.fukui.lg.jp/doc/dx-suishin/opendata/list_6_d/fil/fukuinobi_recipe.csv#row=29" ;
     c:version "平成27年 3月20日" .
@@ -3121,7 +3087,8 @@ r:C580c4aa53bc7 a r:Recipe,
         c:C580c4aa53bc7s2,
         c:C580c4aa53bc7s3,
         c:C580c4aa53bc7s4,
-        c:C580c4aa53bc7s5 ;
+        c:C580c4aa53bc7s5,
+        c:C580c4aa53bc7s6 ;
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
@@ -3129,8 +3096,8 @@ r:C580c4aa53bc7 a r:Recipe,
     r:servingMax 6 ;
     r:servingMin 4 ;
     r:sourceId "C580c4aa53bc7" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 110.0 ;
+    r:timeSource "无明确总时长或另需准备" ;
+    r:timeUnknown "无明确总时长" ;
     c:accessed "2026-12-27" ;
     c:author "Maggie Zhu" ;
     c:category "汤" ;
@@ -3138,6 +3105,7 @@ r:C580c4aa53bc7 a r:Recipe,
     c:cuisine "Chinese" ;
     c:license "© Omnivore’s Cookbook，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–11、recipeInstructions 1–5" ;
+    c:note "选干香菇方案，蘸汁四项为一组可选配料，不放进汤中。原卡总计110分钟，本做法依序泡菇、撇沫、炖煮，不作限时依据。葱为原页导读列出的可选装饰。" ;
     c:sha256 "9648edb6fbb8af738776cdf57d6f48b0811227576abe80214c49784a5e154945" ;
     c:url "https://omnivorescookbook.com/lotus-root-soup-with-pork-ribs/" ;
     c:version "2024-01-04T09:19:00+00:00" .
@@ -3215,7 +3183,7 @@ r:C5a0a57004fa1 a r:Recipe,
 r:C5a1b770145c4 a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
-    rdfs:label "韭菜豆芽炒里脊丝"@zh ;
+    rdfs:label "韭菜豆芽炒猪外脊丝"@zh ;
     r:difficultyUnknown "未编录" ;
     r:hasEquipmentPlan c:C5a1b770145c4p ;
     r:hasIngredientUsage c:C5a1b770145c4u1,
@@ -3230,7 +3198,7 @@ r:C5a1b770145c4 a r:Recipe,
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
-    r:realizesDish c:ec6d4f19483af89ba5b56 ;
+    r:realizesDish c:e5070e6151ef655bc9306 ;
     r:servingSize 4 ;
     r:sourceId "C5a1b770145c4" ;
     r:timeSource "来源食谱卡 totalTime" ;
@@ -3242,7 +3210,7 @@ r:C5a1b770145c4 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–6、recipeInstructions 1–4" ;
-    c:note "四川香味炒肉调料参照 Cook Do 豚肉ともやしの四川香味炒め用。" ;
+    c:note "四川香味炒肉调料参照 Cook Do 豚肉ともやしの四川香味炒め用。原卡用薄切猪外脊，切细丝。原卡为1盒，未写净重。本版选原链接的常规装，每盒100克。" ;
     c:sha256 "f8ed3c67bfbe9cdee8b1a54be1d9e45afa17990e5ee95478fc3490a07bb1cc47" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/706009/" ;
     c:version "2022-08-18T19:48:25.000Z" .
@@ -3358,7 +3326,7 @@ r:C5d6cd3a7465a a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–8、recipeInstructions 1–7" ;
-    c:note "八宝菜调料参照 Cook Do 八宝菜用。" ;
+    c:note "八宝菜调料参照 Cook Do 八宝菜用。原卡为1盒，未写净重。本版选原链接的常规装，每盒140克。" ;
     c:sha256 "25f8bec975a1222a29daaae28067624b292549b77dc7cc7fce3409869a30526f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/704574/" ;
     c:version "2019-10-17T16:54:14.000Z" .
@@ -3392,6 +3360,7 @@ r:C5d8b57417180 a r:Recipe,
     c:cuisine "香港食谱" ;
     c:license "© 香港特区政府及原供稿方，仅记事实" ;
     c:locator "有營食譜 585 · 材料、份量、调味料与烹调步骤" ;
+    c:note "木鱼花为鱼类来源的柴鱼片，鱼类忌口需避开。" ;
     c:sha256 "fbc8973ab6ffff0cb2c32b8a1b232db20aa5f5b1857907c95f3e6a40be74890c" ;
     c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=585" ;
     c:version "HTML fbc8973ab6ff" .
@@ -3544,7 +3513,7 @@ r:C631036ea376b a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–11、recipeInstructions 1–4" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。" ;
     c:sha256 "f42aec9cfa429f48bed7b5f70c0b715fbd3fa338a9da887dfa3980bccf242402" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/701304/" ;
     c:version "2014-07-30T00:00:00.000Z" .
@@ -3738,8 +3707,8 @@ r:C68063e9ab0d1 a r:Recipe,
     r:realizesDish c:ef5af7250ce77c3c62d82 ;
     r:servingSize 2 ;
     r:sourceId "C68063e9ab0d1" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 10.0 ;
+    r:timeSource "无明确总时长或另需准备" ;
+    r:timeUnknown "无明确总时长" ;
     c:accessed "2026-12-27" ;
     c:author "AJINOMOTO PARK" ;
     c:category "凉" ;
@@ -3747,6 +3716,7 @@ r:C68063e9ab0d1 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
+    c:note "原卡总计10分钟，整块肉厚度影响熟制时间，不作限时依据。" ;
     c:sha256 "0369578f7cf7f93615344f98bb2262cd5492813d3b67eb8db48b79dccc8e5353" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/801563/" ;
     c:version "2019-06-20T15:46:03.000Z" .
@@ -4210,6 +4180,7 @@ r:C6fc1c57f34c0 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–3、recipeInstructions 1–2" ;
+    c:note "微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "4cf38a09e82a08408464f818e3789609c03450456a8f6ab576efc1ee115272ad" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/701072/" ;
     c:version "2014-07-18T00:00:00.000Z" .
@@ -4328,6 +4299,43 @@ r:C756428805d4c a r:Recipe,
     c:sha256 "0f9d23c4326387123d2fac5687b65e06ebd6cb9a24deb27e15f23f8cb96925bb" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/802073/" ;
     c:version "2021-02-25T16:10:22.000Z" .
+
+r:C759ba21511ba a r:Recipe,
+        c:Publication,
+        owl:NamedIndividual ;
+    rdfs:label "蚝油醋香莲藕炒鸡腿"@zh ;
+    r:difficultyUnknown "未编录" ;
+    r:hasEquipmentPlan c:C759ba21511bap ;
+    r:hasIngredientUsage c:C759ba21511bau1,
+        c:C759ba21511bau2,
+        c:C759ba21511bau3,
+        c:C759ba21511bau4,
+        c:C759ba21511bau5,
+        c:C759ba21511bau6,
+        c:C759ba21511bau7,
+        c:C759ba21511bau8 ;
+    r:hasStep c:C759ba21511bas1,
+        c:C759ba21511bas2,
+        c:C759ba21511bas3 ;
+    r:ingredientListComplete false ;
+    r:listBasis "公开事实摘要，未核全制品及替代项" ;
+    r:plansComplete false ;
+    r:realizesDish c:e8185d1fb3894dc8b676e ;
+    r:servingSize 2 ;
+    r:sourceId "C759ba21511ba" ;
+    r:timeSource "来源食谱卡 totalTime" ;
+    r:totalTimeMinutes 20.0 ;
+    c:accessed "2026-12-27" ;
+    c:author "AJINOMOTO PARK" ;
+    c:category "炒" ;
+    c:code "a804612" ;
+    c:cuisine "日式中餐" ;
+    c:license "© 味の素株式会社等权利人，仅记事实" ;
+    c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–8、recipeInstructions 1–3" ;
+    c:note "蚝油参照 Cook Do オイスターソース。" ;
+    c:sha256 "6555faef3f1bac86f39ec90ba56bf52154fe60a5c1c226da8e0f5c9df81a33ca" ;
+    c:url "https://park.ajinomoto.co.jp/recipe/card/804612/" ;
+    c:version "2025-05-20T07:58:05.000Z" .
 
 r:C76549d1543a7 a r:Recipe,
         c:Publication,
@@ -4520,7 +4528,7 @@ r:C7ae2479b39c0 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–11、recipeInstructions 1–9" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "a280d02d1eaf484c750d966631cc108a9b387df73c982836d24fd0b022d8f77a" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/710000/" ;
     c:version "2014-10-21T00:00:00.000Z" .
@@ -4566,7 +4574,7 @@ r:C7b54274fd1e7 a r:Recipe,
 r:C7b90fa59d8c3 a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
-    rdfs:label "芝麻辣炒厚炸豆腐里脊丝"@zh ;
+    rdfs:label "芝麻辣炒厚炸豆腐猪外脊丝"@zh ;
     r:difficultyUnknown "未编录" ;
     r:hasEquipmentPlan c:C7b90fa59d8c3p ;
     r:hasIngredientUsage c:C7b90fa59d8c3u1,
@@ -4588,7 +4596,7 @@ r:C7b90fa59d8c3 a r:Recipe,
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
-    r:realizesDish c:ea20c178bb40af421cfd2 ;
+    r:realizesDish c:e2f948b4cc17faefbb339 ;
     r:servingSize 2 ;
     r:sourceId "C7b90fa59d8c3" ;
     r:timeSource "来源食谱卡 totalTime" ;
@@ -4600,7 +4608,7 @@ r:C7b90fa59d8c3 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–13、recipeInstructions 1–3" ;
-    c:note "鲣鱼高汤粉参照 ほんだし。" ;
+    c:note "鲣鱼高汤粉参照 ほんだし。原卡用薄切猪外脊，切5毫米宽丝。" ;
     c:sha256 "388c7a8a80cd15d41ed3941e122599a5b74e9c92b73bf132bb1a443eb5d6086a" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/700238/" ;
     c:version "2015-08-17T00:00:00.000Z" .
@@ -4927,7 +4935,7 @@ r:C898a4b9e9ed7 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–5、recipeInstructions 1–3" ;
-    c:note "川式麻婆豆腐调料参照 Cook Do 四川式麻婆豆腐用。" ;
+    c:note "川式麻婆豆腐调料参照 Cook Do 四川式麻婆豆腐用。原卡为1盒，未写净重。本版选原链接的常规装，每盒106.5克。" ;
     c:sha256 "6a633f19794fe2f4d89a166d6adcb6c05cdfd20dbf4e2a8b1aa2ed5d0bb3a50a" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/704094/" ;
     c:version "2022-08-18T19:48:30.000Z" .
@@ -5219,6 +5227,7 @@ r:C91683b9b8547 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–5、recipeInstructions 1–2" ;
+    c:note "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "67914886eabb5fb447ae2406711e5ecc384da8e31d2d640eb0fcbf005e98529f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/702246/" ;
     c:version "2011-10-20T00:00:00.000Z" .
@@ -5722,6 +5731,7 @@ r:Ca277d5bf727c a r:Recipe,
     c:cuisine "Chinese" ;
     c:license "© Omnivore’s Cookbook，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–9、recipeInstructions 1–5" ;
+    c:note "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "615934468a13de536ad7799faca1475c26e25aef4b94dc08f3438e5964d3c0d0" ;
     c:url "https://omnivorescookbook.com/crab-roe-tofu/" ;
     c:version "2023-11-29T20:18:03+00:00" .
@@ -5729,7 +5739,7 @@ r:Ca277d5bf727c a r:Recipe,
 r:Ca27a50dda397 a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
-    rdfs:label "韭菜豆芽里脊焖面"@zh ;
+    rdfs:label "韭菜豆芽猪外脊焖面"@zh ;
     r:difficultyUnknown "未编录" ;
     r:hasEquipmentPlan c:Ca27a50dda397p ;
     r:hasIngredientUsage c:Ca27a50dda397u1,
@@ -5747,7 +5757,7 @@ r:Ca27a50dda397 a r:Recipe,
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
-    r:realizesDish c:eb9e2759c4e52dc175960 ;
+    r:realizesDish c:e24912dc8313f79d36699 ;
     r:servingSize 1 ;
     r:sourceId "Ca27a50dda397" ;
     r:timeSource "来源食谱卡 totalTime" ;
@@ -5759,7 +5769,7 @@ r:Ca27a50dda397 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–9、recipeInstructions 1–4" ;
-    c:note "减盐鸡汤粉参照 丸鶏がらスープ 塩分ひかえめ，日杯为200毫升。" ;
+    c:note "减盐鸡汤粉参照 丸鶏がらスープ 塩分ひかえめ，日杯为200毫升。原卡用薄切猪外脊3片共60克。" ;
     c:sha256 "bf4a35f5104ed597ea400c3f83cd580bfcfe11a299427626a36ca227743c0e8e" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/706032/" ;
     c:version "2022-02-18T20:54:07.000Z" .
@@ -5869,7 +5879,7 @@ r:Ca84bf4ab9a96 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–12、recipeInstructions 1–3" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "90cdd9f839611d04cddc9c7f80decac94659bbb07d2c27c049b513c223930f41" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/708759/" ;
     c:version "2014-07-30T00:00:00.000Z" .
@@ -5909,7 +5919,7 @@ r:Cac61178be389 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
-    c:note "香味调味膏参照 Cook Do 香味ペースト，日杯为200毫升。" ;
+    c:note "香味调味膏参照 Cook Do 香味ペースト，日杯为200毫升。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "d19d9b5678507327cf7df4769e868b32f46deddcb262f1996517e91837ba924c" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/801683/" ;
     c:version "2020-02-28T16:04:37.000Z" .
@@ -6238,7 +6248,7 @@ r:Cb4a6e7fe99f8 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
-    c:note "麻婆茄子调料参照 Cook Do 麻婆茄子用。" ;
+    c:note "麻婆茄子调料参照 Cook Do 麻婆茄子用。原卡为1盒，未写净重。本版选原链接的常规装，每盒120克。" ;
     c:sha256 "46fb9653182c5f519c47c9f67aa93852df3c36a6bde445010ffa243d64b64a2f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/703663/" ;
     c:version "2020-04-14T14:30:44.000Z" .
@@ -6695,7 +6705,7 @@ r:Cc725aed98486 a r:Recipe,
     c:cuisine "和风料理" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–9、recipeInstructions 1–4" ;
-    c:note "中华味调味粉参照 味の素KK 中華あじ。" ;
+    c:note "中华味调味粉参照 味の素KK 中華あじ。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "c183e94d50bc3e7cefb8d3754fdb5e265d0b58956e9fdf77dbd8a86369e99b86" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/700196/" ;
     c:version "2011-06-23T00:00:00.000Z" .
@@ -6944,8 +6954,8 @@ r:Ccd8e2a747108 a r:Recipe,
     r:realizesDish c:e0571506a12c00e23dc44 ;
     r:servingSize 2 ;
     r:sourceId "Ccd8e2a747108" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 5.0 ;
+    r:timeSource "无明确总时长或另需准备" ;
+    r:timeUnknown "无明确总时长" ;
     c:accessed "2026-12-27" ;
     c:author "AJINOMOTO PARK" ;
     c:category "蒸" ;
@@ -6953,7 +6963,7 @@ r:Ccd8e2a747108 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–11、recipeInstructions 1–2" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。原卡总计5分钟，此处采用原卡另列的蒸锅做法，不作限时依据。" ;
     c:sha256 "d6be4589b5699197ae98a6e7933e20aa5d38324430f6d81447ba64fba3a4dfd4" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/708686/" ;
     c:version "2015-02-13T00:00:00.000Z" .
@@ -7066,6 +7076,7 @@ r:Cd19560bb8b27 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–4、recipeInstructions 1–3" ;
+    c:note "微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "1797840c40ec503ac23bd8545978902a653aa008ae9cd75115ec73edb4c2a84f" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/802108/" ;
     c:version "2023-07-11T16:25:12.000Z" .
@@ -7105,6 +7116,7 @@ r:Cd1efc724a007 a r:Recipe,
     c:cuisine "香港食谱" ;
     c:license "© 香港特区政府及原供稿方，仅记事实" ;
     c:locator "有營食譜 1089 · 材料、份量、调味料与烹调步骤" ;
+    c:note "按炒制和汆烫用途补充切配方式，原方未限定尺寸。" ;
     c:sha256 "1dfa57abc3c7f7a2b2e4b289cbba4b41ece6a243ca582887cba4085166571ac1" ;
     c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=1089" ;
     c:version "HTML 1dfa57abc3c7" .
@@ -7278,7 +7290,7 @@ r:Cd4b7a527d171 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–8、recipeInstructions 1–7" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。微波需避免冷点，转动、静置和复查为编辑安全提示。" ;
     c:sha256 "92ce4673fec9417d55544f445e46b8ecff9bef3457e6386bf17cb5db74012128" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/706090/" ;
     c:version "2014-11-13T00:00:00.000Z" .
@@ -7400,7 +7412,7 @@ r:Cd6a2c234f7f3 a r:Recipe,
 r:Cd72c7c98628d a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
-    rdfs:label "辣白菜豆芽炒猪里脊"@zh ;
+    rdfs:label "辣白菜豆芽炒猪外脊"@zh ;
     r:difficultyUnknown "未编录" ;
     r:hasEquipmentPlan c:Cd72c7c98628dp ;
     r:hasIngredientUsage c:Cd72c7c98628du1,
@@ -7416,7 +7428,7 @@ r:Cd72c7c98628d a r:Recipe,
     r:ingredientListComplete false ;
     r:listBasis "公开事实摘要，未核全制品及替代项" ;
     r:plansComplete false ;
-    r:realizesDish c:e05fa5a30260961985b5f ;
+    r:realizesDish c:eb887911fe58853649e82 ;
     r:servingSize 4 ;
     r:sourceId "Cd72c7c98628d" ;
     r:timeSource "来源食谱卡 totalTime" ;
@@ -7428,7 +7440,7 @@ r:Cd72c7c98628d a r:Recipe,
     c:cuisine "韩式料理" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–7、recipeInstructions 1–4" ;
-    c:note "中华味调味粉参照 味の素KK 中華あじ。" ;
+    c:note "中华味调味粉参照 味の素KK 中華あじ。豚ロース肉为猪外脊。未选加蛋的变化做法。" ;
     c:sha256 "09b10489491e29e5af370b2502cb0ed5dd68e6dece77cd62afca75de4adc3288" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/220030/" ;
     c:version "2021-03-04T12:15:57.000Z" .
@@ -7586,8 +7598,8 @@ r:Cdd803a2717e0 a r:Recipe,
     r:servingMax 4 ;
     r:servingMin 2 ;
     r:sourceId "Cdd803a2717e0" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 20.0 ;
+    r:timeSource "无明确总时长或另需准备" ;
+    r:timeUnknown "无明确总时长" ;
     c:accessed "2026-12-27" ;
     c:author "Maggie Zhu" ;
     c:category "炒" ;
@@ -7595,6 +7607,7 @@ r:Cdd803a2717e0 a r:Recipe,
     c:cuisine "Chinese" ;
     c:license "© Omnivore’s Cookbook，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–15、recipeInstructions 1–8" ;
+    c:note "原卡总计20分钟，此处另需待锅油冷却，不作限时依据。原卡第3步用夹具夹纸吸油，关火、待油冷却为编辑安全提示。" ;
     c:sha256 "dff74eec6a3a55a631a5b34f8bd40bab1dc2a04e825766245b3aa7db584c4642" ;
     c:url "https://omnivorescookbook.com/black-pepper-tofu/" ;
     c:version "2026-04-15T10:01:00+00:00" .
@@ -7817,50 +7830,6 @@ r:Ce2f1134b9a8e a r:Recipe,
     c:url "https://omnivorescookbook.com/glazed-carrots/" ;
     c:version "2026-06-22T11:03:46+00:00" .
 
-r:Ce3d5d65e1d38 a r:Recipe,
-        c:Publication,
-        owl:NamedIndividual ;
-    rdfs:label "蒜薹双菇浇汁牛肉豆芽"@zh ;
-    r:difficultyUnknown "未编录" ;
-    r:hasEquipmentPlan c:Ce3d5d65e1d38p ;
-    r:hasIngredientUsage c:Ce3d5d65e1d38u1,
-        c:Ce3d5d65e1d38u10,
-        c:Ce3d5d65e1d38u11,
-        c:Ce3d5d65e1d38u12,
-        c:Ce3d5d65e1d38u13,
-        c:Ce3d5d65e1d38u14,
-        c:Ce3d5d65e1d38u2,
-        c:Ce3d5d65e1d38u3,
-        c:Ce3d5d65e1d38u4,
-        c:Ce3d5d65e1d38u5,
-        c:Ce3d5d65e1d38u6,
-        c:Ce3d5d65e1d38u7,
-        c:Ce3d5d65e1d38u8,
-        c:Ce3d5d65e1d38u9 ;
-    r:hasStep c:Ce3d5d65e1d38s1,
-        c:Ce3d5d65e1d38s2,
-        c:Ce3d5d65e1d38s3,
-        c:Ce3d5d65e1d38s4 ;
-    r:ingredientListComplete false ;
-    r:listBasis "公开事实摘要，未核全制品及替代项" ;
-    r:plansComplete false ;
-    r:realizesDish c:ed88810b904afd6d3943e ;
-    r:servingSize 4 ;
-    r:sourceId "Ce3d5d65e1d38" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 25.0 ;
-    c:accessed "2026-12-27" ;
-    c:author "AJINOMOTO PARK" ;
-    c:category "烩" ;
-    c:code "a305156" ;
-    c:cuisine "日式中餐" ;
-    c:license "© 味の素株式会社等权利人，仅记事实" ;
-    c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–14、recipeInstructions 1–5" ;
-    c:note "帕露甜零卡代糖参照 パルスイート カロリーゼロ，鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
-    c:sha256 "02c2ef6bcedb5b39c06c1c6be6f244831e81ee146e2e6332db8374544cb5f5fe" ;
-    c:url "https://park.ajinomoto.co.jp/recipe/card/305156/" ;
-    c:version "2014-07-30T00:00:00.000Z" .
-
 r:Ce4dbdd5fb38b a r:Recipe,
         c:Publication,
         owl:NamedIndividual ;
@@ -8012,6 +7981,7 @@ r:Ceb9028e5b781 a r:Recipe,
     c:cuisine "香港食谱" ;
     c:license "© 香港特区政府及原供稿方，仅记事实" ;
     c:locator "有營食譜 1291 · 材料、份量、调味料与烹调步骤" ;
+    c:note "按卷馅用途补充芹菜切细，原方未限定尺寸。" ;
     c:sha256 "5a6c8ca0d0c005ac1bf76f87149d6ea16c5214c7a67d79800f42ec8b751587f8" ;
     c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=1291" ;
     c:version "HTML 5a6c8ca0d0c0" .
@@ -8262,7 +8232,7 @@ r:Cf330e9c5039b a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–7、recipeInstructions 1–2" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。" ;
     c:sha256 "60a5ab81275c32937071239fe5561b36cf5cf61c5057eb285d875c7957eb70a2" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/802426/" ;
     c:version "2022-06-01T16:09:28.000Z" .
@@ -8302,6 +8272,7 @@ r:Cf33e42b0a895 a r:Recipe,
     c:cuisine "香港食谱" ;
     c:license "© 香港特区政府及原供稿方，仅记事实" ;
     c:locator "有營食譜 636 · 材料、份量、调味料与烹调步骤" ;
+    c:note "蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "44a03a2663c8d02207912518747a353f21ce0ef7820d005a613a5756b4e72b9a" ;
     c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=636" ;
     c:version "HTML 44a03a2663c8" .
@@ -8341,7 +8312,7 @@ r:Cf561bb6892a4 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ。蟹柳为制品，请核对包装中的鱼糜、甲壳类及其他过敏原，按标签处理和加热。" ;
     c:sha256 "d9c0b1d637951aa4f04b6b9ca62bb15d31acf182a1872fd179006d57dd87f778" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/800415/" ;
     c:version "2017-01-30T13:18:37.000Z" .
@@ -8384,6 +8355,42 @@ r:Cf578741bc57f a r:Recipe,
     c:sha256 "4f4a42d11913f30da7d809eb67f2a641b0ffc9c2fda58e5276cd89b7ae9022ae" ;
     c:url "https://restaurant.eatsmart.gov.hk/b5/content.aspx?content_id=579" ;
     c:version "HTML 4f4a42d11913" .
+
+r:Cf5b983e76062 a r:Recipe,
+        c:Publication,
+        owl:NamedIndividual ;
+    rdfs:label "鲜虾牛油果凉素面"@zh ;
+    r:difficultyUnknown "未编录" ;
+    r:hasEquipmentPlan c:Cf5b983e76062p ;
+    r:hasIngredientUsage c:Cf5b983e76062u1,
+        c:Cf5b983e76062u2,
+        c:Cf5b983e76062u3,
+        c:Cf5b983e76062u4,
+        c:Cf5b983e76062u5,
+        c:Cf5b983e76062u6 ;
+    r:hasStep c:Cf5b983e76062s1,
+        c:Cf5b983e76062s2,
+        c:Cf5b983e76062s3,
+        c:Cf5b983e76062s4 ;
+    r:ingredientListComplete false ;
+    r:listBasis "公开事实摘要，未核全制品及替代项" ;
+    r:plansComplete false ;
+    r:realizesDish c:ecb728149b930efb6d3e9 ;
+    r:servingSize 2 ;
+    r:sourceId "Cf5b983e76062" ;
+    r:timeSource "来源食谱卡 totalTime" ;
+    r:totalTimeMinutes 10.0 ;
+    c:accessed "2026-12-28" ;
+    c:author "AJINOMOTO PARK" ;
+    c:category "面" ;
+    c:code "a800948" ;
+    c:cuisine "日式中餐" ;
+    c:license "© 味の素株式会社等权利人，仅记事实" ;
+    c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–6、recipeInstructions 1–3" ;
+    c:note "鸡汤粉参照丸鶏がらスープ，选可直接拌食的产品。" ;
+    c:sha256 "2a24bf506647534e2e23a1808cfb457d5142874c3cf0a6ffe4c87cd140416ca5" ;
+    c:url "https://park.ajinomoto.co.jp/recipe/card/800948/" ;
+    c:version "2018-04-17T11:02:55.000Z" .
 
 r:Cf625c5d769c1 a r:Recipe,
         c:Publication,
@@ -8541,7 +8548,7 @@ r:Cfb6dc09c5e9f a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–3" ;
-    c:note "帕露甜代糖参照 パルスイート。" ;
+    c:note "帕露甜代糖参照 パルスイート。ロースハム按猪外脊火腿制品核对，其他配料以包装为准。" ;
     c:sha256 "129a9495f40c7e8f94e1b9757f503d5bd4ccb3467583f7b304021e062fce4b43" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/010374/" ;
     c:version "2016-08-29T11:52:14.000Z" .
@@ -8651,8 +8658,8 @@ r:Cff0c7f236f54 a r:Recipe,
     r:realizesDish c:e906d67485d8d92f920ae ;
     r:servingSize 4 ;
     r:sourceId "Cff0c7f236f54" ;
-    r:timeSource "来源食谱卡 totalTime" ;
-    r:totalTimeMinutes 15.0 ;
+    r:timeSource "无明确总时长或另需准备" ;
+    r:timeUnknown "无明确总时长" ;
     c:accessed "2026-12-27" ;
     c:author "AJINOMOTO PARK" ;
     c:category "烧" ;
@@ -8660,7 +8667,7 @@ r:Cff0c7f236f54 a r:Recipe,
     c:cuisine "日式中餐" ;
     c:license "© 味の素株式会社等权利人，仅记事实" ;
     c:locator "JSON-LD Recipe · recipeYield、recipeIngredient 1–10、recipeInstructions 1–4" ;
-    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。" ;
+    c:note "鸡汤粉参照 丸鶏がらスープ，日杯为200毫升。原卡总计15分钟，分段烹调之外另需煮沸、剥壳和浸味，不作限时依据。" ;
     c:sha256 "f5f55c213fb5a40232a786e6f659f04ea7c1059a9a450cd3c7f7a9cd290665cb" ;
     c:url "https://park.ajinomoto.co.jp/recipe/card/010782/" ;
     c:version "2014-07-30T00:00:00.000Z" .
@@ -8801,8 +8808,7 @@ c:C00079b72565fs1 a r:CookingStep,
     r:stepEvidence "C00079b72565f:10" ;
     r:stepIndex 1 ;
     r:stepText "饮用水调首份即冲鸡汤粉作面汁，洗净胡萝卜、黄瓜切丝。" ;
-    r:usesMethod c:e2ad84a18bc16652325d6,
-        c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:eb42b82b5fac73fb63036 .
 
 c:C00079b72565fu1 a r:IngredientUsage,
@@ -9852,7 +9858,8 @@ c:C05a825bb9cccs1 a r:CookingStep,
     r:stepEvidence "C05a825bb9ccc:17" ;
     r:stepIndex 1 ;
     r:stepText "花生加水中火烧开，放5厘米葱段、姜片、拍蒜、花椒、香叶、八角、桂皮和盐，小火煮30分钟。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:C05a825bb9cccu1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -10525,7 +10532,9 @@ c:C0d8de4438ce3s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C0d8de4438ce3s2|摘要顺序1→2" ;
     r:stepEvidence "C0d8de4438ce3:5" ;
     r:stepIndex 1 ;
-    r:stepText "烤箱预热230℃，盘铺锡纸。" .
+    r:stepText "烤箱预热230℃，盘铺锡纸。" ;
+    r:usesMethod c:e6fc0cf2669f1088da7a6,
+        c:e8957459ae3b2ccc639cf .
 
 c:C0d8de4438ce3u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11045,7 +11054,8 @@ c:C116d46dd8407s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C116d46dd8407s2|摘要顺序1→2" ;
     r:stepEvidence "C116d46dd8407:7" ;
     r:stepIndex 1 ;
-    r:stepText "米饭拆包直接下锅，倒水加鸡汤粉烧开。" .
+    r:stepText "米饭拆包直接下锅，倒水加鸡汤粉烧开。" ;
+    r:usesMethod c:e3d6c8ef23be4f5e13703 .
 
 c:C116d46dd8407u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11936,8 +11946,7 @@ c:C1cd3e77cf227s1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "卷心菜切块，锅中大火烧热，下油和花椒，炒到香浓转深褐，调小火捞净花椒。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ea0deb249a3edcdc4f33d,
-        c:eb42b82b5fac73fb63036 .
+        c:ea0deb249a3edcdc4f33d .
 
 c:C1cd3e77cf227u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -11994,150 +12003,6 @@ c:C1cd3e77cf227u6 a r:IngredientUsage,
     r:role "主方案" ;
     r:usageEvidence "C1cd3e77cf227:7" ;
     c:raw "酱油" .
-
-c:C1d22cd89ca88p a r:EquipmentPlan,
-        owl:NamedIndividual ;
-    r:compatible true ;
-    r:planComplete false ;
-    r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment c:e76e2404d1a4a797de0ad .
-
-c:C1d22cd89ca88q1 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:description "1/3碗" ;
-    r:quantityKind "Qualitative" ;
-    r:rawQuantityText "1/3碗" .
-
-c:C1d22cd89ca88q2 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:description "1/3碗" ;
-    r:quantityKind "Qualitative" ;
-    r:rawQuantityText "1/3碗" .
-
-c:C1d22cd89ca88q3 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 0.5 ;
-    r:hasUnit c:ec5355ed96f135595bad3 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "0.5碗" .
-
-c:C1d22cd89ca88q4 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 1.0 ;
-    r:hasUnit c:ec5355ed96f135595bad3 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "1碗" .
-
-c:C1d22cd89ca88q5 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 6.0 ;
-    r:hasUnit c:eb73b882ca421fb9beaec ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "6只" .
-
-c:C1d22cd89ca88q6 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit c:ed02c4c6723bef551614d ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "2朵" .
-
-c:C1d22cd89ca88q7 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit r:Unit7 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "2汤匙" .
-
-c:C1d22cd89ca88q8 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 0.25 ;
-    r:hasUnit r:UnitXd17c3d71d3b9fa ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "0.25茶匙" .
-
-c:C1d22cd89ca88s1 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:C1d22cd89ca88s2 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C1d22cd89ca88s2|摘要顺序1→2" ;
-    r:stepEvidence "C1d22cd89ca88:10" ;
-    r:stepIndex 1 ;
-    r:stepText "干香菇按包装冷藏浸软切丁，芋头切丁，虾取肉切丁。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
-        c:ed1fd53eb6726b82107ab .
-
-c:C1d22cd89ca88u1 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q1 ;
-    r:isOptional false ;
-    r:refersToIngredient pantry:i785dec5c3c59b950 ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:2" ;
-    c:raw "红米" .
-
-c:C1d22cd89ca88u2 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q2 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I40 ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:3" ;
-    c:raw "大米" .
-
-c:C1d22cd89ca88u3 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q3 ;
-    r:isOptional false ;
-    r:refersToIngredient pantry:ie8482270b0d2a6ad ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:4" ;
-    c:raw "芋头" .
-
-c:C1d22cd89ca88u4 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q4 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I03 ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:5" ;
-    c:raw "水" .
-
-c:C1d22cd89ca88u5 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q5 ;
-    r:isOptional false ;
-    r:refersToIngredient r:New86902fa0e945aa ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:6" ;
-    c:raw "鲜虾" ;
-    c:signal "虾" .
-
-c:C1d22cd89ca88u6 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q6 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i51da63c0cfdffbf2d69b4db6 ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:7" ;
-    c:raw "干香菇" .
-
-c:C1d22cd89ca88u7 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q7 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i4167607c90edb05970b59e2b ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:8" ;
-    c:raw "玉米粒" .
-
-c:C1d22cd89ca88u8 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:C1d22cd89ca88q8 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I04 ;
-    r:role "主方案" ;
-    r:usageEvidence "C1d22cd89ca88:9" ;
-    c:raw "盐" .
 
 c:C1e4659adda35p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -12532,10 +12397,10 @@ c:C1ec5808215e1u5 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C1ec5808215e1q5 ;
     r:isOptional false ;
-    r:refersToIngredient c:ib512391d6ecb3ea848ce07b9 ;
+    r:refersToIngredient c:id7ebf96eb47cd15d43d7f08d ;
     r:role "主方案" ;
     r:usageEvidence "C1ec5808215e1:6" ;
-    c:raw "青椒肉丝调料" .
+    c:raw "两人装青椒肉丝调料" .
 
 c:C1ec5808215e1u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12632,10 +12497,10 @@ c:C2126ff797597u4 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C2126ff797597q4 ;
     r:isOptional false ;
-    r:refersToIngredient c:i68be71586cbef3dd9e9b2c94 ;
+    r:refersToIngredient c:i65d10fea1221116cce2cb562 ;
     r:role "主方案" ;
     r:usageEvidence "C2126ff797597:5" ;
-    c:raw "青椒肉丝调料" .
+    c:raw "两人装青椒肉丝调料" .
 
 c:C2126ff797597u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -12886,10 +12751,10 @@ c:C231e8f50f1d6p a r:EquipmentPlan,
 
 c:C231e8f50f1d6q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit c:e9e2bc6c67d3c564175cb ;
+    r:amount 360.0 ;
+    r:hasUnit c:ef56c8f7454f7e9285563 ;
     r:quantityKind "Exact" ;
-    r:rawQuantityText "2日合" .
+    r:rawQuantityText "360ml" .
 
 c:C231e8f50f1d6q10 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -13297,10 +13162,10 @@ c:C2598794ce7d1p a r:EquipmentPlan,
 
 c:C2598794ce7d1q1 a r:QuantitySpecification,
         owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit c:e9e2bc6c67d3c564175cb ;
+    r:amount 360.0 ;
+    r:hasUnit c:ef56c8f7454f7e9285563 ;
     r:quantityKind "Exact" ;
-    r:rawQuantityText "2日合" .
+    r:rawQuantityText "360ml" .
 
 c:C2598794ce7d1q10 a r:QuantitySpecification,
         owl:NamedIndividual ;
@@ -13604,8 +13469,9 @@ c:C261972d18ff5s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C261972d18ff5s2|摘要顺序1→2" ;
     r:stepEvidence "C261972d18ff5:19" ;
     r:stepIndex 1 ;
-    r:stepText "牛肉切1厘米宽条，抓匀首份酒、酱油和淀粉。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:stepText "取烧烤用牛腿肉片切1厘米宽条，抓匀首份酒、酱油和淀粉。" ;
+    r:usesMethod c:e968b7246844665912905,
+        c:ea0deb249a3edcdc4f33d .
 
 c:C261972d18ff5u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -14723,7 +14589,8 @@ c:C2a805b8af2a8u10 a r:IngredientUsage,
     r:refersToIngredient c:i8f3602d8c5aef71316785cf8 ;
     r:role "主方案" ;
     r:usageEvidence "C2a805b8af2a8:11" ;
-    c:raw "鲣鱼高汤粉" .
+    c:raw "鲣鱼高汤粉" ;
+    c:signal "鱼" .
 
 c:C2a805b8af2a8u11 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15242,7 +15109,8 @@ c:C2be51df8e97fs1 a r:CookingStep,
     r:stepEvidence "C2be51df8e97f:6" ;
     r:stepIndex 1 ;
     r:stepText "三明治机预热，鸡蛋打匀。" ;
-    r:usesMethod c:ea6d53684dc2887f01584 .
+    r:usesMethod c:e6fc0cf2669f1088da7a6,
+        c:ea6d53684dc2887f01584 .
 
 c:C2be51df8e97fu1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -15916,7 +15784,8 @@ c:C2f60a83bd2a8s1 a r:CookingStep,
     r:stepEvidence "C2f60a83bd2a8:13" ;
     r:stepIndex 1 ;
     r:stepText "温水没过干海带浸泡10至15分钟至软，切丝，中大火烧开水，煮海带约15分钟到软熟，饮用水过凉沥干。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ea0deb249a3edcdc4f33d,
         c:ef2654d82269cf3261315,
         c:ef9dfdbbfaef616c27618 .
 
@@ -16964,7 +16833,7 @@ c:C38aa78d1dc3es1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C38aa78d1dc3es2|摘要顺序1→2" ;
     r:stepEvidence "C38aa78d1dc3e:12" ;
     r:stepIndex 1 ;
-    r:stepText "烤豆腐切约1厘米厚4厘米长的条，与洗净的芹菜段拌生抽、醋和糖。" ;
+    r:stepText "烤豆腐切约1厘米厚4厘米长的条，芹菜洗净切约6毫米厚4厘米长的条，两者拌生抽、醋和糖。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:ea0deb249a3edcdc4f33d .
 
@@ -18462,7 +18331,7 @@ c:C4723fea1a1f7s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C4723fea1a1f7s2|摘要顺序1→2" ;
     r:stepEvidence "C4723fea1a1f7:14" ;
     r:stepIndex 1 ;
-    r:stepText "南瓜切5毫米厚片，洋葱粗切，四季豆切4厘米段，秋葵纵剖，培根切1厘米宽。" ;
+    r:stepText "姜和蒜切薄片，南瓜切5毫米厚片，洋葱粗切，四季豆切4厘米段，秋葵纵剖，培根切1厘米宽。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C4723fea1a1f7u1 a r:IngredientUsage,
@@ -19700,10 +19569,10 @@ c:C4d48b7c748beu6 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C4d48b7c748beq6 ;
     r:isOptional false ;
-    r:refersToIngredient c:i031afb1be7d9222377813022 ;
+    r:refersToIngredient c:ie6a11a3bb114c464fec618d7 ;
     r:role "主方案" ;
     r:usageEvidence "C4d48b7c748be:7" ;
-    c:raw "麻婆茄子调料" .
+    c:raw "三至四人装麻婆茄子调料" .
 
 c:C4d48b7c748beu7 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -19791,8 +19660,8 @@ c:C4d8c08fb13d4s1 a r:CookingStep,
     r:stepEvidence "C4d8c08fb13d4:11" ;
     r:stepIndex 1 ;
     r:stepText "空气炸锅200℃预热10分钟，花菜分小朵，拌橄榄油、辣椒碎、孜然粉、蒜粉、盐及花椒粉。" ;
-    r:usesMethod c:e0f1c31737dd729de3328,
-        c:e1134d1f627c26b28ca34 .
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e6fc0cf2669f1088da7a6 .
 
 c:C4d8c08fb13d4u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20310,11 +20179,12 @@ c:C50e1305e579bu2 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C50e1305e579bq2 ;
     r:isOptional false ;
-    r:refersToIngredient c:ia9adf154ee7f715911af8dee ;
+    r:refersToIngredient c:ib8ebe4a398c6be1b6666c038 ;
     r:role "主方案" ;
     r:usageEvidence "C50e1305e579b:3" ;
-    c:raw "里脊火腿" ;
-    c:signal "肉" .
+    c:raw "猪外脊火腿" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C50e1305e579bu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20453,11 +20323,12 @@ c:C50f48679314au2 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C50f48679314aq2 ;
     r:isOptional false ;
-    r:refersToIngredient c:icdc106de5e5f660ad45adfe4 ;
+    r:refersToIngredient c:id1ec73cdd3bb7f906f69fa1f ;
     r:role "主方案" ;
     r:usageEvidence "C50f48679314a:3" ;
-    c:raw "里脊火腿" ;
-    c:signal "肉" .
+    c:raw "猪外脊火腿" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C50f48679314au3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -20595,10 +20466,10 @@ c:C5160c747851du4 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C5160c747851dq4 ;
     r:isOptional false ;
-    r:refersToIngredient c:i5388cb3094172f03ca37a4d4 ;
+    r:refersToIngredient c:ia6f4a8ec360f92024968dcc6 ;
     r:role "主方案" ;
     r:usageEvidence "C5160c747851d:5" ;
-    c:raw "青椒肉丝调料" .
+    c:raw "100克装青椒肉丝调料" .
 
 c:C5160c747851du5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21431,7 +21302,8 @@ c:C54fb30ce96e0u4 a r:IngredientUsage,
     r:refersToIngredient pantry:if60eff8a60393100 ;
     r:role "主方案" ;
     r:usageEvidence "C54fb30ce96e0:5" ;
-    c:raw "木鱼花" .
+    c:raw "木鱼花" ;
+    c:signal "鱼" .
 
 c:C54fb30ce96e0u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -21660,18 +21532,18 @@ c:C580c4aa53bc7u1 a r:IngredientUsage,
 c:C580c4aa53bc7u10 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C580c4aa53bc7q10 ;
-    r:isOptional false ;
+    r:isOptional true ;
     r:refersToIngredient r:I24 ;
-    r:role "主方案" ;
+    r:role "可选蘸汁" ;
     r:usageEvidence "C580c4aa53bc7:11" ;
     c:raw "糖" .
 
 c:C580c4aa53bc7u11 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C580c4aa53bc7q11 ;
-    r:isOptional false ;
+    r:isOptional true ;
     r:refersToIngredient r:Newd8d52a697ccbda ;
-    r:role "主方案" ;
+    r:role "可选蘸汁" ;
     r:usageEvidence "C580c4aa53bc7:12" ;
     c:raw "芝麻油" ;
     c:signal "芝麻" .
@@ -21736,27 +21608,27 @@ c:C580c4aa53bc7u6 a r:IngredientUsage,
 c:C580c4aa53bc7u7 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C580c4aa53bc7q7 ;
-    r:isOptional false ;
+    r:isOptional true ;
     r:refersToIngredient r:I43 ;
-    r:role "主方案" ;
+    r:role "可选或替代" ;
     r:usageEvidence "C580c4aa53bc7:8" ;
     c:raw "葱" .
 
 c:C580c4aa53bc7u8 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C580c4aa53bc7q8 ;
-    r:isOptional false ;
+    r:isOptional true ;
     r:refersToIngredient c:i2b140d3303b368e88498abdc ;
-    r:role "主方案" ;
+    r:role "可选蘸汁" ;
     r:usageEvidence "C580c4aa53bc7:9" ;
     c:raw "生抽" .
 
 c:C580c4aa53bc7u9 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C580c4aa53bc7q9 ;
-    r:isOptional false ;
+    r:isOptional true ;
     r:refersToIngredient c:iedbfffb1407179b5c698ccb1 ;
-    r:role "主方案" ;
+    r:role "可选蘸汁" ;
     r:usageEvidence "C580c4aa53bc7:10" ;
     c:raw "镇江香醋" .
 
@@ -22049,7 +21921,7 @@ c:C5a1b770145c4s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C5a1b770145c4s2|摘要顺序1→2" ;
     r:stepEvidence "C5a1b770145c4:8" ;
     r:stepIndex 1 ;
-    r:stepText "里脊切丝拌淀粉，豆芽洗净沥干，韭菜切5厘米段。" ;
+    r:stepText "猪外脊先薄切再切丝拌淀粉，豆芽洗净沥干，韭菜切5厘米段。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:ea0deb249a3edcdc4f33d .
 
@@ -22057,10 +21929,10 @@ c:C5a1b770145c4u1 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C5a1b770145c4q1 ;
     r:isOptional false ;
-    r:refersToIngredient c:ic105d6009e579dc0f9506e16 ;
+    r:refersToIngredient pantry:ib165b45712ec789d ;
     r:role "主方案" ;
     r:usageEvidence "C5a1b770145c4:2" ;
-    c:raw "猪里脊片" ;
+    c:raw "猪外脊" ;
     c:signal "猪肉",
         "肉" .
 
@@ -22097,10 +21969,10 @@ c:C5a1b770145c4u5 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C5a1b770145c4q5 ;
     r:isOptional false ;
-    r:refersToIngredient c:ie8a026ff733e1d5f1ec84bac ;
+    r:refersToIngredient c:i29abcbde3c7447eff1c6e96e ;
     r:role "主方案" ;
     r:usageEvidence "C5a1b770145c4:6" ;
-    c:raw "四川香味炒肉调料" .
+    c:raw "100克装四川香味炒肉调料" .
 
 c:C5a1b770145c4u6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22610,10 +22482,10 @@ c:C5d6cd3a7465au7 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C5d6cd3a7465aq7 ;
     r:isOptional false ;
-    r:refersToIngredient c:i25a5f65e685987b564124085 ;
+    r:refersToIngredient c:ie42f350b8d4d6dee1dc0f350 ;
     r:role "主方案" ;
     r:usageEvidence "C5d6cd3a7465a:8" ;
-    c:raw "八宝菜调料" .
+    c:raw "140克装八宝菜调料" .
 
 c:C5d6cd3a7465au8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -22681,7 +22553,8 @@ c:C5d8b57417180s1 a r:CookingStep,
     r:stepEvidence "C5d8b57417180:8" ;
     r:stepIndex 1 ;
     r:stepText "韭菜花切段，沸水焯熟铺盘。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea0deb249a3edcdc4f33d,
         c:eb16114405b5a623d074d .
 
 c:C5d8b57417180u1 a r:IngredientUsage,
@@ -22710,7 +22583,8 @@ c:C5d8b57417180u3 a r:IngredientUsage,
     r:refersToIngredient pantry:if60eff8a60393100 ;
     r:role "主方案" ;
     r:usageEvidence "C5d8b57417180:4" ;
-    c:raw "木鱼花" .
+    c:raw "木鱼花" ;
+    c:signal "鱼" .
 
 c:C5d8b57417180u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -23327,11 +23201,12 @@ c:C631036ea376bu1 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C631036ea376bq1 ;
     r:isOptional false ;
-    r:refersToIngredient c:i4d33d0da414ffa360802f834 ;
+    r:refersToIngredient c:i31a19b2923315163bb7e6c7c ;
     r:role "主方案" ;
     r:usageEvidence "C631036ea376b:2" ;
-    c:raw "里脊火腿" ;
-    c:signal "肉" .
+    c:raw "猪外脊火腿" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:C631036ea376bu10 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -24973,10 +24848,10 @@ c:C6b360735b660u3 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C6b360735b660q3 ;
     r:isOptional false ;
-    r:refersToIngredient c:ib6575576a4277e45fb567ef1 ;
+    r:refersToIngredient c:ibf925bf92545686ed8363f89 ;
     r:role "主方案" ;
     r:usageEvidence "C6b360735b660:4" ;
-    c:raw "回锅肉调料" .
+    c:raw "三至四人装回锅肉调料" .
 
 c:C6b360735b660u4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -26177,7 +26052,8 @@ c:C6fc1c57f34c0s1 a r:CookingStep,
     r:stepEvidence "C6fc1c57f34c0:5" ;
     r:stepIndex 1 ;
     r:stepText "牛肩薄片切小块，在耐热盘摆成环状，葱斜切铺在牛肉上。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea0deb249a3edcdc4f33d .
 
 c:C6fc1c57f34c0u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -26703,6 +26579,155 @@ c:C756428805d4cu5 a r:IngredientUsage,
     r:role "主方案" ;
     r:usageEvidence "C756428805d4c:6" ;
     c:raw "香味调味膏" .
+
+c:C759ba21511bap a r:EquipmentPlan,
+        owl:NamedIndividual ;
+    r:compatible true ;
+    r:planComplete false ;
+    r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
+    r:requiresEquipment r:Tool67962637e95512 .
+
+c:C759ba21511baq1 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 250.0 ;
+    r:hasUnit c:e4fdc459aa8be8171c2cc ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "250g" .
+
+c:C759ba21511baq2 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 180.0 ;
+    r:hasUnit c:e4fdc459aa8be8171c2cc ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "180g" .
+
+c:C759ba21511baq3 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 8.0 ;
+    r:hasUnit c:e4fdc459aa8be8171c2cc ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "8g" .
+
+c:C759ba21511baq4 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1汤匙" .
+
+c:C759ba21511baq5 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1汤匙" .
+
+c:C759ba21511baq6 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 0.5 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "0.5汤匙" .
+
+c:C759ba21511baq7 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit r:UnitXd17c3d71d3b9fa ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1茶匙" .
+
+c:C759ba21511baq8 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1汤匙" .
+
+c:C759ba21511bas1 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:directlyPrecedes c:C759ba21511bas2 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C759ba21511bas2|摘要顺序1→2" ;
+    r:stepEvidence "C759ba21511ba:10" ;
+    r:stepIndex 1 ;
+    r:stepText "鸡腿肉切一口大小，另板将洗净的带皮藕纵分四瓣再切1.5厘米厚扇形片，浸水后沥干，蒜切粗末。" ;
+    r:usesMethod c:ea0deb249a3edcdc4f33d .
+
+c:C759ba21511bau1 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq1 ;
+    r:isOptional false ;
+    r:refersToIngredient c:i5248794192afcc6d7e8f631c ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:2" ;
+    c:raw "鸡腿肉" ;
+    c:signal "禽肉",
+        "肉",
+        "鸡肉" .
+
+c:C759ba21511bau2 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq2 ;
+    r:isOptional false ;
+    r:refersToIngredient pantry:i992beda3c634d8b4 ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:3" ;
+    c:raw "莲藕" ;
+    c:signal "蔬菜" .
+
+c:C759ba21511bau3 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq3 ;
+    r:isOptional false ;
+    r:refersToIngredient r:I06 ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:4" ;
+    c:raw "蒜" .
+
+c:C759ba21511bau4 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq4 ;
+    r:isOptional false ;
+    r:refersToIngredient r:I03 ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:5" ;
+    c:raw "水" .
+
+c:C759ba21511bau5 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq5 ;
+    r:isOptional false ;
+    r:refersToIngredient c:i85cda64015842b29016ba5d5 ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:6" ;
+    c:raw "蚝油" .
+
+c:C759ba21511bau6 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq6 ;
+    r:isOptional false ;
+    r:refersToIngredient c:ic43ffc8e528bf13fa8e645df ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:7" ;
+    c:raw "醋" .
+
+c:C759ba21511bau7 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq7 ;
+    r:isOptional false ;
+    r:refersToIngredient c:idcdbda6615232daff2002eda ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:8" ;
+    c:raw "酱油" .
+
+c:C759ba21511bau8 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:C759ba21511baq8 ;
+    r:isOptional false ;
+    r:refersToIngredient r:Newd8d52a697ccbda ;
+    r:role "主方案" ;
+    r:usageEvidence "C759ba21511ba:9" ;
+    c:raw "芝麻油" ;
+    c:signal "芝麻" .
 
 c:C76549d1543a7p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -27691,7 +27716,8 @@ c:C7b54274fd1e7s1 a r:CookingStep,
     r:stepEvidence "C7b54274fd1e7:10" ;
     r:stepIndex 1 ;
     r:stepText "茄子约270克，切长5厘米厚1厘米的条，平铺盘中。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea0deb249a3edcdc4f33d .
 
 c:C7b54274fd1e7u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -27869,7 +27895,7 @@ c:C7b90fa59d8c3s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C7b90fa59d8c3s2|摘要顺序1→2" ;
     r:stepEvidence "C7b90fa59d8c3:15" ;
     r:stepIndex 1 ;
-    r:stepText "豆腐切八份，里脊切5毫米丝，大葱斜切薄片，青椒切片，干辣椒切半。" ;
+    r:stepText "豆腐切八份，猪外脊先薄切再切5毫米宽的丝，大葱斜切薄片，青椒切片，干辣椒切半。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:C7b90fa59d8c3u1 a r:IngredientUsage,
@@ -27923,10 +27949,10 @@ c:C7b90fa59d8c3u2 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C7b90fa59d8c3q2 ;
     r:isOptional false ;
-    r:refersToIngredient c:i658d4475e7df15ddeaa42e77 ;
+    r:refersToIngredient pantry:ib165b45712ec789d ;
     r:role "主方案" ;
     r:usageEvidence "C7b90fa59d8c3:3" ;
-    c:raw "猪里脊片" ;
+    c:raw "猪外脊" ;
     c:signal "猪肉",
         "肉" .
 
@@ -27984,7 +28010,8 @@ c:C7b90fa59d8c3u8 a r:IngredientUsage,
     r:refersToIngredient c:i98265143d44e5967dc063c02 ;
     r:role "主方案" ;
     r:usageEvidence "C7b90fa59d8c3:9" ;
-    c:raw "鲣鱼高汤粉" .
+    c:raw "鲣鱼高汤粉" ;
+    c:signal "鱼" .
 
 c:C7b90fa59d8c3u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -28169,7 +28196,8 @@ c:C7fd27a3668f9s1 a r:CookingStep,
     r:stepEvidence "C7fd27a3668f9:8" ;
     r:stepIndex 1 ;
     r:stepText "中等大小西红柿切块，瘦肉切片汆水。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:ea0deb249a3edcdc4f33d,
+        c:ee74db858c54ae306edbb .
 
 c:C7fd27a3668f9u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -29286,10 +29314,10 @@ c:C898a4b9e9ed7u4 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C898a4b9e9ed7q4 ;
     r:isOptional false ;
-    r:refersToIngredient c:i68306270e0c15dd1248e2dfb ;
+    r:refersToIngredient c:i2a6a07a46ffcda6a723d0e1b ;
     r:role "主方案" ;
     r:usageEvidence "C898a4b9e9ed7:5" ;
-    c:raw "川式麻婆豆腐调料" .
+    c:raw "106.5克装川式麻婆豆腐调料" .
 
 c:C898a4b9e9ed7u5 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -29372,8 +29400,7 @@ c:C8c40892e78bes1 a r:CookingStep,
     r:stepEvidence "C8c40892e78be:10" ;
     r:stepIndex 1 ;
     r:stepText "低粉与泡打粉过筛，两种糖另混合过筛。" ;
-    r:usesMethod c:ea6d53684dc2887f01584,
-        c:ef9dfdbbfaef616c27618 .
+    r:usesMethod c:ebb5fb204ff2974c3cc0b .
 
 c:C8c40892e78beu1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -29881,7 +29908,8 @@ c:C903e59c4179ds1 a r:CookingStep,
     r:stepEvidence "C903e59c4179d:8" ;
     r:stepIndex 1 ;
     r:stepText "每块年糕切六份，沾水放耐热盘，600瓦加热40至50秒至熟软仍成形。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:e61f9ad2e13e98caf2d5e,
+        c:ea0deb249a3edcdc4f33d .
 
 c:C903e59c4179du1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -30109,8 +30137,7 @@ c:C906c7ab1bf40s1 a r:CookingStep,
     r:stepEvidence "C906c7ab1bf40:10" ;
     r:stepIndex 1 ;
     r:stepText "豆腐沥水切四份，金枪鱼沥油，凉拌用裙带菜按包装以饮用水泡开沥干。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:ea0deb249a3edcdc4f33d,
         c:ef9dfdbbfaef616c27618 .
 
 c:C906c7ab1bf40u1 a r:IngredientUsage,
@@ -31937,10 +31964,10 @@ c:C9ebaafc87f03u7 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:C9ebaafc87f03q7 ;
     r:isOptional false ;
-    r:refersToIngredient c:i26e31d135be455c6c12f31c2 ;
+    r:refersToIngredient c:i9f77dea097a5ba09c5b983f3 ;
     r:role "主方案" ;
     r:usageEvidence "C9ebaafc87f03:8" ;
-    c:raw "青椒肉丝调料" .
+    c:raw "三至四人装青椒肉丝调料" .
 
 c:C9ebaafc87f03u8 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -32763,7 +32790,7 @@ c:Ca27a50dda397s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ca27a50dda397s2|摘要顺序1→2" ;
     r:stepEvidence "Ca27a50dda397:11" ;
     r:stepIndex 1 ;
-    r:stepText "薄肉片切2厘米宽拌酒，韭菜切4厘米段。" ;
+    r:stepText "猪外脊薄切成3片共60克，再切2厘米宽拌酒，韭菜切4厘米段。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:ea0deb249a3edcdc4f33d .
 
@@ -32780,10 +32807,10 @@ c:Ca27a50dda397u2 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Ca27a50dda397q2 ;
     r:isOptional false ;
-    r:refersToIngredient c:i7957de1d348cfed7ba0728fe ;
+    r:refersToIngredient pantry:ib165b45712ec789d ;
     r:role "主方案" ;
     r:usageEvidence "Ca27a50dda397:3" ;
-    c:raw "猪里脊片" ;
+    c:raw "猪外脊" ;
     c:signal "猪肉",
         "肉" .
 
@@ -33034,7 +33061,8 @@ c:Ca6a6858de1d9s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ca6a6858de1d9s2|摘要顺序1→2" ;
     r:stepEvidence "Ca6a6858de1d9:9" ;
     r:stepIndex 1 ;
-    r:stepText "汤锅里用中火烧开1.5升水。" .
+    r:stepText "汤锅里用中火烧开1.5升水。" ;
+    r:usesMethod c:e3d6c8ef23be4f5e13703 .
 
 c:Ca6a6858de1d9u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -33200,7 +33228,7 @@ c:Ca84bf4ab9a96s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ca84bf4ab9a96s2|摘要顺序1→2" ;
     r:stepEvidence "Ca84bf4ab9a96:14" ;
     r:stepIndex 1 ;
-    r:stepText "鸡腿切六块，入耐热碗淋酒，松盖微波用膜，600瓦热2分钟，拌鸡汤粉松盖续热5分钟至中心全熟。" ;
+    r:stepText "鸡腿切六块，入耐热碗淋酒，松盖微波用膜，600瓦热2分钟，拌鸡汤粉松盖续热5分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认鸡肉最厚处中心全熟，未熟则续热并复查至熟透。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e61f9ad2e13e98caf2d5e,
         c:ea0deb249a3edcdc4f33d,
@@ -34748,10 +34776,10 @@ c:Cb4a6e7fe99f8u9 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cb4a6e7fe99f8q9 ;
     r:isOptional false ;
-    r:refersToIngredient c:ibf80cff18a916d4887244fff ;
+    r:refersToIngredient c:ib0e26e69f1909cd3b625d24f ;
     r:role "主方案" ;
     r:usageEvidence "Cb4a6e7fe99f8:10" ;
-    c:raw "麻婆茄子调料" .
+    c:raw "120克装麻婆茄子调料" .
 
 c:Cb807837bc28dp a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -35136,10 +35164,10 @@ c:Cb93352654a46u8 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cb93352654a46q8 ;
     r:isOptional false ;
-    r:refersToIngredient c:i174f874cd745d0ffa785a2d0 ;
+    r:refersToIngredient c:ic9239919d0c569eed08b2b6a ;
     r:role "主方案" ;
     r:usageEvidence "Cb93352654a46:9" ;
-    c:raw "回锅肉调料" .
+    c:raw "三至四人装回锅肉调料" .
 
 c:Cb93352654a46u9 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -35694,10 +35722,10 @@ c:Cc02a34e5e43eu5 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cc02a34e5e43eq5 ;
     r:isOptional false ;
-    r:refersToIngredient c:i4bae06a59c12169e109bbd77 ;
+    r:refersToIngredient c:i036fabcc40a65b69590f2e09 ;
     r:role "主方案" ;
     r:usageEvidence "Cc02a34e5e43e:6" ;
-    c:raw "干烧虾仁调料" .
+    c:raw "三至四人装干烧虾仁调料" .
 
 c:Cc02a34e5e43eu6 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -36628,8 +36656,7 @@ c:Cc725aed98486s1 a r:CookingStep,
     r:stepIndex 1 ;
     r:stepText "大葱切末，和芥末、酱油、味醂、调味粉与油拌匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea0deb249a3edcdc4f33d,
-        c:eb42b82b5fac73fb63036 .
+        c:ea0deb249a3edcdc4f33d .
 
 c:Cc725aed98486u1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -38339,8 +38366,9 @@ c:Cd1efc724a007s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd1efc724a007s2|摘要顺序1→2" ;
     r:stepEvidence "Cd1efc724a007:13" ;
     r:stepIndex 1 ;
-    r:stepText "淀粉用水调成芡汁，百合、双色椒和秋葵入沸水汆烫后捞出。" ;
+    r:stepText "菠萝去皮芯、彩椒去籽后切块，秋葵去蒂切段，百合分瓣，淀粉用水调成芡汁，百合、双色椒和秋葵入沸水汆烫后捞出。" ;
     r:usesMethod c:e1999e6dee4873eebc696,
+        c:ea0deb249a3edcdc4f33d,
         c:eb42b82b5fac73fb63036 .
 
 c:Cd1efc724a007u1 a r:IngredientUsage,
@@ -39571,18 +39599,19 @@ c:Cd72c7c98628ds1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd72c7c98628ds2|摘要顺序1→2" ;
     r:stepEvidence "Cd72c7c98628d:9" ;
     r:stepIndex 1 ;
-    r:stepText "里脊切块，辣白菜和韭菜切4至5厘米段。" ;
+    r:stepText "猪外脊切成稍大的一口块，辣白菜和韭菜切4至5厘米段。" ;
     r:usesMethod c:ea0deb249a3edcdc4f33d .
 
 c:Cd72c7c98628du1 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cd72c7c98628dq1 ;
     r:isOptional false ;
-    r:refersToIngredient pantry:i1794a5c0133cf7ef ;
+    r:refersToIngredient pantry:ib165b45712ec789d ;
     r:role "主方案" ;
     r:usageEvidence "Cd72c7c98628d:2" ;
-    c:raw "猪里脊" ;
-    c:signal "猪肉" .
+    c:raw "猪外脊" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cd72c7c98628du2 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -41253,7 +41282,8 @@ c:Ce2f1134b9a8es1 a r:CookingStep,
     r:stepEvidence "Ce2f1134b9a8e:10" ;
     r:stepIndex 1 ;
     r:stepText "烤箱预热至175℃，胡萝卜去皮擦干，抹2汤匙橄榄油与盐，烤20至30分钟至初软。" ;
-    r:usesMethod c:e968b7246844665912905 .
+    r:usesMethod c:e6fc0cf2669f1088da7a6,
+        c:e968b7246844665912905 .
 
 c:Ce2f1134b9a8eu1 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -41327,251 +41357,6 @@ c:Ce2f1134b9a8eu8 a r:IngredientUsage,
     r:role "主方案" ;
     r:usageEvidence "Ce2f1134b9a8e:9" ;
     c:raw "辣椒粉" .
-
-c:Ce3d5d65e1d38p a r:EquipmentPlan,
-        owl:NamedIndividual ;
-    r:compatible true ;
-    r:planComplete false ;
-    r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
-    r:requiresEquipment r:PotBoil .
-
-c:Ce3d5d65e1d38q1 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 300.0 ;
-    r:hasUnit c:e4fdc459aa8be8171c2cc ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "300g" .
-
-c:Ce3d5d65e1d38q10 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit r:Unit7 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "2汤匙" .
-
-c:Ce3d5d65e1d38q11 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 6.0 ;
-    r:hasUnit c:e4fdc459aa8be8171c2cc ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "6g" .
-
-c:Ce3d5d65e1d38q12 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 0.5 ;
-    r:hasUnit r:UnitXd17c3d71d3b9fa ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "0.5茶匙" .
-
-c:Ce3d5d65e1d38q13 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit r:Unit7 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "2汤匙" .
-
-c:Ce3d5d65e1d38q14 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 1.0 ;
-    r:hasUnit r:Unit7 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "1汤匙" .
-
-c:Ce3d5d65e1d38q2 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 200.0 ;
-    r:hasUnit c:e4fdc459aa8be8171c2cc ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "200g" .
-
-c:Ce3d5d65e1d38q3 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 50.0 ;
-    r:hasUnit c:e4fdc459aa8be8171c2cc ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "50g" .
-
-c:Ce3d5d65e1d38q4 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 50.0 ;
-    r:hasUnit c:e4fdc459aa8be8171c2cc ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "50g" .
-
-c:Ce3d5d65e1d38q5 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 0.5 ;
-    r:hasUnit c:ee38e5346e9fe3ce08082 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "0.5袋" .
-
-c:Ce3d5d65e1d38q6 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 3.0 ;
-    r:hasUnit c:ed02c4c6723bef551614d ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "3朵" .
-
-c:Ce3d5d65e1d38q7 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 1.0 ;
-    r:hasUnit r:UnitX36d89c8f512d8c ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "1块" .
-
-c:Ce3d5d65e1d38q8 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 1.0 ;
-    r:hasUnit c:e97082b8d401cc136ba3b ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "1日杯" .
-
-c:Ce3d5d65e1d38q9 a r:QuantitySpecification,
-        owl:NamedIndividual ;
-    r:amount 2.0 ;
-    r:hasUnit r:Unit7 ;
-    r:quantityKind "Exact" ;
-    r:rawQuantityText "2汤匙" .
-
-c:Ce3d5d65e1d38s1 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:Ce3d5d65e1d38s2 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce3d5d65e1d38s2|摘要顺序1→2" ;
-    r:stepEvidence "Ce3d5d65e1d38:16" ;
-    r:stepIndex 1 ;
-    r:stepText "牛肉和豆芽分别煮熟透，捞出装盘。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
-
-c:Ce3d5d65e1d38u1 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q1 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i3f8727f3ac2256e63311f398 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:2" ;
-    c:raw "瘦牛腿肉" ;
-    c:signal "牛肉",
-        "肉" .
-
-c:Ce3d5d65e1d38u10 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q10 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i9101a61ba1392becac4d272c ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:11" ;
-    c:raw "酱油" .
-
-c:Ce3d5d65e1d38u11 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q11 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i279e839f4e7a5b41b18a5648 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:12" ;
-    c:raw "帕露甜零卡代糖" .
-
-c:Ce3d5d65e1d38u12 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q12 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i59ae810dc60d9f3d17f06a1a ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:13" ;
-    c:raw "鸡汤粉" .
-
-c:Ce3d5d65e1d38u13 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q13 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I03 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:14" ;
-    c:raw "水" .
-
-c:Ce3d5d65e1d38u14 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q14 ;
-    r:isOptional false ;
-    r:refersToIngredient pantry:ic8230a1275e06b5b ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:15" ;
-    c:raw "马铃薯淀粉" .
-
-c:Ce3d5d65e1d38u2 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q2 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i1e7a818b208cc0473aa6aafc ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:3" ;
-    c:raw "豆芽" ;
-    c:signal "蔬菜" .
-
-c:Ce3d5d65e1d38u3 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q3 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i03c3254029dd261473c27136 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:4" ;
-    c:raw "蒜薹" ;
-    c:signal "蔬菜" .
-
-c:Ce3d5d65e1d38u4 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q4 ;
-    r:isOptional false ;
-    r:refersToIngredient r:Newdd1a68cb2c35fb ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:5" ;
-    c:raw "胡萝卜" ;
-    c:signal "蔬菜" .
-
-c:Ce3d5d65e1d38u5 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q5 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I44 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:6" ;
-    c:raw "金针菇" .
-
-c:Ce3d5d65e1d38u6 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q6 ;
-    r:isOptional false ;
-    r:refersToIngredient c:ife849d8c97805cd6c57c98ec ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:7" ;
-    c:raw "鲜香菇" .
-
-c:Ce3d5d65e1d38u7 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q7 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I17 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:8" ;
-    c:raw "姜" .
-
-c:Ce3d5d65e1d38u8 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q8 ;
-    r:isOptional false ;
-    r:refersToIngredient r:I03 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:9" ;
-    c:raw "水" .
-
-c:Ce3d5d65e1d38u9 a r:IngredientUsage,
-        owl:NamedIndividual ;
-    r:hasQuantity c:Ce3d5d65e1d38q9 ;
-    r:isOptional false ;
-    r:refersToIngredient c:i7412a5f8fdb0cdc8023b3dc9 ;
-    r:role "主方案" ;
-    r:usageEvidence "Ce3d5d65e1d38:10" ;
-    c:raw "蚝油" .
 
 c:Ce4dbdd5fb38bp a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -42169,7 +41954,7 @@ c:Ceb9028e5b781s1 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ceb9028e5b781s2|摘要顺序1→2" ;
     r:stepEvidence "Ceb9028e5b781:12" ;
     r:stepIndex 1 ;
-    r:stepText "鸡肉、白灵菇和香菇切丁，锅热放油，依次炒鸡丁、两种菇和芹菜，以盐和糖调味炒至全熟。" ;
+    r:stepText "芹菜切细，白灵菇、香菇切丁，鸡肉另板切丁，锅热放油，依次炒鸡丁、两种菇和芹菜，以盐和糖调味炒至全熟。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
         c:ea0deb249a3edcdc4f33d,
         c:eb42b82b5fac73fb63036 .
@@ -43169,11 +42954,12 @@ c:Cf330e9c5039bu2 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cf330e9c5039bq2 ;
     r:isOptional false ;
-    r:refersToIngredient c:i98510729f85939d07fd3aace ;
+    r:refersToIngredient c:i521c1d7b3fba1e3d6d09a006 ;
     r:role "主方案" ;
     r:usageEvidence "Cf330e9c5039b:3" ;
-    c:raw "即食里脊火腿" ;
-    c:signal "肉" .
+    c:raw "即食猪外脊火腿" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cf330e9c5039bu3 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -43780,6 +43566,121 @@ c:Cf578741bc57fu9 a r:IngredientUsage,
     r:role "主方案" ;
     r:usageEvidence "Cf578741bc57f:10" ;
     c:raw "糖" .
+
+c:Cf5b983e76062p a r:EquipmentPlan,
+        owl:NamedIndividual ;
+    r:compatible true ;
+    r:planComplete false ;
+    r:prerequisite "按主方案操作整理，设备及规格仍需核对" ;
+    r:requiresEquipment r:PotBoil .
+
+c:Cf5b983e76062q1 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 150.0 ;
+    r:hasUnit c:e4fdc459aa8be8171c2cc ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "150g" .
+
+c:Cf5b983e76062q2 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 100.0 ;
+    r:hasUnit c:e4fdc459aa8be8171c2cc ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "100g" .
+
+c:Cf5b983e76062q3 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit c:ea0d72b0eb2d2468901cb ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1个" .
+
+c:Cf5b983e76062q4 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit c:ea0d72b0eb2d2468901cb ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1个" .
+
+c:Cf5b983e76062q5 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 1.0 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "1汤匙" .
+
+c:Cf5b983e76062q6 a r:QuantitySpecification,
+        owl:NamedIndividual ;
+    r:amount 2.0 ;
+    r:hasUnit r:Unit7 ;
+    r:quantityKind "Exact" ;
+    r:rawQuantityText "2汤匙" .
+
+c:Cf5b983e76062s1 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:directlyPrecedes c:Cf5b983e76062s2 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cf5b983e76062s2|摘要顺序1→2" ;
+    r:stepEvidence "Cf5b983e76062:8" ;
+    r:stepIndex 1 ;
+    r:stepText "洗净西红柿，牛油果去皮核，两者分别切1厘米丁，各拌半汤匙油冷藏。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:ea0deb249a3edcdc4f33d,
+        c:ed1fd53eb6726b82107ab .
+
+c:Cf5b983e76062u1 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q1 ;
+    r:isOptional false ;
+    r:refersToIngredient c:ib84a825583f1302ef43e13ce ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:2" ;
+    c:raw "日式素面" .
+
+c:Cf5b983e76062u2 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q2 ;
+    r:isOptional false ;
+    r:refersToIngredient c:ia9eb93f3e55a09250a62742c ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:3" ;
+    c:raw "小虾仁" ;
+    c:signal "虾" .
+
+c:Cf5b983e76062u3 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q3 ;
+    r:isOptional false ;
+    r:refersToIngredient r:Tomato ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:4" ;
+    c:raw "西红柿" .
+
+c:Cf5b983e76062u4 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q4 ;
+    r:isOptional false ;
+    r:refersToIngredient pantry:i9717bc5985aa5f63 ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:5" ;
+    c:raw "牛油果" .
+
+c:Cf5b983e76062u5 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q5 ;
+    r:isOptional false ;
+    r:refersToIngredient c:i25e65c488015419f8badfb63 ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:6" ;
+    c:raw "鸡汤粉" .
+
+c:Cf5b983e76062u6 a r:IngredientUsage,
+        owl:NamedIndividual ;
+    r:hasQuantity c:Cf5b983e76062q6 ;
+    r:isOptional false ;
+    r:refersToIngredient pantry:if56331522fde6537 ;
+    r:role "主方案" ;
+    r:usageEvidence "Cf5b983e76062:7" ;
+    c:raw "特级初榨橄榄油" .
 
 c:Cf625c5d769c1p a r:EquipmentPlan,
         owl:NamedIndividual ;
@@ -44499,11 +44400,12 @@ c:Cfb6dc09c5e9fu3 a r:IngredientUsage,
         owl:NamedIndividual ;
     r:hasQuantity c:Cfb6dc09c5e9fq3 ;
     r:isOptional false ;
-    r:refersToIngredient c:i93dbd877dcf1498ea051af00 ;
+    r:refersToIngredient c:ie0b739498c281f279ca13bcc ;
     r:role "主方案" ;
     r:usageEvidence "Cfb6dc09c5e9f:4" ;
-    c:raw "即食里脊火腿" ;
-    c:signal "肉" .
+    c:raw "即食猪外脊火腿" ;
+    c:signal "猪肉",
+        "肉" .
 
 c:Cfb6dc09c5e9fu4 a r:IngredientUsage,
         owl:NamedIndividual ;
@@ -45264,11 +45166,6 @@ c:e0571506a12c00e23dc44 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "芝麻醋汁蒸鳕鱼杂蔬"@zh .
 
-c:e05fa5a30260961985b5f a r:Dish,
-        t:StirFry,
-        owl:NamedIndividual ;
-    rdfs:label "辣白菜豆芽炒猪里脊"@zh .
-
 c:e06202b447749159107e4 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "肉末豆芽煎蛋饼"@zh .
@@ -45287,10 +45184,6 @@ c:e0e8ad830228644267383 a r:Dish,
         t:SoupDish,
         owl:NamedIndividual ;
     rdfs:label "西兰花土豆奶汤"@zh .
-
-c:e0f1c31737dd729de3328 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "炸"@zh .
 
 c:e0ff64762751d61199fb4 a r:Dish,
         t:DryNoodles,
@@ -45410,6 +45303,11 @@ c:e242c62ecf8b1dfe1e59e a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "葱香鸡胸烩豆腐豆芽"@zh .
 
+c:e24912dc8313f79d36699 a r:Dish,
+        t:DryNoodles,
+        owl:NamedIndividual ;
+    rdfs:label "韭菜豆芽猪外脊焖面"@zh .
+
 c:e2564bc87715c8b21e833 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "芝麻金枪鱼拌胡萝卜"@zh .
@@ -45465,6 +45363,11 @@ c:e2bef5a2b7522268be64a a r:Dish,
 c:e2e97dfb95ccc0bdb9702 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "擦丝器"@zh .
+
+c:e2f948b4cc17faefbb339 a r:Dish,
+        t:StirFry,
+        owl:NamedIndividual ;
+    rdfs:label "芝麻辣炒厚炸豆腐猪外脊丝"@zh .
 
 c:e2fc8bf418504a0a56936 a r:Dish,
         t:StirFry,
@@ -45611,6 +45514,11 @@ c:e4ef974897fea900e6795 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "麻婆茄子豆芽煎面"@zh .
 
+c:e5070e6151ef655bc9306 a r:Dish,
+        t:StirFry,
+        owl:NamedIndividual ;
+    rdfs:label "韭菜豆芽炒猪外脊丝"@zh .
+
 c:e516e66f9b41fe266c1c5 a r:Dish,
         t:StirFry,
         owl:NamedIndividual ;
@@ -45748,11 +45656,6 @@ c:e6fc1d2ab98938e71f851 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "双菇牛油果鲜虾温沙拉"@zh .
 
-c:e6fcb68a6303ed4784c89 a r:Dish,
-        t:RiceDish,
-        owl:NamedIndividual ;
-    rdfs:label "芋头鲜虾红米煲仔饭"@zh .
-
 c:e716be5259dbfb38c23cf a r:Dish,
         t:ColdDish,
         owl:NamedIndividual ;
@@ -45768,9 +45671,9 @@ c:e7508972c8a7118d86be6 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "姜丝鲜贝粥"@zh .
 
-c:e79efa7a7b151c5b33407 a r:CookingMethod,
+c:e76e2404d1a4a797de0ad a r:Equipment,
         owl:NamedIndividual ;
-    rdfs:label "收汁"@zh .
+    rdfs:label "砂锅"@zh .
 
 c:e7b624b3ec309a5c18a85 a r:Dish,
         owl:NamedIndividual ;
@@ -45798,6 +45701,11 @@ c:e80197b8198ad89f57d69 a r:Dish,
         t:StirFry,
         owl:NamedIndividual ;
     rdfs:label "酱炒白瓜红椒"@zh .
+
+c:e8185d1fb3894dc8b676e a r:Dish,
+        t:StirFry,
+        owl:NamedIndividual ;
+    rdfs:label "蚝油醋香莲藕炒鸡腿"@zh .
 
 c:e82955a112b32f5fc574e a r:Dish,
         owl:NamedIndividual ;
@@ -45916,6 +45824,10 @@ c:e96b90567bdebecbe8a35 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "双菇蚝油牛肉汤饭"@zh .
 
+c:e9708f69b78d046de090d a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "隔水加热"@zh .
+
 c:e9715b614e1c61a94d4cd a r:Dish,
         t:Congee,
         owl:NamedIndividual ;
@@ -45979,11 +45891,6 @@ c:ea0d39808eb4299f26a25 a r:Dish,
 c:ea133112a90d05e3a399d a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "海鲜酱烤芦笋"@zh .
-
-c:ea20c178bb40af421cfd2 a r:Dish,
-        t:StirFry,
-        owl:NamedIndividual ;
-    rdfs:label "芝麻辣炒厚炸豆腐里脊丝"@zh .
 
 c:ea28ccbd203ae340d4d4d a r:Dish,
         t:DryNoodles,
@@ -46093,6 +46000,11 @@ c:eb6ae1b2550bc57fddd8d a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "腰果西芹炒虾仁"@zh .
 
+c:eb887911fe58853649e82 a r:Dish,
+        t:StirFry,
+        owl:NamedIndividual ;
+    rdfs:label "辣白菜豆芽炒猪外脊"@zh .
+
 c:eb8c295c2228db27f3394 a r:Dish,
         t:StirFry,
         owl:NamedIndividual ;
@@ -46102,15 +46014,14 @@ c:eb8e96303f36813b7eb05 a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "蒜辣土豆条烧牛肉"@zh .
 
-c:eb9e2759c4e52dc175960 a r:Dish,
-        t:DryNoodles,
-        owl:NamedIndividual ;
-    rdfs:label "韭菜豆芽里脊焖面"@zh .
-
 c:ebb576f41422fcb64d91b a r:Dish,
         t:DryNoodles,
         owl:NamedIndividual ;
     rdfs:label "猪肉鸡蛋炒素面"@zh .
+
+c:ebb5fb204ff2974c3cc0b a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "过筛"@zh .
 
 c:ebbcb64f4bd8746c49343 a r:Dish,
         t:StirFry,
@@ -46145,11 +46056,6 @@ c:ec667736b6529404f0f7c a r:Dish,
         t:StirFry,
         owl:NamedIndividual ;
     rdfs:label "豆瓣包菜炒豆腐肉片"@zh .
-
-c:ec6d4f19483af89ba5b56 a r:Dish,
-        t:StirFry,
-        owl:NamedIndividual ;
-    rdfs:label "韭菜豆芽炒里脊丝"@zh .
 
 c:ec6e32153f5a134d5286b a r:Equipment,
         owl:NamedIndividual ;
@@ -46191,6 +46097,11 @@ c:eca955250ee0fc3dbf3dc a r:Equipment,
 c:ecb00d5b9d8ec06421d2b a r:Dish,
         owl:NamedIndividual ;
     rdfs:label "鸡翅根水菜豆腐锅"@zh .
+
+c:ecb728149b930efb6d3e9 a r:Dish,
+        t:DryNoodles,
+        owl:NamedIndividual ;
+    rdfs:label "鲜虾牛油果凉素面"@zh .
 
 c:ecc0a2d8519818f3c66ed a r:Dish,
         t:ColdDish,
@@ -46247,10 +46158,6 @@ c:ed7d975a9fc4238f4251e a r:Dish,
         t:StirFry,
         owl:NamedIndividual ;
     rdfs:label "蒜香生抽炒平菇"@zh .
-
-c:ed88810b904afd6d3943e a r:Dish,
-        owl:NamedIndividual ;
-    rdfs:label "蒜薹双菇浇汁牛肉豆芽"@zh .
 
 c:ed97855407011eaa3c78a a r:Dish,
         t:SoupDish,
@@ -46485,28 +46392,16 @@ c:i02392af53d4bdd16f63874bfa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i031afb1be7d9222377813022 a r:CompoundIngredient,
+c:i036fabcc40a65b69590f2e09 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
-    rdfs:label "麻婆茄子调料"@zh ;
+    rdfs:label "三至四人装干烧虾仁调料"@zh ;
     r:componentBasis "依制品而异，配方未核" ;
     r:componentListComplete false ;
-    r:hasAssessment c:i031afb1be7d9222377813022a ;
+    r:hasAssessment c:i036fabcc40a65b69590f2e09a ;
     r:originStatus "unknown" .
 
-c:i031afb1be7d9222377813022a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i03c3254029dd261473c27136 a r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "蒜薹"@zh ;
-    r:hasAssessment c:i03c3254029dd261473c27136a ;
-    r:originStatus "unknown" .
-
-c:i03c3254029dd261473c27136a a r:Assessment,
+c:i036fabcc40a65b69590f2e09a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -47223,21 +47118,6 @@ c:i1633536f39b123bf0633c2b3a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i174f874cd745d0ffa785a2d0 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "回锅肉调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i174f874cd745d0ffa785a2d0a ;
-    r:originStatus "unknown" .
-
-c:i174f874cd745d0ffa785a2d0a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i18880bc86dbf90faeef82cfa a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -47504,18 +47384,6 @@ c:i1e477b63a246a66f64787b5d a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:i1e477b63a246a66f64787b5da a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i1e7a818b208cc0473aa6aafc a r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "豆芽"@zh ;
-    r:hasAssessment c:i1e7a818b208cc0473aa6aafca ;
-    r:originStatus "unknown" .
-
-c:i1e7a818b208cc0473aa6aafca a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -47825,16 +47693,16 @@ c:i25a298d27ad43acc4c127aefa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i25a5f65e685987b564124085 a r:CompoundIngredient,
+c:i25e65c488015419f8badfb63 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
-    rdfs:label "八宝菜调料"@zh ;
+    rdfs:label "鸡汤粉"@zh ;
     r:componentBasis "依制品而异，配方未核" ;
     r:componentListComplete false ;
-    r:hasAssessment c:i25a5f65e685987b564124085a ;
+    r:hasAssessment c:i25e65c488015419f8badfb63a ;
     r:originStatus "unknown" .
 
-c:i25a5f65e685987b564124085a a r:Assessment,
+c:i25e65c488015419f8badfb63a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -47851,21 +47719,6 @@ c:i269c98c338107c2c16983ee4 a r:CompoundIngredient,
     pantry:alignedIngredient pantry:i770611399645f076 .
 
 c:i269c98c338107c2c16983ee4a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i26e31d135be455c6c12f31c2 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "青椒肉丝调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i26e31d135be455c6c12f31c2a ;
-    r:originStatus "unknown" .
-
-c:i26e31d135be455c6c12f31c2a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -47922,21 +47775,6 @@ c:i277a209565625e0ffb1b6dd1 a r:CompoundIngredient,
     pantry:alignedIngredient pantry:i5473923de50d2e1e .
 
 c:i277a209565625e0ffb1b6dd1a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i279e839f4e7a5b41b18a5648 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "帕露甜零卡代糖"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i279e839f4e7a5b41b18a5648a ;
-    r:originStatus "unknown" .
-
-c:i279e839f4e7a5b41b18a5648a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -48021,6 +47859,36 @@ c:i298d10bba4ade47a5fb8ae1a a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i298d10bba4ade47a5fb8ae1aa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i29abcbde3c7447eff1c6e96e a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "100克装四川香味炒肉调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i29abcbde3c7447eff1c6e96ea ;
+    r:originStatus "unknown" .
+
+c:i29abcbde3c7447eff1c6e96ea a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i2a6a07a46ffcda6a723d0e1b a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "106.5克装川式麻婆豆腐调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i2a6a07a46ffcda6a723d0e1ba ;
+    r:originStatus "unknown" .
+
+c:i2a6a07a46ffcda6a723d0e1ba a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -48359,6 +48227,21 @@ c:i313cbd06529d2acf08ee6b28 a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i313cbd06529d2acf08ee6b28a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i31a19b2923315163bb7e6c7c a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "猪外脊火腿"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i31a19b2923315163bb7e6c7ca ;
+    r:originStatus "unknown" .
+
+c:i31a19b2923315163bb7e6c7ca a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -49133,19 +49016,6 @@ c:i3f1a151e1d7d3987d1a47e8fa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i3f8727f3ac2256e63311f398 a r:Ingredient,
-        t:Beef,
-        owl:NamedIndividual ;
-    rdfs:label "瘦牛腿肉"@zh ;
-    r:hasAssessment c:i3f8727f3ac2256e63311f398a ;
-    r:originStatus "unknown" .
-
-c:i3f8727f3ac2256e63311f398a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i3f9d266dd9f87dc1c175e0d8 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -49346,18 +49216,6 @@ c:i4163654d05bfb8b67a2f22a1 a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i4163654d05bfb8b67a2f22a1a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i4167607c90edb05970b59e2b a r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "玉米粒"@zh ;
-    r:hasAssessment c:i4167607c90edb05970b59e2ba ;
-    r:originStatus "unknown" .
-
-c:i4167607c90edb05970b59e2ba a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -49922,21 +49780,6 @@ c:i4b84bce878dddca241348450a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i4bae06a59c12169e109bbd77 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "干烧虾仁调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i4bae06a59c12169e109bbd77a ;
-    r:originStatus "unknown" .
-
-c:i4bae06a59c12169e109bbd77a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i4c3fe4b582daf086981e24ea a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -49993,21 +49836,6 @@ c:i4d08efa83e286db4bbd03eb7 a r:CompoundIngredient,
     pantry:alignedIngredient pantry:ia25a51ac9e631f5e .
 
 c:i4d08efa83e286db4bbd03eb7a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i4d33d0da414ffa360802f834 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "里脊火腿"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i4d33d0da414ffa360802f834a ;
-    r:originStatus "unknown" .
-
-c:i4d33d0da414ffa360802f834a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -50249,18 +50077,6 @@ c:i515e4d250bb8a34c48d919bca a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i51da63c0cfdffbf2d69b4db6 a r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "干香菇"@zh ;
-    r:hasAssessment c:i51da63c0cfdffbf2d69b4db6a ;
-    r:originStatus "unknown" .
-
-c:i51da63c0cfdffbf2d69b4db6a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i51f061f1f67f477eb66e8a50 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -50286,6 +50102,34 @@ c:i51fa2c32168e6135d0824c09 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:i51fa2c32168e6135d0824c09a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i521c1d7b3fba1e3d6d09a006 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "即食猪外脊火腿"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i521c1d7b3fba1e3d6d09a006a ;
+    r:originStatus "unknown" .
+
+c:i521c1d7b3fba1e3d6d09a006a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i5248794192afcc6d7e8f631c a r:Ingredient,
+        t:Poultry,
+        owl:NamedIndividual ;
+    rdfs:label "鸡腿肉"@zh ;
+    r:hasAssessment c:i5248794192afcc6d7e8f631ca ;
+    r:originStatus "unknown" .
+
+c:i5248794192afcc6d7e8f631ca a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -50351,21 +50195,6 @@ c:i5316497bbf3d4b124fb5ccbfa a r:Assessment,
     r:target "composition" .
 
 c:i5374165f85d8a9faa459d040a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i5388cb3094172f03ca37a4d4 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "青椒肉丝调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i5388cb3094172f03ca37a4d4a ;
-    r:originStatus "unknown" .
-
-c:i5388cb3094172f03ca37a4d4a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -50700,21 +50529,6 @@ c:i5981ea0a96cc8b48f116fcc5 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:i5981ea0a96cc8b48f116fcc5a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i59ae810dc60d9f3d17f06a1a a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "鸡汤粉"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i59ae810dc60d9f3d17f06a1aa ;
-    r:originStatus "unknown" .
-
-c:i59ae810dc60d9f3d17f06a1aa a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -51246,19 +51060,6 @@ c:i65824523da15017c09f859f7a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i658d4475e7df15ddeaa42e77 a r:Ingredient,
-        t:Pork,
-        owl:NamedIndividual ;
-    rdfs:label "猪里脊片"@zh ;
-    r:hasAssessment c:i658d4475e7df15ddeaa42e77a ;
-    r:originStatus "unknown" .
-
-c:i658d4475e7df15ddeaa42e77a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i65af74d0e1103fb4aeb48bbf a r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "罐装玉米粒"@zh ;
@@ -51266,6 +51067,21 @@ c:i65af74d0e1103fb4aeb48bbf a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i65af74d0e1103fb4aeb48bbfa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i65d10fea1221116cce2cb562 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "两人装青椒肉丝调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i65d10fea1221116cce2cb562a ;
+    r:originStatus "unknown" .
+
+c:i65d10fea1221116cce2cb562a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -51395,21 +51211,6 @@ c:i67bfd363ca19d1af918196aaa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i68306270e0c15dd1248e2dfb a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "川式麻婆豆腐调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i68306270e0c15dd1248e2dfba ;
-    r:originStatus "unknown" .
-
-c:i68306270e0c15dd1248e2dfba a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i683275123b57f189a0a3d3bb a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -51433,21 +51234,6 @@ c:i68806b5b384d566728ed013e a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i68806b5b384d566728ed013ea a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i68be71586cbef3dd9e9b2c94 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "青椒肉丝调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i68be71586cbef3dd9e9b2c94a ;
-    r:originStatus "unknown" .
-
-c:i68be71586cbef3dd9e9b2c94a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -51979,22 +51765,6 @@ c:i7349c16d7891ee34e0f00fc0a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i7412a5f8fdb0cdc8023b3dc9 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "蚝油"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i7412a5f8fdb0cdc8023b3dc9a ;
-    r:originStatus "unknown" ;
-    pantry:alignedIngredient pantry:ia635248359cf171f .
-
-c:i7412a5f8fdb0cdc8023b3dc9a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i75684dfb06ddc1d20a650b1c a r:Ingredient,
         t:Vegetable,
         owl:NamedIndividual ;
@@ -52291,19 +52061,6 @@ c:i79561b60377af618b8572ff9 a r:Ingredient,
     r:originStatus "unknown" .
 
 c:i79561b60377af618b8572ff9a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i7957de1d348cfed7ba0728fe a r:Ingredient,
-        t:Pork,
-        owl:NamedIndividual ;
-    rdfs:label "猪里脊片"@zh ;
-    r:hasAssessment c:i7957de1d348cfed7ba0728fea ;
-    r:originStatus "unknown" .
-
-c:i7957de1d348cfed7ba0728fea a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -52781,6 +52538,22 @@ c:i857648b56ad812071b9bc2a8 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:i857648b56ad812071b9bc2a8a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:i85cda64015842b29016ba5d5 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "蚝油"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i85cda64015842b29016ba5d5a ;
+    r:originStatus "unknown" ;
+    pantry:alignedIngredient pantry:ia635248359cf171f .
+
+c:i85cda64015842b29016ba5d5a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -53296,22 +53069,6 @@ c:i90f8b8e81ac42f21da00c416a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i9101a61ba1392becac4d272c a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "酱油"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i9101a61ba1392becac4d272ca ;
-    r:originStatus "unknown" ;
-    pantry:alignedIngredient pantry:i201e34e92d8837a8 .
-
-c:i9101a61ba1392becac4d272ca a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i913da407208b86b576952883 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -53579,21 +53336,6 @@ c:i93d67a6742fac6bd2e9065e3a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:i93dbd877dcf1498ea051af00 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "即食里脊火腿"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i93dbd877dcf1498ea051af00a ;
-    r:originStatus "unknown" .
-
-c:i93dbd877dcf1498ea051af00a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:i94821cccf189b5afb68ed670 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -53813,21 +53555,6 @@ c:i984efbc33f920a0c3aba3369 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:i984efbc33f920a0c3aba3369a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:i98510729f85939d07fd3aace a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "即食里脊火腿"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:i98510729f85939d07fd3aacea ;
-    r:originStatus "unknown" .
-
-c:i98510729f85939d07fd3aacea a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -54289,6 +54016,21 @@ c:i9f69204e3104c36c0676a839a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:i9f77dea097a5ba09c5b983f3 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "三至四人装青椒肉丝调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:i9f77dea097a5ba09c5b983f3a ;
+    r:originStatus "unknown" .
+
+c:i9f77dea097a5ba09c5b983f3a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:i9f9496b6a5abf7e775c7a8f0 a r:Ingredient,
         t:Poultry,
         owl:NamedIndividual ;
@@ -54720,6 +54462,21 @@ c:ia6c2bf8b6ab5422eb8536550a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ia6f4a8ec360f92024968dcc6 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "100克装青椒肉丝调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ia6f4a8ec360f92024968dcc6a ;
+    r:originStatus "unknown" .
+
+c:ia6f4a8ec360f92024968dcc6a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ia76662679002a369ad8d642f a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -54869,16 +54626,14 @@ c:ia9923288582eb49edbe37a61a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ia9adf154ee7f715911af8dee a r:CompoundIngredient,
-        r:Ingredient,
+c:ia9eb93f3e55a09250a62742c a r:Ingredient,
+        t:Shrimp,
         owl:NamedIndividual ;
-    rdfs:label "里脊火腿"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:ia9adf154ee7f715911af8deea ;
+    rdfs:label "小虾仁"@zh ;
+    r:hasAssessment c:ia9eb93f3e55a09250a62742ca ;
     r:originStatus "unknown" .
 
-c:ia9adf154ee7f715911af8deea a r:Assessment,
+c:ia9eb93f3e55a09250a62742ca a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -55169,6 +54924,21 @@ c:ib0cf6d740abc6312f3c3f101a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ib0e26e69f1909cd3b625d24f a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "120克装麻婆茄子调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ib0e26e69f1909cd3b625d24fa ;
+    r:originStatus "unknown" .
+
+c:ib0e26e69f1909cd3b625d24fa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ib117c7212bab3ae878c22d45 a r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "豆芽"@zh ;
@@ -55326,21 +55096,6 @@ c:ib501b9c83e8497b9aa317bd0a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ib512391d6ecb3ea848ce07b9 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "青椒肉丝调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:ib512391d6ecb3ea848ce07b9a ;
-    r:originStatus "unknown" .
-
-c:ib512391d6ecb3ea848ce07b9a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:ib5207d5dabba56e53cbe7d2e a r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "沙拉嫩叶"@zh ;
@@ -55407,21 +55162,6 @@ c:ib64476f453a4d29795726c3c a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:ib64476f453a4d29795726c3ca a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:ib6575576a4277e45fb567ef1 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "回锅肉调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:ib6575576a4277e45fb567ef1a ;
-    r:originStatus "unknown" .
-
-c:ib6575576a4277e45fb567ef1a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -55557,6 +55297,21 @@ c:ib81831b3ca75c868b4434bcaa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ib84a825583f1302ef43e13ce a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "日式素面"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ib84a825583f1302ef43e13cea ;
+    r:originStatus "unknown" .
+
+c:ib84a825583f1302ef43e13cea a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ib854aee3b36380a62e8c0b04 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -55567,6 +55322,21 @@ c:ib854aee3b36380a62e8c0b04 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:ib854aee3b36380a62e8c0b04a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:ib8ebe4a398c6be1b6666c038 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "猪外脊火腿"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ib8ebe4a398c6be1b6666c038a ;
+    r:originStatus "unknown" .
+
+c:ib8ebe4a398c6be1b6666c038a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -55865,16 +55635,16 @@ c:ibf4367d8d8dd27435034acb3a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ibf80cff18a916d4887244fff a r:CompoundIngredient,
+c:ibf925bf92545686ed8363f89 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
-    rdfs:label "麻婆茄子调料"@zh ;
+    rdfs:label "三至四人装回锅肉调料"@zh ;
     r:componentBasis "依制品而异，配方未核" ;
     r:componentListComplete false ;
-    r:hasAssessment c:ibf80cff18a916d4887244fffa ;
+    r:hasAssessment c:ibf925bf92545686ed8363f89a ;
     r:originStatus "unknown" .
 
-c:ibf80cff18a916d4887244fffa a r:Assessment,
+c:ibf925bf92545686ed8363f89a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -55941,19 +55711,6 @@ c:ic0be76cd55fbcecc7498a328 a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:ic0be76cd55fbcecc7498a328a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:ic105d6009e579dc0f9506e16 a r:Ingredient,
-        t:Pork,
-        owl:NamedIndividual ;
-    rdfs:label "猪里脊片"@zh ;
-    r:hasAssessment c:ic105d6009e579dc0f9506e16a ;
-    r:originStatus "unknown" .
-
-c:ic105d6009e579dc0f9506e16a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -56076,6 +55833,22 @@ c:ic3c417e8cbb022c58057a1aa a r:CompoundIngredient,
     pantry:alignedIngredient pantry:ia635248359cf171f .
 
 c:ic3c417e8cbb022c58057a1aaa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:ic43ffc8e528bf13fa8e645df a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "醋"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ic43ffc8e528bf13fa8e645dfa ;
+    r:originStatus "unknown" ;
+    pantry:alignedIngredient pantry:iec0f35c565d35eef .
+
+c:ic43ffc8e528bf13fa8e645dfa a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -56286,6 +56059,21 @@ c:ic91c86fe8cd978bb7dfa97b0a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ic9239919d0c569eed08b2b6a a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "三至四人装回锅肉调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ic9239919d0c569eed08b2b6aa ;
+    r:originStatus "unknown" .
+
+c:ic9239919d0c569eed08b2b6aa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ic97956a98345fb324c2ecee3 a r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "长黄瓜"@zh ;
@@ -56442,21 +56230,6 @@ c:icc8366103bc6b045e8e1c605 a r:Ingredient,
     r:originStatus "unknown" .
 
 c:icc8366103bc6b045e8e1c605a a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:icdc106de5e5f660ad45adfe4 a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "里脊火腿"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:icdc106de5e5f660ad45adfe4a ;
-    r:originStatus "unknown" .
-
-c:icdc106de5e5f660ad45adfe4a a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -56673,6 +56446,21 @@ c:id1abd6d086c8e84c32d91bcf a r:CompoundIngredient,
     pantry:alignedIngredient pantry:i201e34e92d8837a8 .
 
 c:id1abd6d086c8e84c32d91bcfa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
+c:id1ec73cdd3bb7f906f69fa1f a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "猪外脊火腿"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:id1ec73cdd3bb7f906f69fa1fa ;
+    r:originStatus "unknown" .
+
+c:id1ec73cdd3bb7f906f69fa1fa a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -57031,6 +56819,21 @@ c:id7e201c7856265d23b601d76a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:id7ebf96eb47cd15d43d7f08d a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "两人装青椒肉丝调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:id7ebf96eb47cd15d43d7f08da ;
+    r:originStatus "unknown" .
+
+c:id7ebf96eb47cd15d43d7f08da a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:id8893dcdd174a7de5d9e98a1 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -57223,6 +57026,22 @@ c:idc4b1b8b098f64f47d90e9efa a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:idcdbda6615232daff2002eda a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "酱油"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:idcdbda6615232daff2002edaa ;
+    r:originStatus "unknown" ;
+    pantry:alignedIngredient pantry:i201e34e92d8837a8 .
+
+c:idcdbda6615232daff2002edaa a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:idd4ee3f15851407574a6c892 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -57401,6 +57220,21 @@ c:ie02d875d3a642992708b9d19a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ie0b739498c281f279ca13bcc a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "即食猪外脊火腿"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ie0b739498c281f279ca13bcca ;
+    r:originStatus "unknown" .
+
+c:ie0b739498c281f279ca13bcca a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ie0deae50b2a1a0ae32002752 a r:Ingredient,
         owl:NamedIndividual ;
     rdfs:label "色拉油"@zh ;
@@ -57558,6 +57392,21 @@ c:ie3c85ef56b1ac7b2d9028588a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ie42f350b8d4d6dee1dc0f350 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "140克装八宝菜调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ie42f350b8d4d6dee1dc0f350a ;
+    r:originStatus "unknown" .
+
+c:ie42f350b8d4d6dee1dc0f350a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ie459395cf8a289cf93fcb3a8 a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -57645,6 +57494,21 @@ c:ie67c2b64519fc0ab6ae8c457a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
+c:ie6a11a3bb114c464fec618d7 a r:CompoundIngredient,
+        r:Ingredient,
+        owl:NamedIndividual ;
+    rdfs:label "三至四人装麻婆茄子调料"@zh ;
+    r:componentBasis "依制品而异，配方未核" ;
+    r:componentListComplete false ;
+    r:hasAssessment c:ie6a11a3bb114c464fec618d7a ;
+    r:originStatus "unknown" .
+
+c:ie6a11a3bb114c464fec618d7a a r:Assessment,
+        owl:NamedIndividual ;
+    r:basis "原料及加工成分未核全" ;
+    r:status "unknown" ;
+    r:target "composition" .
+
 c:ie6f7c609be4bf41994b70d7e a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -57671,21 +57535,6 @@ c:ie7e9a4f6f929ed50febd397a a r:CompoundIngredient,
     r:originStatus "unknown" .
 
 c:ie7e9a4f6f929ed50febd397aa a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
-c:ie8a026ff733e1d5f1ec84bac a r:CompoundIngredient,
-        r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "四川香味炒肉调料"@zh ;
-    r:componentBasis "依制品而异，配方未核" ;
-    r:componentListComplete false ;
-    r:hasAssessment c:ie8a026ff733e1d5f1ec84baca ;
-    r:originStatus "unknown" .
-
-c:ie8a026ff733e1d5f1ec84baca a r:Assessment,
         owl:NamedIndividual ;
     r:basis "原料及加工成分未核全" ;
     r:status "unknown" ;
@@ -58958,18 +58807,6 @@ c:ife71acfa76134571848f3904a a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-c:ife849d8c97805cd6c57c98ec a r:Ingredient,
-        owl:NamedIndividual ;
-    rdfs:label "鲜香菇"@zh ;
-    r:hasAssessment c:ife849d8c97805cd6c57c98eca ;
-    r:originStatus "unknown" .
-
-c:ife849d8c97805cd6c57c98eca a r:Assessment,
-        owl:NamedIndividual ;
-    r:basis "原料及加工成分未核全" ;
-    r:status "unknown" ;
-    r:target "composition" .
-
 c:ifeca993e35b2345a455ba6de a r:CompoundIngredient,
         r:Ingredient,
         owl:NamedIndividual ;
@@ -59067,8 +58904,6 @@ c:iffe31c22d7b8cb2eca2b3e3da a r:Assessment,
     r:status "unknown" ;
     r:target "composition" .
 
-pantry:i1794a5c0133cf7ef a t:Pork .
-
 pantry:i3e161eaf2f23da30 a t:Pork .
 
 pantry:i7e32ee51859b6825 a t:Shellfish .
@@ -59098,8 +58933,7 @@ c:C00079b72565fs3 a r:CookingStep,
     r:stepEvidence "C00079b72565f:12" ;
     r:stepIndex 3 ;
     r:stepText "素面按包装煮熟，用冷饮用水漂洗沥干装碗，放拌菜浇面汁。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea889ecf5622a8a816aad,
+    r:usesMethod c:ea889ecf5622a8a816aad,
         c:ef2654d82269cf3261315 .
 
 c:C00119d721df5s2 a r:CookingStep,
@@ -59168,12 +59002,20 @@ c:C033b22741868s3 a r:CookingStep,
 
 c:C033b22741868s4 a r:CookingStep,
         owl:NamedIndividual ;
+    r:directlyPrecedes c:C033b22741868s5 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C033b22741868s5|摘要顺序4→5" ;
     r:stepEvidence "C033b22741868:15" ;
     r:stepIndex 4 ;
-    r:stepText "水菜打底盛入拌好的柿子豆腐，旁配酱油、醋、糖、芝麻油与豆瓣酱调的汁。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea6d53684dc2887f01584,
-        c:eb42b82b5fac73fb63036 .
+    r:stepText "酱油、醋、糖、芝麻油与豆瓣酱调匀。" ;
+    r:usesMethod c:eb42b82b5fac73fb63036 .
+
+c:C033b22741868s5 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:stepEvidence "C033b22741868:16" ;
+    r:stepIndex 5 ;
+    r:stepText "水菜铺底盛入柿子豆腐，酱汁另配，吃时按口味淋入。" ;
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:edb50bd14192afc08d3f2 .
 
 c:C035cab247c11s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59192,7 +59034,8 @@ c:C035cab247c11s3 a r:CookingStep,
     r:stepEvidence "C035cab247c11:22" ;
     r:stepIndex 3 ;
     r:stepText "中大火热1汤匙油，虾铺开煎约1分钟，翻面煎至两面微黄熟透盛起。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:eb4b548bfe1be59a5905c .
 
 c:C035cab247c11s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59244,15 +59087,16 @@ c:C063d73020f35s2 a r:CookingStep,
     r:stepEvidence "C063d73020f35:8" ;
     r:stepIndex 2 ;
     r:stepText "耐热碗铺卷心菜、豆芽、鱼块，挤上调味膏，撒姜丝。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea1eedbbdafdac842b3f7 .
 
 c:C063d73020f35s3 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C063d73020f35:9" ;
     r:stepIndex 3 ;
-    r:stepText "盖微波用膜，600瓦加热6分钟，翻匀确认鱼和豆芽完全熟透。" ;
-    r:usesMethod c:e61f9ad2e13e98caf2d5e .
+    r:stepText "盖微波用膜，600瓦加热6分钟，加热时按设备条件转动或翻拌，结束后按说明静置，翻匀确认鱼最厚处和豆芽完全熟透，未熟则续热并复查至熟透。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e .
 
 c:C068ed8fe36e0s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59278,7 +59122,8 @@ c:C068ed8fe36e0s4 a r:CookingStep,
     r:stepEvidence "C068ed8fe36e0:17" ;
     r:stepIndex 4 ;
     r:stepText "水沸加鸡汤粉、味醂、酱油和酒再烧开，下虾、鱼、鸡、白菜、茼蒿、豆腐和八粒熟贝柱，煮至鸡肉和水产中心全部熟透。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:C06ec5545afb2s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59297,6 +59142,7 @@ c:C06ec5545afb2s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "大火热2汤匙油，铺面翻拌裹油，翻煎2至3分钟至微黄发脆。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e8957459ae3b2ccc639cf,
         c:eb4b548bfe1be59a5905c .
 
 c:C06ec5545afb2s4 a r:CookingStep,
@@ -59341,14 +59187,16 @@ c:C0e00f7ab137fs2 a r:CookingStep,
     r:stepEvidence "C0e00f7ab137f:10" ;
     r:stepIndex 2 ;
     r:stepText "水和鸡汤粉烧开，依次放肉、菇和葱煮至全熟。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:C0e00f7ab137fs3 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C0e00f7ab137f:11" ;
     r:stepIndex 3 ;
     r:stepText "倒萝卜泥再煮开，铺洗净的水菜。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ef2654d82269cf3261315 .
 
 c:C0f9b17588fb2s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59391,8 +59239,7 @@ c:C116d46dd8407s2 a r:CookingStep,
     r:stepEvidence "C116d46dd8407:8" ;
     r:stepIndex 2 ;
     r:stepText "调至中小火将饭拨散，煮约8分钟。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:C116d46dd8407s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59524,25 +59371,6 @@ c:C1cd3e77cf227s3 a r:CookingStep,
     r:usesMethod c:e5eb0857ceee8da156cf7,
         c:edb50bd14192afc08d3f2 .
 
-c:C1d22cd89ca88s2 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:C1d22cd89ca88s3 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C1d22cd89ca88s3|摘要顺序2→3" ;
-    r:stepEvidence "C1d22cd89ca88:11" ;
-    r:stepIndex 2 ;
-    r:stepText "两种米淘净，拌入芋丁和盐，入瓦煲加水煮30分钟。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:eecd638dfac072d417507,
-        c:ef2654d82269cf3261315 .
-
-c:C1d22cd89ca88s3 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:stepEvidence "C1d22cd89ca88:12" ;
-    r:stepIndex 3 ;
-    r:stepText "加虾、香菇和玉米粒拌好，续煮15分钟，最后大火1分钟，米芋软熟且虾熟透。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ef2654d82269cf3261315 .
-
 c:C1e4659adda35s2 a r:CookingStep,
         owl:NamedIndividual ;
     r:directlyPrecedes c:C1e4659adda35s3 ;
@@ -59643,7 +59471,7 @@ c:C231e8f50f1d6s4 a r:CookingStep,
     r:stepIndex 4 ;
     r:stepText "移入电饭煲拌入鸡汤粉、水、清酒、酱油和糖，铺上甘栗煮至饭熟肉透。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:eecd638dfac072d417507,
+        c:e8957459ae3b2ccc639cf,
         c:ef2654d82269cf3261315 .
 
 c:C24761afda535s2 a r:CookingStep,
@@ -59678,8 +59506,7 @@ c:C2598794ce7d1s3 a r:CookingStep,
     r:stepEvidence "C2598794ce7d1:14" ;
     r:stepIndex 3 ;
     r:stepText "米、调味粉、水、葱末和姜蓉放入电饭煲，鸡肉皮朝上铺好，常规煮饭至全熟。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:eecd638dfac072d417507,
+    r:usesMethod c:e8957459ae3b2ccc639cf,
         c:ef2654d82269cf3261315 .
 
 c:C2598794ce7d1s4 a r:CookingStep,
@@ -59758,8 +59585,7 @@ c:C27377b231663s3 a r:CookingStep,
     r:stepEvidence "C27377b231663:14" ;
     r:stepIndex 3 ;
     r:stepText "洗净的水耕菜垫底，盛上拌面，撒腰果和胡萝卜丝。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:ea1eedbbdafdac842b3f7 .
+    r:usesMethod c:ea1eedbbdafdac842b3f7 .
 
 c:C2746f2886650s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59791,7 +59617,7 @@ c:C2793f06b0490s2 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C2793f06b0490:9" ;
     r:stepIndex 2 ;
-    r:stepText "耐热碗中加芝麻粉、鸡汤粉、芝麻油、酱油、糖拌匀，松盖微波用膜，600瓦加热约3分钟至熟。" ;
+    r:stepText "把西兰花梗片放入耐热碗，加芝麻粉、鸡汤粉、芝麻油、酱油、糖拌匀，松盖微波用膜，600瓦加热约3分钟至熟。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e61f9ad2e13e98caf2d5e .
 
@@ -59830,7 +59656,6 @@ c:C2a805b8af2a8s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "平底锅烧热首份水、酱油、酒、代糖和高汤粉，下切好的菇菜煮熟透，加第二份水调的淀粉勾芡。" ;
     r:usesMethod c:e1bb9a789582db2f44e81,
-        c:ea0deb249a3edcdc4f33d,
         c:eb42b82b5fac73fb63036,
         c:ef2654d82269cf3261315 .
 
@@ -59856,7 +59681,6 @@ c:C2b8e6ccb86f6s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "水和调味膏入锅加热，加葱煮开后边拌边细淋蛋液。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:eb42b82b5fac73fb63036,
         c:edb50bd14192afc08d3f2,
         c:ef2654d82269cf3261315 .
 
@@ -59865,8 +59689,7 @@ c:C2b8e6ccb86f6s3 a r:CookingStep,
     r:stepEvidence "C2b8e6ccb86f6:9" ;
     r:stepIndex 3 ;
     r:stepText "蛋花凝熟时关火轻搅，盛碗放上烤年糕。" ;
-    r:usesMethod c:e28c270412d4f0c97d0ef,
-        c:e968b7246844665912905 .
+    r:usesMethod c:e28c270412d4f0c97d0ef .
 
 c:C2b9899dd2b03s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59874,7 +59697,8 @@ c:C2b9899dd2b03s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C2b9899dd2b03s3|摘要顺序2→3" ;
     r:stepEvidence "C2b9899dd2b03:11" ;
     r:stepIndex 2 ;
-    r:stepText "锅里姜蓉、水和鸡汤粉烧开，下猪肉片、香菇，掰入豆腐块。" .
+    r:stepText "锅里姜蓉、水和鸡汤粉烧开，下猪肉片、香菇，掰入豆腐块。" ;
+    r:usesMethod c:e3d6c8ef23be4f5e13703 .
 
 c:C2b9899dd2b03s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -59899,7 +59723,6 @@ c:C2be51df8e97fs3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "面包片夹奶酪和炒蛋，入三明治机烤3分钟。" ;
     r:usesMethod c:e1ebaaf6ab25b190748cc,
-        c:e5eb0857ceee8da156cf7,
         c:e968b7246844665912905 .
 
 c:C2d1c858807b7s2 a r:CookingStep,
@@ -59938,6 +59761,7 @@ c:C2d97c2502694s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "中大火热1汤匙植物油，鸡丁铺开煎约1分钟翻面，煎到上色炒熟盛出。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:e8957459ae3b2ccc639cf,
         c:eb4b548bfe1be59a5905c .
 
 c:C2d97c2502694s4 a r:CookingStep,
@@ -59947,7 +59771,8 @@ c:C2d97c2502694s4 a r:CookingStep,
     r:stepEvidence "C2d97c2502694:24" ;
     r:stepIndex 4 ;
     r:stepText "余油爆香蒜姜葱，放椒炒1至2分钟至稍软。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7 .
+    r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:edf9a076e2662eeb5b755 .
 
 c:C2d97c2502694s5 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60020,8 +59845,7 @@ c:C327a7cfbe018s2 a r:CookingStep,
     r:stepEvidence "C327a7cfbe018:8" ;
     r:stepIndex 2 ;
     r:stepText "白菜切面朝上竖排入锅，叶间夹肉，空隙放菇。" ;
-    r:usesMethod c:e1ebaaf6ab25b190748cc,
-        c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:e1ebaaf6ab25b190748cc .
 
 c:C327a7cfbe018s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60194,7 +60018,8 @@ c:C3c06e62f558as4 a r:CookingStep,
     r:stepEvidence "C3c06e62f558a:18" ;
     r:stepIndex 4 ;
     r:stepText "铺牛肉转中大火，单面煎约2分钟后翻煎到多面上色。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:eb4b548bfe1be59a5905c .
 
 c:C3c06e62f558as5 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60220,16 +60045,16 @@ c:C3d14ae16cd5ds3 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C3d14ae16cd5ds4|摘要顺序3→4" ;
     r:stepEvidence "C3d14ae16cd5d:13" ;
     r:stepIndex 3 ;
-    r:stepText "加西葫芦、洋葱、甜椒与油，拌匀松盖再热3分钟，翻匀再热3分钟，确认肉中心全熟。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34 .
+    r:stepText "加西葫芦、洋葱、甜椒与油，拌匀松盖再微波加热3分钟，翻匀再热3分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认鸡肉最厚处全熟，未熟则续热并复查至熟透。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e .
 
 c:C3d14ae16cd5ds4 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C3d14ae16cd5d:14" ;
     r:stepIndex 4 ;
     r:stepText "拌入调味膏和豆瓣酱，再拌洗净的即食番茄。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e1134d1f627c26b28ca34 .
 
 c:C3de3c27bf8acs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60247,7 +60072,6 @@ c:C3de3c27bf8acs3 a r:CookingStep,
     r:stepText "米饭上放汤料，冲沸水轻拌，浇上炒好的肉丝蔬菜。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e2ad84a18bc16652325d6,
-        c:e5eb0857ceee8da156cf7,
         c:ea889ecf5622a8a816aad .
 
 c:C4067770dc803s2 a r:CookingStep,
@@ -60274,8 +60098,7 @@ c:C40d4949f8860s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "锅再烧热，肉片炒熟，蔬菜回锅，拌入调味粉炒匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:C428b171e59d1s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60354,7 +60177,8 @@ c:C486e7a955e0es5 a r:CookingStep,
     r:stepEvidence "C486e7a955e0e:15" ;
     r:stepIndex 5 ;
     r:stepText "面上铺好各料，撒芝麻。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7 .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea1eedbbdafdac842b3f7 .
 
 c:C48d6c5aae407s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60432,8 +60256,7 @@ c:C4c23cea86739s3 a r:CookingStep,
     r:stepEvidence "C4c23cea86739:14" ;
     r:stepIndex 3 ;
     r:stepText "沸水煮熟双菇、卷心菜、西兰花和甜豆，沥干，与牛油果、番茄和熟虾摆盘，淋调好的蛋黄酱蚝油汁。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:edb50bd14192afc08d3f2,
+    r:usesMethod c:edb50bd14192afc08d3f2,
         c:ef2654d82269cf3261315 .
 
 c:C4cfa6baaa9f8s2 a r:CookingStep,
@@ -60538,7 +60361,7 @@ c:C50f48679314as2 a r:CookingStep,
     r:stepEvidence "C50f48679314a:9" ;
     r:stepIndex 2 ;
     r:stepText "耐热盘依次铺菜、菇、火腿，挤上调味膏。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e8957459ae3b2ccc639cf .
 
 c:C50f48679314as3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60572,8 +60395,7 @@ c:C5160c747851ds4 a r:CookingStep,
     r:stepEvidence "C5160c747851d:12" ;
     r:stepIndex 4 ;
     r:stepText "米饭分碗浇肉末，各盖一个煎蛋。" ;
-    r:usesMethod c:ea889ecf5622a8a816aad,
-        c:eb4b548bfe1be59a5905c .
+    r:usesMethod c:ea889ecf5622a8a816aad .
 
 c:C5223933e5465s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60635,7 +60457,6 @@ c:C526358d9467fs3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "姜末、水和调味膏煮开，放鸡肉、白菜、金针菇、葱和粉丝，煮至鸡肉中心和其余食材全熟，撒熟芝麻。" ;
     r:usesMethod c:ea1eedbbdafdac842b3f7,
-        c:eb42b82b5fac73fb63036,
         c:ef2654d82269cf3261315 .
 
 c:C53fbe7d3aeb0s2 a r:CookingStep,
@@ -60660,7 +60481,8 @@ c:C53fbe7d3aeb0s4 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C53fbe7d3aeb0:14" ;
     r:stepIndex 4 ;
-    r:stepText "以果丁铺盘，盛上鸡片和椒片。" .
+    r:stepText "以果丁铺盘，盛上鸡片和椒片。" ;
+    r:usesMethod c:e8957459ae3b2ccc639cf .
 
 c:C54fb30ce96e0s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60709,15 +60531,25 @@ c:C580c4aa53bc7s4 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C580c4aa53bc7s5|摘要顺序4→5" ;
     r:stepEvidence "C580c4aa53bc7:17" ;
     r:stepIndex 4 ;
-    r:stepText "下藕、香菇、花生、姜片和盐，大火烧开后盖锅中火微沸1.5至2小时，至排骨软熟将脱骨、藕软。" .
+    r:stepText "下藕、香菇、花生、姜片和盐，大火烧开后盖锅中火微沸1.5至2小时，至排骨软熟将脱骨、藕软。" ;
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:e66b5ed5cac9b1f6d3fa8 .
 
 c:C580c4aa53bc7s5 a r:CookingStep,
         owl:NamedIndividual ;
+    r:directlyPrecedes c:C580c4aa53bc7s6 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C580c4aa53bc7s6|摘要顺序5→6" ;
     r:stepEvidence "C580c4aa53bc7:18" ;
     r:stepIndex 5 ;
-    r:stepText "撒葱花，生抽、醋、糖和芝麻油另调蘸汁。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7,
-        c:eb42b82b5fac73fb63036 .
+    r:stepText "可选葱花装饰，选用时把葱切细撒入汤中。" ;
+    r:usesMethod c:ea0deb249a3edcdc4f33d,
+        c:ea1eedbbdafdac842b3f7 .
+
+c:C580c4aa53bc7s6 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:stepEvidence "C580c4aa53bc7:19" ;
+    r:stepIndex 6 ;
+    r:stepText "可选蘸汁另配，选用时将生抽、镇江香醋、糖和芝麻油混匀，供排骨蘸食。" .
 
 c:C58f0cfa6440bs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60726,7 +60558,8 @@ c:C58f0cfa6440bs2 a r:CookingStep,
     r:stepEvidence "C58f0cfa6440b:9" ;
     r:stepIndex 2 ;
     r:stepText "油热平铺鸡片，中小火煎两面。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:eb4b548bfe1be59a5905c .
 
 c:C58f0cfa6440bs3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60843,6 +60676,7 @@ c:C5d8b57417180s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "白灵菇切条汆至熟透，沥出趁热拌盐、糖和芝麻油，放在韭菜花上，铺木鱼花。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e8957459ae3b2ccc639cf,
         c:ea0deb249a3edcdc4f33d .
 
 c:C606093ff5b9es2 a r:CookingStep,
@@ -60858,7 +60692,7 @@ c:C608bf46a42e3s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C608bf46a42e3s3|摘要顺序2→3" ;
     r:stepEvidence "C608bf46a42e3:8" ;
     r:stepIndex 2 ;
-    r:stepText "耐热碗里加鸡汤粉拌匀，盖微波用膜，600瓦加热2至3分钟至菇藕熟透。" ;
+    r:stepText "把藕片和菇放进耐热碗，加鸡汤粉拌匀，盖微波用膜，600瓦加热2至3分钟至菇藕熟透。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e61f9ad2e13e98caf2d5e .
 
@@ -60961,7 +60795,8 @@ c:C6444da653926s3 a r:CookingStep,
     r:stepEvidence "C6444da653926:21" ;
     r:stepIndex 3 ;
     r:stepText "水中大火烧开，下西兰花加盖焖熟约1分钟，盛出擦锅。" ;
-    r:usesMethod c:ed132f0a4b3cf610cdd14 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ed132f0a4b3cf610cdd14 .
 
 c:C6444da653926s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -60971,6 +60806,7 @@ c:C6444da653926s4 a r:CookingStep,
     r:stepIndex 4 ;
     r:stepText "花生油中大火烧热，铺虾单面煎约1分钟，翻面放姜蒜再炒30至60秒。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:e8957459ae3b2ccc639cf,
         c:eb4b548bfe1be59a5905c .
 
 c:C6444da653926s5 a r:CookingStep,
@@ -60987,7 +60823,8 @@ c:C6466f99ee772s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C6466f99ee772s3|摘要顺序2→3" ;
     r:stepEvidence "C6466f99ee772:15" ;
     r:stepIndex 2 ;
-    r:stepText "鱼片在耐热盘上平铺，均匀抹豉汁。" .
+    r:stepText "鱼片在耐热盘上平铺，均匀抹豉汁。" ;
+    r:usesMethod c:e8957459ae3b2ccc639cf .
 
 c:C6466f99ee772s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61002,9 +60839,8 @@ c:C6466f99ee772s4 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C6466f99ee772:17" ;
     r:stepIndex 4 ;
-    r:stepText "移盘盖葱姜丝，另锅热植物油至油面微波动，小心淋到葱姜上。" ;
-    r:usesMethod c:e61f9ad2e13e98caf2d5e,
-        c:edb50bd14192afc08d3f2 .
+    r:stepText "移盘盖葱姜丝，另锅热植物油至油面刚泛起细纹，小心淋到葱姜上。" ;
+    r:usesMethod c:edb50bd14192afc08d3f2 .
 
 c:C6497251b5571s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61014,6 +60850,7 @@ c:C6497251b5571s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "中火热花生油炒香葱白，平铺豆腐煎1分钟。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:e8957459ae3b2ccc639cf,
         c:eb4b548bfe1be59a5905c .
 
 c:C6497251b5571s3 a r:CookingStep,
@@ -61065,8 +60902,7 @@ c:C684d37037d6as2 a r:CookingStep,
     r:stepEvidence "C684d37037d6a:7" ;
     r:stepIndex 2 ;
     r:stepText "热油炒肉至变色，加菜与调味粉炒至肉菜全熟。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C69b4a3733b5fs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61111,7 +60947,7 @@ c:C6a9d4965581es3 a r:CookingStep,
     r:stepText "饭盛碗放蛋花汤料，冲入沸水稍搅，铺炒好的双菇牛肉。" ;
     r:usesMethod c:e28c270412d4f0c97d0ef,
         c:e2ad84a18bc16652325d6,
-        c:e5eb0857ceee8da156cf7 .
+        c:e8957459ae3b2ccc639cf .
 
 c:C6b360735b660s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61239,13 +61075,14 @@ c:C6f31df16b78as3 a r:CookingStep,
     r:stepEvidence "C6f31df16b78a:15" ;
     r:stepIndex 3 ;
     r:stepText "水与汤底块烧开，依次下菜梗、胡萝卜、香菇、杏鲍菇、舞茸、金针菇、葱、豆腐、菜叶和鸡肉丸，煮到肉丸中心和所有菌菇熟透。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:C6fc1c57f34c0s2 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C6fc1c57f34c0:6" ;
     r:stepIndex 2 ;
-    r:stepText "淋蚝油，松盖微波用膜，600瓦加热2分钟，彻底翻拌再热1分钟，确认牛肉全熟。" ;
+    r:stepText "淋蚝油，松盖微波用膜，600瓦加热2分钟，彻底翻拌再热1分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认牛肉最厚处全熟，未熟则续热并复查至熟透。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e61f9ad2e13e98caf2d5e,
         c:edb50bd14192afc08d3f2 .
@@ -61298,7 +61135,9 @@ c:C74699d0d4a9ds5 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C74699d0d4a9d:22" ;
     r:stepIndex 5 ;
-    r:stepText "转中小火，鸡片铺开拨散，微沸约2分钟至鸡片中心熟透且汁稍稠。" .
+    r:stepText "转中小火，鸡片铺开拨散，微沸约2分钟至鸡片中心熟透且汁稍稠。" ;
+    r:usesMethod c:e66b5ed5cac9b1f6d3fa8,
+        c:e8957459ae3b2ccc639cf .
 
 c:C756428805d4cs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61307,8 +61146,7 @@ c:C756428805d4cs2 a r:CookingStep,
     r:stepEvidence "C756428805d4c:8" ;
     r:stepIndex 2 ;
     r:stepText "水加调味膏煮开，下韭菜和葱。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:C756428805d4cs3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61317,6 +61155,25 @@ c:C756428805d4cs3 a r:CookingStep,
     r:stepText "绕圈淋入蛋液，轻搅再沸至蛋花全熟。" ;
     r:usesMethod c:e28c270412d4f0c97d0ef,
         c:edb50bd14192afc08d3f2 .
+
+c:C759ba21511bas2 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:directlyPrecedes c:C759ba21511bas3 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#C759ba21511bas3|摘要顺序2→3" ;
+    r:stepEvidence "C759ba21511ba:11" ;
+    r:stepIndex 2 ;
+    r:stepText "平底锅烧热加芝麻油，铺鸡肉和藕片，撒蒜末，加水盖锅，不时翻面焖到鸡肉中心和藕片熟透。" ;
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea1eedbbdafdac842b3f7,
+        c:ed132f0a4b3cf610cdd14 .
+
+c:C759ba21511bas3 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:stepEvidence "C759ba21511ba:12" ;
+    r:stepIndex 3 ;
+    r:stepText "加入蚝油、醋和酱油翻炒收汁至裹匀。" ;
+    r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:e79efa7a7b151c5b33407 .
 
 c:C76549d1543a7s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61332,7 +61189,7 @@ c:C76549d1543a7s3 a r:CookingStep,
     r:stepEvidence "C76549d1543a7:12" ;
     r:stepIndex 3 ;
     r:stepText "水耕菜铺底，加黄瓜、甜椒、熟菇和烤果，另配橄榄油与黑醋蘸食。" ;
-    r:usesMethod c:e968b7246844665912905 .
+    r:usesMethod c:e8957459ae3b2ccc639cf .
 
 c:C7848b8060386s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61375,7 +61232,8 @@ c:C7a96eaffcfc1s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#C7a96eaffcfc1s3|摘要顺序2→3" ;
     r:stepEvidence "C7a96eaffcfc1:13" ;
     r:stepIndex 2 ;
-    r:stepText "虾丁、墨鱼片汆水沥出。" .
+    r:stepText "虾丁、墨鱼片汆水沥出。" ;
+    r:usesMethod c:ee74db858c54ae306edbb .
 
 c:C7a96eaffcfc1s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61425,8 +61283,10 @@ c:C7ae2479b39c0s5 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "C7ae2479b39c0:17" ;
     r:stepIndex 5 ;
-    r:stepText "第二份水调淀粉倒入续热约4分钟至微稠，确认鸡肉豆芽彻底熟透，撒小葱。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7,
+    r:stepText "第二份水调淀粉倒入，继续微波加热约4分钟至微稠，加热时按设备条件转动或翻拌，结束后按说明静置，确认鸡肉最厚处和豆芽彻底熟透，未熟则续热并复查至熟透，撒小葱。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e,
+        c:ea1eedbbdafdac842b3f7,
         c:eb42b82b5fac73fb63036 .
 
 c:C7b54274fd1e7s2 a r:CookingStep,
@@ -61482,8 +61342,7 @@ c:C7f87cec7be3as2 a r:CookingStep,
     r:stepEvidence "C7f87cec7be3a:9" ;
     r:stepIndex 2 ;
     r:stepText "锅中水加调味膏加热，下鸡肉和包菜盖煮，沸后撇沫，继续煮到肉全熟。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:C7f87cec7be3as3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61515,8 +61374,7 @@ c:C810b8de78ffbs3 a r:CookingStep,
     r:stepEvidence "C810b8de78ffb:11" ;
     r:stepIndex 3 ;
     r:stepText "热锅放油，大火炒熟焯过的蔬菜，加百合炒匀至熟。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb16114405b5a623d074d .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C849fd88b89ads2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61667,7 +61525,8 @@ c:C8c40892e78bes4 a r:CookingStep,
     r:stepEvidence "C8c40892e78be:13" ;
     r:stepIndex 4 ;
     r:stepText "直径18厘米模具铺烘焙纸，倒糊，蒸锅上汽后入锅蒸40分钟至中心熟透。" ;
-    r:usesMethod c:e61ead2ae7e6377889ab2 .
+    r:usesMethod c:e61ead2ae7e6377889ab2,
+        c:e8957459ae3b2ccc639cf .
 
 c:C8efba15e61cds2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61702,8 +61561,7 @@ c:C8febd5f9ae99s3 a r:CookingStep,
     r:stepEvidence "C8febd5f9ae99:13" ;
     r:stepIndex 3 ;
     r:stepText "加热水煮沸，放韭菜和调味膏再开，确认肉和豆芽全熟。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:C8febd5f9ae99s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61768,8 +61626,7 @@ c:C91683b9b8547s3 a r:CookingStep,
     r:stepEvidence "C91683b9b8547:9" ;
     r:stepIndex 3 ;
     r:stepText "加即食调味海蕴、豆瓣酱一起拌匀。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e1134d1f627c26b28ca34 .
 
 c:C92144d24acces2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61786,7 +61643,6 @@ c:C92144d24acces3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "热锅下橄榄油，将焯好的材料一起快炒，用盐和糖调匀。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb16114405b5a623d074d,
         c:eb42b82b5fac73fb63036 .
 
 c:C9262f9b450a5s2 a r:CookingStep,
@@ -61814,7 +61670,8 @@ c:C939a5cf39823s2 a r:CookingStep,
     r:stepEvidence "C939a5cf39823:13" ;
     r:stepIndex 2 ;
     r:stepText "水加鸡汤粉烧开，下鸡柳和姜丝，再开后撇沫煮到鸡肉熟透。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:C939a5cf39823s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61886,8 +61743,7 @@ c:C9899b6d7c60ds3 a r:CookingStep,
     r:stepEvidence "C9899b6d7c60d:17" ;
     r:stepIndex 3 ;
     r:stepText "大火热余下沙拉油炒羊肉，放焯过的菜和豆瓣酱快炒。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb16114405b5a623d074d .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:C9899b6d7c60ds4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61933,7 +61789,8 @@ c:C9e15440f9987s2 a r:CookingStep,
     r:stepEvidence "C9e15440f9987:9" ;
     r:stepIndex 2 ;
     r:stepText "蒜擦泥铺在土豆丝上，撒盐。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7 .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea1eedbbdafdac842b3f7 .
 
 c:C9e15440f9987s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -61967,8 +61824,7 @@ c:C9ebaafc87f03s4 a r:CookingStep,
     r:stepEvidence "C9ebaafc87f03:13" ;
     r:stepIndex 4 ;
     r:stepText "另锅沸水按包装煮熟面，沥干分碗，浇上炒好的肉丝。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:ea889ecf5622a8a816aad,
+    r:usesMethod c:ea889ecf5622a8a816aad,
         c:ef2654d82269cf3261315 .
 
 c:C9fbcf91a95acs2 a r:CookingStep,
@@ -62074,7 +61930,8 @@ c:Ca27a50dda397s2 a r:CookingStep,
     r:stepEvidence "Ca27a50dda397:12" ;
     r:stepIndex 2 ;
     r:stepText "热锅按顺序放面、豆芽、姜丝，摊开肉片，铺韭菜，浇减钠盐与鸡汤粉调的水。" ;
-    r:usesMethod c:ea889ecf5622a8a816aad,
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea889ecf5622a8a816aad,
         c:eb42b82b5fac73fb63036 .
 
 c:Ca27a50dda397s3 a r:CookingStep,
@@ -62091,15 +61948,16 @@ c:Ca5c234994872s2 a r:CookingStep,
     r:stepEvidence "Ca5c234994872:9" ;
     r:stepIndex 2 ;
     r:stepText "米和桂圆肉入煲，加水大火烧开煮到成饭。" ;
-    r:usesMethod c:eecd638dfac072d417507,
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
         c:ef2654d82269cf3261315 .
 
 c:Ca5c234994872s3 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "Ca5c234994872:10" ;
     r:stepIndex 3 ;
-    r:stepText "上铺鸡柳和山药片，加盖转小火煮约10分钟，确认鸡肉中心熟透，老抽另配。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:stepText "上铺整条去皮鸡柳和山药片，加盖转小火煮约10分钟，检查鸡柳最厚处，未熟继续加盖小火煮至中心熟透，老抽另配。" ;
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ef2654d82269cf3261315 .
 
 c:Ca6a6858de1d9s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62109,6 +61967,7 @@ c:Ca6a6858de1d9s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "另用热锅下油爆香姜片，鱼头两面煎到半熟，加剩余500毫升水煮3至5分钟至汤白。" ;
     r:usesMethod c:eb4b548bfe1be59a5905c,
+        c:edf9a076e2662eeb5b755,
         c:ef2654d82269cf3261315 .
 
 c:Ca6a6858de1d9s3 a r:CookingStep,
@@ -62132,7 +61991,8 @@ c:Ca84bf4ab9a96s3 a r:CookingStep,
     r:stepEvidence "Ca84bf4ab9a96:16" ;
     r:stepIndex 3 ;
     r:stepText "生菜垫底，铺切小的熟鸡肉和瓜茄，淋醋、糖、酱油、芝麻油、芝麻与豆瓣酱调的汁。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea0deb249a3edcdc4f33d,
         c:eb42b82b5fac73fb63036,
         c:edb50bd14192afc08d3f2 .
 
@@ -62143,8 +62003,7 @@ c:Cac61178be389s2 a r:CookingStep,
     r:stepEvidence "Cac61178be389:13" ;
     r:stepIndex 2 ;
     r:stepText "热芝麻油炒米饭，放冷冻杂菜、蟹柳和首份调味膏炒熟热透装盘。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cac61178be389s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62172,6 +62031,8 @@ c:Caf0b70b1bab6s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "预热烤箱150℃，烤盘铺锡纸放架，排骨放架上，另盖大张锡纸压紧盘边封严，烤2小时。" ;
     r:usesMethod c:e6f5cfa0eb74d41da3f8f,
+        c:e6fc0cf2669f1088da7a6,
+        c:e8957459ae3b2ccc639cf,
         c:e968b7246844665912905 .
 
 c:Caf0b70b1bab6s3 a r:CookingStep,
@@ -62181,8 +62042,7 @@ c:Caf0b70b1bab6s3 a r:CookingStep,
     r:stepEvidence "Caf0b70b1bab6:12" ;
     r:stepIndex 3 ;
     r:stepText "取盘小心揭开防蒸汽，转280℃上火烤8至10分钟，守看至表面焦香且近骨肉熟透，防焦黑。" ;
-    r:usesMethod c:e61ead2ae7e6377889ab2,
-        c:e968b7246844665912905 .
+    r:usesMethod c:e968b7246844665912905 .
 
 c:Caf0b70b1bab6s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62226,8 +62086,7 @@ c:Cb1078aec4270s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "余油炒西兰花，关火回锅豆腐加调味膏，再开火炒熟拌匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:Cb1078aec4270s4 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62309,7 +62168,7 @@ c:Cb4473b06e1d5s2 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "Cb4473b06e1d5:9" ;
     r:stepIndex 2 ;
-    r:stepText "耐热容器盖微波用膜，600瓦微波2分钟，确认菌菇蔬菜全部熟透，拌入白芝麻、鸡汤粉和芝麻油。" ;
+    r:stepText "把金针菇、胡萝卜丝和菠菜一起放入耐热容器，盖微波用膜，600瓦微波2分钟，确认菌菇蔬菜全部熟透，拌入白芝麻、鸡汤粉和芝麻油。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e61f9ad2e13e98caf2d5e .
 
@@ -62381,8 +62240,7 @@ c:Cb93352654a46s3 a r:CookingStep,
     r:stepEvidence "Cb93352654a46:15" ;
     r:stepIndex 3 ;
     r:stepText "加饭、原方3至4人装回锅肉调料和调味膏炒匀热透，配生菜片和番茄，可用生菜包饭。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cbab446e7387ds2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62501,7 +62359,7 @@ c:Cc492f553df4cs2 a r:CookingStep,
     r:stepEvidence "Cc492f553df4c:10" ;
     r:stepIndex 2 ;
     r:stepText "水加调味膏烧开，下牛肉、洋葱、胡萝卜煮熟。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
         c:ef2654d82269cf3261315 .
 
 c:Cc492f553df4cs3 a r:CookingStep,
@@ -62554,7 +62412,6 @@ c:Cc586a64f2c61s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "放豆苗炒熟，淋酱油和调味粉快炒匀。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036,
         c:edb50bd14192afc08d3f2 .
 
 c:Cc725aed98486s2 a r:CookingStep,
@@ -62563,8 +62420,9 @@ c:Cc725aed98486s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cc725aed98486s3|摘要顺序2→3" ;
     r:stepEvidence "Cc725aed98486:12" ;
     r:stepIndex 2 ;
-    r:stepText "牛肩薄片摊在耐热盘，浇汁，盖微波用膜，600瓦加热2至3分钟至肉全熟。" ;
-    r:usesMethod c:e61f9ad2e13e98caf2d5e,
+    r:stepText "牛肩薄片摊在耐热盘，浇汁，盖微波用膜，600瓦加热2至3分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认肉片最厚处全熟，未熟则续热并复查至熟透。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e,
         c:ea889ecf5622a8a816aad .
 
 c:Cc725aed98486s3 a r:CookingStep,
@@ -62610,8 +62468,9 @@ c:Cca43a2360f81s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cca43a2360f81s3|摘要顺序2→3" ;
     r:stepEvidence "Cca43a2360f81:14" ;
     r:stepIndex 2 ;
-    r:stepText "葱切薄片，葱白与姜加4杯水大火烧开转小火。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:stepText "鲜豆皮切条，葱切薄片，葱白与姜加4杯水大火烧开转小火。" ;
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ea0deb249a3edcdc4f33d .
 
 c:Cca43a2360f81s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62759,16 +62618,17 @@ c:Cd19560bb8b27s2 a r:CookingStep,
     r:stepEvidence "Cd19560bb8b27:7" ;
     r:stepIndex 2 ;
     r:stepText "耐热盘铺菜再摊肉，淋拌好的柑橘醋酱油与豆瓣酱，松盖微波用膜，600瓦加热4分钟。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e61f9ad2e13e98caf2d5e,
+    r:usesMethod c:e61f9ad2e13e98caf2d5e,
+        c:e8957459ae3b2ccc639cf,
         c:edb50bd14192afc08d3f2 .
 
 c:Cd19560bb8b27s3 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "Cd19560bb8b27:8" ;
     r:stepIndex 3 ;
-    r:stepText "翻拌松盖再热2分钟至肉全部熟透。" ;
-    r:usesMethod c:e1134d1f627c26b28ca34 .
+    r:stepText "翻拌松盖再微波加热2分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认肉片最厚处全部熟透，未熟则续热并复查至熟透。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e .
 
 c:Cd1efc724a007s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62777,8 +62637,7 @@ c:Cd1efc724a007s2 a r:CookingStep,
     r:stepEvidence "Cd1efc724a007:14" ;
     r:stepIndex 2 ;
     r:stepText "锅热放油，倒入焯好的菜，加盐、糖和花雕酒炒熟。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb16114405b5a623d074d .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cd1efc724a007s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62786,7 +62645,6 @@ c:Cd1efc724a007s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "加入菠萝，按挂汁程度淋入调好的芡汁，炒匀至芡熟。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036,
         c:edb50bd14192afc08d3f2 .
 
 c:Cd1f890af8d4fs2 a r:CookingStep,
@@ -62818,8 +62676,7 @@ c:Cd280e09267d8s2 a r:CookingStep,
     r:stepEvidence "Cd280e09267d8:8" ;
     r:stepIndex 2 ;
     r:stepText "热油下肉、白菜和菇炒到肉变色，关火放调味膏，再开火炒至肉菜和菇全部熟透。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cd3b30eaf43b0s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62828,8 +62685,7 @@ c:Cd3b30eaf43b0s2 a r:CookingStep,
     r:stepEvidence "Cd3b30eaf43b0:8" ;
     r:stepIndex 2 ;
     r:stepText "热油炒生菜和鱼肉肠，关火加调味膏再开火炒匀。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e5eb0857ceee8da156cf7 .
 
 c:Cd3b30eaf43b0s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -62845,8 +62701,9 @@ c:Cd4b7a527d171s2 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cd4b7a527d171s3|摘要顺序2→3" ;
     r:stepEvidence "Cd4b7a527d171:11" ;
     r:stepIndex 2 ;
-    r:stepText "耐热盘里撒盐、酒、鸡汤粉，盖微波用膜，600瓦加热约5分钟到鱼身厚处全熟。" ;
-    r:usesMethod c:e61f9ad2e13e98caf2d5e,
+    r:stepText "把两尾鱼摆进耐热盘，撒盐、酒、鸡汤粉，盖微波用膜，600瓦加热约5分钟，加热时按设备条件转动或翻拌，结束后按说明静置，确认鱼身最厚处全熟，未熟则续热并复查至熟透。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:e61f9ad2e13e98caf2d5e,
         c:ea1eedbbdafdac842b3f7 .
 
 c:Cd4b7a527d171s3 a r:CookingStep,
@@ -62854,7 +62711,7 @@ c:Cd4b7a527d171s3 a r:CookingStep,
     r:stepEvidence "Cd4b7a527d171:12" ;
     r:stepIndex 3 ;
     r:stepText "盛出浇蒸汁，铺葱姜细丝，混合两种油烧热，小心浇在葱姜丝上。" ;
-    r:usesMethod c:e61ead2ae7e6377889ab2,
+    r:usesMethod c:e8957459ae3b2ccc639cf,
         c:ea889ecf5622a8a816aad .
 
 c:Cd4fa36bba662s2 a r:CookingStep,
@@ -62941,7 +62798,6 @@ c:Cd72c7c98628ds3 a r:CookingStep,
     r:stepText "拌入调味粉，再加韭菜，沿锅边淋酱油快炒，淋余下芝麻油。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036,
         c:edb50bd14192afc08d3f2 .
 
 c:Cd8c0be1ca2bas2 a r:CookingStep,
@@ -63031,6 +62887,7 @@ c:Cdd803a2717e0s3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "中大火热花生油，铺豆腐煎至底面金黄，翻炒到多面上色盛出。" ;
     r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:e8957459ae3b2ccc639cf,
         c:eb4b548bfe1be59a5905c .
 
 c:Cdd803a2717e0s4 a r:CookingStep,
@@ -63039,7 +62896,9 @@ c:Cdd803a2717e0s4 a r:CookingStep,
     r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cdd803a2717e0s5|摘要顺序4→5" ;
     r:stepEvidence "Cdd803a2717e0:20" ;
     r:stepIndex 4 ;
-    r:stepText "转中小火倒出多余油，留约1汤匙爆香姜蒜。" .
+    r:stepText "关火断热，锅留原位待油冷却，用长夹夹多层厨房纸吸去余油，约留1汤匙，移开纸巾后再开中小火爆香姜蒜。" ;
+    r:usesMethod c:e1ebaaf6ab25b190748cc,
+        c:edf9a076e2662eeb5b755 .
 
 c:Cdd803a2717e0s5 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63063,7 +62922,8 @@ c:Cddf652457bb2s2 a r:CookingStep,
     r:stepEvidence "Cddf652457bb2:9" ;
     r:stepIndex 2 ;
     r:stepText "一片吐司上铺生菜、番茄和黄瓜，抹低脂沙拉酱，放蛋片，盖另一片吐司，对切。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:ea0deb249a3edcdc4f33d .
 
 c:Cded33f5d54bcs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63079,7 +62939,8 @@ c:Cdf28a2a01970s2 a r:CookingStep,
     r:stepEvidence "Cdf28a2a01970:16" ;
     r:stepIndex 2 ;
     r:stepText "热芥花籽油爆香姜蒜，放豆瓣酱和猪肉末炒熟。" ;
-    r:usesMethod c:e5eb0857ceee8da156cf7 .
+    r:usesMethod c:e5eb0857ceee8da156cf7,
+        c:edf9a076e2662eeb5b755 .
 
 c:Cdf28a2a01970s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63096,8 +62957,7 @@ c:Cdf79aab2d57ds2 a r:CookingStep,
     r:stepEvidence "Cdf79aab2d57d:8" ;
     r:stepIndex 2 ;
     r:stepText "把肉、葱、水、调味膏同锅加热，边煮边撇沫。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:ef2654d82269cf3261315 .
 
 c:Cdf79aab2d57ds3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63113,7 +62973,8 @@ c:Cdffd7eb86f6as2 a r:CookingStep,
     r:stepEvidence "Cdffd7eb86f6a:12" ;
     r:stepIndex 2 ;
     r:stepText "水烧开，加鸡汤粉和用芝麻油、酱油调匀的淀粉。" ;
-    r:usesMethod c:eb42b82b5fac73fb63036 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:eb42b82b5fac73fb63036 .
 
 c:Cdffd7eb86f6as3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63136,33 +62997,6 @@ c:Ce2f1134b9a8es3 a r:CookingStep,
     r:stepIndex 3 ;
     r:stepText "再烤20至30分钟，至叉子能轻松插入且表面微焦。" ;
     r:usesMethod c:e968b7246844665912905 .
-
-c:Ce3d5d65e1d38s2 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:Ce3d5d65e1d38s3 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce3d5d65e1d38s3|摘要顺序2→3" ;
-    r:stepEvidence "Ce3d5d65e1d38:17" ;
-    r:stepIndex 2 ;
-    r:stepText "蒜薹切4厘米段，胡萝卜切长方薄片，金针菇切半，香菇切片，姜切丝。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d .
-
-c:Ce3d5d65e1d38s3 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:directlyPrecedes c:Ce3d5d65e1d38s4 ;
-    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Ce3d5d65e1d38s4|摘要顺序3→4" ;
-    r:stepEvidence "Ce3d5d65e1d38:18" ;
-    r:stepIndex 3 ;
-    r:stepText "首份水与蚝油、酱油、代糖、鸡汤粉烧开，加入姜丝、蒜薹、胡萝卜和双菇煮熟透。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
-
-c:Ce3d5d65e1d38s4 a r:CookingStep,
-        owl:NamedIndividual ;
-    r:stepEvidence "Ce3d5d65e1d38:19" ;
-    r:stepIndex 4 ;
-    r:stepText "余水调淀粉勾芡，浇在牛肉和豆芽上。" ;
-    r:usesMethod c:e1bb9a789582db2f44e81,
-        c:ea889ecf5622a8a816aad,
-        c:eb42b82b5fac73fb63036 .
 
 c:Ce4dbdd5fb38bs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63224,8 +63058,7 @@ c:Ce98c7a90c793s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "去皮粗压成泥，趁热拌入香味调味膏、芝麻油和略沥油的金枪鱼。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e6f5cfa0eb74d41da3f8f,
-        c:eb42b82b5fac73fb63036 .
+        c:e6f5cfa0eb74d41da3f8f .
 
 c:Ce98c7a90c793s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63251,8 +63084,7 @@ c:Ceb9028e5b781s3 a r:CookingStep,
     r:stepText "南瓜蒸熟打泥，菜心焯熟后和瓜卷一起进蒸柜蒸透，另配南瓜泥。" ;
     r:usesMethod c:e61ead2ae7e6377889ab2,
         c:ea6d53684dc2887f01584,
-        c:eb16114405b5a623d074d,
-        c:ed331f3770756f725b4ac .
+        c:eb16114405b5a623d074d .
 
 c:Cecbdff7c9e6ds2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63287,8 +63119,7 @@ c:Cf0f4641cc2b3s2 a r:CookingStep,
     r:stepIndex 2 ;
     r:stepText "油和姜葱末小火炒香，调大火，加玉米蓉、水、调味膏搅匀。" ;
     r:usesMethod c:e28c270412d4f0c97d0ef,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:Cf0f4641cc2b3s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63315,7 +63146,8 @@ c:Cf1b05a8582e6s3 a r:CookingStep,
     r:stepEvidence "Cf1b05a8582e6:16" ;
     r:stepIndex 3 ;
     r:stepText "姜、水、代糖、酱油、甜面酱和鸡汤粉烧开，加鸡柳、魔芋、笋、香菇和冷冻芋头煮到肉熟、芋头软糯熟透，撒葱花。" ;
-    r:usesMethod c:ea1eedbbdafdac842b3f7,
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ea1eedbbdafdac842b3f7,
         c:ef2654d82269cf3261315 .
 
 c:Cf25887e7d919s2 a r:CookingStep,
@@ -63365,7 +63197,8 @@ c:Cf33e42b0a895s2 a r:CookingStep,
     r:stepEvidence "Cf33e42b0a895:14" ;
     r:stepIndex 2 ;
     r:stepText "烧开水将拉面煮熟捞出，黄瓜、胡萝卜、卷心菜与洋葱切丝焯熟盖面。" ;
-    r:usesMethod c:ea0deb249a3edcdc4f33d,
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ea0deb249a3edcdc4f33d,
         c:eb16114405b5a623d074d,
         c:ef2654d82269cf3261315 .
 
@@ -63374,8 +63207,8 @@ c:Cf33e42b0a895s3 a r:CookingStep,
     r:stepEvidence "Cf33e42b0a895:15" ;
     r:stepIndex 3 ;
     r:stepText "蟹柳焯热透铺在菜上，配煮过的酱汁。" ;
-    r:usesMethod c:eb16114405b5a623d074d,
-        c:ef2654d82269cf3261315 .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:eb16114405b5a623d074d .
 
 c:Cf561bb6892a4s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63399,7 +63232,8 @@ c:Cf561bb6892a4s4 a r:CookingStep,
         owl:NamedIndividual ;
     r:stepEvidence "Cf561bb6892a4:15" ;
     r:stepIndex 4 ;
-    r:stepText "杯放锅内，注沸水至杯高七成，加锅盖小火隔水加热10分钟，确认蛋凝固且猪肉完全熟透。" .
+    r:stepText "杯放锅内，注沸水至杯高七成，加锅盖小火隔水加热10分钟，确认蛋凝固且猪肉完全熟透。" ;
+    r:usesMethod c:e9708f69b78d046de090d .
 
 c:Cf578741bc57fs2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63428,6 +63262,31 @@ c:Cf578741bc57fs4 a r:CookingStep,
     r:usesMethod c:e1134d1f627c26b28ca34,
         c:e5eb0857ceee8da156cf7 .
 
+c:Cf5b983e76062s2 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:directlyPrecedes c:Cf5b983e76062s3 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cf5b983e76062s3|摘要顺序2→3" ;
+    r:stepEvidence "Cf5b983e76062:9" ;
+    r:stepIndex 2 ;
+    r:stepText "沸水煮虾仁约2分钟至熟透，捞出。" ;
+    r:usesMethod c:ef2654d82269cf3261315 .
+
+c:Cf5b983e76062s3 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:directlyPrecedes c:Cf5b983e76062s4 ;
+    r:edgeEvidence "http://example.org/ontology/recipe/corpus#Cf5b983e76062s4|摘要顺序3→4" ;
+    r:stepEvidence "Cf5b983e76062:10" ;
+    r:stepIndex 3 ;
+    r:stepText "素面按包装煮熟，过可饮用冷水沥干，拌鸡汤粉和余下1汤匙油。" ;
+    r:usesMethod c:e1134d1f627c26b28ca34,
+        c:ef2654d82269cf3261315 .
+
+c:Cf5b983e76062s4 a r:CookingStep,
+        owl:NamedIndividual ;
+    r:stepEvidence "Cf5b983e76062:11" ;
+    r:stepIndex 4 ;
+    r:stepText "面上放西红柿、牛油果和熟虾仁。" .
+
 c:Cf625c5d769c1s2 a r:CookingStep,
         owl:NamedIndividual ;
     r:directlyPrecedes c:Cf625c5d769c1s3 ;
@@ -63435,7 +63294,8 @@ c:Cf625c5d769c1s2 a r:CookingStep,
     r:stepEvidence "Cf625c5d769c1:16" ;
     r:stepIndex 2 ;
     r:stepText "中大火热花生油，平铺鸡片煎至两面焦黄盛出。" ;
-    r:usesMethod c:eb4b548bfe1be59a5905c .
+    r:usesMethod c:e8957459ae3b2ccc639cf,
+        c:eb4b548bfe1be59a5905c .
 
 c:Cf625c5d769c1s3 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63468,7 +63328,8 @@ c:Cf730ce3fc0b8s3 a r:CookingStep,
     r:stepEvidence "Cf730ce3fc0b8:15" ;
     r:stepIndex 3 ;
     r:stepText "水加鸡汤粉烧开，依次下三种菇、菜、鸡、鱼、葱、虾和粉丝，煮到粉丝软、菌菇和鱼虾鸡肉中心全部熟透。" ;
-    r:usesMethod c:ef2654d82269cf3261315 .
+    r:usesMethod c:e3d6c8ef23be4f5e13703,
+        c:ef2654d82269cf3261315 .
 
 c:Cf929c6d058ees2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63540,8 +63401,7 @@ c:Cfdbdc5a94740s4 a r:CookingStep,
     r:stepIndex 4 ;
     r:stepText "菜软后加米饭拨散，鸡蛋回锅炒到蛋全熟、米饭热透松散，加调味粉和芝麻拌匀。" ;
     r:usesMethod c:e1134d1f627c26b28ca34,
-        c:e5eb0857ceee8da156cf7,
-        c:eb42b82b5fac73fb63036 .
+        c:e5eb0857ceee8da156cf7 .
 
 c:Cff08d53d1915s2 a r:CookingStep,
         owl:NamedIndividual ;
@@ -63621,10 +63481,6 @@ c:e19c47a744dc27d8d1b49 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "食品袋"@zh .
 
-c:e1ebaaf6ab25b190748cc a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "夹"@zh .
-
 c:e242370ea7d7f865c7d29 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "解冻"@zh .
@@ -63637,13 +63493,21 @@ c:e5f6dd347066745c097f9 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "kg"@zh .
 
-c:e76e2404d1a4a797de0ad a r:Equipment,
+c:e66b5ed5cac9b1f6d3fa8 a r:CookingMethod,
         owl:NamedIndividual ;
-    rdfs:label "砂锅"@zh .
+    rdfs:label "微沸"@zh .
 
-c:e9e2bc6c67d3c564175cb a r:Unit,
+c:e79efa7a7b151c5b33407 a r:CookingMethod,
         owl:NamedIndividual ;
-    rdfs:label "日合"@zh .
+    rdfs:label "收汁"@zh .
+
+c:ee74db858c54ae306edbb a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "汆水"@zh .
+
+c:eecd638dfac072d417507 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "煲"@zh .
 
 c:ef7629b3114541a3b3f2a a r:Equipment,
         owl:NamedIndividual ;
@@ -63794,9 +63658,15 @@ pantry:i9ff0ae1a2b555de4 a t:Poultry .
 
 pantry:ida5925abdc515eb4 a t:Fish .
 
+r:New86902fa0e945aa a t:Shrimp .
+
 c:e04694c646de9caed0b67 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "滤网"@zh .
+
+c:e1ebaaf6ab25b190748cc a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "夹"@zh .
 
 c:e246ab1b4621777a6a35b a r:Unit,
         owl:NamedIndividual ;
@@ -63813,6 +63683,10 @@ c:e4fa8c58ada607d0cfcd3 a r:Equipment,
 c:e78323ab698d536a8d79b a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "冰箱"@zh .
+
+c:ed331f3770756f725b4ac a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "卷"@zh .
 
 c:ed46504adfdce7a0dca14 a r:Unit,
         owl:NamedIndividual ;
@@ -63838,37 +63712,41 @@ c:iab9f45700c1b09cf0ee7cbc9 a r:CompoundIngredient,
 
 pantry:i6c953c89e4acf78d a t:Fish .
 
-r:New86902fa0e945aa a t:Shrimp .
-
 c:e9940ed70b3bc0e0fd099 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "棵"@zh .
-
-c:ed331f3770756f725b4ac a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "卷"@zh .
-
-c:ed4f04443f71bae632311 a r:Equipment,
-        owl:NamedIndividual ;
-    rdfs:label "烤箱"@zh .
-
-c:e6590fc5d1ac09d2e5846 a r:Equipment,
-        owl:NamedIndividual ;
-    rdfs:label "不粘锅"@zh .
-
-pantry:i24da55a596e9cbf0 a t:Poultry .
-
-c:e92b15d4b26c60a727b0f a r:Unit,
-        owl:NamedIndividual ;
-    rdfs:label "团"@zh .
 
 c:ec5355ed96f135595bad3 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "碗"@zh .
 
-c:eecd638dfac072d417507 a r:CookingMethod,
+c:ed4f04443f71bae632311 a r:Equipment,
         owl:NamedIndividual ;
-    rdfs:label "煲"@zh .
+    rdfs:label "烤箱"@zh .
+
+c:edf9a076e2662eeb5b755 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "爆香"@zh .
+
+pantry:ib165b45712ec789d a t:Pork .
+
+c:e6590fc5d1ac09d2e5846 a r:Equipment,
+        owl:NamedIndividual ;
+    rdfs:label "不粘锅"@zh .
+
+c:e6fc0cf2669f1088da7a6 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "预热"@zh .
+
+pantry:i24da55a596e9cbf0 a t:Poultry .
+
+c:e2ad84a18bc16652325d6 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "冲"@zh .
+
+c:e92b15d4b26c60a727b0f a r:Unit,
+        owl:NamedIndividual ;
+    rdfs:label "团"@zh .
 
 c:ef28213024d608bab7c5d a r:Equipment,
         owl:NamedIndividual ;
@@ -63878,10 +63756,6 @@ c:e115316b70c02bd53e117 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "煸"@zh .
 
-c:e2ad84a18bc16652325d6 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "冲"@zh .
-
 c:e5383e93a61287df43e1e a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "耐热盘"@zh .
@@ -63889,6 +63763,10 @@ c:e5383e93a61287df43e1e a r:Equipment,
 c:e1999e6dee4873eebc696 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "烫"@zh .
+
+c:ed02c4c6723bef551614d a r:Unit,
+        owl:NamedIndividual ;
+    rdfs:label "朵"@zh .
 
 c:efb1e5d4257b302077236 a r:CookingMethod,
         owl:NamedIndividual ;
@@ -63912,31 +63790,27 @@ c:ee58b2f6103854e05d98d a r:CookingMethod,
 
 pantry:icdef72f39db2e974 a t:Pork .
 
+c:e1bb9a789582db2f44e81 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "勾芡"@zh .
+
 c:e9a81422de8b4395d9a18 a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "盎司"@zh .
 
-c:ed02c4c6723bef551614d a r:Unit,
-        owl:NamedIndividual ;
-    rdfs:label "朵"@zh .
-
-c:ed132f0a4b3cf610cdd14 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "焖"@zh .
-
 pantry:if968450d0ef36069 a t:Fish .
-
-c:e1bb9a789582db2f44e81 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "勾芡"@zh .
 
 c:e968b7246844665912905 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "烤"@zh .
 
-c:ed1fd53eb6726b82107ab a r:CookingMethod,
+c:ed132f0a4b3cf610cdd14 a r:CookingMethod,
         owl:NamedIndividual ;
-    rdfs:label "冷藏"@zh .
+    rdfs:label "焖"@zh .
+
+c:e61ead2ae7e6377889ab2 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "蒸"@zh .
 
 c:ee38e5346e9fe3ce08082 a r:Unit,
         owl:NamedIndividual ;
@@ -63946,13 +63820,13 @@ c:ef9dfdbbfaef616c27618 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "泡"@zh .
 
-c:e61ead2ae7e6377889ab2 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "蒸"@zh .
-
 c:eb73b882ca421fb9beaec a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "只"@zh .
+
+c:ed1fd53eb6726b82107ab a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "冷藏"@zh .
 
 c:eecec9d21a4c48dfa0f00 a r:Equipment,
         owl:NamedIndividual ;
@@ -63968,6 +63842,10 @@ c:e432c90e7c0cb77db22aa a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "耐热碗"@zh .
 
+c:e3d6c8ef23be4f5e13703 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "烧开"@zh .
+
 c:e61f9ad2e13e98caf2d5e a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "微波"@zh .
@@ -63975,6 +63853,10 @@ c:e61f9ad2e13e98caf2d5e a r:CookingMethod,
 c:e6384cb338712f85d89e9 a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "碗"@zh .
+
+c:eb16114405b5a623d074d a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "焯"@zh .
 
 c:e1006aaf5ad442ec3255e a r:Unit,
         owl:NamedIndividual ;
@@ -63984,29 +63866,21 @@ c:e193af082db11670959df a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "盒"@zh .
 
-c:eb16114405b5a623d074d a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "焯"@zh .
-
 c:e7172ff4dd5879753042b a r:Equipment,
         owl:NamedIndividual ;
     rdfs:label "汤锅"@zh .
-
-c:ea1eedbbdafdac842b3f7 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "撒"@zh .
 
 c:ea889ecf5622a8a816aad a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "浇"@zh .
 
-c:ef56c8f7454f7e9285563 a r:Unit,
-        owl:NamedIndividual ;
-    rdfs:label "ml"@zh .
-
 c:ea6d53684dc2887f01584 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "打"@zh .
+
+c:ea1eedbbdafdac842b3f7 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "撒"@zh .
 
 c:e28c270412d4f0c97d0ef a r:CookingMethod,
         owl:NamedIndividual ;
@@ -64016,6 +63890,10 @@ c:eb545165e092087365d7f a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "杯"@zh .
 
+c:ef56c8f7454f7e9285563 a r:Unit,
+        owl:NamedIndividual ;
+    rdfs:label "ml"@zh .
+
 c:eb4b548bfe1be59a5905c a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "煎"@zh .
@@ -64023,6 +63901,10 @@ c:eb4b548bfe1be59a5905c a r:CookingMethod,
 c:eb6c1291e27f7cbe0587d a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "瓣"@zh .
+
+c:e8957459ae3b2ccc639cf a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "铺"@zh .
 
 c:e26e5388b1c89fd1ae22b a r:Unit,
         owl:NamedIndividual ;
@@ -64032,13 +63914,13 @@ c:e97082b8d401cc136ba3b a r:Unit,
         owl:NamedIndividual ;
     rdfs:label "日杯"@zh .
 
-c:edb50bd14192afc08d3f2 a r:CookingMethod,
-        owl:NamedIndividual ;
-    rdfs:label "淋"@zh .
-
 c:eb42b82b5fac73fb63036 a r:CookingMethod,
         owl:NamedIndividual ;
     rdfs:label "调"@zh .
+
+c:edb50bd14192afc08d3f2 a r:CookingMethod,
+        owl:NamedIndividual ;
+    rdfs:label "淋"@zh .
 
 c:ea0d72b0eb2d2468901cb a r:Unit,
         owl:NamedIndividual ;

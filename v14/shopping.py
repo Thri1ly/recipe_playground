@@ -132,6 +132,10 @@ def summary(lib, slots, people, stock, options, ingredients=()):
             common = dict(name=name, ingredient=str(item), stock=key_name in stock,
                           recorded=recorded.get(key_name))
             if reason:
+                if optional:
+                    role = str(lib.graph.value(usage, R.role))
+                    if role.startswith("可选") and role != "可选或替代":
+                        reason = reason.replace("可选", role)
                 ref["basis"] = basis + " · 此项列原量未合计"
                 pending.append(dict(**common, reason=reason, source=ref))
                 continue

@@ -8,6 +8,7 @@ from rdflib import URIRef
 
 from v13.catalog import P, R, digest
 from v13.library import line
+from v13.food import action_text
 from v14.shopping import meal_list
 from .knowledge import knowledge, lookup
 
@@ -84,11 +85,12 @@ def durations(text):
         lo, hi = [float(CN.get(n, n)) * factor for n in (a, b or a)]
         clause = re.split("[，。、；（）]", clean[prev:match.start()])[-1]
         prev = match.end()
-        lead = WAIT.search(clause)
-        kind = ("提前" if lead else "动手" if re.search("炒|搅打|翻拌|搅拌|揉|按压|转动烤", clause)
-                else "看火" if re.search("热油|下油|油温|煎|炸|焯|开大火后", clause)
+        operation = action_text(clause)
+        lead = WAIT.search(operation)
+        kind = ("提前" if lead else "动手" if re.search("炒|搅打|翻拌|搅拌|揉|按压|转动烤", operation)
+                else "看火" if re.search("热油|下油|油温|煎|炸|焯|开大火后", operation)
                 or re.match("让油温|后下油", clean[match.end():])
-                else "等待" if re.search("炖|蒸|沸|预热|烤|关火|焖|小火|中火|大火|煮|滚|等待|加压|继续加热", clause)
+                else "等待" if re.search("炖|蒸|沸|预热|烤|关火|焖|小火|中火|大火|煮|滚|等待|加压|继续加热|微波|瓦(?:热|加热)", operation)
                 else "未分类")
         uncertain = bool(alt or re.search("可选|约|通常|不超过|最多|或者|可加|末$|最后$", clause) or
                          hi < lo or lo <= 0 or not clause or re.search(r"\d、$", clean[:match.start()]))

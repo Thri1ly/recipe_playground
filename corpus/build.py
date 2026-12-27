@@ -54,7 +54,7 @@ def ingredient(base,g,k,name, *, product=False, facet=None):
 def build(*, family=False):
     folder = HERE / "family" if family else HERE
     if family:
-        from .family_build import classify, measured, traits, NOUNS, EXTRA_METHODS
+        from .family_build import classify, cooking_methods, measured, traits
     signals = families if family else legacy_families
     base = Catalog(extended=False)
     sources = read(folder/'sources.json')
@@ -129,14 +129,28 @@ def build(*, family=False):
             props(g,plan,requiresEquipment=entity(R.Equipment,tool))
         lines = [title+' · '+src['locator']]
         hits = 0
+        options = {}
+        for group, positions in src.get("optional_groups", {}).items():
+            for position in positions:
+                if position in options or not (1 <= position <= len(items.split())):
+                    raise ValueError(f"可选组位置不符 {k}")
+                options[position] = "可选" + group
         for i,token in enumerate(items.split(),1):
             opt = token.startswith('?')
-            name,amount = re.fullmatch(r'([一-龥]+)(.*)',token.lstrip('?')).groups()
-            amount = amount.lstrip(':')
+            if i in options and not opt:
+                raise ValueError(f"可选组误标必选 {k} {i}")
+            role = options.get(i, '可选或替代' if opt else '主方案')
+            token = token.lstrip('?')
+            if family and ':' in token:
+                # Package labels can include digits before the usage quantity.
+                name, amount = token.split(':', 1)
+            else:
+                name,amount = re.fullmatch(r'([一-龥]+)(.*)',token).groups()
+                amount = amount.lstrip(':')
             attrs = traits(name) if family else {}
             item,state,normal = ingredient(base,g,k,name,**attrs)
             hits += state in ('复用','配方隔离对齐')
-            lines.append(('可选或替代 · ' if opt else '')+name+' '+(amount or '未列独立量'))
+            lines.append((role+' · ' if opt else '')+name+' '+(amount or '未列独立量'))
             fish_names = {'鲮鱼罐头':'鲮鱼', '油浸金枪鱼':'金枪鱼', '蒲烧鳗鱼':'鳗鱼', '鱼肉肠':'鱼肉'}
             if name in fish_names:
                 # Fish content is explicit. Other product components remain open.
@@ -154,7 +168,7 @@ def build(*, family=False):
                     values,unit = dict(quantityKind='Exact',amount=Decimal(m[1]),rawQuantityText=amount),m[2]
             if unit:
                 values['hasUnit'] = entity(R.Unit,ALIASES[R.Unit].get(unit,unit))
-            u = recipe.usage(i,item,len(lines),opt,'可选或替代' if opt else '主方案',values)
+            u = recipe.usage(i,item,len(lines),opt,role,values)
             put(g,u,C.raw,name)
             for signal in sorted(signals(name)|signals(normal)):
                 put(g,u,C.signal,signal)
@@ -166,11 +180,10 @@ def build(*, family=False):
             lines.append(text+'。')
             node = recipe.step(j,lines[-1],len(lines))
             actions = re.sub('蒸鱼豉油|蒸肉粉|蒸篦子|蒸锅|炒锅|饭锅|烧烤酱|芝麻酱|烤箱|炖锅|煎锅|炸酱','',text)
-            if family:
-                actions = NOUNS.sub("", actions)
-            for method in (METHODS + EXTRA_METHODS if family else METHODS):
-                if method in actions:
-                    props(g,node,usesMethod=entity(R.CookingMethod,method))
+            methods = (cooking_methods(actions, src["tools"], METHODS) if family
+                       else [m for m in METHODS if m in actions])
+            for method in methods:
+                props(g,node,usesMethod=entity(R.CookingMethod,method))
             parents = [j-1] if j>1 else []
             if title=='排骨苦瓜汤':
                 parents = {1:[],2:[1],3:[1],4:[2,3]}[j]

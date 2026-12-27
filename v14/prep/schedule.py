@@ -2,6 +2,7 @@
 from collections import defaultdict
 import re
 
+from v13.food import action_text, microwave_action
 from .extract import HEAT, actions, batches, durations, token
 from .knowledge import knowledge, lookup
 from .safety import CLEAN, review
@@ -15,11 +16,15 @@ def resources(dish, step):
     text = step["text"]
     devices = list(dict.fromkeys(SPECIAL.findall(text)))
     listed = {n for p in dish["plans"] for n in p["names"]}
+    if microwave_action(text, listed) and "微波炉" not in devices:
+        devices.append("微波炉")
+    if "空气炸锅" in listed and "烤" in text and "空气炸锅" not in devices:
+        devices.append("空气炸锅")
     if re.search("冷藏|腌制", text) and "冰箱" not in devices:
         devices.append("冰箱")
     if "烤箱" in listed and re.search("预热|烤盘|复烤|烤箱", text) and "烤箱" not in devices:
         devices.append("烤箱")
-    if not HEAT.search(text.replace("出锅", "").replace("起锅", "")):
+    if not HEAT.search(action_text(text).replace("出锅", "").replace("起锅", "")):
         return devices
     if re.search(r"铺在?|平铺", text) and not re.search("火|油|烧|炒|煎|加热", text):
         return devices
@@ -41,7 +46,9 @@ def waits(dish, normalized=True):
             for m in re.finditer(r"(泡|腌|静置|冷藏)(\d+)分钟", text):
                 yield dict(key=dish["key"], line=s["line"], text=text, seconds=int(m[2])*60)
             continue
-        if not re.search(r"浸|泡|腌|静置|冷藏|解冻|醒面|发酵|吐沙", text):
+        # Resting after microwave heating cannot be done ahead of the meal.
+        early = re.sub("结束后按说明静置", "", action_text(text))
+        if not re.search(r"浸|泡|腌|静置|冷藏|解冻|醒面|发酵|吐沙", early):
             continue
         events = [d for d in durations(text) if d["kind"] == "提前"]
         if not events and re.search("腌制好的|泡好的|已泡发|泡沫|起泡|气泡|泡椒", text):

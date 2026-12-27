@@ -2,7 +2,7 @@
   "DL": true,
   "consistent": true,
   "unsatisfiable": [],
-  "triples": 153624,
+  "triples": 153529,
   "FishRecipe": [
     "http://example.org/ontology/recipe#C063d73020f35",
     "http://example.org/ontology/recipe#C068ed8fe36e0",
