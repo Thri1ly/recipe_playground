@@ -1,6 +1,6 @@
 # 从 168 篇到 400 篇
 
-2026-12-28，以公开 main 与 v1.0.0 的同一提交 `25f7f788c60e6139229c08212aeb8c54d1587a60` 为基线。保留原有 ID、菜品、做法版本与图片。个人库与公开图分开，验证只使用临时目录和回环地址。
+2026-12-28，以公开 main 与 v1.0.0 的同一提交 `25f7f788c60e6139229c08212aeb8c54d1587a60` 为基线。保留原有 ID、菜品、做法版本与图片。个人库与公开图分开，验证只使用临时目录和回环地址。[双版回归](#双版回归)共 328 项通过，含 17 项旧版与当前版的对照。
 
 | 口径 | v1.0.0 | 家常卷增量 | 当前 |
 |---|---:|---:|---:|
@@ -75,19 +75,60 @@ Windows x64、Python 3.12.13、JDK 21.0.13.1、ROBOT 1.9.11、Owlready2 0.51、R
 
 复验的冷预览 35.20 秒，同进程另一新稿 7.23 秒，确认分别为 254 和 264 毫秒。重跑 58 组备菜、两种视口和重启留存均通过。周计划原测试与两项新增测试共 27 项通过，余 4 项与下表排餐及营养一行对应。切配等上一组针对性复验 19 项通过，另有两个全图反例测试通过。
 
-## 冻结断言与现行验证
+## 双版回归
 
-同机 v1.0.0 在 `v13 v14 corpus pantry` 的原有 291 项全部通过，用时 628.60 秒。当前扩容过程中的独立检出运行同一组 291 项，用时 809.59 秒，272 项通过，19 项失败。两边都有 Starlette TestClient 对 httpx 的弃用提示。未改原测试。该轮早于最后的动作过滤、切配归属和采购修复。以下分开列出修复复验及依赖旧规模的 17 项，未把分批复验合并宣称为全套通过。
+### 运行范围与证据
 
-| 失败项 | 处理或对应数据 |
-|---|---|
-| `v14/prep/test_hold.py::test_pending_cut_exclusion_every_slot` | 连续切配的短语重叠导致排除记录仅 5 条，修正重叠判定后原用例通过。另测三种混合切法和三种正常的连续表达。 |
-| `v14/test_week.py::test_app_lock_and_revision` | 单菜换菜后，其余餐位没变，原先仅待核栏变化。补上原方明确用作重量的常衡磅、盎司换算后复验。 |
-| 原库规模，7 项 | v13 的 test_classification、test_views_across_updates、test_library，corpus 的 test_types_and_source、test_style_and_allergy、test_pairs，pantry 的 test_lookup_http 均固定 168。现版 400，花生筛查 13 个结果与 387 个排除，增甜实验室覆盖 400。 |
-| 鱼汤，2 项 | test_disjoint_and_realized_negatives 与 test_real_directory_pipeline 固定 4 篇。另测新图和 9 项个人对照后为 5 篇。 |
-| 备菜知识，1 项 | test_all_edges_and_time 固定 80 份处理档案。现 175 份、2,536 条三元组，另有 40 张技巧卡。 |
-| 排餐及营养，4 项 | test_distinct_formulations_and_public_coverage 固定 62/168，现 274/400。test_balanced_default_and_breakfast 固定 18 道自动汤，现 29 道。test_scarce_soup_and_restrictions 预设 10 分钟内无合规汤，现有合规快汤。test_extended_nutrition_and_separation 固定 114 个增补营养对象，现 346 个，缺数仍为缺数。 |
-| 图版本与图片，3 项 | test_public_previews 预设全部 168 条都有图片。test_graph_and_traceability 预设仅一个 114 篇版本。test_incremental_boundary 固定 58,403 条静态断言。中途测试图为 117,525，当前为 117,494。旧图摘要和图片均保留，用现版独立守卫及清单命令复核。 |
+同机 v1.0.0 的原套件 `v13 v14 corpus pantry` 为 291 项通过，用时 628.60 秒。扩库中途在另一干净副本运行原套件，用时 809.59 秒，272 项通过、19 项失败。先修复两项实现问题，原断言现已通过。
+
+- `v14/prep/test_hold.py::test_pending_cut_exclusion_every_slot` 因连续切配短语重叠，排除记录仅 5 条。修正后须至少 9 条、6 种不同排除记录，另测三种混合切法与三种正常连续表达。
+- `v14/test_week.py::test_app_lock_and_revision` 换菜后其他餐位没变，但原先仅待核栏变化。公开卡片明确为质量的磅与盎司现可反映到采购量，旧测试仍要求其他餐位完全不变、采购项发生变化。
+
+余下 17 项都以当前代码测试两份数据。见[夹具](../../conftest.py)。`v1.0.0` 参数用原基图和首卷的字节与锁值，按当前卷加载器读入 114 篇增补。旧备菜文件从公开基线原样取出，[夹具图](../../tests/fixtures/v1.0.0/handling.ttl)的 Git 对象为 `d8b5929803eb0af8381d101beca57082558e93e7`。两版共享未变的卡片和来源表。夹具只在单项期间切换数据，结束后恢复，并清空处理档案缓存。`family-400` 参数使用当前默认加载路径。相同实现处理检索、网页、规划、营养、校验、推理、入库与持久化。旧版程序只用于先前的基线计时及核对收集清单。
+
+### 17 项对照
+
+下表每行对应同一测试的两个参数，两版均通过。统计鱼和汤时含交集，直接实例统计另列于报告首表。
+
+| 用例 | v1.0.0 数据 | 当前数据 | 共用或新增检查 |
+|---|---|---|---|
+| v13/test_catalog.py · test_classification | 168 篇，鱼 11、汤 19 | 400 篇，鱼 28、汤 45 | 54 篇原图证据、鱼汤交集和词项边界 |
+| v13/test_negatives.py · test_disjoint_and_realized_negatives | 4 个鱼汤 IRI | 5 个，增加白菜豆腐鱼头汤 | 九个个人对照都不进鱼汤，检查鱼、汤与烤鱼分类 |
+| v13/test_stage2.py · test_views_across_updates | 168 → 169 → 168 | 400 → 401 → 400 | 两次修改只重投影一条个人记录，快慢路径行、图、详情与推荐一致 |
+| v13/test_web.py · test_library | 168 篇，60 分钟鱼类 2 篇 | 400 篇，60 分钟鱼类 17 篇 | 逐名核对限时、形态与三种鱼汤查询，空库存、空厨具均无合格结果 |
+| v14/prep/test_prep.py · test_all_edges_and_time | 80 份档案、1,117 条三元组 | 175 份、2,536 条 | 40 张技巧卡、14 餐全部步骤拓扑和成环拒绝，核对新增禽肉、水产 |
+| v14/test_week.py · test_distinct_formulations_and_public_coverage | 确定人数 62 / 168 | 274 / 400 | 两个同名生抽分别采购，按餐警示 |
+| v14/test_week.py · test_balanced_default_and_breakfast | 汤池 18，21 餐复用 3 道汤 | 汤池 29，21 餐 21 道不同汤 | 14 餐 56 个不同菜品家族，21 餐排汤间距，均另配主食。原版默认周无水果，新版因牛油果和菠萝，2 餐有水果主料，逐餐、逐日、全周对照 |
+| v14/test_week.py · test_scarce_soup_and_restrictions | 工作日 10 分钟内无合规汤 | 仅菠菜胡萝卜蛋花汤，周一、三、五午餐 | 逐餐检查时间与缺位，单汤复用、厨具阻断、过敏未知不入选 |
+| v14/test_week.py · test_extended_nutrition_and_separation | 114 项，部分 110、全缺 1、完整 3 | 346 项，部分 328、全缺 15、完整 3 | 原定量、区间、倍数、小计和缺失项守恒 |
+| corpus/test_final.py · test_types_and_source | 168 篇，水产 15、蔬菜 33 | 400 篇，水产 42、蔬菜 83 | 文本行、食材类型正反例、小数与标题 |
+| corpus/test_final.py · test_public_previews | 168 张，AI 147、原图 21 | 保留原图集，新增 232 处占位 | 逐图 HTTP、WEBP、摘要与提示词。无图 ID 对两处图片路径均返回 404 |
+| corpus/test_final.py · test_style_and_allergy | 花生过敏通过 13、冲突 10、未知 145，内含清单不全 124 | 通过 13、冲突 41、未知 346，内含清单不全 325 | 未知和冲突不得进入结果，花生过敏并想吃鱼无结果，快手与素菜交集核对 |
+| corpus/test_final.py · test_pairs | 168 个候选 | 400 个候选 | 增甜 4、去腥 2、解腻 1，逐个核对基底 ID 和可选方案，限 60 分钟时全部受限 |
+| corpus/test_incremental.py · test_incremental_boundary | 58,403 条静态事实 | 117,494 条 | 首稿全验后才有增量资格。越界、同一性、类型、循环、重复步骤及工具错误均不能放行 |
+| corpus/test_release.py · test_graph_and_traceability | 114 条版本记录、1,106 次投料 | 两卷 346 条、3,092 次 | 逐卷核对锁值、采纳项、证据行、实体、单位上下界、顺序和设备，164 / 396 道独立菜 |
+| pantry/test_directory.py · test_lookup_http | 168 个不同公开 ID | 400 个不同公开 ID | 歧义、外文别名、超长查询和空个人库不落盘 |
+| pantry/test_directory.py · test_real_directory_pipeline | 4 个鱼汤，确认后共 169 篇 | 5 个鱼汤，确认后共 401 篇 | 真实预览、确认、复合料的隔离和成分未知守卫。鱼露不推鱼汤，个人声明不能消除待核 |
+
+### 干净检出与分批结果
+
+从 `3eca313af111b2a52ff703efd28041f4f1baa922` 导出不含工作区文件的源码。首次使用 Windows 自带 tar 解包时，中文路径被错误解码，导致原始材料找不到，整轮作废。改用 Python tarfile 以 UTF-8 解包，核对 1,081 个文件的路径与 Git blob 后重新运行。复现可直接使用干净 Git 检出，保留 UTF-8 文件名及原字节。按下节设置环境变量与解释器，每批使用独立进程和空临时目录。下表耗时取各进程 JUnit XML 记录。
+
+```powershell
+& $py -B -m pytest -q -p no:cacheprovider --collect-only v13 v14 corpus pantry
+& $py -B -m pytest -vv -p no:cacheprovider --tb=short --durations=12 --junitxml=.tools/reg-1.xml v13
+& $py -B -m pytest -vv -p no:cacheprovider --tb=short --durations=12 --junitxml=.tools/reg-2.xml v14 corpus/test_final.py corpus/test_food.py corpus/test_release.py
+& $py -B -m pytest -vv -p no:cacheprovider --tb=short --durations=12 --junitxml=.tools/reg-3.xml corpus/test_incremental.py corpus/test_realize.py corpus/test_family.py corpus/test_family_guard.py pantry
+```
+
+| 批次 | 原标识保留 | 双版运行 | 家常卷新增 | 通过 | 耗时（秒） |
+|---|---:|---:|---:|---:|---:|
+| 1 | 59 | 4 × 2 | 0 | 67 | 490.139 |
+| 2 | 212 | 10 × 2 | 0 | 232 | 399.004 |
+| 3 | 3 | 3 × 2 | 20 | 29 | 369.011 |
+| 合计 | 274 | 17 × 2 | 20 | 328 | 并发运行，不相加 |
+
+[逐项结果](regression.csv)按批次列出文件、函数、同名参数序号、完整 pytest 用例标识的 SHA-256、含准备与清理的耗时及结果。序号按同文件、同函数和同版本内的完整标识字典序排列。摘要输入为 `--collect-only -q` 中的相对路径、双冒号、函数及参数，UTF-8 编码，不含换行。保留摘要避免公开临时路径及元数据测试的模拟凭据。用三个 JUnit XML 的标识逐项对照收集结果，交集为空，并集 328 项，无遗漏、失败、错误、跳过或预期失败。基线 291 项均可对应，未将前面的定向复验重复计入。有 Starlette TestClient 对 httpx 的弃用提示。
 
 ## 从干净检出复建
 
@@ -115,4 +156,4 @@ git diff --exit-code -- corpus pantry v14/prep
 
 ## 仍需人工核查的范围
 
-没有逐道实际下厨或独立人工复审。食材状态、包装规格、调料成分、器具功率和过敏风险仍需结合实物。最近邻评分可漏掉远义别名。营养覆盖不完整，未知总时长不按零分钟处理。默认配汤、快手、过敏和菜品浏览使用各自的证据门槛。Windows 与 Chrome 手机模拟的结果不代表实体手机或其他操作系统。历史发布记录、快照断言和既有用户数据保持原状。
+没有逐道实际下厨或独立人工复审。食材状态、包装规格、调料成分、器具功率和过敏风险仍需结合实物。最近邻评分可漏掉远义别名。营养覆盖不完整，未知总时长不按零分钟处理。默认配汤、快手、过敏和菜品浏览使用各自的证据门槛。Windows 与 Chrome 手机模拟的结果不代表实体手机或其他操作系统。历史发布记录、v1.0.0 数据期望和既有用户数据保持原状。

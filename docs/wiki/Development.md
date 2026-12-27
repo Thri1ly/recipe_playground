@@ -42,13 +42,13 @@ v1.0.0 Windows 源码验证为 **22 项通过**，有 1 条 Starlette TestClient
 - 备菜产出 175 份档案、2,536 条三元组，`handling.ttl` 和 `cards.tsv` 与本版一致，DL 和 HermiT 检查通过。
 - 整图核对 400 篇、396 个菜品、153,624 条三元组。SHACL 和 DL 通过，HermiT 一致，无不可满足类。鱼、汤和鱼汤的直接实例分别为 23、40 和 5。校验脚本比对证据集合、两条 HermiT 路径及鱼汤推荐。
 
-[本版报告](../../corpus/family/REPORT.md)列出逐项证据、可选核验依赖、当前回归与历史断言。可在同一环境执行 `python -m pytest -q corpus/test_family.py` 和 `python -m scripts.family_meals`，另用 `python -m scripts.bench_notebook --family`、`python -m scripts.family_drill` 实测启动、录菜与界面。
+使用 `& $py -B -m pytest -q -p no:cacheprovider v13 v14 corpus pantry` 运行完整套件。17 项对库规模敏感的测试分别加载 v1.0.0 与家常卷数据，均使用当前实现。其余 274 项原测试和 20 项家常卷新增测试各运行一次。[本版报告](../../corpus/family/REPORT.md)列出两版期望、逐批命令与[逐项结果](../../corpus/family/regression.csv)。可在同一环境执行 `python -m pytest -q corpus/test_family.py` 和 `python -m scripts.family_meals`，另用 `python -m scripts.bench_notebook --family`、`python -m scripts.family_drill` 实测启动、录菜与界面。
 
 ## 排查不同年代的结果
 
 **两种全图口径**　`python -m v13 audit --validate` 的基图加覆盖层计 153,607 条，扩展单独检查。`corpus.verify_family` 同时加载个人模式，增加 [17 条模式断言](../../lean/r4-schema-delta.nt)。录菜暂存又只带相关目录条目，不应拿这三个数字互作校验和。
 
-**历史断言**　旧的 `corpus.verify_timed --current` 固定首卷及四篇鱼汤。该模块不带 `--current` 的语料校验保留「增补菜无营养」的旧断言。旧 [SHA256SUMS](../../SHA256SUMS) 固定的 README.md 和 .gitignore 已与后续开发树不同，[快照脚本](../../verify_snapshot.py)及依赖它的 v12/rebuild.py 整链会受阻。不要为得到通过结果而重写锁值、去掉断言或用 `python -O`。P3 研究结论和人工审校仍按原口径。
+**历史断言**　旧的 `corpus.pin_static` 固定 58,403 条静态事实，`corpus.verify_timed --current` 固定首卷及四篇鱼汤。当前静态图和直接实例请按上表运行 `corpus.verify_family`。该模块不带 `--current` 的语料校验保留「增补菜无营养」的旧断言。旧 [SHA256SUMS](../../SHA256SUMS) 固定的 README.md 和 .gitignore 已与后续开发树不同，[快照脚本](../../verify_snapshot.py)及依赖它的 v12/rebuild.py 整链会受阻。不要为得到通过结果而重写锁值、去掉断言或用 `python -O`。P3 研究结论和人工审校仍按原口径。
 
 **性能比较**　[54 篇阶段](../../reports/perf2/README.md)与[168 篇阶段](../../lean/ROUND3.md)使用不同样本。对比时固定硬件、解释器、Java、语料、临时库、稿件和开关，区分冷启动、热预览、确认至可见。若要检查推理路径，在启动前仅在当前会话设置 `$env:RECIPE_INFERENCE_FAST='0'`，另起隔离实例与默认 `1` 对照。使用[逐轮记录](../../lean/r3-performance.csv)复核中位数，不把不同阶段拼成一条提速曲线。
 
