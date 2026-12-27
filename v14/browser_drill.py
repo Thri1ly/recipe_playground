@@ -160,7 +160,7 @@ def shopping_text(p, w, out, name, mobile):
 
 
 def lunch(p, key, action="remove"):
-    return act(p, f'.day:first-child .meal:first-child [data-key="{key}"] [data-do="{action}"]')
+    return act(p, f'.meal >> nth=0 >> [data-key="{key}"] [data-do="{action}"]')
 
 
 def change_dinner(p, week, target):

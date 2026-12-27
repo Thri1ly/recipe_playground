@@ -30,7 +30,8 @@ async function rankBases(previous){
 }
 function filterBases(previous,preferAvailable=false){
  const term=$('baseTerm').value.trim(),select=$('base');
- const matches=rows.filter(r=>contains(r,term)).sort((a,b)=>Number(b.title===term)-Number(a.title===term)||a.title.localeCompare(b.title,'zh'));
+ const query=term.toLowerCase();
+ const matches=rows.filter(r=>contains(r,query)).sort((a,b)=>Number(b.title===term)-Number(a.title===term)||a.title.localeCompare(b.title,'zh'));
  select.replaceChildren();
  const counts=[];
  for(const group of labGroups){

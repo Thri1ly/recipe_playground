@@ -250,10 +250,11 @@ function picker(s){
  }
  function filter(offset=0){
   const text=$('filterChoice').value.trim(), kind=$('choiceKind').value;
+  const term=text.toLowerCase();
   const occupied=new Set([...existing,...chosen].map(k=>weekData.options[k]?.family).filter(Boolean));
   const blocked=x=>existing.has(x.key)||(!chosen.has(x.key)&&occupied.has(x.family));
   const found=all.filter(x=>(kind==='全部'||kind===x.kind)&&
-   (x.title.includes(text)||x.key.includes(text)||getRow(x.key)&&contains(getRow(x.key),text)));
+   (x.title.includes(text)||x.key.includes(text)||getRow(x.key)&&contains(getRow(x.key),term)));
   found.sort((a,b)=>Number(b.title===text)-Number(a.title===text));
   $('pickInfo').textContent=found.length+' 道符合 · 本餐已有 '+existing.size+' 道'+' · 可跨类别多选';
   $('choices').innerHTML=found.map(x=>`<div class="row">

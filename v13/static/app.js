@@ -73,14 +73,11 @@ function cards(data,find=false){
  }
  grid.innerHTML=data.map(d=>{
   const r=getRow(d.key);
-  const required=r.ingredients.filter(x=>!x.optional);
-  const names=[...new Set((required.length?required:r.ingredients).map(x=>x.name).filter(n=>n!==r.title))];
-  const subs=names.filter(x=>!['水','盐','食用油','油'].includes(x));
   let explanation='';
   if(find){
     explanation='<div class="reason">'+esc(d.reasons.join(' · ')||'符合当前筛选')+'<small>'+esc(d.missing===null?'未启用库存比对':d.missing.length?'缺 '+d.missing.join('、'):'已列食材齐全')+'</small><small>'+esc(d.tools===null?'未启用厨具比对':(d.tools.length?'缺 '+d.tools.join('、'):'已列厨具齐全')+(d.plan_complete?'':' · 方案未核全'))+'</small><small>公开 '+d.public_conservative.status+' / 自家 '+d.personal_override.status+' · '+(r.nutrition?.covered?'营养覆盖 '+r.nutrition.covered+'/'+r.nutrition.total:'营养未知')+'</small></div>'
   }
-  return '<button class="card" data-key="'+r.key+'"><div class="picture">'+dishImage(r,'card')+(r.private||r.form?'<span class="badge">'+(r.derived?'改良稿':r.private?'我的食谱':esc(r.form))+'</span>':'')+'</div><div class="entry"><h3>'+esc(r.title)+'</h3><p>'+esc((subs.length?subs:names).join(' · '))+'</p>'+meta(r)+explanation+'</div></button>'
+  return '<button class="card" data-key="'+r.key+'"><div class="picture">'+dishImage(r,'card')+(r.private||r.form?'<span class="badge">'+(r.derived?'改良稿':r.private?'我的食谱':esc(r.form))+'</span>':'')+'</div><div class="entry"><h3>'+esc(r.title)+'</h3><p>'+r.caption+'</p>'+meta(r)+explanation+'</div></button>'
  }).join('');
  grid.querySelectorAll('button').forEach(el=>el.onclick=()=>detail(el.dataset.key))
 }
@@ -91,43 +88,51 @@ const tabs={'全部':()=>true,'新增食谱':r=>r.supplement,'我的食谱':r=>r
 const bookRules={'鱼虾海鲜':'荤菜或汤中，前两项主要投料有鱼、虾或贝类。不计水、盐、常用油、虾皮、干贝和可选料。面皮包馅主食另列。',
  '蔬菜':'以蔬菜为主的菜，前两项主要投料有蔬菜。可能含蛋、动物油或复合调料。查蛋奶素请用智能推荐的「素菜」。',
  '30 分钟内':'仅计明确总时长，估时和未知时长不参与筛选。'};
-function contains(r,q){
- if(!q)return true;
- const term=q.toLowerCase(), hit=t=>t.toLowerCase().includes(term);
- return hit(r.key)||hit(r.title)||r.ingredients.some(i=>hit(i.name)||i.groups.some(hit)||i.aliases.some(hit))
+function indexRecipe(r){
+ const required=r.ingredients.filter(i=>!i.optional);
+ const names=[...new Set((required.length?required:r.ingredients).map(i=>i.name).filter(n=>n!==r.title))];
+ const subs=names.filter(n=>!['水','盐','食用油','油'].includes(n));
+ r.caption=esc((subs.length?subs:names).join(' · '));
+ r.groups=new Set(required.flatMap(i=>i.groups));
+ r.terms=[r.key,r.title,...r.ingredients.flatMap(i=>[i.name,...i.groups,...i.aliases])].map(t=>t.toLowerCase());
+ byKey.set(r.key,r);
 }
+const contains=(r,q)=>!q||r.terms.some(t=>t.includes(q));
+$('tabs').innerHTML=Object.keys(tabs).map(k=>'<button>'+k+'</button>').join('');
+for(const b of $('tabs').children)b.onclick=()=>{tab=b.textContent;browse(true)};
+const jump=n=>{page=n;browse();$('bookTop').scrollIntoView({block:'start'})};
+$('pageNumber').onchange=e=>jump(+e.target.value);
+$('prevPage').onclick=()=>jump(page-1);
+$('nextPage').onclick=()=>jump(page+1);
+$('toTop').onclick=()=>window.scrollTo(0,0);
 function browse(reset=false){
  if(reset)page=1;
  const q=$('search').value.trim();
  const group=({'禽':'禽肉','禽类':'禽肉','肉类':'肉','鱼类':'鱼'})[q]||q;
+ const term=q.toLowerCase(), soup=['鱼汤','牛肉汤'].includes(q);
+ const meat=['肉','鱼','虾','贝类','禽肉','鸡肉','鸭肉','猪肉','牛肉','羊肉'].includes(group);
  const filtered=rows.filter(r=>{
   if(!tabs[tab](r))return false;
   if(r.title===q)return true;
-  const has=g=>r.ingredients.some(i=>!i.optional&&i.groups.includes(g));
-  if(['肉','鱼','虾','贝类','禽肉','鸡肉','鸭肉','猪肉','牛肉','羊肉'].includes(group))return has(group);
-  if(['鱼汤','牛肉汤'].includes(q))return r.form==='汤羹'&&has(q.slice(0,-1));
-  return contains(r,q)||r.form.includes(q)||r.plans.some(p=>p.names.some(n=>n.includes(q)));
+  if(meat)return r.groups.has(group);
+  if(soup)return r.form==='汤羹'&&r.groups.has(q.slice(0,-1));
+  return contains(r,term)||r.form.includes(q)||r.plans.some(p=>p.names.some(n=>n.includes(q)));
  });
  const size=12,pages=Math.ceil(filtered.length/size);
  page=Math.max(1,Math.min(page,pages));
  const start=(page-1)*size;
  $('count').textContent=filtered.length+' 篇'+(filtered.length!==rows.length?' / 全库 '+rows.length+' 篇':'');
  $('bookRule').textContent=bookRules[tab]||'';
- $('tabs').innerHTML=Object.keys(tabs).map(k=>'<button class="'+(tab===k?'on':'')+'">'+k+'</button>').join('');
- $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;browse(true)});
+ for(const b of $('tabs').children)b.classList.toggle('on',tab===b.textContent);
  const first=['R06','R27','R46','R18'];
  const rank=r=>q&&r.title===q?-2:r.private?-1:first.includes(r.key)?first.indexOf(r.key):4;
  cards(filtered.sort((a,b)=>rank(a)-rank(b)).slice(start,start+size));
- const bar=$('pageBar');
- bar.hidden=!filtered.length;
- bar.innerHTML='<span role="status">第 '+(start+1)+'–'+Math.min(start+size,filtered.length)+' 篇，共 '+filtered.length+' 篇</span>'+
-  '<div>'+button('prevPage','上一页')+'<select aria-label="跳至页码" id="pageNumber"></select>'+button('nextPage','下一页')+'</div>'+button('toTop','回到顶部 ↑');
- const jump=n=>{page=n;browse();$('bookTop').scrollIntoView({block:'start'})};
- for(let n=1;n<=pages;n++)$('pageNumber').add(new Option(n+' / '+pages,n,false,n===page));
- $('pageNumber').onchange=e=>jump(+e.target.value);
+ $('pageBar').hidden=!filtered.length;
+ $('pageRange').textContent='第 '+(start+1)+'–'+Math.min(start+size,filtered.length)+' 篇，共 '+filtered.length+' 篇';
+ const select=$('pageNumber');
+ if(select.length!==pages)select.replaceChildren(...Array.from({length:pages},(_,i)=>new Option((i+1)+' / '+pages,i+1)));
+ select.value=page;
  $('prevPage').disabled=page===1;$('nextPage').disabled=page>=pages;
- $('prevPage').onclick=()=>jump(page-1);$('nextPage').onclick=()=>jump(page+1);
- $('toTop').onclick=()=>window.scrollTo(0,0)
 }
 function clearBook(){tab='全部';$('search').value='';browse(true)}
 $('search').oninput=()=>browse(true);
@@ -174,19 +179,21 @@ for(const s of ['想吃鱼且要喝汤','想吃虾','想喝汤','素菜','荤菜
 }
 for(const [id,items] of Object.entries({food:'鱼 虾 贝类 肉 禽肉 猪肉 牛肉 鸡蛋 蔬菜 水果 谷物'.split(' '),form:'汤羹 汤面 粥 米饭 蒸蛋羹 拌面 饮品 炒菜 凉拌 糕点'.split(' ')}))for(const v of items)$(id).add(new Option(v,v));
 function route(){
- serial++;$('pageBar').hidden=true;const find=location.hash==='#find', week=location.hash==='#week', lab=location.hash==='#lab';
- $('find').hidden=!find;$('book').hidden=find||week||lab;$('week').hidden=!week;$('grid').hidden=week||lab;$('lab').hidden=!lab;
- $('findLink').classList.toggle('on',find);$('bookLink').classList.toggle('on',!find&&!week&&!lab);
- $('weekLink').classList.toggle('on',week);
- $('labLink').classList.toggle('on',lab);
- if(lab)return openLab();
- if(week)return loadWeek();
- if(find)return recommend();browse()
+ serial++;
+ const routes=new Map([['book',browse],['find',recommend],['lab',openLab],['week',loadWeek]]);
+ const hash=location.hash.slice(1), target=routes.has(hash)?hash:'book';
+ for(const name of routes.keys()){
+  $(name).hidden=name!==target;
+  $(name+'Link').classList.toggle('on',name===target);
+ }
+ $('pageBar').hidden=true;
+ $('grid').hidden=$('find').hidden&&$('book').hidden;
+ return routes.get(target)();
 }
 async function refresh(){
  const d=await api('recipes');rows=d.rows;
  byKey.clear();
- for(const row of rows)byKey.set(row.key,row);
+ rows.forEach(indexRecipe);
  kitchen=d.kitchen;kitchenRevision=d.kitchen_revision;hero();await route()
 }
 window.onhashchange=()=>{route();window.scrollTo(0,0)};

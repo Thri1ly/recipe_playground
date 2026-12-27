@@ -75,7 +75,11 @@
 <div id="labResults" aria-live="polite"></div>
 </section>
 <section id="grid" aria-live="polite">正在翻开手账…</section>
-<div id="pageBar" hidden></div>
+<div id="pageBar" hidden>
+<span id="pageRange" role="status"></span>
+<div><button type="button" id="prevPage">上一页</button><select aria-label="跳至页码" id="pageNumber"></select><button type="button" id="nextPage">下一页</button></div>
+<button type="button" id="toTop">回到顶部 ↑</button>
+</div>
 <footer>三餐小记 &nbsp; / &nbsp; 本机保存 &nbsp; · &nbsp; 多来源公开食谱与个人收藏</footer>
 </main>
 <dialog id="sheet"><div class="top"><h2 id="caption"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
