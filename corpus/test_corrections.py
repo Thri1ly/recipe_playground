@@ -12,7 +12,7 @@ from v13.library import Library, Request
 from v13.store import Kitchen, Snapshot
 from v14.planner import Planner, Settings
 from v14.prep.extract import dishes, durations
-from v14.prep.knowledge import lookup
+from v14.prep.knowledge import knowledge, lookup
 from v14.prep.safety import review
 from v14.prep.schedule import resources, waits
 from v14.shopping import meal_list
@@ -65,6 +65,13 @@ def test_review_ledger_and_public_identity(library):
     assert replacements == {"h592":"a800948", "a305156":"a804612"}
     assert {"C1d22cd89ca88", "Ce3d5d65e1d38"}.isdisjoint(library.rows)
     assert len(set(library.rows) - set(RECORDS)) == 168
+    # Check direct edges even when the name fallback could conceal a stale prep graph.
+    profiles, identities, *_ = knowledge()
+    graph = library.graph
+    expected = {(str(item), label(graph, item)) for item in graph.objects(None, R.refersToIngredient)
+                if str(item).startswith(str(C)) and label(graph, item) in profiles}
+    actual = {(iri, profile["name"]) for iri, profile in identities.items() if iri.startswith(str(C))}
+    assert expected and actual == expected
 
 
 def test_pork_loin_purchase_and_cooked_ham(library):

@@ -371,7 +371,8 @@ p:food_小虾仁 a p:Handling ;
         p:sea ;
     p:condition "冷冻时冷藏解冻，按包装核实" ;
     p:group "生水产" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i7618268e9859850dd2cf5fd4> ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i7618268e9859850dd2cf5fd4>,
+        <http://example.org/ontology/recipe/corpus#ia9eb93f3e55a09250a62742c> ;
     p:initial "鲜活或冷冻" ;
     p:name "小虾仁" ;
     p:risk "生汁污染" ;
@@ -444,7 +445,6 @@ p:food_干香菇 a p:Handling ;
     p:condition "干制品需按包装核对泡发" ;
     p:group "菌耳" ;
     p:ingredient <http://example.org/ontology/recipe/corpus#i4e8a5a44695632513bc63da9>,
-        <http://example.org/ontology/recipe/corpus#i51da63c0cfdffbf2d69b4db6>,
         <http://example.org/ontology/recipe/corpus#i560a4cceeb4730c2cf2b8697> ;
     p:initial "干" ;
     p:name "干香菇" ;
@@ -885,7 +885,6 @@ p:food_玉米粒 a p:Handling ;
     p:condition "未标注预洗即食且未清洗" ;
     p:group "鲜蔬" ;
     p:ingredient <http://example.org/ontology/recipe/corpus#i1125847869a48c05ee0b3a65>,
-        <http://example.org/ontology/recipe/corpus#i4167607c90edb05970b59e2b>,
         <http://example.org/ontology/recipe/corpus#i81d5c33f92785602f2220a20>,
         <http://example.org/ontology/recipe/corpus#i8df88f63267ca6363ff5c984>,
         <http://example.org/ontology/recipe/corpus#i8f1d7fed02e0e2763c7f67e6>,
@@ -939,8 +938,7 @@ p:food_瘦牛腿肉 a p:Handling ;
         p:marinate ;
     p:condition "未熟制，冷冻时先冷藏解冻" ;
     p:group "生肉" ;
-    p:ingredient <http://example.org/ontology/recipe/corpus#i3f8727f3ac2256e63311f398>,
-        <http://example.org/ontology/recipe/corpus#i5d5f87925ef89579d9667043> ;
+    p:ingredient <http://example.org/ontology/recipe/corpus#i5d5f87925ef89579d9667043> ;
     p:initial "鲜冷藏或冷冻" ;
     p:name "瘦牛腿肉" ;
     p:risk "生汁污染" ;
@@ -1681,7 +1679,6 @@ p:food_豆芽 a p:Handling ;
     p:condition "未标注预洗即食且未清洗" ;
     p:group "鲜蔬" ;
     p:ingredient <http://example.org/ontology/recipe/corpus#i06405d6425d909b920bce0fd>,
-        <http://example.org/ontology/recipe/corpus#i1e7a818b208cc0473aa6aafc>,
         <http://example.org/ontology/recipe/corpus#i2fb115e00685f69da14f149c>,
         <http://example.org/ontology/recipe/corpus#i387f81de6f5ae120f11cf9be>,
         <http://example.org/ontology/recipe/corpus#i3cc483c6a4b6080aa63ab2bb>,
@@ -2076,8 +2073,7 @@ p:food_鲜香菇 a p:Handling ;
         <http://example.org/ontology/recipe/corpus#ic137b3b3f888a942fe039c78>,
         <http://example.org/ontology/recipe/corpus#icbb9ba1915b9c5fe4c23571e>,
         <http://example.org/ontology/recipe/corpus#ide48459dca37cb321d188d7a>,
-        <http://example.org/ontology/recipe/corpus#if5470d1514ef626991a1de36>,
-        <http://example.org/ontology/recipe/corpus#ife849d8c97805cd6c57c98ec> ;
+        <http://example.org/ontology/recipe/corpus#if5470d1514ef626991a1de36> ;
     p:initial "鲜湿" ;
     p:name "鲜香菇" ;
     p:risk "交叉污染" ;
@@ -2237,6 +2233,7 @@ p:food_鸡腿肉 a p:Handling ;
     p:ingredient <http://example.org/ontology/recipe/corpus#i09413311bc218ee9633b616b>,
         <http://example.org/ontology/recipe/corpus#i0e272abf91707f9d5e033cdf>,
         <http://example.org/ontology/recipe/corpus#i24ea31a67b39a3e30601e911>,
+        <http://example.org/ontology/recipe/corpus#i5248794192afcc6d7e8f631c>,
         <http://example.org/ontology/recipe/corpus#i62eb742a47dca1a2c9e9b5ed>,
         <http://example.org/ontology/recipe/corpus#i65d693c9c07510d0efe51bc9>,
         <http://example.org/ontology/recipe/corpus#i6695fc358abf6a6a0247959e>,
@@ -2451,8 +2448,6 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#i1d90c3b577e97053fae46f7f> a p:Food .
 
-<http://example.org/ontology/recipe/corpus#i1e7a818b208cc0473aa6aafc> a p:Food .
-
 <http://example.org/ontology/recipe/corpus#i1ec8b5889e49e0ef773bca7f> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i1fad127525892873be7c861c> a p:Food .
@@ -2499,15 +2494,11 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#i3df4a7f0dada1994d8c45a19> a p:Food .
 
-<http://example.org/ontology/recipe/corpus#i3f8727f3ac2256e63311f398> a p:Food .
-
 <http://example.org/ontology/recipe/corpus#i401adbb71fdd6e6ed8e4988f> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i412bb36ec38f60a7e6a065e1> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i4163654d05bfb8b67a2f22a1> a p:Food .
-
-<http://example.org/ontology/recipe/corpus#i4167607c90edb05970b59e2b> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i421704909d5a44af70fd3855> a p:Food .
 
@@ -2537,7 +2528,7 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#i4feaca08d190bcc17090bec6> a p:Food .
 
-<http://example.org/ontology/recipe/corpus#i51da63c0cfdffbf2d69b4db6> a p:Food .
+<http://example.org/ontology/recipe/corpus#i5248794192afcc6d7e8f631c> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#i54b50fa4801dab805f18d6b6> a p:Food .
 
@@ -2723,6 +2714,8 @@ p:url a owl:DatatypeProperty .
 
 <http://example.org/ontology/recipe/corpus#ia8cb7d3432d5fd84671b75b7> a p:Food .
 
+<http://example.org/ontology/recipe/corpus#ia9eb93f3e55a09250a62742c> a p:Food .
+
 <http://example.org/ontology/recipe/corpus#iaacaf7b3f6798bdee7f103c9> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#iad2d0e698dc8e9d50dbf5c94> a p:Food .
@@ -2884,8 +2877,6 @@ p:url a owl:DatatypeProperty .
 <http://example.org/ontology/recipe/corpus#ifd73d2bcda2303d3dfc460fb> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#ife51cd3b79980c8f698b70be> a p:Food .
-
-<http://example.org/ontology/recipe/corpus#ife849d8c97805cd6c57c98ec> a p:Food .
 
 <http://example.org/ontology/recipe/corpus#iff37ab56b1bb60e13c439258> a p:Food .
 
