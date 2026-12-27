@@ -154,10 +154,17 @@ def shapes(base):
             + Graph().parse(ROOT / "v13/personal.shacl.ttl"))
 
 
-def shacl(graph, base):
-    rules = graph.shape_graph if isinstance(graph, StagingGraph) else shapes(base)
-    if isinstance(graph,StagingGraph) and graph.separate_classes:
-        rules = incremental.restrict(graph,rules,graph.previous,graph.version)
+def selected_rules(graph, base):
+    if not isinstance(graph, StagingGraph):
+        return shapes(base)
+    if graph.separate_classes:
+        return incremental.restrict(graph, graph.shape_graph, graph.previous, graph.version)
+    return graph.shape_graph
+
+
+def shacl(graph, base, rules=None):
+    if rules is None:
+        rules = selected_rules(graph, base)
     ok, _, report = validate(graph, shacl_graph=rules, inference="none")
     if ok is not True:
         raise ValueError("SHACL 校验失败 " + str(report)[:1000])
@@ -183,7 +190,7 @@ def exact_roundtrip(path, graph):
     return expected == set(Graph().parse(path, format="nt", bnode_context=ids))
 
 
-def reason(graph, *, realize=False):
+def reason(graph, *, realize=False, constraints=None):
     if any(graph.triples((None, OWL.imports, None))):
         raise ValueError("只接受本地展开后的图")
     jar = robot_jar()
@@ -207,13 +214,19 @@ def reason(graph, *, realize=False):
                 raise ValueError("ROBOT OWL 2 DL 校验失败")
 
         if split:
-            # Both children read the same complete staged NT. No persistent process.
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                pending = pool.submit(profile)
-                args = ["--guarded-extension"] if graph.guarded else []
-                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(), *args).strip()
-                pending.result()
+            # Partition and verify the complete NT before any concurrent work.
+            # Only SHACL touches the live graph. Both JVMs read the same sealed snapshot.
+            args = ["--guarded-extension"] if graph.guarded else []
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                dl = pool.submit(profile)
+                classified = pool.submit(run, "-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(), *args)
+                if constraints:
+                    constraints()
+                dl.result()
+                status = classified.result().strip()
         else:
+            if constraints:
+                constraints()
             profile()
         results = {"DL": True, "consistent": True, "unsatisfiable": [], "triples": len(graph)}
         kinds = (T.FishRecipe, T.SoupRecipe, T.FishSoupRecipe)
@@ -265,8 +278,20 @@ def check_extension():
 
 
 def check(graph, base, *, realize=False):
-    shacl(graph, base)
-    return {"SHACL": True, **reason(graph, realize=realize)}
+    rules = selected_rules(graph, base)
+    passed = False
+
+    def constraints():
+        nonlocal passed
+        shacl(graph, base, rules)
+        passed = True
+
+    if isinstance(graph, StagingGraph) and graph.separate_classes and not realize:
+        result = reason(graph, constraints=constraints)
+    else:
+        constraints()
+        result = reason(graph, realize=realize)
+    return {**result, "SHACL": passed}
 
 
 def require_complete(result, size, realize):
