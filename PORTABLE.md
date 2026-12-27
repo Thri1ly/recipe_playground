@@ -1,6 +1,11 @@
 # 三餐小记 · Windows x64 本地试用版
 
-请把整个 ZIP 解压到可写的短路径，保留 .tools 和 .venv 两个目录。无需安装 Python、Java、Git 或联网。在解压目录用命令提示符或 PowerShell 运行以下任一命令，浏览器打开 http://127.0.0.1:8760/ 。如端口占用，换一个空闲端口并同步修改地址。
+请把整个 ZIP 解压到可写的短路径，保留 .tools 和 .venv 两个目录。无需安装 Python、Java、Git 或联网。首次试用请按下面两步操作。
+
+1. 双击 `1-启动试用.cmd`，等窗口出现 `Uvicorn running on http://127.0.0.1:8760` 后保留该窗口。如窗口退出或显示错误，请勿继续。
+2. 双击 `2-打开食谱.url`，也可以自己在浏览器输入 http://127.0.0.1:8760/ 。退出时在启动窗口按 Ctrl+C。再次使用仍打开同一目录，之前的记录会保留。
+
+也可在解压目录用命令提示符或 PowerShell 运行以下任一命令。如端口占用，换一个空闲端口并同步修改地址。
 
 - 前台运行 `.\.venv\Scripts\python.exe -X utf8 -B -m v13.web --port 8760 --kb .tools/demo-8760`，按 Ctrl+C 退出。
 - 使用已安装的 PowerShell 7 可执行 `pwsh -NoProfile -File .\notebook.ps1 start -Demo -Port 8760`。把 start 换成 status、stop 或 restart 管理同一实例。

@@ -15,6 +15,7 @@ def application():
     files = {f.relative_to(ROOT).as_posix() for f in RULES}
     files.update(tracked.decode().rstrip("\0").split("\0"))
     files.update("""
+        1-启动试用.cmd 2-打开食谱.url
         notebook.ps1 PORTABLE.md lean/LICENSE.ROBOT data/LICENSE.HowToCook
         review/blank_v1.2/LICENSE.HowToCook corpus/previews/index.csv
         v12/out/contributions.json pantry/sources.json v14/SOURCES.md ontology/recipe_core.ttl
