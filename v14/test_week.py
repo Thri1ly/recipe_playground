@@ -21,6 +21,7 @@ from .shopping import number, purchase
 START = "2026-12-28"
 SLOT = START + "/午餐"
 URL = "/api/weeks/" + START
+SINGLE = {"午餐": "single", "晚餐": "single"}
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +35,7 @@ def plan(lib, profile=None, **settings):
 
 def test_determinism_and_family(lib):
     def run():
-        p = plan(lib, Kitchen(ingredients=["西红柿", "鸡蛋"]))
+        p = plan(lib, Kitchen(ingredients=["西红柿", "鸡蛋"]), modes=SINGLE)
         p.change(planner.Change(action="generate", revision="x" * 64))
         return p.render()
     w = run()
@@ -152,7 +153,8 @@ def test_app_lock_and_revision(api):
     assert c.post(URL, headers={"X-Notebook":""}, json={}).status_code == 403
     for settings in ({"people":0}, {"meals":[]}, {"meals":["午餐","午餐"]}, {"minutes":0}):
         post(c, w, "apply", expected=422, settings=settings)
-    x = post(c, w, "generate")
+    x = post(c, w, "generate", settings={"modes": SINGLE})
+    assert all(len(s["dishes"]) == 1 for s in x["slots"])
     post(c, w, "generate", expected=422)
     y = post(c, x, "lock", slot=SLOT)
     for action in ("swap", "clear", "pick"):
@@ -170,7 +172,7 @@ def test_app_lock_and_revision(api):
 
 def test_multi_dish_actions_and_summary(api):
     c, _ = api
-    initial = c.get(URL).json()
+    initial = post(c, c.get(URL).json(), "apply", settings={"modes": SINGLE})
     w = post(c, initial, "pick", slot=SLOT, key="R02")
     w = post(c, w, "add", slot=SLOT, key="R06")
     w = post(c, w, "pick", slot=SLOT, key="R22")
@@ -204,7 +206,7 @@ def test_multi_dish_actions_and_summary(api):
 def test_legacy_week_recheck_and_partial_conflict(api):
     c, db = api
     old = dict(key="R04", title="糖拌西红柿", locked=True, version=FULL_SHA, rules="1.4.1", reason="手动选菜")
-    saved = json.dumps(dict(picks={SLOT: old}, roll=2, settings=Settings().model_dump()))
+    saved = json.dumps(dict(picks={SLOT: old}, roll=2, settings=Settings().model_dump(exclude={"modes"})))
     db.save_week(START, saved, db.week_context(START))
     w = c.get(URL).json()
     assert db.week_context(START)[2] == saved and w["roll"] == 2
@@ -310,3 +312,174 @@ def test_distinct_formulations_and_public_coverage(lib):
     soy = [x for x in w["items"] if x["name"] == "生抽"]
     assert len({x["ingredient"] for x in soy}) == 2
     assert all(x["separate"] and len(x["sources"]) == 1 for x in soy)
+
+
+def generate(p):
+    p.change(planner.Change(action="generate", revision="x" * 64))
+    return p.render()
+
+
+def check_balanced(w):
+    adjacent = set()
+    for slot in w["slots"]:
+        dishes = slot["dishes"]
+        families = {d["family"] for d in dishes}
+        assert slot["complete"] and slot["valid"] and not slot["missing"]
+        assert len(dishes) == len(families) == 4 and not families & adjacent
+        adjacent = families
+        facts = [w["options"][d["key"]]["features"] for d in dishes]
+        assert sum(f["side"] for f in facts) == 3
+        soup, = [f for f in facts if f["soup"]]
+        assert soup["form"] == "汤羹" and soup["liquids"] and soup["heat_lines"]
+        assert any(f["protein"] for f in facts) and any(f["vegetable"] for f in facts)
+        assert all(d["reason"] for d in dishes)
+        assert all(f["mains"] and all(m["ingredient"] and m["line"] for m in f["mains"]) for f in facts)
+
+
+def test_balanced_default_and_breakfast(lib):
+    w = generate(plan(lib))
+    assert generate(plan(lib)) == w
+    check_balanced(w)
+    all_dishes = [d for slot in w["slots"] for d in slot["dishes"]]
+    assert len(w["slots"]) == 14 and len(all_dishes) == 56
+    assert len({d["family"] for d in all_dishes}) == 56
+    assert w["soup_pool"]["total"] == 18 and not w["repeated_soups"]
+    assert len(w["options"]) == 168 and any(d["key"].startswith("C") for d in all_dishes)
+    assert w["options"]["R26"]["features"]["protein"]
+    for slot in w["slots"]:
+        facts = [w["options"][d["key"]]["features"] for d in slot["dishes"]]
+        mains = [name for f in facts for name in {m["rotation"] for m in f["mains"]}]
+        assert len(mains) == len(set(mains))
+        assert sum(bool(set(f["flags"]) & {"盐或加工肉提示", "油炸提示"}) for f in facts) <= 1
+    assert "大豆制品" in w["options"]["Ce1403c7d4ce7"]["features"]["groups"]
+    for key in ("R13", "R14", "R18", "R19", "R24", "R30", "R45", "R51"):
+        assert not w["options"][key]["features"]["soup"]
+    assert all({"主食", "水果"} <= set(part["structure"]["missing"])
+               for part in [w, *w["days"].values(), *w["slots"]])
+    assert w["nutrition"]["known_dishes"] == sum(bool(d["nutrition"]["subtotal"]) for d in all_dishes)
+    assert w["nutrition"]["covered"] == sum(x["covered"] for x in w["days"].values())
+    assert 0 < w["nutrition"]["coverage"] < 1
+    three = generate(plan(lib, meals=["晚餐", "早餐", "午餐"]))
+    check_balanced(three)
+    assert len(three["slots"]) == 21 and three["repeated_soups"]
+    assert len({d["family"] for s in three["slots"] for d in s["dishes"] if d["role"] == "汤"}) == 18
+    for locations in three["repeated_soups"].values():
+        dates = [date.fromisoformat(p.split("/")[0]) for p in locations]
+        assert all((b-a).days >= 2 for a, b in zip(dates, dates[1:]))
+
+
+def test_scarce_soup_and_restrictions(lib):
+    p = plan(lib)
+    for key, option in p.options.items():
+        if option["features"]["soup"] and key != "R16":
+            option["weekday"] = option["weekend"] = ["缺少厨具"]
+    w = generate(p)
+    assert w["soup_pool"]["weekday"] == 1
+    assert list(w["repeated_soups"].values()) == [[w["slots"][i]["id"] for i in (0, 4, 8, 12)]]
+    assert "复用" in "".join(w["slots"][4]["notes"])
+    assert "间隔" in "".join(w["slots"][1]["notes"])
+    assert len(w["slots"][1]["dishes"]) == 3 and w["slots"][1]["missing"] == ["汤"]
+    blocked = generate(plan(lib, tools_ready=True))
+    assert not any(s["dishes"] for s in blocked["slots"])
+    assert blocked["nutrition"]["subtotal"] is None and blocked["nutrition"]["coverage"] is None
+    assert "无合规" in blocked["slots"][0]["notes"][0]
+    timed = generate(plan(lib, minutes=10))
+    assert all(d["role"] != "汤" for s in timed["slots"][:10] for d in s["dishes"])
+    assert timed["slots"][0]["dishes"] and "汤" in timed["slots"][0]["missing"]
+    allergy = generate(plan(lib, Kitchen(allergens=["花生"], absent={"酱油": ["花生"], "料酒": ["花生"]})))
+    assert allergy["options"]["R09"]["personal"] == "未知"
+    assert all(allergy["options"][d["key"]]["personal"] == "通过"
+               for s in allergy["slots"] for d in s["dishes"])
+
+
+def test_fill_locked_replace_and_restart(api):
+    c, db = api
+    w = c.get(URL).json()
+    post(c, w, "batch", slot=SLOT, keys=["R30", "R31"], expected=422)
+    assert c.get(URL).json() == w
+    w = post(c, w, "pick", slot=SLOT, key="R30")
+    w = post(c, w, "lock", slot=SLOT)
+    w = post(c, w, "generate")
+    check_balanced(w)
+    first = w["slots"][0]
+    assert first["locked"] and first["dishes"][0]["key"] == "R30"
+    assert all(d["key"] not in ("R30", "R31", "R32") for d in w["slots"][1]["dishes"])
+    w = post(c, w, "generate")
+    assert first == w["slots"][0]
+    w = post(c, w, "unlock", slot=SLOT)
+    for role in ("汤", "蔬菜", "互补"):
+        target, = [d for d in w["slots"][0]["dishes"] if d["role"] == role]
+        w = post(c, w, "swap", slot=SLOT, key=target["key"])
+        assert any(d["role"] == role and d["family"] != target["family"] for d in w["slots"][0]["dishes"])
+        check_balanced(w)
+    with TestClient(create_app(db.file.parent, 18816), base_url="http://127.0.0.1:18816") as other:
+        assert other.get(URL).json() == w
+    db.save_kitchen(Kitchen(avoid=["尚未识别的原料"]))
+    invalid = c.get(URL).json()
+    assert not invalid["items"] and not invalid["pending"] and not invalid["structure"]["groups"]
+    assert invalid["nutrition"]["valid_dishes"] == 0 and invalid["nutrition"]["subtotal"] is None
+
+
+def test_meal_modes_and_manual_fill(lib):
+    p = plan(lib, modes={"晚餐": "single"})
+    p.choose(SLOT, "R02", "手动选菜")
+    p.change(planner.Change(action="fill", slot=SLOT, revision="x"*64))
+    assert p.picks[SLOT]["dishes"][0]["key"] == "R02" and len(p.picks[SLOT]["dishes"]) == 4
+    w = generate(p)
+    assert w["slots"][0]["dishes"][0]["key"] == "R02"
+    assert all(len(s["dishes"]) == (1 if s["meal"] == "晚餐" else 4) for s in w["slots"])
+    p = plan(lib)
+    p.change(planner.Change(action="swap", slot=SLOT, revision="x"*64))
+    assert len(p.picks[SLOT]["dishes"]) == 4 and len(p.picks) == 1
+
+
+def test_shared_scale_and_export_sources(lib):
+    p = plan(lib, people=12)
+    for key in ("R02", "R06", "R03", "C28a9b2f06a8d"):
+        p.choose(SLOT, key, "手动选菜")
+    w = p.render()
+    dishes = {d["key"]: d for d in w["slots"][0]["dishes"]}
+    assert dishes["R02"]["scale_factor"] == "2" and dishes["C28a9b2f06a8d"]["scale_factor"] == "6"
+    assert dishes["R03"]["scale_factor"] == "1" and "待核" in dishes["R03"]["scale_basis"]
+    refs = [s for item in w["items"] for s in item["sources"]] + [i["source"] for i in w["pending"]]
+    assert len(refs) == w["nutrition"]["total"]
+    for src in refs:
+        dish = dishes[src["key"]]
+        for name in ("scale_factor", "scale_basis"):
+            assert dish[name] == src[name] == dish["nutrition"][name]
+        assert src["scale_basis"] in src["basis"] and src["line"]
+    for key in ("R02", "R06"):
+        d = dishes[key]
+        for metric, pair in lib.rows[key]["nutrition"]["subtotal"].items():
+            assert [Fraction(x) for x in d["nutrition"]["subtotal"][metric]] == [
+                Fraction(x) * Fraction(d["scale_factor"]) for x in pair]
+        assert all(s["line"] for s in d["nutrition"]["sources"])
+    assert w["nutrition"]["known_dishes"] == 2
+    assert next(x for x in w["items"] if x["name"] == "牛肉")["amount"] == "900"
+
+
+def test_private_meal_evidence(lib):
+    entries = []
+    for idx, (title, items, step) in enumerate([
+        ("家常豆腐汤", "豆腐 300g，水 500ml，盐 2g", "豆腐加水煮开，加盐。"),
+        ("豆腐甜羹", "豆腐 300g，水 500ml，糖 50g，盐 1g", "加水煮开。"),
+        ("葱花汤", "葱花 2g，水 500ml，盐 2g", "加水煮开。"),
+        ("豆腐清汤", "豆腐 300g，水 500ml，盐 2g", "混合。"),
+        ("家常小炒", "青菜 300g，鸡肉 2g，葱花 1g", "炒熟。"),
+    ]):
+        draft = offline(f"{title}\n食材：{items}\n步骤：\n1. {step}")
+        key = "U" + str(idx)*20
+        b = Builder(lib.catalog, key, Graph())
+        b.build(draft)
+        entries.append(Entry(key, key, key, draft.model_dump_json(), b.graph.serialize(format="nt")))
+    private = Library(lib.catalog, Snapshot(tuple(entries)))
+    p = plan(private)
+    facts = [p.options[e.key]["features"] for e in entries]
+    assert [f["soup"] for f in facts] == [True, False, False, False, False]
+    assert facts[-1]["vegetable"] and not facts[-1]["protein"]
+    for key, opt in p.options.items():
+        if not opt["private"] and opt["features"]["soup"]:
+            opt["weekday"] = opt["weekend"] = ["缺少厨具"]
+    w = generate(p)
+    assert entries[0].key in [d["key"] for d in w["slots"][0]["dishes"]]
+    assert plan(private, Kitchen(allergens=["大豆"])).options[entries[0].key]["weekday"]

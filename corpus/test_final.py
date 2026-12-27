@@ -94,7 +94,8 @@ def test_atomic_week(api):
         before=read()
         change(w,keys=keys,code=422)
         assert before==read()
-    orig=read()
+    orig=api.post(WEEK,json=dict(action="apply",revision=read()["revision"],
+                                settings={"modes":{"午餐":"single"}})).raise_for_status().json()
     for bad in ([],[a,a],[a,"missing"]):
         reject(orig,bad)
     w=change(orig,keys=[a,b])
