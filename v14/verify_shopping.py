@@ -1,11 +1,9 @@
 """Isolated browser checks. Use a new output directory, never a running notebook."""
-import argparse
-from pathlib import Path
 
 from playwright.sync_api import expect
 
 from v13.store import Kitchen
-from .verify_dashboard import rehearsal, START, act, download, go, new_page, serve, shot
+from .verify_dashboard import output_directory, rehearsal, START, act, download, go, new_page, serve, shot
 from .verify_week import verify
 
 
@@ -161,6 +159,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("output", type=Path)
-    main(parser.parse_args().output)
+    main(output_directory())

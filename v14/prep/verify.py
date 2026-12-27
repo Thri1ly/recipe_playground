@@ -1,7 +1,5 @@
 """Real Chrome, independent throw-away notebook, two ephemeral loopback servers."""
 from datetime import date
-from pathlib import Path
-import sys
 
 from playwright.sync_api import expect
 from rdflib import Graph
@@ -12,7 +10,7 @@ from v13.contract import offline
 from v13.store import Entry, UserKB, Kitchen
 from v14.planner import Change, weekly
 from v13.library import Library
-from v14.verify_dashboard import rehearsal, serve, shot, new_page, go, act
+from v14.verify_dashboard import output_directory, rehearsal, serve, shot, new_page, go, act
 from .demo import SAMPLE, START, URL, seed
 
 MEAL = f'[data-slot="{SAMPLE}"]'
@@ -250,4 +248,4 @@ def main(out):
 
 
 if __name__=="__main__":
-    main(Path(sys.argv[1]))
+    main(output_directory())

@@ -16,9 +16,13 @@ from .knowledge import records, knowledge
 from .schedule import plan_meal, waits
 
 
+def menu():
+    with (ROOT/"v14/final/menu/week.csv").open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
 def fixed(lib):
-    with (ROOT / "v14/final/menu/week.csv").open(encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    rows = menu()
     p = Planner(lib, Kitchen(), date.fromisoformat(rows[0]["餐位"].split("/")[0]), {})
     for row in rows:
         p.choose(row["餐位"], row["食谱"], "固定评测", role=row["角色"])

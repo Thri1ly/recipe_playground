@@ -1,14 +1,14 @@
 """Rebuild the offline SR Legacy extension. The release archive hash is pinned in v12."""
 import csv
-from hashlib import sha256
 from decimal import Decimal
-import io
 import json
 from pathlib import Path
 import sys
-import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from v12.usda import table, sha
 # FDC id, accepted ingredient labels, correspondence or proxy, optional unit:portion IDs.
 # Match whole ingredient labels only. This is never a component/allergen mapping.
 MAPPING = """174158 水 瓶装饮用水代理 ml:93847
@@ -87,18 +87,13 @@ MAPPING = """174158 水 瓶装饮用水代理 ml:93847
 
 def build(archive, output):
     meta = json.loads((ROOT / "v12/sr.json").read_bytes())
-    if sha256(archive.read_bytes()).hexdigest() != meta["sha256"]:
+    if sha(archive) != meta["sha256"]:
         raise ValueError("SR Legacy 压缩包校验失败")
     mapping = {row.split()[0]: row.split()[1:] for row in MAPPING.splitlines()}
-    with zipfile.ZipFile(archive) as z:
-        def rows(name):
-            path, = [n for n in z.namelist() if n.endswith("/" + name + ".csv")]
-            with z.open(path) as f:
-                yield from csv.DictReader(io.TextIOWrapper(f, encoding="utf8"))
-        foods = {r["fdc_id"]: r["description"] for r in rows("food")}
-        nutrients = {(r["fdc_id"], r["nutrient_id"]): r["amount"] for r in rows("food_nutrient")
-                     if r["fdc_id"] in mapping and r["nutrient_id"] in meta["columns"]}
-        portions = {r["id"]: r for r in rows("food_portion")}
+    foods = {r["fdc_id"]: r["description"] for r in table(archive,"food")}
+    nutrients = {(r["fdc_id"], r["nutrient_id"]): r["amount"] for r in table(archive,"food_nutrient")
+                 if r["fdc_id"] in mapping and r["nutrient_id"] in meta["columns"]}
+    portions = {r["id"]: r for r in table(archive,"food_portion")}
     with output.open("w", encoding="utf-8-sig", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(["fdc", "规范名", "依据", "USDA可食部及状态", "kcal", "proteinG", "fatG", "carbG",

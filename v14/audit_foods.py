@@ -1,17 +1,16 @@
 """Rebuild, validate USDA values independently and tabulate the 114 public extensions."""
 import csv
 from decimal import Decimal as D
-import io
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-import zipfile
 
 from v13.catalog import Catalog, R
 from .shopping import portion
 from v13.library import Library
 from v13.store import Snapshot
 from .build_foods import build
+from v12.usda import table
 from .estimate import estimate
 
 
@@ -27,12 +26,8 @@ def audit(archive, output):
     masses = {"174030": [D("226.796185")]*2, "174536": [1494]*2, "169251": [D("113.3980925")]*2,
               "172183": [99]*2, "170005": [5, 25]}
     metrics = dict(kcal="1008", proteinG="1003", fatG="1004", carbG="1005")
-    with zipfile.ZipFile(archive) as z:
-        path, = [n for n in z.namelist() if n.endswith("/food_nutrient.csv")]
-        with z.open(path) as stream:
-            values = {(r["fdc_id"], r["nutrient_id"]): D(r["amount"])
-                      for r in csv.DictReader(io.TextIOWrapper(stream, encoding="utf8"))
-                      if r["fdc_id"] in masses and r["nutrient_id"] in metrics.values()}
+    values = {(r["fdc_id"], r["nutrient_id"]): D(r["amount"]) for r in table(archive, "food_nutrient")
+              if r["fdc_id"] in masses and r["nutrient_id"] in metrics.values()}
     soup = library.rows["Ce412eb1903fc"]["nutrition"]
     for metric, nutrient in metrics.items():
         expected = [sum(masses[f][i]*values[f,nutrient]/100 for f in masses) for i in (0, 1)]

@@ -1,6 +1,5 @@
 """Run only against the dedicated, disposable demo notebook in this worktree."""
 import argparse
-import csv
 from datetime import date, timedelta
 import socket
 
@@ -12,6 +11,7 @@ from v13.store import UserKB
 from v13.web import create_app
 from v14.planner import Change, weekly
 from .api import meal, Update, Settings
+from .evaluate import menu
 
 SAMPLE = "2026-12-29/晚餐"
 START = "2026-12-28"
@@ -32,8 +32,7 @@ def seed(directory, today=None):
         view = apply()
         view = apply(Change(action="generate", revision=view["revision"]))
         if start == START:
-            with (ROOT/"v14/final/menu/week.csv").open(encoding="utf-8-sig") as f:
-                keys = [r["食谱"] for r in csv.DictReader(f) if r["餐位"] == SAMPLE]
+            keys = [r["食谱"] for r in menu() if r["餐位"] == SAMPLE]
             dinner = next(s for s in view["slots"] if s["id"] == SAMPLE)
             if [d["key"] for d in dinner["dishes"]] != keys:
                 raise RuntimeError("示例餐与原评测不同，请先核对菜单与约束")

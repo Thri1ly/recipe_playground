@@ -4,14 +4,14 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from urllib.request import urlopen
+from playwright.sync_api import expect
 
-from playwright.sync_api import sync_playwright, expect
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from v14.browser_drill import ROOT, managed, open_page as navigate, shot as capture
 
-ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".tools/browser-evidence"
 SAMPLE = ROOT / "skills/recipe-ingest/examples"
-URL = "http://127.0.0.1:8732"
 DB = ROOT / ".tools/demo-8732"
 
 
@@ -25,15 +25,11 @@ def click(p, name):
 
 
 def shot(p, name):
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    p.screenshot(path=OUT / (name + ".png"), animations="disabled")
+    capture(p, name, OUT, idle=False)
 
 
 def open_page(browser, mobile=False):
-    p = browser.new_page(viewport={"width":390,"height":844} if mobile else {"width":1440,"height":980},
-                         is_mobile=mobile, has_touch=mobile, device_scale_factor=1)
-    p.on("pageerror",lambda e: print("PAGE ERROR",e,flush=True))
-    p.goto(URL)
+    p = navigate(browser, "http://127.0.0.1:8732", mobile)
     p.locator(".card").first.wait_for()
     p.wait_for_load_state("networkidle")
     return p
@@ -119,11 +115,6 @@ if __name__ == "__main__":
     mode = argparse.ArgumentParser()
     mode.add_argument("mode",choices=["before","after"])
     opts = mode.parse_args()
-    mark = json.loads((DB/"server-8732.json").read_text("utf-8-sig"))
-    assert mark["pid"] == json.load(urlopen(URL+"/api/session"))["pid"]
     OUT.mkdir(exist_ok=True)
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chrome",headless=True)
-        print("Chrome",browser.version,flush=True)
-        run(browser,opts.mode)
-        browser.close()
+    with managed(8732, 30) as (browser, _, client):
+        run(browser, opts.mode)

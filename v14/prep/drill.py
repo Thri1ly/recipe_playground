@@ -1,19 +1,17 @@
 """Real loopback smoke test. No persistent server, external KB or notebook token in evidence."""
-import csv
 from pathlib import Path
 import sys
 import tempfile
 from scripts.bench_ingest import server
-from v13.catalog import ROOT
-from .evaluate import write
+from .demo import SAMPLE, START
+from .evaluate import menu, write
 
 
 def drill(out):
     out.mkdir(parents=True, exist_ok=True)
-    slot = "2026-12-29/晚餐"
-    with (ROOT/"v14/final/menu/week.csv").open(encoding="utf-8-sig") as f:
-        keys = [r["食谱"] for r in csv.DictReader(f) if r["餐位"] == slot]
-    week = "/api/weeks/2026-12-28"
+    slot = SAMPLE
+    keys = [r["食谱"] for r in menu() if r["餐位"] == slot]
+    week = "/api/weeks/" + START
     with tempfile.TemporaryDirectory() as directory:
         with server(Path(directory)) as (c, port):
             revision = c.get(week).raise_for_status().json()["revision"]

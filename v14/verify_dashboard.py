@@ -217,7 +217,11 @@ def main(out):
     print("passed · restart, legacy, four pages, no HTTP/console errors")
 
 
-if __name__=="__main__":
+def output_directory():
     parser = argparse.ArgumentParser()
     parser.add_argument("output",type=Path)
-    main(parser.parse_args().output)
+    return parser.parse_args().output
+
+
+if __name__=="__main__":
+    main(output_directory())
