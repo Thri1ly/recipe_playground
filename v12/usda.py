@@ -17,19 +17,27 @@ def table(archive, name):
         with z.open(path) as stream:
             yield from csv.DictReader(io.TextIOWrapper(stream,encoding='utf8'))
 
+NUTRIENTS = ('1008','1003','1004','1005')
+
+def foods_for(path, selected, portions=None):
+    foods = {int(r['fdc_id']):dict(food=r['description'],nutrients={},portions={})
+             for r in table(path,'food') if int(r['fdc_id']) in selected}
+    for row in table(path,'food_nutrient'):
+        food, key = foods.get(int(row['fdc_id'])), row['nutrient_id']
+        if food and key in NUTRIENTS:
+            assert key not in food['nutrients'] and row['amount']
+            food['nutrients'][key] = row['amount']
+    for row in table(path,'food_portion'):
+        fid = int(row['fdc_id'])
+        wanted = fid in foods if portions is None else int(row['id']) in portions
+        if wanted:
+            foods[fid]['portions'][row['id']] = {k:row[k] for k in ('amount','modifier','gram_weight')}
+    assert all(set(f['nutrients'])==set(NUTRIENTS) for f in foods.values())
+    return foods
+
 def extract(path):
-    foods={int(r['fdc_id']):dict(food=r['description'],nutrients={},portions={}) for r in table(path,'food') if int(r['fdc_id']) in names.values()}
-    ids=['1008','1003','1004','1005']
-    columns={r['id']:r['name']+' ('+r['unit_name']+')' for r in table(path,'nutrient') if r['id'] in ids}
-    for r in table(path,'food_nutrient'):
-        i=int(r['fdc_id']);k=r['nutrient_id']
-        if i in foods and k in ids:
-            assert k not in foods[i]['nutrients'] and r['amount']
-            foods[i]['nutrients'][k]=r['amount']
-    for r in table(path,'food_portion'):
-        if int(r['id']) in portion_ids:
-            foods[int(r['fdc_id'])]['portions'][r['id']]={k:r[k] for k in ['amount','modifier','gram_weight']}
-    assert all(set(f['nutrients'])==set(ids) for f in foods.values())
-    return dict(source='USDA FoodData Central SR Legacy April 2018 / per 100 g',sha256=sha(path),columns=columns,names=names,foods=foods)
+    columns = {r['id']:r['name']+' ('+r['unit_name']+')' for r in table(path,'nutrient') if r['id'] in NUTRIENTS}
+    return dict(source='USDA FoodData Central SR Legacy April 2018 / per 100 g',sha256=sha(path),
+                columns=columns,names=names,foods=foods_for(path,set(names.values()),portion_ids))
 
 if __name__=='__main__':write(Path(sys.argv[2]),extract(Path(sys.argv[1])))

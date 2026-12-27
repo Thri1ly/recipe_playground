@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ROOT))
-from v12.usda import table, sha
+from v12.usda import foods_for, NUTRIENTS, sha
 # FDC id, accepted ingredient labels, correspondence or proxy, optional unit:portion IDs.
 # Match whole ingredient labels only. This is never a component/allergen mapping.
 MAPPING = """174158 水 瓶装饮用水代理 ml:93847
@@ -89,22 +89,20 @@ def build(archive, output):
     meta = json.loads((ROOT / "v12/sr.json").read_bytes())
     if sha(archive) != meta["sha256"]:
         raise ValueError("SR Legacy 压缩包校验失败")
-    mapping = {row.split()[0]: row.split()[1:] for row in MAPPING.splitlines()}
-    foods = {r["fdc_id"]: r["description"] for r in table(archive,"food")}
-    nutrients = {(r["fdc_id"], r["nutrient_id"]): r["amount"] for r in table(archive,"food_nutrient")
-                 if r["fdc_id"] in mapping and r["nutrient_id"] in meta["columns"]}
-    portions = {r["id"]: r for r in table(archive,"food_portion")}
+    mapping = {int(fid):fields for fid,*fields in map(str.split,MAPPING.splitlines())}
+    assert set(meta["columns"]) >= set(NUTRIENTS)
+    foods = foods_for(archive, mapping)
     with output.open("w", encoding="utf-8-sig", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(["fdc", "规范名", "依据", "USDA可食部及状态", "kcal", "proteinG", "fatG", "carbG",
                          "份量单位", "份量ID", "克重", "份量说明", "来源"])
         for fid, (labels, note, *unit) in mapping.items():
             name, ids = unit[0].split(":") if unit else ("", "")
-            refs = [portions[k] for k in ids.split(",")] if ids else []
-            assert all(Decimal(r["amount"]) > 0 and r["fdc_id"] == fid for r in refs)
-            values = [nutrients[fid, n] for n in ("1008", "1003", "1004", "1005")]
-            assert all(values)
-            writer.writerow([fid, labels, note, foods[fid], *values, name, ids,
+            food = foods[fid]
+            refs = [food["portions"][key] for key in ids.split(",")] if ids else []
+            assert all(Decimal(r["amount"]) > 0 for r in refs)
+            values = [food["nutrients"][n] for n in NUTRIENTS]
+            writer.writerow([fid, labels, note, food["food"], *values, name, ids,
                              ",".join(str(Decimal(r["gram_weight"])/Decimal(r["amount"])) for r in refs), " / ".join(r["amount"]+" "+r["modifier"]+"="+r["gram_weight"]+"g" for r in refs),
                              f"https://fdc.nal.usda.gov/food-details/{fid}/nutrients"])
 
