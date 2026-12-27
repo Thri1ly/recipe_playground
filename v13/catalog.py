@@ -3,12 +3,13 @@ import hashlib
 import json
 import os
 from collections import defaultdict
-from functools import cached_property
+from functools import cached_property, lru_cache
 from pathlib import Path
 from types import MappingProxyType
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, URIRef, Literal
 from rdflib.graph import ReadOnlyGraphAggregate
+from rdflib.paths import Path as RDFPath
 import pantry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +81,40 @@ def form_for_title(name):
     return None
 
 
+class Union(ReadOnlyGraphAggregate):
+    """Set union, not bag concatenation. Resolve paths against the entire view."""
+    def __init__(self, first, *others):
+        # Graph.__add__ needs a TypeError on zero arguments to select a writable Graph.
+        super().__init__([g for part in (first, *others) for g in (
+            part.graphs if isinstance(part, ReadOnlyGraphAggregate) else [part])])
+
+        # This index belongs to a single immutable view. Writes create a new view.
+        self._lookup = lru_cache(8192)(self._subject)
+
+    def _subject(self, subject):
+        fields = defaultdict(dict)
+        for triple in super().triples((subject, None, None)):
+            fields[triple[1]][triple] = None
+        return fields
+
+    def triples(self, triple):
+        s, p, o = triple
+        if isinstance(p, RDFPath):
+            yield from ((a, p, b) for a, b in p.eval(self, s, o))
+            return
+        if s is not None and p is not None and o is None:
+            yield from self._lookup(s).get(p, ())
+            return
+        seen = set()
+        for item in super().triples(triple):
+            if item not in seen:
+                seen.add(item)
+                yield item
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
 class Catalog:
     def __init__(self, *, extended=True):
         raw = FULL.read_bytes()
@@ -123,7 +158,6 @@ class Catalog:
         self.overlay.add((P.formEvidence, RDF.type, OWL.DatatypeProperty))
         self.taxonomy = self.overlay
         self.directory = pantry.graph()
-        self.overlay = self.taxonomy + self.directory
         for node, cls in self.directory.subject_objects(RDF.type):
             if str(cls).startswith(str(T)):
                 self.terms.setdefault(label(self.directory, node), cls)
@@ -132,10 +166,13 @@ class Catalog:
         if extended:
             from corpus import attach
             attach(self)
-            self.overlay += self.corpus
         if fast_enabled():
-            for name in ("base", "taxonomy", "directory", "overlay", "corpus"):
+            self.overlay = Union(self.taxonomy, self.directory, self.corpus)
+            for name in ("base", "taxonomy", "directory", "corpus"):
                 setattr(self, name, ReadOnlyGraphAggregate([getattr(self, name)]))
+
+        else:
+            self.overlay = self.taxonomy + self.directory + self.corpus
 
     def build_index(self):
         index = defaultdict(list)
@@ -164,10 +201,9 @@ class Catalog:
         graph += self.taxonomy
         graph += self.corpus
         directory = self.directory
-        nodes = set(personal.objects(None, R.refersToIngredient))
-        nodes.update(self.corpus.objects(None, R.refersToIngredient))
-        nodes.update(self.corpus.objects(None, pantry.NS.alignedIngredient))
-        nodes.update(personal.objects(None, pantry.NS.alignedIngredient))
+        nodes = {node for source in (personal, self.corpus)
+                 for field in (R.refersToIngredient, pantry.NS.alignedIngredient)
+                 for node in source.objects(None, field)}
         for node in list(nodes):
             nodes.update(directory.objects(node, R.hasAssessment))
             nodes.update(directory.objects(node, pantry.NS.source))

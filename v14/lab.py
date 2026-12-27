@@ -8,7 +8,7 @@ from rdflib import Graph, Namespace, RDF, RDFS
 from rdflib.graph import ReadOnlyGraphAggregate
 
 from v13.build import Builder
-from v13.catalog import ROOT, R, P, FULL_SHA, digest
+from v13.catalog import ROOT, R, P, digest
 from v13.contract import Draft, clean_step
 from v13.risk import assess, canonical
 from v13.store import Contract, Name
@@ -125,7 +125,7 @@ def inspect(lib, kitchen, query):
         raise ValueError("底菜已删除或替换，请重选")
     d = lib.detail(query.base, kitchen)
     query_data = {k: getattr(query, k) for k in Query.model_fields}
-    version = next((digest(e.payload + e.triples) for e in lib.snapshot.entries if e.key == query.base), lib.catalog.versions.get(query.base, FULL_SHA))
+    version = lib.versions[query.base]
     context = digest(json.dumps([VERSION, version, lib.snapshot.revision, kitchen.model_dump(), query_data], sort_keys=True))
     if isinstance(query, Trial) and query.context != context:
         raise ValueError("底菜、食谱库、厨房或条件已变化，请重新选配")

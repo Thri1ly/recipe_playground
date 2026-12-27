@@ -37,9 +37,8 @@ def dishes(planner, week, slot, revision):
         key = choice["key"]
         row = lib.rows[key]
         rec = P[key] if row["private"] else R[key]
-        raw = (lib.private[key]["source"]["text"].splitlines() if row["private"]
-               else list(lib.catalog.sources[key]))
-        nodes = sorted(g.objects(rec, R.hasStep), key=lambda s: int(g.value(s, R.stepIndex)))
+        raw = lib.lines(key)
+        nodes = lib.steps(rec)
         parents = defaultdict(list)
         for n in nodes:
             for child in g.objects(n, R.directlyPrecedes):

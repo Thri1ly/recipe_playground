@@ -5,13 +5,11 @@ from collections import Counter
 from typing import Protocol
 
 from rdflib import RDF
-from rdflib.graph import ReadOnlyGraphAggregate
-from rdflib.paths import Path as RDFPath
 import pantry
 from v14.estimate import estimate
 from pydantic import Field
 
-from .catalog import ROOT, P, R, T, label, fast_enabled, digest
+from .catalog import ROOT, FULL_SHA, P, R, T, Union, label, fast_enabled, digest
 from .build import ALIASES
 from .food import ALLERGY_TERMS, families, browse_tags
 from .risk import GROUPS, assess, canonical
@@ -183,32 +181,12 @@ def line(g, node, field):
     return int(str(g.value(node, field)).split(":")[-1])
 
 
-class Union(ReadOnlyGraphAggregate):
-    """Set union, not bag concatenation. Resolve paths against the entire view."""
-    def __init__(self, first, *others):
-        # Graph.__add__ needs a TypeError on zero arguments to select a writable Graph.
-        super().__init__([g for part in (first, *others) for g in (
-            part.graphs if isinstance(part, ReadOnlyGraphAggregate) else [part])])
-
-    def triples(self, triple):
-        s, p, o = triple
-        if isinstance(p, RDFPath):
-            yield from ((a, p, b) for a, b in p.eval(self, s, o))
-            return
-        seen = set()
-        for item in super().triples(triple):
-            if item not in seen:
-                seen.add(item)
-                yield item
-
-    def __len__(self):
-        return sum(1 for _ in self)
-
-
 class Library:
     def __init__(self, catalog, snapshot):
         self.catalog, self.snapshot = catalog, snapshot
         personal = snapshot.graph()
+        self.versions = {k: catalog.versions.get(k, FULL_SHA) for k in catalog.records}
+        self.versions.update({e.key: digest(e.payload + e.triples) for e in snapshot.entries})
         self.private = {e.key: json.loads(e.payload) for e in snapshot.entries}
         if self.private.keys() & catalog.records.keys():
             raise ValueError("个人菜标识与发布集冲突")
@@ -244,7 +222,6 @@ class Library:
             ingredients.append(dict(name=name, amount=quantity(g,u), groups=tags,
                                     aliases=pantry.words(entry) if entry else [],
                                     optional=bool(g.value(u,R.isOptional)), line=line(g,u,R.usageEvidence)))
-        ingredients.sort(key=lambda v:v["line"])
         plans = []
         for plan in sorted(g.objects(rec,R.hasEquipmentPlan)):
             if not g.value(plan,R.compatible):
@@ -274,26 +251,29 @@ class Library:
             row["wrapped"] = "擀" in steps and "包入" in steps
         return dict(**row, **browse_tags(row))
 
+    def steps(self, rec):
+        return sorted(self.graph.objects(rec, R.hasStep), key=lambda s: int(self.graph.value(s, R.stepIndex)))
+
+    def lines(self, key):
+        if key in self.private:
+            return self.private[key]["source"]["text"].splitlines()
+        return list(self.catalog.sources[key])
+
     def detail(self, key, kitchen):
         row = self.rows[key]
         g = self.graph
         draft = self.private.get(key)
         rec = P[key] if draft else R[key]
         source = draft["source"] if draft else dict(self.catalog.records[key])
-        lines = source["text"].splitlines() if draft else list(self.catalog.sources[key])
-        steps = sorted(g.objects(rec,R.hasStep),key=lambda s:int(g.value(s,R.stepIndex)))
         derivation = g.value(rec, P.derivation)
         lineage = json.loads(str(derivation)) if derivation else None
         if lineage:
-            from .catalog import digest, FULL_SHA
-            parent = lineage["base"]
-            version = self.catalog.versions.get(parent, FULL_SHA) if parent in self.catalog.records else next(
-                (digest(e.payload + e.triples) for e in self.snapshot.entries if e.key == parent), None)
+            version = self.versions.get(lineage["base"])
             lineage["state"] = "底菜已删除或替换" if not version else (
                 "底菜版本一致" if version == lineage["version"] else "底菜版本已变化")
         return dict(**row, revision=self.snapshot.revision, draft=draft, source=source, lineage=lineage,
-                    lines=lines, steps=[dict(text=str(g.value(s,R.stepText)),line=line(g,s,R.stepEvidence))
-                                        for s in steps], **assess(g,rec,kitchen))
+                    lines=self.lines(key), steps=[dict(text=str(g.value(s,R.stepText)),line=line(g,s,R.stepEvidence))
+                                        for s in self.steps(rec)], **assess(g,rec,kitchen))
 
     def recommend(self, query, kitchen, parser: IntentParser = local_parser):
         vocabulary = {term for row in self.rows.values() for x in row["ingredients"]

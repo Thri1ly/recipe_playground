@@ -90,14 +90,19 @@ def rules_version():
 LOADED_RULES = rules_version()
 
 
+def robot_jar():
+    path = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
+    if not path.is_file() or file_hash(path) != ROBOT_SHA:
+        raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
+    return path
+
+
 def runtime_version():
     exe = shutil.which("java")
     if not exe:
         raise ValueError("找不到 Java，请检查校验工具")
     java = Path(exe).resolve()
-    robot = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
-    if not robot.is_file() or file_hash(robot) != ROBOT_SHA:
-        raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
+    robot = robot_jar()
     hermit = Path(owlready2.__file__).parent / "hermit"
     tools = [java, hermit / "HermiT.jar", *sorted(hermit.rglob("*.class"))]
     home = java.parent.parent
@@ -181,9 +186,7 @@ def exact_roundtrip(path, graph):
 def reason(graph, *, realize=False):
     if any(graph.triples((None, OWL.imports, None))):
         raise ValueError("只接受本地展开后的图")
-    jar = Path(os.environ.get("ROBOT_JAR", ROOT / ".tools/robot.jar")).resolve()
-    if not jar.is_file() or file_hash(jar) != ROBOT_SHA:
-        raise ValueError("需要 v1.2 锁定的 ROBOT 1.9.11，请检查 ROBOT_JAR")
+    jar = robot_jar()
     hermit = Path(owlready2.__file__).parent / "hermit"
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "staging.nt"
@@ -203,13 +206,12 @@ def reason(graph, *, realize=False):
             if "Ontology and imports closure in profile" not in report.read_text("utf8"):
                 raise ValueError("ROBOT OWL 2 DL 校验失败")
 
-        status = None
-        if split and graph.guarded:
+        if split:
             # Both children read the same complete staged NT. No persistent process.
             with ThreadPoolExecutor(max_workers=1) as pool:
                 pending = pool.submit(profile)
-                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(),
-                             "--guarded-extension").strip()
+                args = ["--guarded-extension"] if graph.guarded else []
+                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri(), *args).strip()
                 pending.result()
         else:
             profile()
@@ -237,8 +239,6 @@ def reason(graph, *, realize=False):
                 results[kind.split("#")[-1]] = ids
             return results
         if split:
-            if status is None:
-                status = run("-cp", cp, str(ROOT / "v13/Classify.java"), path.as_uri()).strip()
             if status == ("CONSISTENT CLASSIFIED EXTENSION" if graph.guarded else "CONSISTENT CLASSIFIED"):
                 return results
             if status != "FALLBACK":

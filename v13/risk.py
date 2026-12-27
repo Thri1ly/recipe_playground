@@ -17,9 +17,12 @@ RELATED = {"肉":{"鸡汤","猪油","猪油渣"},"禽肉":{"鸡汤"},"鸡肉":{"
            "花生": {"花生油", "花生酱"}, "虾": {"虾皮", "虾仁", "罗氏虾"}}
 
 
+ALIASES_BY_NAME = {"禽":"禽肉","肉类":"肉","奶制品":"牛奶","奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
+            "虾类": "虾", **ALIASES[R.Ingredient]}
+
+
 def canonical(s):
-    return {"禽":"禽肉","肉类":"肉","奶制品":"牛奶","奶": "牛奶", "乳": "牛奶", "乳制品": "牛奶", "蛋": "鸡蛋", "鱼类": "鱼",
-            "虾类": "虾", **ALIASES[R.Ingredient]}.get(s, pantry.preferred(s))
+    return ALIASES_BY_NAME.get(s) or pantry.preferred(s)
 
 
 def matches(name, target):
@@ -27,6 +30,11 @@ def matches(name, target):
 
 
 def assess(g, recipe, kitchen, extra=(), allergies=()):
+    allergens = set(map(canonical, [*kitchen.allergens, *allergies]))
+    restrictions = allergens | set(map(canonical, [*kitchen.avoid, *extra]))
+    if not restrictions:
+        return {name: dict(status="未设置", hits=[], unknown=[], notes=[])
+                for name in ("public_conservative", "personal_override")}
     evidence = {}
     for u in g.objects(recipe,R.hasIngredientUsage):
         node = g.value(u,R.refersToIngredient)
@@ -37,8 +45,6 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
         evidence.setdefault(node,[]).append(f"{alias}{role} L{ref}")
     roots = set(evidence)
     roots.update(g.objects(recipe, X.declaresIngredient))
-    allergens = set(map(canonical, [*kitchen.allergens,*allergies]))
-    restrictions = allergens | set(map(canonical, [*kitchen.avoid, *extra]))
     known, unknown, personal, unresolved, declarations = [], [], [], [], []
     for target in sorted(restrictions):
         if not g.value(recipe, R.ingredientListComplete):
@@ -79,7 +85,7 @@ def assess(g, recipe, kitchen, extra=(), allergies=()):
                 unresolved.append(msg)
 
     def result(hits, gaps, notes):
-        return dict(status="冲突" if hits else "未知" if gaps else "通过" if restrictions else "未设置",
+        return dict(status="冲突" if hits else "未知" if gaps else "通过",
                     hits=hits, unknown=gaps, notes=notes)
     return dict(public_conservative=result(known, unknown, []),
                 personal_override=result(known + personal, unresolved, declarations))

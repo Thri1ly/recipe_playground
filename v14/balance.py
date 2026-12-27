@@ -71,7 +71,7 @@ def rotation(name):
 def features(lib, key, row):
     g = lib.graph
     rec = P[key] if row["private"] else R[key]
-    steps = sorted(g.objects(rec, R.hasStep), key=lambda s: int(g.value(s, R.stepIndex)))
+    steps = lib.steps(rec)
     texts = [(line(g, s, R.stepEvidence), str(g.value(s, R.stepText))) for s in steps]
     usages = sorted(g.objects(rec, R.hasIngredientUsage),
                     key=lambda u: (line(g, u, R.usageEvidence), len(str(u)), str(u)))
