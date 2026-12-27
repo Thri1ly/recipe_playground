@@ -165,15 +165,13 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     def parse(data: Paste):
         return offline(data.text)
 
-    def trial(data, mode):
-        if mode in ("options", "draft"):
-            return lab.experiment(pipeline, library(), store.kitchen(), data, mode)
+    def guarded(action, *args, **kwargs):
         if not validating.acquire(blocking=False):
             raise HTTPException(409, "正在校验其他草稿，请稍后重试")
         try:
-            return lab.experiment(pipeline, library(), store.kitchen(), data, mode)
+            return action(*args, **kwargs)
         except (OSError, subprocess.TimeoutExpired, sqlite3.Error):
-            raise HTTPException(503, "校验工具或存储不可用")
+            raise HTTPException(503, "校验工具或存储不可用，请检查 Java、ROBOT 和本地目录")
         finally:
             validating.release()
 
@@ -181,43 +179,26 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     def lab_availability(data: lab.Criteria):
         return lab.availability(library(), store.kitchen(), data)
 
-    @app.post("/api/lab/options")
-    def lab_options(data: lab.Query):
-        return trial(data, "options")
+    def lab_route(mode, model):
+        def trial(data: model):
+            def run():
+                return lab.experiment(pipeline, library(), store.kitchen(), data, mode)
+            return guarded(run) if mode in ("preview", "confirm") else run()
+        app.post("/api/lab/" + mode)(trial)
 
-    @app.post("/api/lab/draft")
-    def lab_draft(data: lab.Trial):
-        return trial(data, "draft")
-
-    @app.post("/api/lab/preview")
-    def lab_preview(data: lab.Trial):
-        return trial(data, "preview")
-
-    @app.post("/api/lab/confirm")
-    def lab_confirm(data: lab.Confirm):
-        return trial(data, "confirm")
-
-    def validate(data, commit):
-        if not validating.acquire(blocking=False):
-            raise HTTPException(409,"有一份草稿正在校验，请稍后重试")
-        try:
-            kw = dict(replace=data.replace, revision=data.revision)
-            if commit:
-                return pipeline.confirm(data.draft, data.token, confirmed=data.confirmed,
-                                        accept_new=data.accept_new, **kw)
-            return pipeline.preview(data.draft, **kw)
-        except (OSError, subprocess.TimeoutExpired, sqlite3.Error):
-            raise HTTPException(503,"校验工具或存储不可用，请检查 Java、ROBOT 和本地目录")
-        finally:
-            validating.release()
+    lab_route("options", lab.Query)
+    lab_route("draft", lab.Trial)
+    lab_route("preview", lab.Trial)
+    lab_route("confirm", lab.Confirm)
 
     @app.post("/api/preview")
     def preview(data: Save):
-        return validate(data,False)
+        return guarded(pipeline.preview, data.draft, replace=data.replace, revision=data.revision)
 
     @app.post("/api/confirm")
     def confirm(data: Save):
-        return validate(data,True)
+        return guarded(pipeline.confirm, data.draft, data.token, confirmed=data.confirmed,
+                       accept_new=data.accept_new, replace=data.replace, revision=data.revision)
 
     @app.post("/api/delete/{key}")
     def delete(key:str,data: Delete):
@@ -226,21 +207,11 @@ def create_app(directory=ROOT / "user_kb", port=8731):
         store.remove(key,data.revision)
         return dict(deleted=key)
 
-    @app.get("/static/app.js")
-    def javascript():
-        return FileResponse(STATIC / "app.js",media_type="text/javascript")
-
-    @app.get("/static/week.js")
-    def week_javascript():
-        return FileResponse(STATIC / "week.js", media_type="text/javascript")
-
-    @app.get("/static/prep.js")
-    def prep_javascript():
-        return FileResponse(STATIC / "prep.js", media_type="text/javascript")
-
-    @app.get("/static/lab.js")
-    def lab_javascript():
-        return FileResponse(STATIC / "lab.js", media_type="text/javascript")
+    @app.get("/static/{script}.js")
+    def javascript(script: str):
+        if script not in ("app", "week", "prep", "lab"):
+            raise HTTPException(404)
+        return FileResponse(STATIC / (script + ".js"), media_type="text/javascript")
 
     app.mount("/static",StaticFiles(directory=STATIC))
     return app

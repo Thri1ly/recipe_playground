@@ -8,7 +8,6 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from v13.build import ALIASES
-from v13.food import category
 from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
 from v13.store import Contract, Names
@@ -80,10 +79,14 @@ def monday_of(start):
     return monday
 
 
-def family(lib, rec):
+def option(lib, key, row):
     g = lib.graph
+    rec = P[key] if row["private"] else R[key]
     dish = g.value(rec, R.realizesDish)
-    return label(g, g.value(dish, P.alignedDish) or dish)
+    size, basis = portion(g, rec)
+    return dict(key=key, title=row["title"], private=row["private"], kind=row["kind"], minutes=row["minutes"],
+                family=label(g, g.value(dish, P.alignedDish) or dish), features=features(lib, key, row),
+                servings=size, basis=basis)
 
 
 class Planner:
@@ -95,14 +98,10 @@ class Planner:
         self.settings = settings or Settings.model_validate(saved)
         if "modes" not in self.settings.model_fields_set:
             self.settings = self.settings.model_copy(update={"modes": modes})
-        self.dates = {}
         self.roll = state.get("roll", 0)
-        self.positions = {}
-        for offset in range(7):
-            day = (monday + timedelta(days=offset)).isoformat()
-            for meal in self.settings.meals:
-                self.dates[day + "/" + meal] = monday + timedelta(days=offset)
-                self.positions[day + "/" + meal] = "weekday" if offset < 5 else "weekend"
+        week = [monday + timedelta(days=i) for i in range(7)]
+        self.dates = {f"{day}/{meal}": day for day in week for meal in self.settings.meals}
+        self.positions = {pos: "weekday" if day.weekday() < 5 else "weekend" for pos, day in self.dates.items()}
         self.picks = {}
         for pos, meal in state.get("picks", {}).items():
             # Older weeks stored a single dish and its lock together. Upgrade in memory only.
@@ -116,19 +115,15 @@ class Planner:
                 raise ValueError("取消餐次会移除其中的菜，请先确认")
         self.stock = {canonical(i) for i in kitchen.ingredients} if kitchen.enabled else set()
         self.tools = {ALIASES[R.Equipment].get(i, i) for i in kitchen.equipment} if kitchen.enabled else set()
-        self.foods = {}
-        self.options = {}
-        self.versions = {**lib.catalog.versions}
-        self.versions.update({e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries})
-        # Library is immutable for one snapshot. Never cache restrictions or plan decisions.
-        if not hasattr(lib, "_meal_features"):
-            lib._meal_features = {k: features(lib, k, row) for k, row in lib.rows.items()}
-        for key, row in lib.rows.items():
-            self.options[key] = self.inspect(key, row)
+        # The legacy week digest uses the opposite byte order to lab lineage.
+        self.versions = {**lib.catalog.versions, **{e.key: digest(e.triples + e.payload) for e in lib.snapshot.entries}}
+        if not hasattr(lib, "_meal_options"):
+            lib._meal_options = {k: option(lib, k, row) for k, row in lib.rows.items()}
+        self.foods = lib.foods
+        self.options = {k: self.inspect(k, row) for k, row in lib.rows.items()}
 
     def inspect(self, key, row):
         rec = P[key] if row["private"] else R[key]
-        self.foods[key] = {canonical(i["name"]) for i in row["ingredients"] if not i["optional"]}
         checks = assess(self.lib.graph, rec, self.kitchen)
         effective = checks["personal_override" if self.kitchen.enabled else "public_conservative"]
         errors = []
@@ -146,10 +141,7 @@ class Planner:
                 weekday.append("总时长未知")
             elif row["minutes"] > self.settings.minutes:
                 weekday.append("超出工作日上限")
-        size, basis = portion(self.lib.graph, rec)
-        return dict(key=key, title=row["title"], family=family(self.lib, rec), private=row["private"],
-                    features=self.lib._meal_features[key], kind=category(row), servings=size,
-                    basis=basis, minutes=row["minutes"],
+        return dict(**self.lib._meal_options[key],
                     public=checks["public_conservative"]["status"], personal=checks["personal_override"]["status"],
                     weekday=weekday, weekend=errors, evidence=(effective["hits"] + effective["unknown"])[:3])
 
@@ -326,22 +318,19 @@ class Planner:
         for pos, period in self.positions.items():
             day, meal = pos.split("/")
             selection = self.picks.get(pos, {})
-            dishes = []
+            dishes, valid = [], []
             for pick in selection.get("dishes", []):
                 errors = self.conflicts(pos, pick)
-                dishes.append(dict(key=pick["key"], title=pick["title"], reason=pick["reason"],
-                                   valid=not errors, errors=errors))
+                dish = {k: pick[k] for k in ("key", "title", "reason")}
+                if not errors:
+                    opt = self.options[pick["key"]]
+                    valid.append(opt["features"])
+                    dish.update(role=pick.get("role", role_for(opt["features"])),
+                                automatic=pick.get("automatic", False), family=opt["family"])
+                dishes.append(dict(**dish, valid=not errors, errors=errors))
             # Keep first-dish fields for existing readers of single-dish weeks.
             first = dishes[0] if dishes else {}
             errors = list(dict.fromkeys(e for d in dishes for e in d["errors"]))
-            valid = []
-            for dish, pick in zip(dishes, selection.get("dishes", [])):
-                if dish["valid"]:
-                    opt = self.options[dish["key"]]
-                    f = opt["features"]
-                    dish.update(role=pick.get("role", role_for(f)), automatic=pick.get("automatic", False),
-                                family=opt["family"])
-                    valid.append(f)
             mode = self.mode(pos)
             missing = vacancies(valid) if mode == "balanced" else ([] if valid else ["单菜"])
             if mode == "balanced":

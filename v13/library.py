@@ -2,6 +2,7 @@
 import json
 import re
 from collections import Counter
+from functools import cached_property
 from typing import Protocol
 
 from rdflib import RDF
@@ -251,6 +252,11 @@ class Library:
             row["wrapped"] = "擀" in steps and "包入" in steps
         return dict(**row, **browse_tags(row))
 
+    @cached_property
+    def foods(self):
+        return {k: {canonical(i["name"]) for i in row["ingredients"] if not i["optional"]}
+                for k, row in self.rows.items()}
+
     def steps(self, rec):
         return sorted(self.graph.objects(rec, R.hasStep), key=lambda s: int(self.graph.value(s, R.stepIndex)))
 
@@ -293,7 +299,7 @@ class Library:
         for key,row in self.rows.items():
             items = row["ingredients"]
             hits = [x for x in items if not x["optional"]]
-            terms = {t for x in hits for t in [canonical(x["name"]),*x["groups"]]}
+            terms = self.foods[key] | {t for x in hits for t in x["groups"]}
             if intent.unknown or not required <= terms or any(f!=row["form"] for f in intent.forms):
                 excluded["食材或形态不符"] += 1
                 continue
@@ -328,7 +334,7 @@ class Library:
             if intent.minutes:
                 reasons.append(f'{row["minutes"]:g} 分钟')
             if stock:
-                reasons.append(f"现有 {len({canonical(x['name']) for x in hits} & stock)} 种")
+                reasons.append(f"现有 {len(self.foods[key] & stock)} 种")
             results.append(dict(key=key,reasons=reasons,missing=missing if stock else None,
                                 tools=needed if tools else None, plan_complete=ready, **checks))
         if stock or tools:

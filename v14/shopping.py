@@ -112,18 +112,18 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         ratio = Fraction(factors["scale_factor"]) if size else None
         basis = factors["scale_basis"]
         src = dict(date=slot["date"], meal=meal, title=row["title"], key=key, basis=basis, **factors,
-                   derived=bool(g.value(rec, P.derivedFrom)))
+                   derived=row["derived"])
         usages = sorted(g.objects(rec, R.hasIngredientUsage), key=lambda u: (line(g, u, R.usageEvidence), str(u)))
         lines, usage_ids = {}, {}
         for usage in usages:
-            lines[str(usage).split("#")[-1]] = line(g, usage, R.usageEvidence)
-            usage_ids[lines[str(usage).split("#")[-1]]] = str(usage).split("#")[-1]
+            uid, ln = str(usage).split("#")[-1], line(g, usage, R.usageEvidence)
+            lines[uid], usage_ids[ln] = ln, uid
             item = g.value(usage, R.refersToIngredient)
             name = label(g, item)
             raw, reason, unit, value = purchase(g, usage, ratio)
             q = g.value(usage, R.hasQuantity)
             original_unit = g.value(q,R.hasUnit) if q else None
-            ref = dict(**src, line=line(g, usage, R.usageEvidence), usage=str(usage), raw=raw,
+            ref = dict(**src, line=ln, usage=str(usage), raw=raw,
                        original=str(g.value(q,R.rawQuantityText) or raw) if q else raw,
                        unit=label(g,original_unit) if original_unit else "")
             key_name = canonical(name)
@@ -189,9 +189,9 @@ def summary(lib, slots, people, stock, options, ingredients=()):
         day["valid"] += int(slot["valid"])
         if not slot["dishes"]:
             day["gaps"].append(slot["meal"] + "未计入（空位）")
+        day["valid_dishes"] += len(valid)
         for dish in slot["dishes"]:
             if dish["valid"]:
-                day["valid_dishes"] += 1
                 include(day, slot, dish, sides)
             else:
                 day["gaps"].append(f"{slot['meal']} {dish['title']} 未计入 · 待处理")

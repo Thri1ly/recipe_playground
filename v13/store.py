@@ -4,6 +4,7 @@ import secrets
 import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Annotated
 
@@ -50,7 +51,7 @@ class Entry:
 class Snapshot:
     entries: tuple[Entry, ...] = ()
 
-    @property
+    @cached_property
     def revision(self):
         return digest(json.dumps([vars(e) for e in self.entries], sort_keys=True))
 
@@ -101,12 +102,27 @@ class UserKB:
         db.execute("CREATE TABLE IF NOT EXISTS notebook_version(id INTEGER PRIMARY KEY, nonce TEXT)")
         db.execute("INSERT OR REPLACE INTO notebook_version VALUES(1, ?)", (secrets.token_hex(16),))
 
+    @contextmanager
+    def _reader(self):
+        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+            db.execute("BEGIN")
+            yield db
+
+    @staticmethod
+    def _value(db, table, column, key):
+        # Table/column pairs are fixed by callers, never taken from the request.
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+            row = db.execute(f"SELECT data FROM {table} WHERE {column}=?", (key,)).fetchone()
+            if row:
+                return row[0]
+
+    def _kitchen(self, db):
+        raw = self._value(db, "kitchen", "id", 1)
+        return Kitchen.model_validate_json(raw) if raw is not None else Kitchen()
+
     def _state(self, db):
-        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone() if "kitchen" in tables else None
-        profile = Kitchen.model_validate_json(row[0]) if row else Kitchen()
         generation = ""
-        if "notebook_version" in tables:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='notebook_version'").fetchone():
             record = db.execute("SELECT nonce FROM notebook_version WHERE id=1").fetchone()
             if not record or not isinstance(record[0], str) or not record[0]:
                 raise ValueError("库版本记录缺失，请检查个人库")
@@ -115,27 +131,23 @@ class UserKB:
             stat = self.file.stat()
         except FileNotFoundError as error:
             raise ValueError("个人库已变化，请重新预览") from error
-        return State(self._snapshot(db), profile, generation, (str(self.file), stat.st_dev, stat.st_ino))
+        return State(self._snapshot(db), self._kitchen(db), generation, (str(self.file), stat.st_dev, stat.st_ino))
 
     def state(self):
         if not self.file.exists():
             return State(Snapshot(), Kitchen(), "", (str(self.file),))
-        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
-            db.execute("BEGIN")
+        with self._reader() as db:
             return self._state(db)
 
     def _week_context(self, db, monday):
         state = self._state(db)
-        row = None
-        if db.execute("SELECT 1 FROM sqlite_master WHERE name='weeks'").fetchone():
-            row = db.execute("SELECT data FROM weeks WHERE monday=?", (monday,)).fetchone()
-        return state.snapshot, state.kitchen, row[0] if row else None, state.generation
+        saved = self._value(db, "weeks", "monday", monday)
+        return state.snapshot, state.kitchen, saved, state.generation
 
     def week_context(self, monday):
         if not self.file.exists():
             return Snapshot(), Kitchen(), None, ""
-        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
-            db.execute("BEGIN")
+        with self._reader() as db:
             return self._week_context(db, monday)
 
     def save_week(self, monday, data, expected):
@@ -145,28 +157,19 @@ class UserKB:
             db.execute("CREATE TABLE IF NOT EXISTS weeks(monday TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("INSERT OR REPLACE INTO weeks VALUES (?,?)", (monday, data))
 
-    @staticmethod
-    def _prep(db, slot):
-        if db.execute("SELECT 1 FROM sqlite_master WHERE name='meal_prep'").fetchone():
-            row = db.execute("SELECT data FROM meal_prep WHERE slot=?", (slot,)).fetchone()
-            if row:
-                return row[0]
-        return None
-
     def prep(self, monday, slot, expected):
         if not self.file.exists():
             if expected[2] is not None:
                 raise ValueError("周计划已变化，请刷新")
             return None
-        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
-            db.execute("BEGIN")
+        with self._reader() as db:
             if self._week_context(db, monday) != expected:
                 raise ValueError("档案或周计划已变化，请刷新")
-            return self._prep(db, slot)
+            return self._value(db, "meal_prep", "slot", slot)
 
     def save_prep(self, monday, slot, expected, previous, data):
         with self._transaction() as db:
-            if self._week_context(db, monday) != expected or self._prep(db, slot) != previous:
+            if self._week_context(db, monday) != expected or self._value(db, "meal_prep", "slot", slot) != previous:
                 raise ValueError("备菜、档案或周计划已变化，请刷新")
             db.execute("CREATE TABLE IF NOT EXISTS meal_prep(slot TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("INSERT OR REPLACE INTO meal_prep VALUES (?,?)", (slot, data))
@@ -194,14 +197,10 @@ class UserKB:
             return added
 
     def kitchen(self):
-        if self.file.exists():
-            with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
-                if not db.execute("SELECT 1 FROM sqlite_master WHERE name='kitchen'").fetchone():
-                    return Kitchen()
-                row = db.execute("SELECT data FROM kitchen WHERE id=1").fetchone()
-                if row:
-                    return Kitchen.model_validate_json(row[0])
-        return Kitchen()
+        if not self.file.exists():
+            return Kitchen()
+        with self._reader() as db:
+            return self._kitchen(db)
 
     @staticmethod
     def _snapshot(db):
@@ -214,7 +213,7 @@ class UserKB:
     def snapshot(self):
         if not self.file.exists():
             return Snapshot()
-        with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
+        with self._reader() as db:
             return self._snapshot(db)
 
     def remove(self, key, revision):
