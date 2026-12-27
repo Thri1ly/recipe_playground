@@ -1,6 +1,5 @@
 """Build a new Windows x64 tree and zip using local, installed dependencies only."""
 from importlib.metadata import distribution
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,25 +10,20 @@ from v13.checks import RULES, ROOT, robot_jar
 
 
 def application():
-    sample = json.loads((ROOT / "v12/lock/sample.json").read_bytes())
+    assets = ["data/selected_recipes/*.md", "review/blank_v1.2/source/*.md", "skills/recipe-ingest/", "v13/static/"]
+    tracked = subprocess.check_output(["git","ls-files","-z","--",*assets], cwd=ROOT)
     files = {f.relative_to(ROOT).as_posix() for f in RULES}
+    files.update(tracked.decode().rstrip("\0").split("\0"))
     files.update("""
-        notebook.ps1 PORTABLE.md lean/LICENSE.ROBOT data/LICENSE.HowToCook review/blank_v1.2/LICENSE.HowToCook corpus/previews/index.csv
+        notebook.ps1 PORTABLE.md lean/LICENSE.ROBOT data/LICENSE.HowToCook
+        review/blank_v1.2/LICENSE.HowToCook corpus/previews/index.csv
         v12/out/contributions.json pantry/sources.json v14/SOURCES.md ontology/recipe_core.ttl
         v14/foods.csv v14/prep/sources.tsv v14/prep/cards.tsv v14/prep/handling.ttl
+        v13/__init__.py v13/__main__.py
+        v14/__init__.py v14/balance.py v14/estimate.py v14/planner.py v14/shopping.py
+        v14/prep/__init__.py v14/prep/api.py v14/prep/ear.py v14/prep/extract.py
+        v14/prep/knowledge.py v14/prep/optional.py v14/prep/safety.py v14/prep/schedule.py
     """.split())
-    for r in sample["records"]:
-        files.add("data/selected_recipes/"+r["source_path"] if r["group"]=="old"
-                  else "review/blank_v1.2/source/"+r["id"]+".md")
-    for name in subprocess.check_output(["git","ls-files","-z"], cwd=ROOT).decode().split("\0"):
-        if name.startswith(("skills/recipe-ingest/", "v13/static/")):
-            files.add(name)
-    for folder, modules in {
-        "v13": "__init__ __main__",
-        "v14": "__init__ balance estimate planner shopping",
-        "v14/prep": "__init__ api ear extract knowledge optional safety schedule",
-    }.items():
-        files.update(f"{folder}/{module}.py" for module in modules.split())
     return sorted(files)
 
 
