@@ -185,8 +185,11 @@ def interleave(ordered, burners):
 
 
 def plan_meal(dishes, answers, burners, available, done=()):
-    all_nodes = list(topology(prepare_nodes(dishes, answers)))
     analysis = {d["key"]: review(d, answers) for d in dishes}
+    def selected(d):
+        r = analysis[d["key"]]
+        return dict(d, steps=[s for s in d["steps"] if s["id"] not in r["skipped"]],
+                    uses=[u for u in d["uses"] if u["binding"] not in r["omitted"]])
     def gather(attr):
         return [v for r in analysis.values() for v in r[attr]]
     warnings = gather("issues")
@@ -197,6 +200,8 @@ def plan_meal(dishes, answers, burners, available, done=()):
     current = {d["key"]: token([u["binding"] for u in d["uses"]],
                                [(q["id"], q["answer"]) for q in analysis[d["key"]]["questions"]])
                for d in dishes}
+    dishes = [selected(d) for d in dishes]
+    all_nodes = list(topology(prepare_nodes(dishes, answers)))
     candidates = [a for dish in dishes for a in actions(dish)]
     groups, refused = batches(candidates)
     prep, by_step = [], defaultdict(list)

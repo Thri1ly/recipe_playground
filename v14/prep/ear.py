@@ -9,6 +9,36 @@ ACTION = re.compile("浸泡发?|浸发|泡发?|浸|焯烫?|炒(?!锅)|煮|炖|�
 OVERNIGHT = re.compile("隔夜|过夜|一夜|一晚|整晚|通宵|前一天|第二天|次日|睡前|翌日|晚.*早")
 ROOM = re.compile("常温|室温|台面|室内|桌上")
 CONFIRM = "已核实本步木耳彻底熟透后才冷拌"
+BOUNDARY = re.compile(r"([，,；;。！？!?：:\n]|但是|然而|不过|但|随后|然后|接着|却|仍然|照样)")
+WARNING = re.compile(r"(?:切勿|请勿|勿|严禁|禁止|不允许|不应|不宜|不可|不能|不得|不要|不建议|避免|不准)(?!忘|漏)")
+RAW = re.compile("生吃|生食|免煮|不煮|不用煮|免焯|无需煮|不焯|无需焯|直接生拌")
+NEGATED = re.compile(r"(?:生食|生吃|直接凉拌|直接拌匀|直接生拌|免煮|免焯)(?:或(?:生食|生吃|直接凉拌|直接生拌|直接拌匀))*")
+NOTE = re.compile(r"(?:警示|注意|提醒|提示|建议|警告)[：:]?[^。！？!?\n]*|[（(][^）)\n]*[）)]")
+
+
+def instructions(text):
+    """Remove warnings from the analysis copy only. Scope ends at the next instruction."""
+    parts = BOUNDARY.split(re.sub(r"[ \t*]", "", text))
+    for i in range(0, len(parts), 2):
+        clause = parts[i]
+        kept = []
+        while warning := WARNING.search(clause):
+            kept.append(clause[:warning.start()])
+            # Keep a following instruction, even without a punctuation mark.
+            end = NEGATED.search(clause, warning.end())
+            if not end:
+                clause = ""
+                break
+            clause = clause[end.end():]
+        parts[i] = "，".join([*kept,clause])
+    return "".join(parts)
+
+
+def soak_only(match):
+    # Never borrow a cooking duration from a note. Preserve potential unsafe soaks.
+    if not re.search("泡|浸", match[0]) or "免泡" in match[0]:
+        return "，"
+    return "，" + re.sub("[焯煮炒炖焖]", "，", match[0]) + "，"
 
 
 def events(dish):
@@ -22,11 +52,12 @@ def events(dish):
         subject = len(parents) == 1 and contexts.get(parents[0], False)
         if not index and all(EAR.search(u["name"]) or u["name"]=="水" for u in dish["uses"]):
             subject = True
-        text = re.sub(r"[\s*]|（[^）]*免泡[^）]*）", "", s["text"])
+        # Advice can still carry a risk. It cannot establish that a heat step is scheduled.
+        text = re.sub(r"[\s*]", "", NOTE.sub(soak_only, s["text"]))
         text = re.sub(r"(?:一|1)个?半小时", "90分钟", text)
         text = text.replace("小时半","小时30分钟")
         boiling = False
-        for clause in re.split("[，,；;。]", text):
+        for clause in re.split("[，,；;。！？!?：:\n]", text):
             if not clause:
                 continue
             boiling |= bool(re.search("沸水|水沸|水开|开水|煮沸|烧开", clause))
@@ -69,34 +100,39 @@ def events(dish):
                 yield dict(step=s["id"], line=s["line"], parents=sorted(ancestors[s["id"]]),
                            action=op[0], clause=clause, boiling=boiling,
                            low=t.get("low"), high=high,
-                           certain=len(times)==1 and not t.get("conditional") and not re.search("或|可选|约", clause))
+                           certain=len(times)==1 and not t.get("conditional") and not re.search("或|可选|约|应当?|建议|例如", clause))
         contexts[s["id"]] = subject
 
 
-def raw_mix(dish, usage):
+def raw_mix(dish, usage, heat=()):
     """Trace an explicit raw-to-salad action, not just a missing cook time."""
     other = {u["name"] for u in dish["uses"] if not EAR.search(u["name"]) and u["name"] != "水"}
     subjects = {}
+    heating = {(e["step"], e["clause"]) for e in heat}
     for index, step in enumerate(dish["steps"]):
         parents = step.get("after", [])
-        subject, raw = subjects.get(parents[0], (False, False)) if len(parents)==1 else (False, False)
+        previous = subjects.get(parents[0]) if len(parents)==1 else None
+        subject, raw, heated = previous or (False, False, False)
         if not index and not other:
             subject = True
-        for clause in re.split("[，,；;。]", re.sub(r"[\s*]", "", step["text"])):
+        for clause in re.split("[，,；;。！？!?：:\n]", re.sub(r"[\s*]", "", step["text"])):
             if EAR.search(clause):
                 subject = True
             elif any(n in clause for n in other) and not clause.startswith(("直接", "捞出直接")):
                 subject, raw = False, False
+            if (step["id"], clause) in heating:
+                heated, raw = True, False
             if subject and re.search("已熟|熟黑?木耳|煮熟|焯熟|蒸熟|熟制", clause):
                 subject, raw = False, False
                 continue
-            if not subject or re.search("不要|不可|不能|禁止|切勿|勿将|不建议|避免|熟|焯|煮|(?<![无不免])加热|蒸|炒|炖", clause):
+            if not subject or re.search("熟|焯|煮|(?<![无不免])加热|蒸|炒|炖", clause):
                 continue
             direct = re.search("直接(?:将|把|用)?(?:生?黑?木耳)?(?:凉拌|冷拌|拌|加.{0,8}拌)", clause)
             raw = raw or bool(re.search("生黑?木耳|[无不免]加热", clause+usage["name"]))
-            if direct or (raw or re.search("泡发后|浸泡后", clause)) and re.search("凉拌|冷拌|拌匀", clause):
+            if (direct and not heated or
+                    (raw or re.search("泡发后|浸泡后", clause)) and re.search("凉拌|冷拌|拌匀", clause)):
                 return step
-        subjects[step["id"]] = subject, raw
+        subjects[step["id"]] = subject, raw, heated
 
 
 def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
@@ -143,15 +179,16 @@ def check_ear(dish, u, state, answers, issues, holds, questions, reminders):
     if OVERNIGHT.search(text) and re.search("泡|浸",text) and (
             ROOM.search(text) or not any(e.get("mode") == "冷藏" for e in soaks)):
         flag(issues, "禁止常温或无冷藏依据的隔夜泡发，不能靠煮沸补救。", refs=("ear","earSoak"))
-    if re.search("生吃|生食|免煮|不煮|不用煮|免焯|无需煮|直接生拌", text):
-        flag(issues, "原文出现生食或免煮，不可执行。")
-    if sum(bool(EAR.search(v["name"])) and not v["optional"] for v in dish["uses"]) > 1:
+    unsafe = next((s for s in dish["steps"] if RAW.search(s["text"])), None)
+    if unsafe:
+        flag(issues, "原文出现生食或免煮，不可执行。", unsafe)
+    if sum(bool(EAR.search(v["name"])) for v in dish["uses"]) > 1:
         flag(holds, "同菜多份木耳，无法确认各步对应的投料。")
 
     heat = [e for e in traces if e not in soaks]
     precooked = re.search("熟(?:制)?(?:的)?黑?木耳|黑?木耳[（(]?已熟", u["evidence"])
-    if state in ("干", "已泡发") and not heat and not precooked:
-        direct = raw_mix(dish, u)
+    if (state in ("干", "已泡发") or u["optional"]) and not precooked:
+        direct = raw_mix(dish, u, heat)
         if direct:
             flag(issues, "原谱明确用未熟木耳直接拌食，禁止生食，请换菜或修正原谱。", direct)
     cold = dish.get("form") == "凉拌" or re.search("冷拌|凉拌|拌匀|拌汁", text)

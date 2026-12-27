@@ -11,6 +11,7 @@ from v14.planner import load_plan
 
 Clock = Annotated[str, Field(pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")]
 Id = Annotated[str, Field(pattern="^[a-f0-9]{64}$")]
+RULES = "prep-3"  # Reject pre-upgrade writes without resetting unaffected task progress.
 
 
 class Settings(Contract):
@@ -56,7 +57,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
     if override:
         cfg = Settings.model_validate({**cfg.model_dump(), **override})
     data = list(dishes(planner, week, slot, rev))
-    revision = token("prep-2", pos, rev, previous)
+    revision = token(RULES, pos, rev, previous)
     if update:
         if update.revision != revision or not data:
             raise ValueError("备菜清单失效或本餐无有效菜，请刷新")
@@ -97,7 +98,7 @@ def build(store, planner, context, week, rev, slot, update=None, override=None):
         saved = json.dumps(dict(answers=answers, done=sorted(done), settings=cfg.model_dump(),
                                 nonce=secrets.token_hex(16)), sort_keys=True)
         store.save_prep(monday, pos, context, previous, saved)
-        revision = token("prep-2", pos, rev, saved)
+        revision = token(RULES, pos, rev, saved)
     clock = result["time"]
     clock["active_conflict"] = (cfg.active_minutes is not None and
                                 clock["hands_lower_seconds"] > cfg.active_minutes * 60)

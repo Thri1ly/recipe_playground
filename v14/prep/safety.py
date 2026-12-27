@@ -1,9 +1,10 @@
 """Only produce advisory data or stop a branch. Never mutate verbatim evidence."""
 import re
 
-from .ear import check_ear, EAR
+from .ear import check_ear, EAR, RAW, instructions, raw_mix
 from .extract import durations
 from .knowledge import knowledge, lookup
+from .optional import resolve, USE
 
 ANIMAL = {"生肉", "生禽", "生水产"}
 CLEAN = "即食与待加热分板分盘。接触生肉禽蛋或水产后洗手，清洁刀、板、台面和容器再换组。"
@@ -13,10 +14,17 @@ RAW_WASH = r"(?:[鸡鸭猪羊牛鱼虾肉排骨腿翅瘦五花里脊]{1,6}[^，�
 
 
 def review(dish, answers):
+    original = dish
+    dish, questions, omitted = resolve(dish, answers)
+    retained = {s["id"] for s in dish["steps"]}
+    skipped = [s["id"] for s in original["steps"] if s["id"] not in retained]
     steps = dish["steps"]
+    positive = [dict(s, text=instructions(s["text"])) for s in steps]
+    ear_dish = dict(dish, steps=positive)
+    directives = "。".join(s["text"] for s in positive)
     text = "。".join(s["text"] for s in steps)
     compact = re.sub(r"[\s*]", "", text)
-    issues, questions, reminders, profiles, cards = [], [], [], {}, []
+    issues, reminders, profiles, cards = [], [], {}, []
     raw, holds, ear_evidence = [], [], {}
     for u in dish["uses"]:
         k = lookup(u)
@@ -28,7 +36,7 @@ def review(dish, answers):
         card = knowledge()[3].get(u["name"])
         if card and card not in cards:
             cards.append(card)
-        if u["optional"]:
+        if u["optional"] and not EAR.search(u["name"]):
             continue
         identifier, group, name = u["binding"], k["group"], u["name"]
 
@@ -63,6 +71,8 @@ def review(dish, answers):
         elif group == "菌耳":
             state = k["initial"]
             if EAR.search(name):
+                selected = not u["optional"] or any(q["kind"]=="选用" and q["usage"]==u["usage"]
+                                                     and q["answer"]==USE for q in questions)
                 if re.search(r"(?:已泡发|泡发好)(?:的)?干?黑?木耳", u["evidence"]):
                     state = "已泡发"
                 elif name.startswith("鲜") or re.search("鲜湿?黑?木耳", u["evidence"]):
@@ -70,8 +80,10 @@ def review(dish, answers):
                 elif name.startswith("干"):
                     state = "干"
                 elif state != "干":
-                    state = ask(["干","已泡发","鲜木耳"], "请区分干木耳、已泡发的干木耳和新鲜木耳。")
-                ear_evidence[identifier] = check_ear(dish, u, state, answers, issues, holds, questions, reminders)
+                    state = ask(["干","已泡发","鲜木耳"], "请区分干木耳、已泡发的干木耳和新鲜木耳。") if selected else None
+                ear_evidence[identifier] = check_ear(ear_dish, u, state, answers, issues, holds, questions, reminders)
+                if not selected:
+                    questions[:] = [q for q in questions if q["kind"]!="熟透" or q["usage"]!=u["usage"]]
             else:
                 if state == "干湿待核":
                     state = ask(["干", "鲜湿"], "核对干湿状态，决定是否需要泡发。")
@@ -79,8 +91,8 @@ def review(dish, answers):
                     report(reminders, "按包装核实泡发条件，少量现泡尽快烹煮，不隔夜。变质直接丢弃。")
                     if not re.search("泡|浸", text):
                         report(holds, "原文缺少干制品泡发条件，请核实包装与原谱或换菜。")
-    def stop(message, refs, affected):
-        issues.append(dict(key=dish["key"], title=dish["title"], message=message, sources=refs,
+    def stop(message, refs, affected, target=issues):
+        target.append(dict(key=dish["key"], title=dish["title"], message=message, sources=refs,
                            steps=[s["line"] for s in affected]))
 
     # Scan even when an unsafe ingredient is optional, omitted from the list or embedded in prose.
@@ -94,13 +106,19 @@ def review(dish, answers):
                 or (long_soak or re.search("十.{0,2}小时", compact))
                 and ("冷藏" not in compact or re.search(ROOM, compact))):
             stop("禁止隔夜或不受控长时间浸泡，勿靠复煮补救，建议换菜。", ["soak"], soaking)
-    if not ear_evidence and re.search("木耳|银耳|雪耳", compact + food_names) and re.search("生吃|生食|直接凉拌|免煮", compact):
+    if not ear_evidence and not omitted and EAR.search(compact):
+        direct = raw_mix(ear_dish, {"name":""})
+        if direct or RAW.search(directives):
+            stop("不能按生食方案执行，请更换熟制做法。", ["ear"], [direct] if direct else steps)
+        else:
+            stop("步骤中的木耳未与投料对齐，先核实食材和熟制条件。", ["ear"], steps, holds)
+    if not ear_evidence and re.search("白木耳|银耳|雪耳", compact + food_names) and re.search("生吃|生食|直接凉拌|免煮", directives):
         stop("不能按生食方案执行，请更换熟制做法。", ["who", "soak"], steps)
     if (re.search(ROOM, compact) or ("冷藏" not in compact and re.search(RISK_TIME, compact))) and re.search("解冻|腌|化冻|退冰", compact):
         stop("原文出现室温解冻或腌制风险，改选可冷藏处理的方案。", ["clean"], steps)
     if re.search("吐沙.{0,10}(杀菌|生吃|除菌|消毒)", compact):
         stop("吐沙不能代替杀菌或熟制。", ["shell", "sea"], steps)
-    if re.search(r"生吃|生食|生腌|半生不熟|刺身", compact) and raw:
+    if re.search(r"生吃|生食|生腌|半生不熟|刺身", directives) and raw:
         stop("未确认肉禽或水产熟制，建议换菜。", ["clean", "who"], steps)
     overrides = []
     for s in steps:
@@ -110,6 +128,6 @@ def review(dish, answers):
                                   sources=["clean"]))
     if issues or holds:
         questions = [q for q in questions if q["kind"] != "熟透"]
-    return dict(issues=issues, holds=holds, ear_evidence=ear_evidence,
+    return dict(issues=issues, holds=holds, ear_evidence=ear_evidence, omitted=omitted, skipped=skipped,
                 questions=questions, reminders=reminders, profiles=profiles,
                 cards=cards, overrides=overrides)
