@@ -1,9 +1,11 @@
 """Rebuild shopping and daily estimates exclusively from currently valid dishes."""
 from collections import Counter
 from fractions import Fraction
+import json
+import pantry
 from .estimate import estimate
 
-from v13.catalog import P, R, label
+from v13.catalog import P, R, digest, label
 from v13.library import NUTRI, line, quantity
 from v13.risk import canonical
 from .balance import structure
@@ -94,9 +96,10 @@ def totals(dishes):
                 coverage=round(covered / total, 4) if total else None, subtotal=subtotal)
 
 
-def summary(lib, slots, people, stock, options):
+def summary(lib, slots, people, stock, options, ingredients=()):
     g = lib.graph
     groups, pending, days = {}, [], {}
+    recorded = {canonical(i): i for i in ingredients}
 
     def include(day, slot, dish, sides):
         key = dish["key"]
@@ -123,7 +126,9 @@ def summary(lib, slots, people, stock, options):
             ref = dict(**src, line=line(g, usage, R.usageEvidence), usage=str(usage), raw=raw,
                        original=str(g.value(q,R.rawQuantityText) or raw) if q else raw,
                        unit=label(g,original_unit) if original_unit else "")
-            common = dict(name=name, ingredient=str(item), stock=canonical(name) in stock)
+            key_name = canonical(name)
+            common = dict(name=name, ingredient=str(item), stock=key_name in stock,
+                          recorded=recorded.get(key_name))
             if reason:
                 ref["basis"] = basis + " · 此项列原量未合计"
                 pending.append(dict(**common, reason=reason, source=ref))
@@ -212,3 +217,28 @@ def summary(lib, slots, people, stock, options):
     return dict(items=list(groups.values()), pending=pending, pending_groups=folds, days=days,
                 nutrition=totals(all_dishes),
                 structure=structure([options[d["key"]]["features"] for d in all_dishes]))
+
+
+def meal_list(week, slot, revision):
+    """Project the exact contributions already used by the week, never the week totals."""
+    def belongs(src):
+        return src["date"] + "/" + src["meal"] == slot
+
+    items = []
+    for group in week["items"]:
+        sources = [src for src in group["sources"] if belongs(src)]
+        if sources:
+            amount = sum(Fraction(src["amount"]) for src in sources)
+            items.append(dict(group, amount=number(amount), sources=sources))
+    pending = [row.copy() for row in week["pending"] if belongs(row["source"])]
+    for row in items + pending:
+        sources = row["sources"] if "sources" in row else [row["source"]]
+        # Bind each selectable line to its evidence, including pending occurrences.
+        row["id"] = digest(json.dumps([revision, slot, row["ingredient"], row.get("unit"), sources],
+                                      sort_keys=True))
+        review = pantry.ambiguous().get(pantry.norm(row["name"]))
+        if review:
+            row["warning"] = "名称有歧义，仅记原名，请确认" + review["候选"].replace("|", "或")
+        elif row["separate"]:
+            row["warning"] = "同名配方分列，库存只记名称，请核对配方"
+    return dict(items=items, pending=pending)

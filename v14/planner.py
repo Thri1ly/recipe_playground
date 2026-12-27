@@ -2,6 +2,7 @@
 from collections import Counter
 from datetime import date, timedelta
 import json
+import secrets
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -12,7 +13,7 @@ from v13.catalog import FULL_SHA, P, R, digest, label
 from v13.risk import assess, canonical
 from v13.store import Contract, Names
 from .balance import GUIDE, features, role_for, score_meal, structure, vacancies
-from .shopping import portion, summary
+from .shopping import meal_list, portion, summary
 
 MEALS = ("早餐", "午餐", "晚餐")
 RULES = "1.4.1"
@@ -39,6 +40,12 @@ class Settings(Contract):
             raise ValueError("餐次不能重复")
         self.meals.sort(key=MEALS.index)
         return self
+
+
+class Selection(Contract):
+    revision: str = Field(min_length=64, max_length=64)
+    slot: str = Field(min_length=1, max_length=20)
+    ids: list[str] = Field(min_length=1, max_length=10000)
 
 
 class Change(Contract):
@@ -271,7 +278,9 @@ class Planner:
                     dishes.remove(target)
                     if not dishes:
                         del self.picks[pos]
-        return json.dumps(dict(settings=self.settings.model_dump(), picks=self.picks, roll=self.roll),
+        # A remove followed by a re-add must invalidate an open shopping list too.
+        return json.dumps(dict(settings=self.settings.model_dump(), picks=self.picks, roll=self.roll,
+                               edit=secrets.token_hex(16)),
                           ensure_ascii=False, sort_keys=True)
 
     def missing_reason(self, pos, field, dishes, errors):
@@ -361,24 +370,45 @@ class Planner:
                     coverage=dict(reliable=sum(bool(x["servings"]) for x in public), total=len(public)),
                     start=self.monday.isoformat(), settings=self.settings.model_dump(), roll=self.roll,
                     kitchen=self.kitchen, slots=slots, options=self.options, excluded=excluded,
-                    **summary(self.lib, slots, self.settings.people, self.stock, self.options))
+                    **summary(self.lib, slots, self.settings.people, self.stock, self.options,
+                              self.kitchen.ingredients))
 
 
-def weekly(store, library, start, change=None):
+def load_plan(store, library, start, expected, change=None):
     monday = monday_of(start)
     context = store.week_context(start)
-    snapshot, kitchen, saved = context
+    snapshot, kitchen, saved, generation = context
 
     def revision(data):
-        return digest(json.dumps([RULES, start, snapshot.revision, kitchen.model_dump(), data], sort_keys=True))
+        return digest(json.dumps([RULES, start, snapshot.revision, kitchen.model_dump(), generation, data],
+                                 sort_keys=True))
 
-    if change and change.revision != revision(saved):
+    if expected is not None and expected != revision(saved):
         raise ValueError("档案、食谱或本周已变化，请刷新后重试")
     planner = Planner(library(snapshot), kitchen, monday, json.loads(saved or "{}"),
                       change and change.settings, change and change.confirm_drop)
-    if change:
-        saved = planner.change(change)
-    result = dict(**planner.render(), revision=revision(saved), saved=saved is not None)
+    return planner, context, revision
+
+
+def weekly(store, library, start, change=None):
+    planner, context, revision = load_plan(store, library, start, change and change.revision, change)
+    saved = planner.change(change) if change else context[2]
+    result = dict(**planner.render(), revision=revision(saved), saved=saved is not None,
+                  kitchen_revision=planner.kitchen.revision)
     if change:
         store.save_week(start, saved, context)
     return result
+
+
+def shopping(store, library, start, slot, revision, ids=None):
+    planner, context, _ = load_plan(store, library, start, revision)
+    if slot not in planner.positions:
+        raise ValueError("请选择本周已启用的餐次")
+    rows = meal_list(planner.render(), slot, revision)
+    if ids is None:
+        return rows
+    allowed = {row["id"]: row["name"] for row in rows["items"] + rows["pending"]}
+    if not ids or len(set(ids)) != len(ids) or not set(ids) <= allowed.keys():
+        raise ValueError("请重新勾选本餐清单中的有效食材")
+    added = store.add_ingredients(start, context, [allowed[i] for i in ids])
+    return dict(added=added, skipped=len(ids)-len(added))

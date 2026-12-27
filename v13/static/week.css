@@ -183,3 +183,34 @@
  .dayJump button{font-size:12px}
  .meal .dishFacts:not([open]){margin-top:-5px}
 }
+.meal .mealShop{width:100%;margin:4px 0 6px;min-height:38px;background:#edf3e8;border-color:#cfdbc8}
+.meal .mealShop:hover,.meal .mealShop:focus-visible{background:#dfead6}
+#sheet:has(#mealShopping) #content{padding-block:0}
+#sheet:has(#mealShopping) #error:empty{display:none}
+#mealShopping{display:flex;flex-direction:column;max-height:calc(90dvh - 80px);line-height:1.55}
+.purchaseScroll{overflow:auto;overscroll-behavior:contain;padding:14px 5px 12px 0;scrollbar-width:thin}
+.purchaseMenu{padding:11px 15px;border-radius:12px;background:#eef2e7;color:var(--sage);font-size:14px}
+#content .purchaseMenu p{margin:4px 0 0;font-weight:600;color:var(--ink)}
+#content .purchaseMenu .warn{color:var(--accent)}
+#content .purchaseScroll h3{color:var(--accent);font-size:17px;margin:18px 0 0}
+.purchaseRow{border-bottom:1px dashed var(--line);padding:4px 7px 8px}
+.purchaseRow:has(:checked){background:#f0f5ea;border-radius:9px}
+#content .purchaseRow label{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:2px 10px;cursor:pointer;margin:0;min-height:45px;padding:6px 0}
+.purchaseRow input{width:21px;height:21px;accent-color:var(--sage);margin:0}
+.purchaseRow strong{color:var(--sage);text-align:right;max-width:14em}
+@media(max-width:670px){.purchaseRow strong{max-width:8em}}
+.purchaseRow small{grid-column:2/-1;font-weight:400;color:var(--soft)}
+.purchaseRow span small{color:var(--sage);background:#e6efdf;padding:2px 4px;border-radius:5px}
+.purchaseRow small.warn{color:var(--accent)}
+#content .purchaseRow details{font-size:13px;margin:0 0 0 32px}
+.purchaseRow summary{font-weight:400;color:var(--soft);padding:3px 0}
+.purchaseBar{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;flex:none}
+#checkedCount{color:var(--sage);font-weight:600;margin-left:auto}
+@media(max-width:670px){
+ .meal .mealShop{min-height:44px}
+ #sheet:has(#mealShopping) h2{font-size:17px}
+ .purchaseBar{gap:5px;font-size:14px}
+ .purchaseBar button{padding:8px;min-height:44px}
+ #checkedCount{margin:auto}
+ #toast{width:max-content;max-width:90%}
+}

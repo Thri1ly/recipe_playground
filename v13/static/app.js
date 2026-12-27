@@ -5,15 +5,15 @@ const paths={book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',star:'M11 
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 for(const [id,name] of Object.entries({bookLink:'book',findLink:'star',kitchen:'pot',add:'add',mag:'search'}))$(id).insertAdjacentHTML('afterbegin',icon(name));
 const sprig='<svg class="sprig" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 145Q63 104 83 26M53 96Q18 78 22 52Q55 68 53 96ZM63 80Q94 44 111 54Q99 84 63 80ZM39 113Q77 88 94 100Q70 125 39 113ZM71 61Q45 46 50 20Q73 35 71 61ZM81 36Q77 12 95 4Q106 21 81 36ZM30 122Q7 114 5 90Q25 92 30 122Z"/><path d="M53 96 31 66M71 61 54 32M64 80 98 61M42 113 81 105"/></svg>';
-let supportsBatch=false, page=1, token, rows=[], kitchen={}, tab='全部', slide=0, busy=false, timer, serial=0;
+let supportsBatch=false, page=1, token, rows=[], kitchen={}, kitchenRevision, tab='全部', slide=0, busy=false, timer, serial=0;
 const featured=[['R11','蒜香裹着芥末的辛鲜，趁热剥一只。'],['R46','酥皮层层绽开，留一点时间给下午茶。'],['R27','菜心焯得青翠，淋上酱汁就能上桌。']];
 const splits=s=>s.split(/[,，、;；\n]/).map(x=>x.trim()).filter(Boolean);
 const fmt=t=>t.minutes?t.minutes+' 分钟':t.estimate?'约 '+t.estimate+' 分钟':'耗时未知';
 const meta=r=>'<div class="meta"><span>'+icon('clock')+fmt(r)+'</span><span>'+icon('leaf')+r.ingredients.length+' 项投料</span></div>';
 const button=(id,text,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'">'+text+'</button>';
 const getRow=k=>rows.find(r=>r.key===k);
-async function api(path,data){
- const res=await fetch('/api/'+path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Notebook':token},body:JSON.stringify(data)});
+async function api(path,data,headers={}){
+ const res=await fetch('/api/'+path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Notebook':token,...headers},body:JSON.stringify(data)});
  const v=await res.json();
  if(!res.ok) throw Error(Array.isArray(v.detail)?v.detail.map(d=>d.msg).join(' / '):v.detail);
  return v;
@@ -180,7 +180,7 @@ function route(){
  if(find)return recommend();browse()
 }
 async function refresh(){
- const d=await api('recipes');rows=d.rows;supportsBatch=!!d.batch;kitchen=d.kitchen;hero();await route()
+ const d=await api('recipes');rows=d.rows;supportsBatch=!!d.batch;kitchen=d.kitchen;kitchenRevision=d.kitchen_revision;hero();await route()
 }
 window.onhashchange=()=>{route();window.scrollTo(0,0)};
 function kcal(n){
@@ -211,6 +211,7 @@ async function detail(key){
 }
 const fields={ingredients:'现有食材',equipment:'现有厨具',avoid:'忌口',allergens:'过敏原'};
 $('kitchen').onclick=()=>{
+ const expected=kitchenRevision;
  const decl=k=>Object.entries(kitchen[k]).map(([n,vs])=>n+'：'+vs.join('、')).join('\n');
  sheet('我的厨房','<p class="muted">档案只保存在本机。多项用逗号或顿号分隔。</p><label><input type="checkbox" id="enabled" '+(kitchen.enabled?'checked':'')+'> 使用库存、厨具和自家调料声明</label><small>关闭后仍按公开证据核查忌口与过敏原。证据不足的菜不推荐。</small>'+
  Object.entries(fields).map(([k,v])=>'<label>'+v+'<input id="k'+k+'" value="'+esc(kitchen[k].join('、'))+'"></label>').join('')+
@@ -229,7 +230,8 @@ $('kitchen').onclick=()=>{
    }
    k[id]=Object.fromEntries(vals)
   }
-  await api('kitchen',k);$('sheet').close();await refresh();notify('厨房档案已保存')
+  await api('kitchen',k,expected?{'X-Kitchen-Revision':expected}:{});
+  $('sheet').close();await refresh();notify('厨房档案已保存')
  }
 };
 $('add').onclick=()=>edit();

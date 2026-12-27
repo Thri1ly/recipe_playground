@@ -1,6 +1,7 @@
 "use strict";
 paths.calendar='M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2M8 17h2';
 paths.lock='M6 10h12v10H6Zm2 0V7a4 4 0 0 1 8 0v3M12 14v2';
+paths.basket='M3 10h18l-2 10H5L3 10Zm3 0 5-7m7 7-5-7M9 13v4m6-4v4';
 $('weekLink').insertAdjacentHTML('afterbegin',icon('calendar'));
 const mealBoxes=[...$('meals').querySelectorAll('input')];
 const modeMenus=mealBoxes.map(b=>{
@@ -97,7 +98,7 @@ let legacyWeek=false;
 function showWeek(w){
  legacyWeek=!w.slots[0].dishes;
  if(legacyWeek)for(const s of w.slots)s.dishes=s.key?[{key:s.key,title:s.title,reason:s.reason,errors:s.errors,valid:s.valid}]:[];
- weekData=w;kitchen=w.kitchen;dirty=false;
+ weekData=w;kitchen=w.kitchen;kitchenRevision=w.kitchen_revision;dirty=false;
  $('apply').textContent='保存设置';
  $('monday').value=w.start;
  setControls(w.settings);
@@ -200,6 +201,7 @@ function slotCard(s){
  return `<div class="meal ${locked?'fixed':''} ${s.errors.length?'conflict':''}" data-slot="${s.id}">
   <div class="mealTop"><b>${s.meal}</b> ${s.mode==='single'?'单菜':'三菜一汤'} · ${dishes.length} 道
   ${s.valid||locked?act(locked?'unlock':'lock',icon('lock')+(locked?'解锁':'锁餐'),'lock'):''}</div>
+  ${weekData.kitchen_revision?`<button class="mealShop" data-do="shopping" aria-label="${s.date} ${s.meal} 本餐采购清单">${icon('basket')}本餐采购清单</button>`:''}
   ${dishes.map(dishCard).join('')||'<div class="dishName">尚未安排</div>'}
   ${noChoice?'<p class="warn">无合规菜，请核对上方排除项</p>':''}
   ${(s.notes||[]).map(t=>'<p class="warn">'+esc(t)+'</p>').join('')}
@@ -223,6 +225,7 @@ $('days').onclick=e=>{
  const action=btn.dataset.do, key=btn.closest('[data-key]')?.dataset.key;
  if(action==='detail')return detail(key);
  if(dirty)return notify('请先保存设置或重新安排');
+ if(action==='shopping')return mealShopping(s);
  if(action==='clear_meal'){
   if(confirm('清空 '+s.date+' '+s.meal+' 的 '+s.dishes.length+' 道菜？采购与营养将同步更新。'))return changeWeek(action,{slot,confirm_drop:true});
   return
@@ -281,6 +284,87 @@ function picker(s){
  filter()
 }
 
+function purchaseRow(row){
+ const refs=row.sources||[row.source];
+ const amount=row.sources?row.amount+' '+row.unit:row.source.raw;
+ const recorded=row.recorded?(row.stock?'已有待核':'已记录 · 库存停用')+(row.recorded!==row.name?'（'+row.recorded+'）':''):'';
+ return `<div class="purchaseRow">
+  <label><input type="checkbox" value="${row.id}">
+   <span>${esc(row.name)} ${recorded?'<small>'+esc(recorded)+'</small>':''}</span>
+   <strong>${esc(amount)}</strong>
+   ${row.reason?'<small>'+esc(row.reason)+'</small>':''}
+   ${row.warning?'<small class="warn">'+esc(row.warning)+'</small>':''}
+  </label>
+  <details><summary>来源 · ${esc(refs.map(r=>r.title).join('、'))}</summary>
+  ${refs.map(r=>'<p>'+esc(refText(r,row.unit))+'</p>').join('')}</details>
+ </div>`
+}
+
+async function mealShopping(s){
+ const w=weekData, path='weeks/'+w.start+'/shopping';
+ const request={slot:s.id,revision:w.revision};
+ sheet(s.date+' · '+s.meal+'采购清单','<div id="mealShopping">正在核对本餐投料…</div>');
+ const panel=$('mealShopping'),dialog=$('sheet');
+ const current=()=>dialog.open&&panel.isConnected&&w===weekData&&location.hash==='#week';
+ async function problem(e){
+  if(!current())return;
+  if(e.message.includes('已变化')){
+   dialog.close();
+   await refresh();
+   notify('档案、食谱或周计划已变化，未加入。请重新打开清单核对')
+  }else fail(e)
+ }
+ let list;
+ try{list=await api(path+'?'+new URLSearchParams(request))}
+ catch(e){return problem(e)}
+ if(!current())return;
+ const dishes=s.dishes.filter(d=>d.valid);
+ const excluded=s.dishes.filter(d=>!d.valid).map(d=>`<p class="warn">未计入 · ${esc(d.title)} · ${esc(d.errors.join('、'))}</p>`).join('');
+ const total=list.items.length+list.pending.length;
+ const empty=!s.dishes.length?'本餐尚未安排，请先选菜。':!dishes.length?'没有有效菜谱，请先处理失效菜。':'有效菜谱暂无投料。';
+ panel.innerHTML=`<div class="purchaseScroll">
+  <div class="purchaseMenu">${w.settings.people} 人 · 计入 ${dishes.length} 道${s.locked?' · 已锁餐':''}
+  <p>${esc(dishes.map(d=>d.title).join('、'))}</p>${excluded}</div>
+  ${total?`<p class="muted">勾选已备好的食材，只记名称，不扣用量。已有仍需核对数量。${w.kitchen.enabled?'':'库存已停用，仍可记录，暂不参与推荐。'}</p>
+  ${list.items.length?'<h3>可合计 · '+list.items.length+'</h3>'+list.items.map(purchaseRow).join(''):''}
+  ${list.pending.length?'<h3>原谱待核 · '+list.pending.length+'</h3>'+list.pending.map(purchaseRow).join(''):''}`:'<p>'+empty+'</p>'}
+ </div>
+ ${total?`<div class="purchaseBar">${button('cancelShopping','取消')}
+ <span id="checkedCount" role="status"></span>${button('addStock','加入我的厨房','primary')}</div>`:''}`;
+ if(!total)return;
+ const checked=()=>[...panel.querySelectorAll('input:checked')].map(i=>i.value);
+ function update(){
+  const count=checked().length;
+  $('checkedCount').textContent='已选 '+count+' 项';
+  $('addStock').disabled=!count
+ }
+ panel.onchange=update;update();
+ $('cancelShopping').onclick=()=>dialog.close();
+ $('addStock').onclick=async()=>{
+  if(!current()||weekBusy||busy||dirty||!checked().length)return;
+  setWeekBusy(true);busy=true;panel.inert=true;
+  $('addStock').textContent='正在加入…';
+  let message;
+  try{
+   const result=await api(path,{...request,ids:checked()});
+   message=`厨房新增 ${result.added.length} 种，已有或重复 ${result.skipped} 项。${w.kitchen.enabled?'请核对实际余量。':'库存仍停用，已记录。'}`;
+   showWeek(await api('weeks/'+w.start));
+   if(location.hash!=='#week')await route();
+   dialog.close();notify(message)
+  }catch(e){
+   if(!message)return problem(e);
+   dialog.close();notify(message+' 刷新失败，请重新加载页面。')
+  }
+  finally{
+   setWeekBusy(false);busy=false;panel.inert=false;
+   if(panel.isConnected)$('addStock').textContent='加入我的厨房'
+  }
+ }
+}
+window.addEventListener('hashchange',()=>{
+ if(!busy&&$('mealShopping')&&$('sheet').open)$('sheet').close()
+});
+
 function pendingList(w){
  const folds=new Map();
  for(const [name,variants] of Object.entries(w.pending_groups||{})){
@@ -290,14 +374,14 @@ function pendingList(w){
  return `<h3 id="pendingTitle">逐项待核 · ${folds.size} 组 / ${w.pending.length} 条</h3>
  <p>按规范名折叠，保留每份原量，不计入合计。</p>`+[...folds].map(([name,variants])=>{
   const lines=variants.flat(),separate=variants.length>1||lines.some(x=>x.separate);
-  return `<details class="pendingGroup"><summary>${esc(name)}${lines.some(x=>x.stock)?' · 已有待核':''}<strong>${lines.length} 条</strong>
+  return `<details class="pendingGroup"><summary>${esc(name)}${lines.some(x=>x.stock)?' · 已有待核':lines.some(x=>x.recorded)?' · 已记录（停用）':''}<strong>${lines.length} 条</strong>
    <small>${separate?'同名配方分列 · ':''}${esc([...new Set(lines.map(x=>x.reason))].join(' / '))}</small></summary>
    ${variants.map((group,i)=>(separate?'<b>配方 '+(i+1)+' · '+esc(group[0].name)+'</b>':'')+
     group.map(x=>'<p class="occurrence">'+esc(x.name+' · '+refText(x.source)+' · '+x.reason)+'</p>').join('')).join('')}</details>`
  }).join('')
 }
 
-const stockText=x=>(x.stock?' · 已有待核':'')+(x.separate?' · 同名配方未确认，分列':'');
+const stockText=x=>(x.stock?' · 已有待核':x.recorded?' · 已记录（停用）':'')+(x.separate?' · 同名配方未确认，分列':'');
 const originalAmount=s=>{
  const raw=s.original||s.raw;
  return s.unit&&!raw.includes(s.unit)&&!/[a-zA-Z\u4e00-\u9fff]/.test(raw)?raw+' '+s.unit:raw

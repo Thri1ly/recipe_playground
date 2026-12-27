@@ -19,7 +19,7 @@ from .contract import Draft, offline, Text
 from .ingest import Pipeline
 from .library import Library, Request as Query
 from .store import Contract, Kitchen, UserKB
-from v14.planner import Change, weekly
+from v14.planner import Change, Selection, shopping, weekly
 from v14 import lab
 
 STATIC = ROOT / "v13/static"
@@ -106,7 +106,9 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.get("/api/recipes")
     def listing():
         lib = library()
-        return dict(rows=list(lib.rows.values()), kitchen=store.kitchen(), revision=lib.snapshot.revision, batch=True)
+        profile = store.kitchen()
+        return dict(rows=list(lib.rows.values()), kitchen=profile, kitchen_revision=profile.revision,
+                    revision=lib.snapshot.revision, batch=True)
 
     @app.get("/api/recipes/{key}")
     def detail(key:str):
@@ -120,8 +122,8 @@ def create_app(directory=ROOT / "user_kb", port=8731):
         return store.kitchen()
 
     @app.post("/api/kitchen")
-    def kitchen(data: Kitchen):
-        store.save_kitchen(data)
+    def kitchen(data: Kitchen, req: Request):
+        store.save_kitchen(data, req.headers.get("x-kitchen-revision"))
         return data
 
     @app.post("/api/recommend")
@@ -135,6 +137,14 @@ def create_app(directory=ROOT / "user_kb", port=8731):
     @app.post("/api/weeks/{start}")
     def change_week(start: str, data: Change):
         return weekly(store, library, start, data)
+
+    @app.get("/api/weeks/{start}/shopping")
+    def meal_list(start: str, slot: str, revision: str):
+        return shopping(store, library, start, slot, revision)
+
+    @app.post("/api/weeks/{start}/shopping")
+    def add_to_kitchen(start: str, data: Selection):
+        return shopping(store, library, start, data.slot, data.revision, data.ids)
 
     @app.post("/api/parse")
     def parse(data: Paste):

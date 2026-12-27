@@ -1,8 +1,10 @@
 """Integration through the shared application, with private temporary SQLite files."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from fractions import Fraction
 import json
 import sqlite3
+from threading import Barrier
 
 import pytest
 from fastapi.testclient import TestClient
@@ -16,7 +18,7 @@ from v13.store import Entry, Kitchen, Snapshot, UserKB
 from v13.web import create_app
 from . import planner
 from .planner import Planner, Settings
-from .shopping import number, purchase
+from .shopping import meal_list, number, purchase
 
 START = "2026-12-28"
 SLOT = START + "/午餐"
@@ -277,9 +279,14 @@ def test_old_database_and_personal_replacement(lib, tmp_path):
         w = read(planner.Change(action=action, slot=SLOT, revision=w["revision"],
                                 key=key if action=="pick" else None))
     assert w["slots"][0]["valid"] and w["pending"][0]["stock"]
+    shop = planner.shopping(db, lambda snap: Library(lib.catalog, snap), START, SLOT, w["revision"])
+    assert shop["pending"][0]["source"]["key"] == key and not shop["items"]
     assert db.snapshot() == before and db.kitchen() == kitchen
     assert read() == w
     db._append(Entry(key,key,key,payload,triples+"\n"), before.revision, key)
+    with pytest.raises(ValueError, match="已变化"):
+        planner.shopping(db, lambda snap: Library(lib.catalog, snap), START, SLOT, w["revision"],
+                         [shop["pending"][0]["id"]])
     assert "已修改" in read()["slots"][0]["errors"][0]
     w = read()
     for action, target in (("unlock", None), ("add", "R02"), ("recheck", key), ("lock", None)):
@@ -290,6 +297,8 @@ def test_old_database_and_personal_replacement(lib, tmp_path):
     assert missing["slots"][0]["locked"] and not missing["slots"][0]["valid"]
     assert missing["slots"][0]["dishes"][1]["valid"] and missing["items"]
     assert missing["pending"] and all(i["source"]["key"] == "R02" for i in missing["pending"])
+    current = meal_list(missing, SLOT, missing["revision"])
+    assert all(x["source"]["key"] == "R02" for x in current["pending"])
     assert "删除" in missing["slots"][0]["errors"][0]
     assert digest(FULL.read_bytes()) == FULL_SHA
 
@@ -312,6 +321,8 @@ def test_distinct_formulations_and_public_coverage(lib):
     soy = [x for x in w["items"] if x["name"] == "生抽"]
     assert len({x["ingredient"] for x in soy}) == 2
     assert all(x["separate"] and len(x["sources"]) == 1 for x in soy)
+    first = meal_list(w, SLOT, "test")
+    assert "同名配方" in next(x["warning"] for x in first["items"] if x["name"] == "生抽")
 
 
 def generate(p):
@@ -547,3 +558,129 @@ def test_clear_meal_contract(api):
     w = post(c, w, "clear_meal", slot=SLOT, confirm_drop=True)
     assert not w["slots"][0]["dishes"] and not w["pending"] and not w["items"]
     assert w["nutrition"]["subtotal"] is None
+
+
+SHOP = URL + "/shopping"
+
+
+def shopping(c, w, slot=SLOT):
+    response = c.get(SHOP, params=dict(slot=slot, revision=w["revision"]))
+    return response.raise_for_status().json()
+
+
+def test_meal_purchase_projection(api):
+    c, db = api
+    w = c.get(URL).json()
+    assert shopping(c, w) == {"items": [], "pending": []} and not db.file.exists()
+    w = post(c, w, "apply", settings={"modes": SINGLE})
+    w = post(c, w, "batch", slot=SLOT, keys=["R02", "R06", "R03"])
+    other = START + "/晚餐"
+    w = post(c, w, "pick", slot=other, key="R02")
+    w = post(c, w, "lock", slot=SLOT)
+    lunch, dinner = shopping(c, w), shopping(c, w, other)
+    salt = next(i for i in lunch["items"] if i["name"] == "盐")
+    assert salt["amount"] == "9" and {s["key"] for s in salt["sources"]} == {"R02","R06"}
+    assert Fraction(next(i["amount"] for i in w["items"] if i["name"] == "盐")) > 9
+    assert all(s["meal"] == "午餐" for i in lunch["items"] for s in i["sources"])
+    assert all(x["source"]["meal"] == "午餐" for x in lunch["pending"])
+    assert any("份数不确定" in x["reason"] for x in lunch["pending"])
+    assert sum(len(i["sources"]) for i in lunch["items"]) + len(lunch["pending"]) == w["slots"][0]["nutrition"]["total"]
+    value = next(i for i in lunch["pending"] if i["name"] not in ("水", "盐"))
+    args = dict(slot=SLOT, revision=w["revision"], ids=[salt["id"], value["id"]])
+    other_id = next(i["id"] for i in dinner["items"] if i["name"] == "盐")
+    for override in [dict(ids=[]), dict(ids=[salt["id"], other_id]), dict(ids=["x"*64]),
+                     dict(slot=other), dict(ids=[salt["id"]]*2), dict(ingredients=["牛肉"])]:
+        assert c.post(SHOP, json={**args, **override}).status_code == 422
+    assert db.kitchen() == Kitchen()
+    assert c.post(SHOP, json=args).raise_for_status().json()["added"] == ["盐", value["name"]]
+    assert c.post(SHOP, json=args).status_code == 422
+    assert c.post("/api/kitchen", headers={"X-Kitchen-Revision": w["kitchen_revision"]},
+                  json={"ingredients":["旧页面"]}).status_code == 422
+    new = c.get(URL).json()
+    assert new["nutrition"] == w["nutrition"] and new["slots"] == w["slots"]
+    assert new["kitchen"]["ingredients"] == ["盐", value["name"]]
+    assert all(i["stock"] for i in new["items"] if i["name"] == "盐")
+
+
+def test_separate_dimensions_and_ambiguity():
+    src = dict(date=START, meal="午餐", amount="1/3")
+    group = dict(name="香油", ingredient="a", separate=False, sources=[src])
+    w = dict(items=[dict(group, unit=u) for u in ("g","ml")], pending=[])
+    g, ml = meal_list(w, SLOT, "test")["items"]
+    assert g["amount"] == ml["amount"] == "1/3" and g["id"] != ml["id"]
+    assert "名称有歧义" in g["warning"]
+
+
+def test_incremental_disabled_and_recheck(api):
+    c, db = api
+    profile = Kitchen(enabled=False, ingredients=["清水", "食盐", "麻油"], equipment=["炒锅"],
+                      contains={"酱油":["大豆"]}, absent={"酱油":["花生"]})
+    db.save_kitchen(profile)
+    w = post(c, c.get(URL).json(), "batch", slot=SLOT, keys=["R02","R06"])
+    def save(week):
+        rows = shopping(c, week)
+        salt = next(i for i in rows["items"] if i["name"]=="盐")
+        assert salt["recorded"] == "食盐" and not salt["stock"]
+        water = next(i for i in rows["items"] if i["name"]=="水")
+        food = next(i for i in rows["pending"] if i["name"] not in ("水","盐"))
+        args = dict(slot=SLOT, revision=week["revision"], ids=[i["id"] for i in [salt, water, food]])
+        return args, food["name"]
+    old, name = save(w)
+    db.save_kitchen(Kitchen(allergens=["花生"], avoid=["蒜"]))
+    assert c.post(SHOP, json=old).status_code == 422
+    assert db.kitchen().allergens == ["花生"] and db.kitchen().avoid == ["蒜"]
+    db.save_kitchen(profile)
+    assert c.post(SHOP, json=old).status_code == 422
+    args, _ = save(c.get(URL).json())
+    assert c.post(SHOP, json=args).raise_for_status().json() == {"added":[name], "skipped":2}
+    again, _ = save(c.get(URL).json())
+    assert c.post(SHOP, json=again).raise_for_status().json() == {"added":[], "skipped":3}
+    profile.ingredients.append(name)
+    assert db.kitchen() == profile and c.get(URL).json()["revision"] == again["revision"]
+
+
+def test_two_open_lists_and_stale_plan(api, monkeypatch):
+    c, db = api
+    w = post(c, c.get(URL).json(), "pick", slot=SLOT, key="R02")
+    old = shopping(c, w)["items"][0]["id"]
+    w = post(c, w, "remove", slot=SLOT, key="R02")
+    w = post(c, w, "pick", slot=SLOT, key="R02")
+    assert c.post(SHOP, json=dict(revision=w["revision"], slot=SLOT, ids=[old])).status_code == 422
+    rows = shopping(c, w)["items"][:2]
+    barrier = Barrier(2, timeout=20)
+    original = UserKB.add_ingredients
+    def together(self, *args):
+        barrier.wait()
+        return original(self, *args)
+    monkeypatch.setattr(UserKB, "add_ingredients", together)
+    def add(row):
+        return c.post(SHOP, json=dict(revision=w["revision"], slot=SLOT, ids=[row["id"]]))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(add, rows))
+    assert sorted(r.status_code for r in results) == [200, 422]
+    assert db.kitchen().ingredients == next(r.json()["added"] for r in results if r.is_success)
+
+
+def test_partial_risk_and_recommendations(api):
+    c, db = api
+    w = post(c, c.get(URL).json(), "batch", slot=SLOT, keys=["R04", "R24"])
+    db.save_kitchen(Kitchen(avoid=["虾"], allergens=["花生"], ingredients=["番茄"],
+                            equipment=["碗"], absent={"酱油":["花生"]}))
+    before = db.kitchen()
+    w = c.get(URL).json()
+    assert [d["valid"] for d in w["slots"][0]["dishes"]] == [True, False]
+    meal = shopping(c, w)
+    assert {i["source"]["key"] for i in meal["pending"]} == {"R04"}
+    assert {s["key"] for i in meal["items"] for s in i["sources"]} == {"R04"}
+    def matches():
+        return {r["key"] for r in c.post("/api/recommend", json={"in_stock": True}).json()["results"]}
+    assert "R04" not in matches()
+    ids = [i["id"] for i in meal["items"] + meal["pending"]]
+    response = c.post(SHOP, json=dict(revision=w["revision"], slot=SLOT, ids=ids))
+    result = response.raise_for_status().json()
+    assert result["skipped"] == 1 and len(result["added"]) == 1
+    before.ingredients.extend(result["added"])
+    assert db.kitchen() == before and "R04" in matches()
+    before.enabled = False
+    db.save_kitchen(before)
+    assert "R04" not in matches()

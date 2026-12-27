@@ -32,6 +32,10 @@ class Kitchen(Contract):
     contains: dict[Name, Names] = Field(default_factory=dict, max_length=100)
     absent: dict[Name, Names] = Field(default_factory=dict, max_length=100)
 
+    @property
+    def revision(self):
+        return digest(self.model_dump_json())
+
 
 @dataclass(frozen=True)
 class Entry:
@@ -80,11 +84,16 @@ class UserKB:
             db.execute("CREATE TABLE IF NOT EXISTS kitchen(id INTEGER PRIMARY KEY, data TEXT NOT NULL)")
             yield db
 
-    def save_kitchen(self, profile: Kitchen):
+    def _put_kitchen(self, db, profile):
         data = Kitchen.model_validate(profile.model_dump()).model_dump_json()
+        db.execute("INSERT OR REPLACE INTO kitchen VALUES(1, ?)", (data,))
+        self._advance(db)
+
+    def save_kitchen(self, profile: Kitchen, expected=None):
         with self._transaction() as db:
-            db.execute("INSERT OR REPLACE INTO kitchen VALUES(1, ?)", (data,))
-            self._advance(db)
+            if expected is not None and self._state(db).kitchen.revision != expected:
+                raise ValueError("厨房已变化，请刷新后重新编辑")
+            self._put_kitchen(db, profile)
 
     @staticmethod
     def _advance(db):
@@ -115,21 +124,16 @@ class UserKB:
             db.execute("BEGIN")
             return self._state(db)
 
-    @staticmethod
-    def _week_context(db, monday):
-        def value(table, key, param):
-            if db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (table,)).fetchone():
-                row = db.execute(f"SELECT data FROM {table} WHERE {key}=?", (param,)).fetchone()
-                if row:
-                    return row[0]
-
-        profile = value("kitchen", "id", 1)
-        return (UserKB._snapshot(db), Kitchen.model_validate_json(profile) if profile else Kitchen(),
-                value("weeks", "monday", monday))
+    def _week_context(self, db, monday):
+        state = self._state(db)
+        row = None
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='weeks'").fetchone():
+            row = db.execute("SELECT data FROM weeks WHERE monday=?", (monday,)).fetchone()
+        return state.snapshot, state.kitchen, row[0] if row else None, state.generation
 
     def week_context(self, monday):
         if not self.file.exists():
-            return Snapshot(), Kitchen(), None
+            return Snapshot(), Kitchen(), None, ""
         with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
             db.execute("BEGIN")
             return self._week_context(db, monday)
@@ -140,6 +144,28 @@ class UserKB:
                 raise ValueError("档案、食谱或本周已变化，请刷新后重试")
             db.execute("CREATE TABLE IF NOT EXISTS weeks(monday TEXT PRIMARY KEY, data TEXT NOT NULL)")
             db.execute("INSERT OR REPLACE INTO weeks VALUES (?,?)", (monday, data))
+
+    def add_ingredients(self, monday, expected, names):
+        from .risk import canonical
+
+        with self._transaction() as db:
+            current = self._week_context(db, monday)
+            if current != expected:
+                raise ValueError("档案、食谱或本周已变化，请刷新后重试")
+            profile = current[1]
+            known = {canonical(name) for name in profile.ingredients}
+            added = []
+            for name in names:
+                key = canonical(name)
+                if key not in known:
+                    known.add(key)
+                    added.append(name)
+            if added:
+                if len(profile.ingredients) + len(added) > 300:
+                    raise ValueError("现有食材最多 300 项，请整理厨房后再加入")
+                profile.ingredients.extend(added)
+                self._put_kitchen(db, profile)
+            return added
 
     def kitchen(self):
         if self.file.exists():
