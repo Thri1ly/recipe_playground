@@ -72,11 +72,13 @@ class Pipeline:
         base = self.catalog.base
         if fast:
             schema, rules = self._templates
-            shape_graph = Graph()
-            for prefix, uri in rules[0]:
-                shape_graph.bind(prefix, uri)
-            shape_graph += rules[1]
-            staged = checks.StagingGraph(shape_graph)
+            def add(target, namespaces, triples):
+                for prefix, uri in namespaces:
+                    target.bind(prefix, uri)
+                target += triples
+                return target
+
+            staged = checks.StagingGraph(add(Graph(), *rules))
             staged.separate_classes = all(self.catalog.private_only(g) for g in (personal, delta))
             if staged.separate_classes and not realize:
                 staged.version = (version[0],version[1],id(checks.validate),id(checks.shacl),
@@ -86,12 +88,8 @@ class Pipeline:
                     self.catalog.staging_overlay(Graph()),schema[1])
             self.catalog.staging_overlay(ReadOnlyGraphAggregate([personal,delta]),into=staged)
             for graph in (base, personal, delta):
-                for prefix, uri in graph.namespaces():
-                    staged.bind(prefix, uri)
-                staged += graph
-            for prefix, uri in schema[0]:
-                staged.bind(prefix, uri)
-            staged += schema[1]
+                add(staged, graph.namespaces(), graph)
+            add(staged, *schema)
         else:
             overlay = self.catalog.staging_overlay(personal + delta)
             staged = base + overlay + Graph().parse(ROOT / "v13/personal.ttl") + personal + delta

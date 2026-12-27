@@ -102,16 +102,17 @@ class UserKB:
         db.execute("CREATE TABLE IF NOT EXISTS notebook_version(id INTEGER PRIMARY KEY, nonce TEXT)")
         db.execute("INSERT OR REPLACE INTO notebook_version VALUES(1, ?)", (secrets.token_hex(16),))
 
-    @contextmanager
-    def _reader(self):
+    def _read(self, query, *args):
+        if not self.file.exists():
+            return query(None, *args)
         with closing(sqlite3.connect(self.file.as_uri() + "?mode=ro", uri=True)) as db:
             db.execute("BEGIN")
-            yield db
+            return query(db, *args)
 
     @staticmethod
     def _value(db, table, column, key):
         # Table/column pairs are fixed by callers, never taken from the request.
-        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+        if db is not None and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
             row = db.execute(f"SELECT data FROM {table} WHERE {column}=?", (key,)).fetchone()
             if row:
                 return row[0]
@@ -121,6 +122,8 @@ class UserKB:
         return Kitchen.model_validate_json(raw) if raw is not None else Kitchen()
 
     def _state(self, db):
+        if db is None:
+            return State(Snapshot(), Kitchen(), "", (str(self.file),))
         generation = ""
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='notebook_version'").fetchone():
             record = db.execute("SELECT nonce FROM notebook_version WHERE id=1").fetchone()
@@ -134,10 +137,7 @@ class UserKB:
         return State(self._snapshot(db), self._kitchen(db), generation, (str(self.file), stat.st_dev, stat.st_ino))
 
     def state(self):
-        if not self.file.exists():
-            return State(Snapshot(), Kitchen(), "", (str(self.file),))
-        with self._reader() as db:
-            return self._state(db)
+        return self._read(self._state)
 
     def _week_context(self, db, monday):
         state = self._state(db)
@@ -145,10 +145,7 @@ class UserKB:
         return state.snapshot, state.kitchen, saved, state.generation
 
     def week_context(self, monday):
-        if not self.file.exists():
-            return Snapshot(), Kitchen(), None, ""
-        with self._reader() as db:
-            return self._week_context(db, monday)
+        return self._read(self._week_context, monday)
 
     def save_week(self, monday, data, expected):
         with self._transaction() as db:
@@ -158,14 +155,15 @@ class UserKB:
             db.execute("INSERT OR REPLACE INTO weeks VALUES (?,?)", (monday, data))
 
     def prep(self, monday, slot, expected):
-        if not self.file.exists():
-            if expected[2] is not None:
-                raise ValueError("周计划已变化，请刷新")
-            return None
-        with self._reader() as db:
+        def read(db):
+            if db is None:
+                if expected[2] is not None:
+                    raise ValueError("周计划已变化，请刷新")
+                return None
             if self._week_context(db, monday) != expected:
                 raise ValueError("档案或周计划已变化，请刷新")
             return self._value(db, "meal_prep", "slot", slot)
+        return self._read(read)
 
     def save_prep(self, monday, slot, expected, previous, data):
         with self._transaction() as db:
@@ -197,24 +195,18 @@ class UserKB:
             return added
 
     def kitchen(self):
-        if not self.file.exists():
-            return Kitchen()
-        with self._reader() as db:
-            return self._kitchen(db)
+        return self._read(self._kitchen)
 
     @staticmethod
     def _snapshot(db):
         # The initial CREATE TABLE is rolled back too if the first write fails.
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='recipes'").fetchone():
+        if db is None or not db.execute("SELECT 1 FROM sqlite_master WHERE name='recipes'").fetchone():
             return Snapshot()
         rows = db.execute("SELECT key,source,fingerprint,payload,triples FROM recipes ORDER BY key")
         return Snapshot(tuple(Entry(*row) for row in rows))
 
     def snapshot(self):
-        if not self.file.exists():
-            return Snapshot()
-        with self._reader() as db:
-            return self._snapshot(db)
+        return self._read(self._snapshot)
 
     def remove(self, key, revision):
         self._write(None, revision, key)

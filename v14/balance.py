@@ -181,8 +181,7 @@ def vacancies(current):
 
 def score_meal(planner, pos, current, roles, previous, replacing=None):
     """Bounded joint search. Eligibility is checked before any scoring."""
-    index = list(planner.positions)
-    here = index.index(pos)
+    here = planner.index[pos]
     days = {}
     shared, adjacent = set(), set()
     recent = Counter()
@@ -194,7 +193,7 @@ def score_meal(planner, pos, current, roles, previous, replacing=None):
                 continue
             opt = planner.options[d["key"]]
             family, f = opt["family"], opt["features"]
-            delta = abs(index.index(p) - here)
+            delta = abs(planner.index[p] - here)
             gap = abs((planner.dates[p] - planner.dates[pos]).days)
             days.setdefault(family, []).append(gap)
             kinds[opt["kind"]] += 1
@@ -247,7 +246,7 @@ def score_meal(planner, pos, current, roles, previous, replacing=None):
         candidates.append((sum(scores.values()), tie, key, family, names, groups, risks, scores))
     unused_veg = {c[3] for c in candidates if c[3] not in days and not c[6]
                   and planner.options[c[2]]["features"]["vegetable"]}
-    remaining = sum(planner.mode(p) == "balanced" and p not in planner.picks for p in index[here+1:])
+    remaining = sum(planner.mode(p) == "balanced" and p not in planner.picks for p, i in planner.index.items() if i > here)
     reserve = 45 if len(unused_veg) <= remaining + 2 else 9
     initial = [x["features"] for x in current]
     beam = [(0, (), [], occupied, {m["rotation"] for f in initial for m in f["mains"]},

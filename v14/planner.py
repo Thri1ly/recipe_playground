@@ -103,6 +103,7 @@ class Planner:
         week = [monday + timedelta(days=i) for i in range(7)]
         self.dates = {f"{day}/{meal}": day for day in week for meal in self.settings.meals}
         self.positions = {pos: "weekday" if day.weekday() < 5 else "weekend" for pos, day in self.dates.items()}
+        self.index = {pos: i for i, pos in enumerate(self.positions)}
         self.picks = {}
         for pos, meal in state.get("picks", {}).items():
             # Older weeks stored a single dish and its lock together. Upgrade in memory only.
@@ -297,10 +298,8 @@ class Planner:
                     if not x[self.positions[pos]] and (not field or x["features"][field])}
         if not eligible:
             return "无合规候选，见本时段排除原因"
-        positions = list(self.positions)
-        here = positions.index(pos)
         for p, meal in self.picks.items():
-            near = abs(positions.index(p) - here) <= 1
+            near = abs(self.index[p] - self.index[pos]) <= 1
             too_soon = field == "soup" and abs((self.dates[p] - self.dates[pos]).days) < 2
             if near or too_soon:
                 for d in meal["dishes"]:
