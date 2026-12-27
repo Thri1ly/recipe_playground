@@ -12,7 +12,7 @@ from v13.risk import canonical
 from . import C,HERE
 
 
-def validate():
+def validate(*, current=False):
     c=Catalog()
     lib=Library(c,Snapshot())
     graph=lib.graph
@@ -31,7 +31,12 @@ def validate():
             continue
         evidence=c.sources[k]
         assert len(d['steps'])>=2 and len(d['ingredients'])>=2
-        assert not row['complete'] and not row['nutrition']
+        if current:
+            nut = row["nutrition"]
+            assert not row["complete"] and nut["total"] == len(d["ingredients"])
+            assert 0 <= nut["covered"] <= nut["total"] and bool(nut["covered"]) == bool(nut["subtotal"])
+        else:
+            assert not row['complete'] and not row['nutrition']
         assert len(evidence)==1+len(d['steps'])+len(d['ingredients'])
         for step in d['steps']:
             assert step['text']==evidence[step['line']-1] and step['text']!=row['title']
